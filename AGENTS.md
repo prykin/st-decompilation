@@ -97,6 +97,17 @@ Original binaries are local under ignored `bin/` and must not be committed.
   `st_source_tree.py --library-reference` to assemble their source; it must not
   run type-driven boundary repairs or manufacture declarations to pass Clang.
   Keep compiler debt separate from machine proof. See `docs/library-reference.md`.
+- `docker/run.sh library-views LIBRARY_*` replays only independently bound
+  image declarations and exact object-representation views in the quarantined
+  library source tree. Raw C and the accepted game remain unchanged. A gap
+  view requires the same High pointer root/offset and raw machine access width;
+  a local piece requires unanimous exact stack-subspan provenance. Neither
+  proof creates a semantic member or accepts an ABI. Keep the unadapted debt
+  baseline and per-address no-new-error gate. A declaration-only compile
+  control may expose previously suppressed warnings; retain them and reject
+  any additional diagnostic introduced by the storage views. `INT3` is resumable: do not
+  turn its synthetic Ghidra `swi`/CALLIND/RETURN tail into abort, a stub, or an
+  unproved fallthrough. Its continuation/SSA repair is a separate review layer.
 
 ## Important technical constraints
 

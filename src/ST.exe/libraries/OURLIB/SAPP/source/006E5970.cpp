@@ -40,7 +40,7 @@ int __thiscall st::fn_006E5970(SystemClassTy *this,uint param_1,int param_2,int 
   pSVar2 = local_c;
   if (iVar3 != 0) {
     g_currentExceptionFrame = local_64.previous;
-    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x45c,0,iVar3,&DAT_007a4ccc,
+    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x45c,0,iVar3,DAT_007a4ccc,
                                "SystemClassTy::SendMessage Error !");
     if (iVar5 != 0) {
       pcVar1 = (code *)swi(3);

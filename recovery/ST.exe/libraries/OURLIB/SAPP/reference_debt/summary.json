@@ -16,24 +16,20 @@
   "error_kinds": {
     "assignment_type": 10,
     "call_argument_type": 7,
-    "missing_record_member": 9,
     "non_callable_value": 1,
     "other": 1,
-    "undeclared_identifier": 40
+    "undeclared_identifier": 22
   },
   "error_layers": {
     "call_boundary_review": 7,
-    "image_symbol_declaration": 18,
-    "layout_view_review": 5,
     "pseudocode_intrinsic_assembly": 22,
-    "pseudocode_piece_assembly": 4,
     "value_domain_review": 12
   },
   "error_limit": 0,
-  "errors": 68,
+  "errors": 41,
   "family": "LIBRARY_OURLIB_SAPP",
   "listing_high_signature_differences": 22,
-  "passing_translation_units": 5,
+  "passing_translation_units": 7,
   "profile": "Clang ILP32 C++17/MS extensions syntax discovery; not Windows ABI acceptance",
   "quarantined_member_abis": 26,
   "schema": "st-library-reference-debt-v1",
@@ -42,6 +38,6 @@
     "pointer_scalar": 7,
     "void_value": 1
   },
-  "warnings": 46,
+  "warnings": 64,
   "warnings_included": true
 }

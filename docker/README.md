@@ -123,6 +123,7 @@ The accepted post-recovery baseline has separate read-only commands:
 ./docker/run.sh link-surface
 ./docker/run.sh library-scope LIBRARY_OURLIB_SAPP
 ./docker/run.sh library-reference LIBRARY_OURLIB_SAPP
+./docker/run.sh library-views LIBRARY_OURLIB_SAPP
 ```
 
 The second consumes the first command's accepted inventory, does not decompile
@@ -136,6 +137,13 @@ writing the Program. It publishes independent C/ASM and C++ reference trees plus
 a complete compiler/ABI debt report. Compiler errors are expected audit results,
 not permission to add casts or stubs. See
 [`library-reference.md`](../docs/library-reference.md).
+
+The fourth command does not run Ghidra. It derives exact source-storage views
+from the bound machine/markup facts, generates a declaration-only diagnostic
+control under ignored `.st-local/`, regenerates the isolated library source,
+and checks every TU without hiding warnings. The authoritative Program and
+accepted game tree are unchanged. An unresolved INT3 continuation or ABI remains
+explicit review debt, not a placeholder implementation.
 
 ```sh
 ./docker/run.sh core

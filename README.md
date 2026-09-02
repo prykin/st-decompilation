@@ -179,6 +179,12 @@ library bodies into independent, quarantined C/ASM and C++ trees and measures
 their compiler/ABI debt. It does not alter the accepted game build or accept
 library signatures. See [`docs/library-reference.md`](docs/library-reference.md).
 
+`docker/run.sh library-views LIBRARY_OURLIB_SAPP` then replays exact machine-bound
+image declarations and byte-storage views in that isolated source tree. It
+retains raw reference bodies, refuses new per-function errors and validates
+storage views against a declaration-only diagnostic control,
+and leaves control-flow/ABI ambiguities in an explicit review queue.
+
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the
 ignored `.st-local/` profile. Compiler/environment output stays out of the

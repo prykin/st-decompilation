@@ -35,7 +35,7 @@ int __thiscall st::fn_006E5F00(SystemClassTy *this,STMessage *message)
     return 0;
   }
   g_currentExceptionFrame = local_4c.previous;
-  iVar3 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x4a5,0,iVar2,&DAT_007a4ccc,
+  iVar3 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x4a5,0,iVar2,DAT_007a4ccc,
                              "SystemClassTy::GetMessage Error !");
   if (iVar3 != 0) {
     pcVar1 = (code *)swi(3);

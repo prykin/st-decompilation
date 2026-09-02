@@ -38,6 +38,7 @@ describe the application export, not absence of this separate reference body.
 | `decomp/ST.exe/libraries/OURLIB/SAPP` | 26 address-named C/ASM pairs, current Listing/High signatures, binding and reference manifest |
 | `src/ST.exe/libraries/OURLIB/SAPP` | Isolated reference C++, one function per TU, declaration headers and independent source manifest |
 | `recovery/ST.exe/libraries/OURLIB/SAPP/reference_debt` | Compiler diagnostics, per-member outcomes, ABI review join, summary and manifest |
+| `recovery/ST.exe/libraries/OURLIB/SAPP/source_views` | Exact adapter proofs, preserved unadapted compiler baseline, diagnostic coverage and boundary-review queue |
 
 `tools/st_source_tree.py --library-reference <scope>` is the only source writer.
 It verifies the accepted application inputs but invokes a distinct, deliberately
@@ -76,7 +77,7 @@ ABI contradictions; both signature texts are in `members.tsv`, keyed by address.
 Even a complete RET-cleanup fact proves neither full caller
 consumption nor EAX/x87 value domains. All 26 member ABIs remain quarantined.
 
-## Current SAPP result
+## Q-062 unadapted SAPP baseline
 
 The accepted application snapshot is unchanged: Program
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`, corpus
@@ -108,14 +109,94 @@ generation, manifest verification and unchanged accepted input hashes. The
 packed Program is unchanged; no new snapshot is necessary for this read-only
 stage.
 
-## Next bounded stage
+## Q-063 exact storage-view replay
 
-Add machine-bound, read-only evidence adapters for the largest declaration and
-storage-view gaps in this SAPP selection. Start with exact software-interrupt
-sites, image-label storage spans and packed/subpiece views; replay the existing
-general rules only after their machine anchors and current types have been
-independently checked. Keep the raw reference alongside any normalized view.
-Then inspect the smaller pointer/scalar and call-boundary queue with complete
-caller/callee coverage. Do not satisfy these errors with placeholder data,
-arbitrary casts or protected-signature votes. Library ABI acceptance, scoped
-mutations, COFF provider work and linking remain subsequent gates.
+```sh
+caffeinate -dims docker/run.sh library-views LIBRARY_OURLIB_SAPP
+python3 tools/st_library_views.py verify --scope recovery/ST.exe/libraries/OURLIB/SAPP
+python3 tools/st_library_reference.py verify-debt --scope recovery/ST.exe/libraries/OURLIB/SAPP
+```
+
+Run after a current `library-reference`. `library-views` does not launch Ghidra:
+it replays the separately exported Clang token, High p-code and initialized-image
+facts against Q-061 instruction/raw-p-code evidence. The body manifest binds
+the collector and facts. The source-view manifest binds the raw reference,
+scope, analyzer, sole source generator, compatibility header and every report.
+Verification recomputes all edit candidates rather than trusting an apply flag.
+No address or game type is hard-coded into the rules.
+
+The first invocation preserves the unadapted source manifest and complete debt
+report under `source_views/baseline`. Repeated analysis reuses that baseline;
+it never ratchets it to the improved result. A changed raw-reference binding
+requires a fresh isolated baseline, not a hash update. Regenerating the plain
+`library-reference` tree deliberately removes the source adapters; rerun
+`library-views` to restore the proof-bound view.
+
+The 49 assembly/layout candidates comprise:
+
+| Candidate | Applied | Review | Proof / refusal |
+| --- | ---: | ---: | --- |
+| Image-label use | 18 | 0 | Exact reference to initialized printable bytes plus bounded NUL; one `extern char[3]`, not a global definition |
+| Local `_N_M_` piece | 4 | 0 | Exact stack root and subspan on every SSA input; bounded by the declared object |
+| Missing gap-field view | 5 | 0 | Same root and PTRSUB offset, exact raw instruction memory width; no new member |
+| Software breakpoint | 0 | 22 | Machine `INT3` has a continuation; synthetic High CALLIND/RETURN cannot safely be replaced by a source provider |
+
+The image span at `007A4CCC` contains `%s` and is in writable image storage.
+It is declared, not copied into a new initialized definition. Exact `&label`
+uses become array decay to the same address. Pointer arithmetic and ambiguous
+or unbounded image spans do not qualify.
+
+Object views use `STLibraryRead<T, offset>(object)` or
+`STLibraryView<T, offset>(object) = value`. The header uses bounded `memcpy` to
+preserve unaligned object representation. These are storage views, not claims
+about original members, element types, lifetime retyping or return ABI. The
+existing physical declarations are unchanged. Read/write, signed-bit, untouched
+neighbor and compile-time bounds fixtures exercise the helper independently.
+
+`diagnostic_coverage.tsv` accounts for every baseline error. The separate
+`boundary_review.tsv` accounts for all seven call-boundary and 12 value-domain
+diagnostics in eight functions, with exact machine/token anchors, current
+domains and recorded caller/callee coverage. Six rows require additional
+machine coverage: 28 distinct recorded callers are outside the current
+boundary inspection. Zero missing recorded callers still does not establish
+complete def-use or close computed/address-taken frontiers. No row is enabled
+for automatic ABI mutation.
+
+The compiler gate requires unchanged signature/protection text, identical TU
+coverage and nonincreasing errors at **each address**. A separate declaration-only
+control is generated by the same sole writer into ignored `.st-local/`: it
+replays only the proven image declaration/address decay, not the nine storage
+views. This control exposes warnings previously suppressed by undeclared-label
+errors. Its compiler diagnostics are retained in the debt report, not filtered.
+The final view must introduce no new diagnostic message/family and increase
+neither errors nor warnings relative to that control; the control itself cannot
+introduce a new error relative to the raw baseline. This distinguishes newly
+reachable diagnostics from a bad storage adapter without hiding either.
+`verify-debt` replays the comparison. Raw C/ASM and the accepted application
+manifest remain unchanged; no packed Program update is needed.
+
+Actual Q-063 result: **7/26 TUs compile, 41 errors and 64 warnings**. The
+unadapted baseline was 5/26, 68 errors and 46 warnings. The declaration-only
+control has 50 errors and 64 warnings: all 18 additionally visible warnings are
+the existing writable-string contract issue, exposed by fixing the image label.
+The nine byte-storage adapters remove another nine errors without adding any
+diagnostic to that control. The final error layers are 22 breakpoint, seven
+call-boundary and 12 value-domain diagnostics. All 26 ABIs remain quarantined.
+Validation includes 236 Python tests, 108 Java sources, native representation
+checks, ILP32 compilation and an intentionally failing out-of-bounds fixture.
+A complete repeat of analysis, both source projections and both compiler
+checks produced byte-identical tracked references, source, proofs and reports.
+
+## Next bounded stage: resumable breakpoint control flow
+
+Q-064 should recover the machine continuation of the 22 INT3 sites in 19 SAPP
+functions. Ghidra currently models these as `swi(3)`, a synthetic indirect call
+and a synthetic return. Declaring `swi`, inserting zero values or using
+`abort()` would hide a real control-flow error. Reconstruct the continuation
+only with complete machine/SSA agreement, or explore a separately fingerprinted
+temporary decompiler view without changing the authoritative Program. Prove
+that resumed paths preserve setup instructions, values, labels and return paths.
+Retain the raw reference, scoped selection, warning visibility and nonregression
+gates. Broader library ABI repair follows only after this CFG obstacle is
+removed and the explicit caller-coverage gaps are filled. No mass body import,
+COFF provider, CRT replacement or linking belongs to this stage.

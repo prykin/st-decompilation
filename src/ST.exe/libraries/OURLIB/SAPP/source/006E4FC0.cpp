@@ -38,7 +38,7 @@ WPARAM __thiscall st::fn_006E4FC0(AppClassTy *this)
           st::external_00000082(0x13);
           if (this_00->field_0020 == 0) {
             DVar4 = st::external_000000DA();
-            iVar5 = (this_00->field_0034 - DVar4) + *(int *)&this_00->field_0x18;
+            iVar5 = (this_00->field_0034 - DVar4) + STLibraryRead<int, 0x18>(*this_00);
             if ((0 < iVar5) && (*(int *)(this_00->field_002C + 0xc) == 0)) {
               (*this_00->vtable->vfunc_10)((short)iVar5);
             }
@@ -46,7 +46,7 @@ WPARAM __thiscall st::fn_006E4FC0(AppClassTy *this)
               iVar5 = 0;
             }
             DVar4 = st::external_000000DA();
-            *(DWORD *)&this_00->field_0x18 = DVar4 + iVar5;
+            STLibraryView<DWORD, 0x18>(*this_00) = DVar4 + iVar5;
             local_28.wParam = st::fn_006E4EE0((int *)this_00);
           }
         }
@@ -72,7 +72,7 @@ WPARAM __thiscall st::fn_006E4FC0(AppClassTy *this)
     return local_28.wParam;
   }
   g_currentExceptionFrame = local_6c.previous;
-  iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x336,0,WVar2,&DAT_007a4ccc,
+  iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x336,0,WVar2,DAT_007a4ccc,
                              "AppClassTy::RunApp Error !");
   if (iVar5 == 0) {
     (*local_c->vtable->vfunc_08)(local_c);

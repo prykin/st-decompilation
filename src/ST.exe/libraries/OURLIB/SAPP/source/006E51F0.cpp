@@ -41,7 +41,7 @@ int __thiscall st::fn_006E51F0(SystemClassTy *this)
     return 0;
   }
   g_currentExceptionFrame = local_4c.previous;
-  iVar4 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x366,0,iVar2,&DAT_007a4ccc,
+  iVar4 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x366,0,iVar2,DAT_007a4ccc,
                              "SystemClassTy::InitSystem Error !");
   if (iVar4 != 0) {
     pcVar1 = (code *)swi(3);

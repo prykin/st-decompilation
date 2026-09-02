@@ -1169,9 +1169,14 @@ layer of step 7, not the complete scoped recovery/body-export pipeline. Q-062
 now materializes separate SAPP reference C/ASM and source trees: all 26 selected
 bodies are checked, five TUs compile, and 68 errors plus 46 warnings remain in
 the independent debt audit. No library ABI is accepted. See
-`docs/library-reference.md`. Next are narrow machine-bound evidence adapters
-for intrinsic/image declarations and exact storage views, before enabling any
-library mutation. Q-057–Q-059 remain closed.
+`docs/library-reference.md`. Q-063 now replays 27 exact image/storage adapters
+without mutating the Program: seven of 26 library TUs compile and 41 errors
+remain. A declaration-only compiler control exposes 18 previously hidden
+writable-string warnings (64 total); the final view adds none to that control.
+Next is Q-064's bounded continuation/SSA proof for 22 resumable INT3 sites,
+followed by the separately recorded 19 call/value-domain cases and their caller
+coverage gaps. No library ABI is accepted and no linking is enabled by these
+source views. Q-057–Q-059 remain closed.
 
 ## Acceptance discipline for later work
 

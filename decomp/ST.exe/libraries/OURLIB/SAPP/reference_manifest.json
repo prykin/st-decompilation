@@ -67,12 +67,15 @@
     "functions/006E5D90/disasm.txt": "b34b51306d77f4ee2a33dbcc76a428e5a98b518090f400bb9ee68221b7e66a29",
     "functions/006E5F00/decomp.c": "415e7a04a38bc3c4d87197e9b547d59c9dbf955e1c5f5eb789e4ffe657d9415d",
     "functions/006E5F00/disasm.txt": "1d9bc4d1806cfd1d693ca14e1df66195a311325e021d2e2dc03602ef234c801e",
-    "manifest.tsv": "ecf777343c4f0b30924f49f5c670f6d5f098922ddc1e65b6eccb7954d4af819e"
+    "high_ops.tsv": "77810115dba6c5b928dca9635f92de607163ea09f45415a1617bbc427884f901",
+    "image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
+    "manifest.tsv": "56e1f364419221ef6b36bd8b4227d0a52918d8af2b8e3e3e7b0585e810264c13",
+    "tokens.tsv": "db04a4b96358dbc911be513d242991331d79f33bafcfa6fe7bf006dcf6570064"
   },
   "integrity_status": "complete",
   "mode": "reference_only",
   "mutation_enabled": false,
-  "publisher_sha256": "448a6dbea94bec0cb77dfec67dfb65c8c8136786cf8461bd231d51f3f6835faa",
+  "publisher_sha256": "419587c7b98a91739ec1ee077055fa3782aad33146da5a597efeafa19cd6a620",
   "schema": "st-library-reference-v1",
   "scope_manifest_sha256": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1",
   "selected_addresses": [

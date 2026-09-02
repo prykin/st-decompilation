@@ -42,7 +42,7 @@ st::fn_006E3DD0
   pAVar2 = local_c;
   if (iVar3 != 0) {
     g_currentExceptionFrame = local_60.previous;
-    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x124,0,iVar3,&DAT_007a4ccc,
+    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x124,0,iVar3,DAT_007a4ccc,
                                "AppClassTy::SendMessage Error !");
     if (iVar5 != 0) {
       pcVar1 = (code *)swi(3);

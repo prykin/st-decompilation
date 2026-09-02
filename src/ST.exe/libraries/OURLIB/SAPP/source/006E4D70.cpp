@@ -29,7 +29,7 @@ int __thiscall st::fn_006E4D70(AppClassTy *this,int param_1)
   iVar3 = st::fn_0072D7F0(local_4c.jumpBuffer,0);
   if (iVar3 != 0) {
     g_currentExceptionFrame = local_4c.previous;
-    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x297,0,iVar3,&DAT_007a4ccc,
+    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x297,0,iVar3,DAT_007a4ccc,
                                "AppClassTy::LifeToAllSystem Error !");
     if (iVar5 == 0) {
       st::fn_006A5E40(iVar3,0,"E:\\Ourlib\\Sapp.cpp",0x298);

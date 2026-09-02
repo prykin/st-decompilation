@@ -38,7 +38,7 @@ int __thiscall st::fn_006E41D0(AppClassTy *this,undefined4 *param_1)
     return local_c;
   }
   g_currentExceptionFrame = local_50.previous;
-  iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x142,0,iVar3,&DAT_007a4ccc,
+  iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x142,0,iVar3,DAT_007a4ccc,
                              "AppClassTy::AddDecodeMessage Error !");
   if (iVar5 != 0) {
     pcVar1 = (code *)swi(3);

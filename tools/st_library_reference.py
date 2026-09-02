@@ -65,17 +65,18 @@ def machine_inputs(repo, plan, raw):
     mm = {r["key"]: r["value"] for r in pairs}
     if len(mm) != len(pairs):
         raise link.InventoryError("duplicate body manifest key")
-    expected = dict(schema="st-library-body-machine-v1", program_semantic_sha256=binding["program_semantic_sha256"],
+    expected = dict(schema="st-library-body-machine-v2", program_semantic_sha256=binding["program_semantic_sha256"],
         scope_manifest_sha256=link.sha(plan / "manifest.json"),
         exporter_sha256=link.sha(repo / "scripts/STLibraryBodyExport.java"),
-        scope_helper_sha256=link.sha(repo / "scripts/STLibraryScope.java"), profile=PROFILE)
+        scope_helper_sha256=link.sha(repo / "scripts/STLibraryScope.java"),
+        view_facts_sha256=link.sha(repo / "scripts/STLibraryViewFacts.java"), profile=PROFILE)
     if any(mm.get(k) != v for k, v in expected.items()):
         raise link.InventoryError("stale library body input/profile binding")
     selected = {r["address"]: r["family"] for r in link.read_tsv(plan / "selection.tsv")}
     rows = link.read_tsv(raw / "functions.tsv")
     if len(rows) != len(selected) or {r["address"]: r["family"] for r in rows} != selected:
         raise link.InventoryError("incomplete/foreign library body coverage")
-    files = {"functions.tsv"} | {f"functions/{a}/{name}" for a in selected for name in ("decomp.c", "disasm.txt")}
+    files = {"functions.tsv", "tokens.tsv", "high_ops.tsv", "image_spans.tsv"} | {f"functions/{a}/{name}" for a in selected for name in ("decomp.c", "disasm.txt")}
     if set(mm) != set(expected) | files:
         raise link.InventoryError("unexpected library body manifest entries")
     for name in files:
@@ -204,6 +205,11 @@ def compile_debt(repo, plan, jobs):
     if (sm.get("library_reference_sha256") != link.sha(roots["decomp"] / "reference_manifest.json") or
         sm.get("generator_sha256") != link.sha(repo / "tools/st_source_tree.py") or sm.get("mode") != "reference_only"):
         raise link.InventoryError("stale/non-reference library source")
+    if sm.get("library_views_sha256"):
+        import st_library_views as views
+        views.verify(repo, plan)
+        if sm["library_views_sha256"] != link.sha(plan / "source_views/manifest.json"):
+            raise link.InventoryError("stale source-view replay")
     class LibraryCompiler(compiler.CompileAudit):
         def command(self, unit):
             return [arg for arg in super().command(unit) if arg != "-Wno-writable-strings"]
@@ -214,6 +220,23 @@ def compile_debt(repo, plan, jobs):
         raise link.InventoryError("compiler TU coverage differs from selection")
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         results = list(pool.map(audit.compile_one, units))
+    probe_results = None
+    if sm.get("library_views_sha256"):
+        probe_source = repo / ".st-local/library-declaration-probe" / family
+        probe_manifest = link.read_json(probe_source / "source_manifest.json")
+        if (probe_manifest.get("library_declaration_probe") is not True or
+            probe_manifest.get("library_views_sha256") != sm["library_views_sha256"] or
+            probe_manifest.get("generator_sha256") != sm["generator_sha256"] or
+            probe_manifest.get("library_reference_sha256") != sm["library_reference_sha256"]):
+            raise link.InventoryError("missing/stale declaration-only diagnostic control")
+        probe_audit = LibraryCompiler(probe_source, repo / ".st-local/library-probe-compiler", "clang++", jobs, 0, True)
+        probe_units = probe_audit.validate()
+        if {p.stem for p in probe_units} != selected or len(probe_units) != len(selected):
+            raise link.InventoryError("declaration probe TU coverage differs from selection")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            probe_results = list(pool.map(probe_audit.compile_one, probe_units))
+        if any(d.kind == "compiler_driver_failure" for r in probe_results for d in r.diagnostics):
+            raise link.InventoryError("declaration control compiler failed")
     if any(d.kind == "compiler_driver_failure" for r in results for d in r.diagnostics):
         raise link.InventoryError("compiler infrastructure failed; refusing an incomplete debt audit")
     diagnostics, members = [], []
@@ -242,6 +265,17 @@ def compile_debt(repo, plan, jobs):
     with tempfile.TemporaryDirectory(prefix=".debt-stage-", dir=plan) as temp:
         stage = Path(temp) / "tree"
         stage.mkdir()
+        if sm.get("library_views_sha256"):
+            probe_members = [dict(address=Path(r.translation_unit).stem,
+                                  errors=sum(d.severity == "error" for d in r.diagnostics),
+                                  warnings=sum(d.severity == "warning" for d in r.diagnostics)) for r in probe_results]
+            probe_diagnostics = [dict(address=Path(r.translation_unit).stem, kind=d.kind, severity=d.severity,
+                                      line=d.line, column=d.column, message=d.message.replace(str(repo), "<repo>"))
+                                 for r in probe_results for d in r.diagnostics]
+            link.write_tsv(stage / "declaration_probe_members.tsv", ["address", "errors", "warnings"], probe_members)
+            link.write_tsv(stage / "declaration_probe_diagnostics.tsv", ["address", "kind", "severity", "line", "column", "message"], probe_diagnostics)
+            link.write_json(stage / "declaration_probe_source_manifest.json", probe_manifest)
+            link.write_json(stage / "source_view_gate.json", views.regression_gate(plan, members, diagnostics, probe_members, probe_diagnostics))
         link.write_tsv(stage / "diagnostics.tsv", ["id", "address", "location", "line", "column", "severity", "kind", "layer", "domain", "message", "reason"],
                        sorted(diagnostics, key=lambda r: (r["address"], r["location"], r["line"], r["column"], r["message"])))
         link.write_tsv(stage / "members.tsv", list(members[0]), sorted(members, key=lambda r: r["address"]))
@@ -278,6 +312,11 @@ def verify_debt(repo, plan):
         raise link.InventoryError("source quarantine/binding changed")
     check_files(source, {r["path"]: r["sha256"] for r in sm["files"]},
                 ("source_manifest.json", ".st-generated-source-tree.json"))
+    if sm.get("library_views_sha256"):
+        import st_library_views as views
+        views.verify(repo, plan)
+        if sm["library_views_sha256"] != link.sha(plan / "source_views/manifest.json"):
+            raise link.InventoryError("stale source-view proof manifest")
     debt = plan / "reference_debt"
     manifest = link.read_json(debt / "manifest.json")
     if (manifest["scope_manifest_sha256"] != link.sha(plan / "manifest.json") or
@@ -293,6 +332,16 @@ def verify_debt(repo, plan):
     members = link.read_tsv(debt / "members.tsv")
     if sorted(r["address"] for r in members) != reference["selected_addresses"]:
         raise link.InventoryError("incomplete debt coverage")
+    if sm.get("library_views_sha256"):
+        pm = link.read_json(debt / "declaration_probe_source_manifest.json")
+        if (pm.get("library_declaration_probe") is not True or pm.get("library_views_sha256") != sm["library_views_sha256"] or
+            pm.get("generator_sha256") != sm["generator_sha256"] or pm.get("library_reference_sha256") != sm["library_reference_sha256"]):
+            raise link.InventoryError("declaration probe binding changed")
+        expected = views.regression_gate(plan, members, link.read_tsv(debt / "diagnostics.tsv"),
+                                        link.read_tsv(debt / "declaration_probe_members.tsv"),
+                                        link.read_tsv(debt / "declaration_probe_diagnostics.tsv"))
+        if link.read_json(debt / "source_view_gate.json") != expected:
+            raise link.InventoryError("source-view gate does not replay")
     return link.read_json(debt / "summary.json")
 
 

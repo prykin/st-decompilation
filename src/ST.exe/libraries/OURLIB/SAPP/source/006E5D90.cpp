@@ -36,7 +36,7 @@ int __thiscall st::fn_006E5D90(SystemClassTy *this)
   this_00 = local_c;
   if (iVar3 != 0) {
     g_currentExceptionFrame = local_70.previous;
-    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x495,0,iVar3,&DAT_007a4ccc,
+    iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x495,0,iVar3,DAT_007a4ccc,
                                "SystemClassTy::Life Error !");
     if (iVar5 == 0) {
       st::fn_006A5E40(iVar3,0,"E:\\Ourlib\\Sapp.cpp",0x496);

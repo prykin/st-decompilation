@@ -28,8 +28,8 @@ int st::fn_006E4480(AnonShape_006E4480_50BB219F *param_1,int param_2)
       if (pAVar4 == (AnonShape_006E4480_50BB219F *)0x0) {
         return 0;
       }
-      if (*(int *)(*(int *)&pAVar4->field_0x4 + 0x14) == param_2) {
-        return *(int *)&pAVar4->field_0x4;
+      if (*(int *)(STLibraryRead<int, 0x4>(*pAVar4) + 0x14) == param_2) {
+        return STLibraryRead<int, 0x4>(*pAVar4);
       }
       iVar3 = st::fn_006E4480(pAVar4,param_2);
     } while (iVar3 == 0);

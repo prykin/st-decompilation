@@ -1,17 +1,21 @@
 {
   "files": {
     "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
-    "diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
-    "members.tsv": "2198bf9aa7b2659a50c08e2d3e61950f5dff131368221929b05a1e416113f244",
-    "summary.json": "5ae331a95ee973e92c23ca73e02bc1fb22d19e11336b5aa9e6378afafcc423af"
+    "declaration_probe_diagnostics.tsv": "6526dd30ee2cc877c585f235bc686a7f48b268666bf11575b4d3301fe130e463",
+    "declaration_probe_members.tsv": "f6bf670960e8508dce4cc93cc671fcf1ccfce1c6d44c69802451ea69297944e1",
+    "declaration_probe_source_manifest.json": "e9f6942a3d4d1df412c3988067392fd1e28d43e823ea53754a642200b8d221f2",
+    "diagnostics.tsv": "e8a645b46080ce35cfcef2c9af301597439c21b664eafae49d1b8a8a985f0c46",
+    "members.tsv": "1993e4d90fee4aaf0c93bee3eda42efbbb30847e39232cd624ea0e4b6a97993c",
+    "source_view_gate.json": "1cd01fe607191acaac050c6ae24edfa064bcebc3d18d88aa9816dd58b25b59eb",
+    "summary.json": "82adb7420f1e799b7e0a8d7ba6d76fc0401e3bb74b6ddc97c9d28fe87e1dfddd"
   },
-  "library_reference_sha256": "4f59fbaa9174bd4028b1173e4f8ff29009b30f7b31abdb9b6ff63df1482cb403",
+  "library_reference_sha256": "74ec990e1406712606137c0c03364a722880c4a41acffe2e5a2108766f6b00ce",
   "schema": "st-library-reference-debt-v1",
   "scope_manifest_sha256": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1",
-  "source_manifest_sha256": "5a2891c5046249a8159c18c96f550b1334d6a945a4740220c5f8a142e0a99af7",
+  "source_manifest_sha256": "1b85538d94bcfeeb7ac8b609deb316319aff9141bb641bf7001583faef4d6031",
   "tools": {
     "st_compile_audit.py": "64338a80a86903ae8a0f0815224dffdcfde6d1a3db7754feeccaf5256fbc9a1a",
-    "st_library_reference.py": "448a6dbea94bec0cb77dfec67dfb65c8c8136786cf8461bd231d51f3f6835faa",
-    "st_source_tree.py": "e3332d89ae27867d2f77a1dfc4d28ab0f70745b6282b4e36cc4eafad6f44aa49"
+    "st_library_reference.py": "419587c7b98a91739ec1ee077055fa3782aad33146da5a597efeafa19cd6a620",
+    "st_source_tree.py": "461db7269dc9325d827f7615947d199efe49944bd80f459fbdf29565aa233071"
   }
 }

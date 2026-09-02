@@ -31,7 +31,7 @@ int __thiscall st::fn_006E3B50(AppClassTy *this,undefined4 *param_1)
     return 0;
   }
   g_currentExceptionFrame = local_4c.previous;
-  iVar3 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0xba,0,iVar2,&DAT_007a4ccc,
+  iVar3 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0xba,0,iVar2,DAT_007a4ccc,
                              "AppClassTy::PostNextMessage Error !");
   if (iVar3 != 0) {
     pcVar1 = (code *)swi(3);

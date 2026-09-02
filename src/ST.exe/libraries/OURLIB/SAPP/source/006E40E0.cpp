@@ -29,7 +29,7 @@ int __thiscall st::fn_006E40E0(AppClassTy *this,int param_1,int param_2)
   this_00 = local_c;
   if (iVar2 != 0) {
     g_currentExceptionFrame = local_50.previous;
-    iVar3 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x135,0,iVar2,&DAT_007a4ccc,
+    iVar3 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x135,0,iVar2,DAT_007a4ccc,
                                "AppClassTy::SendMessageToAllChild Error !");
     if (iVar3 == 0) {
       st::fn_006A5E40(iVar2,0,"E:\\Ourlib\\Sapp.cpp",0x136);

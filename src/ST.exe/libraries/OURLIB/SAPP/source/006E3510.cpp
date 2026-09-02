@@ -32,7 +32,7 @@ undefined4 __thiscall st::fn_006E3510(AppClassTy *this,HINSTANCE param_1)
   context = local_c;
   if (iVar2 != 0) {
     g_currentExceptionFrame = local_50.previous;
-    iVar7 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x44,0,iVar2,&DAT_007a4ccc,
+    iVar7 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x44,0,iVar2,DAT_007a4ccc,
                                "AppClassTy::InitApp Error !");
     if (iVar7 == 0) {
       st::fn_006A5E40(iVar2,0,"E:\\Ourlib\\Sapp.cpp",0x45);
@@ -48,7 +48,7 @@ undefined4 __thiscall st::fn_006E3510(AppClassTy *this,HINSTANCE param_1)
   do {
     if (iVar2 == 0) {
       DVar5 = st::external_000000DA();
-      *(DWORD *)&context->field_0x18 = DVar5;
+      STLibraryView<DWORD, 0x18>(*context) = DVar5;
       g_hInstance_00856D70 = param_1;
       st::fn_006E4290(context,0x1c,4,1,DAT_00856d6c);
       pDVar6 = st::fn_006AE290((DArrayTy *)0x0,5,0xc,5);

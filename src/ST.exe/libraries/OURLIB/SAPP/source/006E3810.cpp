@@ -32,7 +32,7 @@ int __thiscall st::fn_006E3810(AppClassTy *this,STObjectTypeId param_1,undefined
   pAVar5 = local_8;
   if (local_c != 0) {
     g_currentExceptionFrame = local_54.previous;
-    iVar7 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x8c,0,local_c,&DAT_007a4ccc,
+    iVar7 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x8c,0,local_c,DAT_007a4ccc,
                                "AppClassTy::CreateObject Error !");
     if (iVar7 != 0) {
       pcVar4 = (code *)swi(3);

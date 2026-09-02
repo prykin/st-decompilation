@@ -3,7 +3,6 @@
   "issue_counts": {
     "duplicate_field_name": 3,
     "host_type_reused": 1,
-    "missing_reference_global": 1,
     "missing_type_path": 2,
     "type_name_collision": 2
   },

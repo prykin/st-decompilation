@@ -58,8 +58,8 @@ st::fn_006E4370
         }
         if (pSVar4 == (STAppC_MainWindowProc_param_2Enum *)0x0) break;
         if (*pSVar4 == param_1) {
-          local_28._4_4_ = 1;
-          local_28._0_4_ = DAT_00856d6c;
+          STLibraryView<uint, 0x4>(local_28) = 1;
+          STLibraryView<uint, 0x0>(local_28) = DAT_00856d6c;
           local_18 = pSVar4[1];
           local_14 = param_2;
           local_10 = param_3;
@@ -71,7 +71,7 @@ st::fn_006E4370
     return 0;
   }
   g_currentExceptionFrame = local_6c.previous;
-  iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x178,0,iVar3,&DAT_007a4ccc,
+  iVar5 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x178,0,iVar3,DAT_007a4ccc,
                              "AppClassTy::DecodeMessage Error !");
   if (iVar5 != 0) {
     pcVar2 = (code *)swi(3);

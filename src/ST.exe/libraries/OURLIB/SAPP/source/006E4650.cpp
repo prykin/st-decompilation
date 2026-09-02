@@ -34,7 +34,7 @@ int __thiscall st::fn_006E4650(AppClassTy *this,int *param_1,int param_2)
   this_00 = local_8;
   if (iVar2 != 0) {
     g_currentExceptionFrame = local_78.previous;
-    iVar4 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x1e9,0,iVar2,&DAT_007a4ccc,
+    iVar4 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x1e9,0,iVar2,DAT_007a4ccc,
                                "AppClassTy::AddSystem Error !");
     if (iVar4 == 0) {
       st::fn_006A5E40(iVar2,0,"E:\\Ourlib\\Sapp.cpp",0x1ea);

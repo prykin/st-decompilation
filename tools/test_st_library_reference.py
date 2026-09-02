@@ -16,7 +16,7 @@ class LibraryReferenceTests(unittest.TestCase):
         plan.mkdir()
         raw.mkdir()
         (root / "scripts").mkdir()
-        for name in ("STLibraryBodyExport.java", "STLibraryScope.java"):
+        for name in ("STLibraryBodyExport.java", "STLibraryScope.java", "STLibraryViewFacts.java"):
             (root / "scripts" / name).write_text("// test\n")
         (plan / "manifest.json").write_text('{}\n')
         link.write_tsv(plan / "selection.tsv", ["address", "family"],
@@ -30,9 +30,12 @@ class LibraryReferenceTests(unittest.TestCase):
         (raw / "functions/00001100/disasm.txt").write_text("00001100 RET\n")
         binding = dict(program_semantic_sha256="a" * 64)
         roots = dict(decomp=root / "decomp/ST.exe/libraries/DKW/TEST", source=root / "src/ST.exe/libraries/DKW/TEST")
-        metadata = dict(schema="st-library-body-machine-v1", program_semantic_sha256=binding["program_semantic_sha256"],
+        for name in ("tokens.tsv", "high_ops.tsv", "image_spans.tsv"):
+            (raw / name).write_text('"function"\n')
+        metadata = dict(schema="st-library-body-machine-v2", program_semantic_sha256=binding["program_semantic_sha256"],
             scope_manifest_sha256=link.sha(plan / "manifest.json"), exporter_sha256=link.sha(root / "scripts/STLibraryBodyExport.java"),
             scope_helper_sha256=link.sha(root / "scripts/STLibraryScope.java"), profile=reference.PROFILE,
+            view_facts_sha256=link.sha(root / "scripts/STLibraryViewFacts.java"),
             **reference.file_hashes(raw))
         link.write_tsv(raw / "manifest.tsv", ["key", "value"], [dict(key=k, value=v) for k, v in sorted(metadata.items())])
         return plan, raw, ("LIBRARY_DKW_TEST", roots, binding)

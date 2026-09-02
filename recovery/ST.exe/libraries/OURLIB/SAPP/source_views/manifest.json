@@ -1,0 +1,23 @@
+{
+  "files": {
+    "baseline/abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
+    "baseline/diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
+    "baseline/manifest.json": "68b246012a0ad59f538d3f1624906ce9c0076d7efabc3bf86debf0969fbbaf2a",
+    "baseline/members.tsv": "2198bf9aa7b2659a50c08e2d3e61950f5dff131368221929b05a1e416113f244",
+    "baseline/source_manifest.json": "d720d26c94b928220388856012a8909be5891e89b9ca522d0afc69a6af5e6b7d",
+    "baseline/summary.json": "5ae331a95ee973e92c23ca73e02bc1fb22d19e11336b5aa9e6378afafcc423af",
+    "boundary_review.tsv": "de3cc9018a6a5b7d08259f4c60c62ce864fcb53e418a8c4cbe5b894c48a08574",
+    "diagnostic_coverage.tsv": "74c718a1c3ab5c2b3de5c02a46529bc6c5975b512c749976635d2e8830e01afd",
+    "proofs.tsv": "eb96463543db11d36773c58d6e7b0c7977d8c5368ee5a1c213da482a3ca75631",
+    "summary.json": "7569c4499ed29d019baa90a98b7002347bf70fce6ab8859724db58eb603301f3",
+    "views.json": "3ea1d864698fbc8636a9362d1f113723ea1391afd7cff2374114d31b99605688"
+  },
+  "reference_sha256": "74ec990e1406712606137c0c03364a722880c4a41acffe2e5a2108766f6b00ce",
+  "schema": "st-library-source-views-v1",
+  "scope_sha256": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1",
+  "tools": {
+    "config/library-reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
+    "tools/st_library_views.py": "1cedd3e978265f318bf3d6ad8725015c3b0f1fa6ea81a5cb96793a868fecc933",
+    "tools/st_source_tree.py": "461db7269dc9325d827f7615947d199efe49944bd80f459fbdf29565aa233071"
+  }
+}

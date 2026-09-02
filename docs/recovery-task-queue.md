@@ -1220,15 +1220,55 @@ Read `docs/library-reference.md` and
 
 ### Q-063 Replay exact declaration and storage-view evidence for SAPP
 
-Status: planned; restricted to the accepted Q-061 selection and its exact
-boundaries. First address the 44 intrinsic/image/piece assembly diagnostics and
-five layout-view diagnostics with machine-bound, read-only evidence adapters.
-Retain raw reference bodies; any normalized view needs its own auditable proof
-and fixtures. Do not infer an image label's type from a desired C++ declaration
-or make `swi` a zero/empty provider. Then audit the seven call-boundary and 12
-value-domain rows using complete required caller/callee coverage, not current
-protected signature votes. Type/ABI mutations still require a separately
-reviewed scoped proposal and regression gates. No linking or CRT replacement.
+Status: complete for safely replayable declaration/storage views; restricted
+to the accepted Q-061 selection and its exact boundaries. `STLibraryViewFacts`
+exports exact Clang token/SSA/image anchors;
+`st_library_views.py` replays them against instruction/raw-p-code facts.
+`docker/run.sh library-views LIBRARY_OURLIB_SAPP` uses the sole source writer
+to apply proven representation adapters, preserving raw C/ASM and all ABIs.
+
+The 49 assembly/layout candidates are fully classified: 18 exact image-label
+uses, four local pieces and five gap-field accesses qualify; 22 INT3 sites stay
+review-only because Ghidra emits a synthetic indirect call and return instead
+of the actual resumable continuation. Do not declare `swi`, use abort, or drop
+the tail without continuation/SSA proof. That distinct CFG task is Q-064.
+
+Every baseline error has a diagnostic-coverage row. All seven call-boundary
+and 12 value-domain rows have exact machine/token anchors, observed domains and
+explicit recorded caller coverage. Six rows lack machine inspection of 28
+distinct callers; no row receives an ABI/type mutation. Protected signatures
+remain declarations, never independent evidence.
+
+The unadapted compiler baseline is retained. A separately generated
+declaration-only control exposes warnings previously suppressed by missing
+image symbols; it cannot introduce new errors. The full view must not add a
+diagnostic or increase errors/warnings relative to that control at any address.
+Signature/protection text, selected TU coverage and the accepted game snapshot
+remain unchanged. See `docs/library-reference.md` and the bound reports.
+
+Actual result: 27 assembly/layout errors removed, **68 → 41 errors**;
+**5 → 7 of 26 TUs** compile. The declaration-only control reports 50 errors and
+64 warnings; the final view has 41 errors and the same 64 warnings. Eighteen
+writable-string warnings were previously hidden behind unknown image symbols,
+not introduced by storage views. All remaining errors are the 22 breakpoint,
+seven call-boundary and 12 value-domain cases above. The accepted 328-TU game
+and packed Program hashes are unchanged. Validation includes 236 Python tests,
+108 Java sources, positive/negative storage-runtime fixtures and the scoped
+compiler/proof gates. A full repeat produced byte-identical raw references,
+normalized source, proofs and compiler reports. This is not library ABI acceptance.
+
+### Q-064 Recover resumable library breakpoint continuations
+
+Status: planned; exact SAPP selection, starting with the 22 INT3 sites in
+19 functions from `source_views/proofs.tsv`. Recover the continuation and
+necessary SSA values from the machine CFG; preserve setup instructions, labels,
+and actual reachable return paths. Explore a separately fingerprinted temporary
+decompiler view if necessary, never an unreviewed edit to the authoritative
+Program or accepted game export. No `swi` stub, abort substitution, guessed
+fallthrough, or arbitrary source cast. Raw reference and per-address compiler
+controls remain mandatory. Only after the CFG frontier is resolved should a
+separate scoped ABI stage fill the recorded caller-coverage gaps and consider
+the 19 call/value-domain diagnostics. No linking or CRT replacement yet.
 
 ## Definition of done for one queue item
 

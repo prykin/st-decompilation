@@ -49,7 +49,7 @@ st::fn_006E5580
     return 0;
   }
   g_currentExceptionFrame = local_6c.previous;
-  iVar4 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x3c3,0,iVar2,&DAT_007a4ccc,
+  iVar4 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x3c3,0,iVar2,DAT_007a4ccc,
                              "SystemClassTy::CreateObject");
   if (iVar4 != 0) {
     pcVar1 = (code *)swi(3);

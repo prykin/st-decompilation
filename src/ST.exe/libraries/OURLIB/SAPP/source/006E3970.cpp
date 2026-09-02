@@ -52,7 +52,7 @@ void __thiscall st::fn_006E3970(AppClassTy *this,int param_1)
     return;
   }
   g_currentExceptionFrame = local_54.previous;
-  iVar6 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0xa1,0,iVar5,&DAT_007a4ccc,
+  iVar6 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0xa1,0,iVar5,DAT_007a4ccc,
                              "AppClassTy::DeleteObject Error !");
   if (iVar6 == 0) {
     st::fn_006A5E40(iVar5,0,"E:\\Ourlib\\Sapp.cpp",0xa2);

@@ -16,7 +16,7 @@ int __thiscall st::fn_006E44E0(void *this,int param_1)
   iVar2 = 0;
   *(undefined4 *)(*(int *)((int)this + 0x10) + 4) = 0;
   iVar1 = st::fn_006B1190(*(DArrayTy **)((int)this + 0x10),(byte *)&local_10);
-  while (((-1 < iVar1 && (iVar2 = local_10._4_4_, *(int *)(local_10._4_4_ + 0x14) != param_1)) &&
+  while (((-1 < iVar1 && (iVar2 = STLibraryRead<uint, 0x4>(local_10), *(int *)(STLibraryRead<uint, 0x4>(local_10) + 0x14) != param_1)) &&
          (iVar2 = st::fn_006E4480(&local_10,param_1), iVar2 == 0))) {
     iVar1 = st::fn_006B1190(*(DArrayTy **)((int)this + 0x10),(byte *)&local_10);
   }

@@ -83,9 +83,28 @@ Seven members have complete CFG/RET-cleanup facts; 22 Listing/High signatures
 differ textually. All ABIs remain quarantined. This is not a regression in the
 accepted 328 game TUs, a library acceptance receipt or permission to propagate
 legacy types. The reference-only generator performs identity/declaration
-assembly, not boundary casts or inferred ABI repairs. Next: narrow machine-bound
-adapters for the declaration/storage-view queue, then the smaller call/domain
-queue. Do not enable broad recovery or start mass library implementation.
+assembly, not boundary casts or inferred ABI repairs. These are the preserved
+unadapted Q-062 figures, not the latest normalized view.
+
+Q-063 adds `docker/run.sh library-views LIBRARY_OURLIB_SAPP`: 27 exact image,
+local-piece and gap-field adapters reduce errors to 41, with 7/26 TUs compiling.
+Raw C/ASM and the accepted game/Program are unchanged. `source_views/` holds
+replayable machine/markup proofs, the first unadapted compiler baseline,
+coverage of every error and the boundary-review queue. Verification recomputes
+the edits; only `st_source_tree.py` writes source. A separate declaration-only
+compiler control under ignored `.st-local/` exposes 18 previously hidden
+writable-string warnings: the control has 50 errors/64 warnings, the final view
+41/64. No warning is suppressed. The per-address gate rejects new errors and
+any additional diagnostic beyond that control; no ABI or member type changes.
+
+Next is Q-064: 22 INT3 sites in 19 SAPP functions have synthetic High
+`swi`/CALLIND/RETURN tails but real machine continuations. Recover continuation
+and SSA agreement in an isolated proof-bound view; do not insert abort, a swi
+provider, guessed fallthrough or a broad Program change. The separate 19
+call/value-domain diagnostics span eight functions; six rows need inspection
+of 28 additional recorded callers. Their current types and USER_DEFINED flags
+are not ABI evidence. Q-057–Q-059 stay closed. Do not enable broad recovery,
+mass library implementation, CRT replacement or linking in Q-064.
 
 The current headless export receipt is `passed` with Program semantic hash
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`

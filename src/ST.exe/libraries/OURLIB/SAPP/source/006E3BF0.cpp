@@ -32,7 +32,7 @@ int __thiscall st::fn_006E3BF0(AppClassTy *this,int param_1,int param_2)
   iVar4 = st::fn_0072D7F0(local_54.jumpBuffer,0);
   if (iVar4 != 0) {
     g_currentExceptionFrame = local_54.previous;
-    iVar6 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0xdf,0,iVar4,&DAT_007a4ccc,
+    iVar6 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0xdf,0,iVar4,DAT_007a4ccc,
                                "AppClassTy::SendMessageToAllSystemsInArr Error !");
     if (iVar6 != 0) {
       pcVar3 = (code *)swi(3);

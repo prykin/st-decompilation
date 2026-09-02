@@ -28,6 +28,7 @@ public class STLibraryBodyExport extends GhidraScript {
         decompiler.setSimplificationStyle("decompile");
         List<String> rows = new ArrayList<>();
         Map<String, String> hashes = new TreeMap<>();
+        STLibraryViewFacts views = new STLibraryViewFacts();
         try {
             if (!decompiler.openProgram(currentProgram))
                 throw new IllegalStateException(decompiler.getLastMessage());
@@ -51,6 +52,7 @@ public class STLibraryBodyExport extends GhidraScript {
                 for (Instruction ins : currentProgram.getListing().getInstructions(f.getBody(), true))
                     asm.append(ins.getAddress().toString().toUpperCase(Locale.ROOT)).append("  ").append(ins).append('\n');
                 write(out, base + "disasm.txt", asm.toString(), hashes);
+                views.collect(currentProgram, f, result);
                 rows.add(row(item.getKey(), item.getValue(), f.getName(true), f.getSignatureSource(),
                     f.getPrototypeString(false, false), result.getDecompiledFunction().getSignature(),
                     Objects.toString(result.getErrorMessage(), ""), "reference_only"));
@@ -61,11 +63,15 @@ public class STLibraryBodyExport extends GhidraScript {
             throw new IllegalStateException("Reference export modified Program");
         write(out, "functions.tsv", row("address", "family", "name", "signature_source", "listing_signature",
             "decompiler_signature", "decompiler_message", "trust") + "\n" + String.join("\n", rows) + "\n", hashes);
-        hashes.put("schema", "st-library-body-machine-v1");
+        write(out, "tokens.tsv", row("function", "line", "index", "kind", "text", "anchor", "opcode", "node", "variable", "type", "length", "field_offset") + "\n" + String.join("\n", views.tokens) + "\n", hashes);
+        write(out, "high_ops.tsv", row("function", "anchor", "sequence", "opcode", "output", "inputs") + "\n" + String.join("\n", views.ops) + "\n", hashes);
+        write(out, "image_spans.tsv", row("function", "anchor", "address", "name", "writable", "status", "length", "text", "reason") + "\n" + String.join("\n", views.images) + "\n", hashes);
+        hashes.put("schema", "st-library-body-machine-v2");
         hashes.put("program_semantic_sha256", semantic);
         hashes.put("scope_manifest_sha256", STLibraryScope.sha(scopePath.resolve("manifest.json")));
         hashes.put("exporter_sha256", STLibraryScope.sha(getSourceFile().getFile(false).toPath()));
         hashes.put("scope_helper_sha256", STLibraryScope.sha(getSourceFile().getFile(false).toPath().resolveSibling("STLibraryScope.java")));
+        hashes.put("view_facts_sha256", STLibraryScope.sha(getSourceFile().getFile(false).toPath().resolveSibling("STLibraryViewFacts.java")));
         hashes.put("profile", "default-options;decompile;C+syntax-tree;timeout=120");
         StringBuilder manifest = new StringBuilder(row("key", "value") + "\n");
         for (var item : hashes.entrySet()) manifest.append(row(item.getKey(), item.getValue())).append('\n');

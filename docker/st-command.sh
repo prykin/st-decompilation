@@ -725,6 +725,18 @@ library_reference() {
     python3 "$repo/tools/st_library_reference.py" verify-debt --repo "$repo" --scope "$scope_dir"
 }
 
+library_views() {
+    local family=$1 scope_dir
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    python3 "$repo/tools/st_library_views.py" analyze --repo "$repo" --scope "$scope_dir" || return
+    python3 "$repo/tools/st_source_tree.py" --repo "$repo" --library-reference "$scope_dir" --library-views --library-declaration-probe || return
+    python3 "$repo/tools/st_source_tree.py" --repo "$repo" --library-reference "$scope_dir" --library-views || return
+    python3 "$repo/tools/st_library_reference.py" compile --repo "$repo" --scope "$scope_dir" --jobs "${ST_COMPILE_JOBS:-4}" || return
+    python3 "$repo/tools/st_library_reference.py" verify-debt --repo "$repo" --scope "$scope_dir" || return
+}
+
 doctor() {
     require_project
     echo "repository=$repo"
@@ -829,6 +841,10 @@ case "$command" in
         (( $# == 1 )) || fail "library-reference requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-reference library_reference "$1"
         ;;
+    library-views)
+        (( $# == 1 )) || fail "library-views requires one audited LIBRARY_* tag"
+        run_logged library-views library_views "$1"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -878,7 +894,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;
