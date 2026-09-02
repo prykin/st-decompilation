@@ -122,6 +122,7 @@ The accepted post-recovery baseline has separate read-only commands:
 ```sh
 ./docker/run.sh link-surface
 ./docker/run.sh library-scope LIBRARY_OURLIB_SAPP
+./docker/run.sh library-reference LIBRARY_OURLIB_SAPP
 ```
 
 The second consumes the first command's accepted inventory, does not decompile
@@ -129,6 +130,12 @@ or mutate Ghidra, and publishes the scoped evidence audit under
 `recovery/ST.exe/libraries/OURLIB/SAPP`. Pass several exact `LIBRARY_*` tags for
 a deterministic library set. It does not enable the legacy recovery pipeline
 for those bodies. See [`library-scope.md`](../docs/library-scope.md).
+
+The third command decompiles only that previously audited selection, without
+writing the Program. It publishes independent C/ASM and C++ reference trees plus
+a complete compiler/ABI debt report. Compiler errors are expected audit results,
+not permission to add casts or stubs. See
+[`library-reference.md`](../docs/library-reference.md).
 
 ```sh
 ./docker/run.sh core

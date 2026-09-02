@@ -1,0 +1,7 @@
+# Quarantined library source reference
+
+One address per translation unit. Current Listing/High types are declarations, not trusted ABI evidence.
+Only symbol identity and exact string spelling are normalized. No new casts, fallback prototypes,
+zero definitions, local retyping, or thunk ABI propagation are permitted in this mode.
+Compiler errors and warnings are expected debt, not application regressions.
+This tree is independently manifested and is not included in the accepted game build.

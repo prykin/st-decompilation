@@ -151,13 +151,15 @@ Validation: all 106 Java sources compile against the pinned Ghidra/JDK; all
 generation is byte-identical, input/output bindings verify, and the source
 project is unchanged. Accepted corpus/source/packed-Program hashes are unchanged.
 
-## Next bounded stage
+## Follow-on stage
 
-Add the first receipt-bound **reference-body export** for selected SAPP members.
-Retain their library ownership, include exact outward dependencies as unresolved
-interfaces, and measure fresh body/ABI/compile debt without using quarantined
-signatures as inference seeds. Introduce evidence replay adapters one fact at
+Q-062 adds the first receipt-bound **reference-body export** for selected SAPP
+members; see [library-reference.md](library-reference.md). Its separate C/ASM,
+source and debt manifests materialize the reserved roots without changing this
+original audit-only scope contract or trusting quarantined signatures.
+Introduce evidence replay adapters one fact at
 a time with fixtures; do not enable all existing library-skipping analyzers.
-Only then accept scoped mutations or a library body receipt. COFF/MSVC provider
+Only then accept scoped mutations or a library ABI/body acceptance receipt.
+The reference integrity manifest is not such an acceptance. COFF/MSVC provider
 acceptance, CRT replacement, image-data definitions and linking remain separate
 stages.

@@ -1182,10 +1182,53 @@ Validation: real-snapshot deterministic regeneration, 208 unit tests, compilatio
 of 106 Java sources, manifest/tamper checks and byte-identical source project
 before/after the read-only pass. See `docs/library-scope.md`.
 
-Next bounded item: selected SAPP reference-body export into its named library
-tree, independent ABI/compile-debt reporting and narrowly tested evidence-replay
-adapters. Do not bulk-enable old analyzers, mutate legacy protected state,
-reclassify library bodies as game code, substitute CRT or begin SDL3 here.
+The selected reference-body export/debt stage is Q-062 below. Evidence-replay
+adapters remain a subsequent stage. Do not bulk-enable old analyzers, mutate
+legacy protected state, reclassify library bodies as game code, substitute CRT
+or begin SDL3 here.
+
+### Q-062 Export scoped library references and measure actual debt
+
+Status: complete as **reference export and debt accounting**, not library ABI,
+body-build or runtime acceptance. Q-057–Q-059 and the accepted Program, game
+corpus/source manifests and packed snapshot are unchanged.
+
+`docker/run.sh library-reference LIBRARY_OURLIB_SAPP` verifies the Q-061 scope,
+decompiles exactly its 26 selected members read-only, and publishes independent
+address-named C/ASM pairs. `st_source_tree.py --library-reference` assembles a
+separate 26-TU source reference without inherited recovery transforms, new casts,
+fallback prototypes, stubs or local retyping. `LIBRARY_OURLIB_SAPP` ownership is
+retained. Scope/body/source/debt manifests bind every input and artifact; the
+library references are not appended to the accepted application build.
+
+Result:
+
+- all 26 selected members exported and compiler-checked independently, without
+  an error cap; five compile and 21 fail;
+- 68 errors: 22 missing intrinsic declarations, 18 image-label declarations,
+  four pseudocode-piece spellings, five layout views, seven call-boundary and
+  12 value-domain diagnostics;
+- 46 default writable-string warnings are retained, not filtered;
+- address-stable compiler rows and per-member outcomes are joined to a separate
+  ABI review: 22 Listing/High signature text differences, seven complete
+  CFG/RET-cleanup facts, 26 quarantined member ABIs and zero mutation proposals;
+- real-snapshot repeat is byte-identical; 220 Python tests, all 107 Java sources,
+  binding verification, hygiene checks and unchanged accepted input hashes pass.
+
+Read `docs/library-reference.md` and
+`recovery/ST.exe/libraries/OURLIB/SAPP/reference_debt/summary.json`.
+
+### Q-063 Replay exact declaration and storage-view evidence for SAPP
+
+Status: planned; restricted to the accepted Q-061 selection and its exact
+boundaries. First address the 44 intrinsic/image/piece assembly diagnostics and
+five layout-view diagnostics with machine-bound, read-only evidence adapters.
+Retain raw reference bodies; any normalized view needs its own auditable proof
+and fixtures. Do not infer an image label's type from a desired C++ declaration
+or make `swi` a zero/empty provider. Then audit the seven call-boundary and 12
+value-domain rows using complete required caller/callee coverage, not current
+protected signature votes. Type/ABI mutations still require a separately
+reviewed scoped proposal and regression gates. No linking or CRT replacement.
 
 ## Definition of done for one queue item
 

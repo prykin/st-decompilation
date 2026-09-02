@@ -1165,11 +1165,13 @@ runtime target is known. Step 7's bounded library-scope/evidence-trust audit
 is now implemented as Q-061, starting with
 the startup-facing `LIBRARY_OURLIB_SAPP` family and its recorded outward
 dependencies. See `docs/library-scope.md`. This completes the bounded audit
-layer of step 7, not the complete scoped recovery/body-export pipeline: library
-source/decomp roots are declared but no body receipt has been issued. The next
-bounded item is a selected SAPP reference-body export and its independent
-ABI/compile-debt assessment, before enabling legacy inference or library
-mutation. Q-057–Q-059 remain closed.
+layer of step 7, not the complete scoped recovery/body-export pipeline. Q-062
+now materializes separate SAPP reference C/ASM and source trees: all 26 selected
+bodies are checked, five TUs compile, and 68 errors plus 46 warnings remain in
+the independent debt audit. No library ABI is accepted. See
+`docs/library-reference.md`. Next are narrow machine-bound evidence adapters
+for intrinsic/image declarations and exact storage views, before enabling any
+library mutation. Q-057–Q-059 remain closed.
 
 ## Acceptance discipline for later work
 

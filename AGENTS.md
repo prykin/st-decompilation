@@ -91,6 +91,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   The scope currently enables only `STLibraryEvidenceAnalyzer`, not legacy
   recovery/analyzer/applier passes. Audit acceptance is not a library body/ABI
   receipt. See `docs/library-scope.md` before adding a scoped consumer.
+- `docker/run.sh library-reference LIBRARY_*` exports only the already audited
+  selection into independent `decomp/` and `src/` library trees. These are
+  quarantined references, not application corpus or ABI acceptance. Use only
+  `st_source_tree.py --library-reference` to assemble their source; it must not
+  run type-driven boundary repairs or manufacture declarations to pass Clang.
+  Keep compiler debt separate from machine proof. See `docs/library-reference.md`.
 
 ## Important technical constraints
 

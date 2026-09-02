@@ -174,6 +174,11 @@ read-only machine evidence. It neither exports library bodies nor trusts
 `USER_DEFINED` as ABI evidence. See
 [`docs/library-scope.md`](docs/library-scope.md).
 
+`docker/run.sh library-reference LIBRARY_OURLIB_SAPP` exports the selected
+library bodies into independent, quarantined C/ASM and C++ trees and measures
+their compiler/ABI debt. It does not alter the accepted game build or accept
+library signatures. See [`docs/library-reference.md`](docs/library-reference.md).
+
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the
 ignored `.st-local/` profile. Compiler/environment output stays out of the

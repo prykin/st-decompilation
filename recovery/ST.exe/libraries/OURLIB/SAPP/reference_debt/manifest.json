@@ -1,0 +1,17 @@
+{
+  "files": {
+    "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
+    "diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
+    "members.tsv": "2198bf9aa7b2659a50c08e2d3e61950f5dff131368221929b05a1e416113f244",
+    "summary.json": "5ae331a95ee973e92c23ca73e02bc1fb22d19e11336b5aa9e6378afafcc423af"
+  },
+  "library_reference_sha256": "4f59fbaa9174bd4028b1173e4f8ff29009b30f7b31abdb9b6ff63df1482cb403",
+  "schema": "st-library-reference-debt-v1",
+  "scope_manifest_sha256": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1",
+  "source_manifest_sha256": "5a2891c5046249a8159c18c96f550b1334d6a945a4740220c5f8a142e0a99af7",
+  "tools": {
+    "st_compile_audit.py": "64338a80a86903ae8a0f0815224dffdcfde6d1a3db7754feeccaf5256fbc9a1a",
+    "st_library_reference.py": "448a6dbea94bec0cb77dfec67dfb65c8c8136786cf8461bd231d51f3f6835faa",
+    "st_source_tree.py": "e3332d89ae27867d2f77a1dfc4d28ab0f70745b6282b4e36cc4eafad6f44aa49"
+  }
+}

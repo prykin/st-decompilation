@@ -71,9 +71,21 @@ Program mutation. The shadow ledger has 1,485 rows (309 protected); 19 selected
 signatures are USER_DEFINED, which is protection and not evidence. Full ABI/type
 anchors remain quarantined; 33 complete-CFG RET-cleanup facts do not prove full
 signatures. Direct computed frontiers number 24, transitive computed frontiers
-78, with two dynamic-import and two unclaimed-code frontiers. Next: one scoped
-SAPP reference-body export and its own ABI/compile-debt assessment, not broad
-application recovery or mass library implementation.
+78, with two dynamic-import and two unclaimed-code frontiers.
+
+Q-062 adds `docker/run.sh library-reference LIBRARY_OURLIB_SAPP`; read
+`docs/library-reference.md`. All 26 selected bodies now have independent raw C,
+ASM and reference C++ under the named library roots. Five of 26 reference TUs
+compile; the scoped debt audit records 68 errors and 46 writable-string warnings.
+The error layers are 22 intrinsic, 18 image-symbol declaration, four pseudocode
+piece, five layout-view, seven call-boundary and 12 value-domain diagnostics.
+Seven members have complete CFG/RET-cleanup facts; 22 Listing/High signatures
+differ textually. All ABIs remain quarantined. This is not a regression in the
+accepted 328 game TUs, a library acceptance receipt or permission to propagate
+legacy types. The reference-only generator performs identity/declaration
+assembly, not boundary casts or inferred ABI repairs. Next: narrow machine-bound
+adapters for the declaration/storage-view queue, then the smaller call/domain
+queue. Do not enable broad recovery or start mass library implementation.
 
 The current headless export receipt is `passed` with Program semantic hash
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`

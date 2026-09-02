@@ -695,6 +695,36 @@ library_scope() {
         --plan "$staging/plan" --machine "$staging/machine"
 }
 
+library_reference() {
+    require_project
+    local family=$1 scope_dir staging diagnostic status before after
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    python3 "$repo/tools/st_library_reference.py" check --repo "$repo" --scope "$scope_dir"
+    staging=$(mktemp -d "$repo/.st-local/library-reference.XXXXXX")
+    diagnostic="$staging/headless.log"
+    before=$(project_tree_sha256)
+    set +e
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
+        -postScript STLibraryBodyExport.java "$scope_dir" "$staging/raw" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project changed during read-only reference export"
+    if (( status != 0 )) || grep -Eq \
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryBodyExport' "$diagnostic"; then
+        tail -80 "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_reference.py" publish --repo "$repo" --scope "$scope_dir" --raw "$staging/raw"
+    python3 "$repo/tools/st_source_tree.py" --repo "$repo" --library-reference "$scope_dir"
+    python3 "$repo/tools/st_library_reference.py" compile --repo "$repo" --scope "$scope_dir" --jobs "${ST_COMPILE_JOBS:-4}"
+    python3 "$repo/tools/st_library_reference.py" verify-debt --repo "$repo" --scope "$scope_dir"
+}
+
 doctor() {
     require_project
     echo "repository=$repo"
@@ -795,6 +825,10 @@ case "$command" in
         (( $# > 0 )) || fail "library-scope requires one or more exact LIBRARY_* tags"
         with_project_read_lock run_logged library-scope library_scope "$@"
         ;;
+    library-reference)
+        (( $# == 1 )) || fail "library-reference requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-reference library_reference "$1"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -844,7 +878,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;
