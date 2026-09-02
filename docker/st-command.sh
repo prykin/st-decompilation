@@ -88,7 +88,10 @@ run_logged() {
     local heartbeat_pid=$!
 
     set +e
-    "$@" 2>&1 | tee "$current"
+    # Capture the pipeline status without disabling fail-fast inside a shell
+    # function command. Otherwise a failed gate can fall through to later work
+    # and a final successful echo can conceal the original failure.
+    ( set -e; "$@" ) 2>&1 | tee "$current"
     local status=${PIPESTATUS[0]}
     kill "$heartbeat_pid" 2>/dev/null || true
     wait "$heartbeat_pid" 2>/dev/null || true
@@ -766,6 +769,77 @@ library_breakpoints() {
     python3 "$repo/tools/st_library_breakpoints.py" verify-debt --repo "$repo" --scope "$scope_dir"
 }
 
+library_return_trial() {
+    local family=$1 scope_dir staging diagnostic status before after
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    staging=$(mktemp -d "$repo/.st-local/library-return-trial.XXXXXX") || return
+    diagnostic="$staging/headless.log"
+    python3 "$repo/tools/st_library_return_trial.py" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" || return
+    before=$(project_tree_sha256) || return
+    set +e
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
+        -postScript STLibraryReturnTrial.java "$staging/plan" "$staging/trial" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project changed during rollback-only return trial"
+    if (( status != 0 )) || grep -Eq \
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryReturnTrial' "$diagnostic"; then
+        tail -80 "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_return_trial.py" verify --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" || return
+    python3 "$repo/tools/st_library_trial_compile.py" --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" --jobs "${ST_COMPILE_JOBS:-4}" || return
+    echo "Return trial staged at $staging; no persistent application"
+}
+
+library_return_apply_trial() {
+    local family=$1 prior=$2 scope_dir staging clone_root before after status
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    [[ "$prior" = /* ]] || prior="$repo/$prior"
+    prior=$(realpath "$prior") || return
+    [[ "$prior" == "$repo/.st-local/"* ]] || fail "passed trial must be in ignored repository staging"
+    python3 "$repo/tools/st_library_trial_compile.py" --repo "$repo" --scope "$scope_dir" \
+        --plan "$prior/plan" --trial "$prior/trial" --promote || return
+    staging=$(mktemp -d "$repo/.st-local/library-return-apply-trial.XXXXXX") || return
+    # Ghidra project locators reject path components beginning with a dot.
+    # Reports remain in .st-local; the fresh project lives under ignored proj/.
+    clone_root="$repo/proj/return-trials/${staging##*/}"
+    before=$(project_tree_sha256) || return
+    set +e
+    (
+        # Exercise the real commit/save branch only in a fresh reimport of the
+        # verified packed checkpoint. Never point this test at the live project.
+        project_root="$clone_root"
+        project_name=candidate
+        set -e
+        hydrate_project >"$staging/hydrate.log" 2>&1 || exit
+        run_script STLibraryReturnApplier.java "$prior/plan" "$staging/applied" "$prior/trial" \
+            >"$staging/apply.log" 2>&1 || exit
+        "$headless" "$project_root" "$project_name" -process "$program" -noanalysis -readOnly \
+            -scriptPath "$repo/scripts" \
+            -postScript STEvidenceLedger.java fingerprint "$staging/reopened" \
+            >"$staging/reopen.log" 2>&1
+    )
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "authoritative project changed during clone application test"
+    if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:' "$staging/"*.log; then
+        tail -60 "$staging/"*.log
+        return 1
+    fi
+    python3 "$repo/tools/st_library_return_trial.py" verify-applied --repo "$repo" --scope "$scope_dir" \
+        --plan "$prior/plan" --trial "$prior/trial" --applied "$staging/applied" --reopened "$staging/reopened" || return
+    echo "Persistent application tested in $clone_root only; reports=$staging; accepted project and snapshot unchanged"
+}
+
 library_boundary() {
     local family=$1 scope_dir staging diagnostic status before after
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
@@ -909,6 +983,14 @@ case "$command" in
         (( $# == 1 )) || fail "library-boundary requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-boundary library_boundary "$1"
         ;;
+    library-return-trial)
+        (( $# == 1 )) || fail "library-return-trial requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-return-trial library_return_trial "$1"
+        ;;
+    library-return-apply-trial)
+        (( $# == 2 )) || fail "library-return-apply-trial requires one LIBRARY_* tag and a passed trial staging directory"
+        with_project_read_lock run_logged library-return-apply-trial library_return_apply_trial "$1" "$2"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -958,7 +1040,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-return-trial, library-return-apply-trial, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

@@ -197,6 +197,13 @@ that library selection. It records machine-backed repair obligations and hidden
 return conflicts, not compiler-directed type changes. See
 [`docs/library-boundary.md`](docs/library-boundary.md).
 
+`docker/run.sh library-return-trial LIBRARY_OURLIB_SAPP` tests machine-derived
+return proposals with rollback, existing ABI fixtures, whole-Program declaration
+checks and per-function source/compiler regression gates. A separate
+`library-return-apply-trial` verifies persistence on a temporary reimported
+checkpoint; the accepted project stays unchanged. Manual types are not evidence
+for these proposals. See [`docs/library-return-trial.md`](docs/library-return-trial.md).
+
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the
 ignored `.st-local/` profile. Compiler/environment output stays out of the

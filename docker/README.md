@@ -160,6 +160,14 @@ proof/refusal queue. It neither decompiles the additional callers nor expands
 the selected library bodies or changes any prototype. See
 [`library-boundary.md`](../docs/library-boundary.md).
 
+`./docker/run.sh library-return-trial LIBRARY_OURLIB_SAPP` probes only independently
+proved return changes inside a rolled-back transaction, then checks both source
+controls with the pinned compiler and per-address ABI/readability gates.
+`library-return-apply-trial LIBRARY_OURLIB_SAPP <passed-staging-directory>` tests
+the real commit/save/reopen path in a new temporary project, never in `proj/st.gpr`.
+See [`library-return-trial.md`](../docs/library-return-trial.md). Neither command
+promotes the accepted corpus, source tree or packed checkpoint.
+
 ```sh
 ./docker/run.sh core
 ./docker/run.sh deep

@@ -1308,13 +1308,32 @@ remain unchanged by this stage.
 
 ### Q-066 Prove and repair scoped shared output/return boundaries
 
-Status: next; shared-helper mutation scope requires explicit promotion beyond
-the existing 26-member library selection. Start with the exact output-buffer
+Status: in progress; the user approved bounded shared-helper changes with a
+regression gate and automatic derivation rather than manual semantic types.
+The first layer is `docker/run.sh library-return-trial`: independently derived
+full-EAX wrapper returns, rollback-only dual decompilation, whole-Program
+declaration/type checks, existing ABI fixtures and per-address compiler/source
+readability controls. See `docs/library-return-trial.md`. This is not Q-066
+closure, and no manual declaration is trusted merely because it is protected.
+
+The verified first trial derives one full-EAX return (`006E3A70`), checks all
+10,407 Program declarations and compiles 26 library TUs in each control. The
+19 errors and 64 warnings are unchanged: the proved return contradiction was
+compiler-hidden. Persistence is verified only in a fresh saved/reopened clone;
+the authoritative Program/source/snapshot remain at the accepted baseline.
+`return_trial_audit/` under the SAPP scope records the deterministic result,
+not an acceptance receipt. Validation: 281 Python tests, 112 compiled Java
+sources, existing ABI gate, per-address source/compiler checks and actual
+stale-plan refusal. The common logging wrapper now stops on a failed shell
+function step instead of continuing after a rejected gate.
+
+Continue with the exact output-buffer
 and forwarded-EAX chains from Q-065, including their complete caller coverage.
 Prove entry storage, pointee writes and post-call lifetimes independently;
 return and output-buffer changes must be assessed together so fixing one error
 does not expose an unrecorded void-value contradiction. Follow with the
-lock-helper domains and consumer-local payload views, not global DArray retypes.
+linked-list helper domains and consumer-local payload views, not global DArray
+retypes. The former lock-helper label was a legacy assumption, not machine evidence.
 
 Keep protected/manual/imported work intact and review exact transitions where
 needed. Any approved mutation requires the ABI gate, fresh accepted export,

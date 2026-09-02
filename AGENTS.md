@@ -91,6 +91,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   returns do not prove source signedness or output pointee type. Shared-helper
   mutations require an explicit bounded scope and fresh accepted gates/snapshot;
   see `docs/library-boundary.md`.
+- Q-066 may revalidate the bounded shared-helper surface, but every new type
+  must be machine-derived. `library-return-trial` rolls changes back and checks
+  whole-Program declarations, physical types, existing ABI fixtures, exact
+  call/return anchors and per-address compiler/readability nonincrease. A
+  persistent return application must reproduce that exact passed candidate.
+  Protected declarations require reviewed transitions, not permanent trust or
+  bulk removal. See `docs/library-return-trial.md`.
 - Quarantined library INT3 projections use `docker/run.sh library-breakpoints`:
   change only the session callback for the exact one-byte language contract,
   require the exact High CFG continuation, and execute a real resumable trap.

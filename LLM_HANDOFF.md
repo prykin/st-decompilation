@@ -124,12 +124,35 @@ dynamic frontiers remain open. No ABI/type mutation occurred; source debt is
 still 19 errors/64 warnings. `boundary_audit/` binds the plan, fresh machine
 facts, caller/parameter/return reports and fully replayed summary.
 
-Next is Q-066: coupled shared output-buffer/forwarded-return proof and repair,
-then lock-helper and consumer-local payload domains. Shared helpers extend
-beyond the 26 selected functions into accepted game boundaries: promote that
-mutation scope explicitly, preserve manual/imported work and require a new
-accepted Program/export/source/snapshot cycle after approved changes. Read
-`docs/library-boundary.md`. Q-057–Q-059 stay closed; no mass library
+Q-066 is in progress. The user approved bounded shared-helper work with
+machine-derived types and regression gates; a manual declaration is protection,
+not evidence. `library-return-trial` derives full-EAX wrapper returns without
+trusting the callee's nominal signature, probes them in a rolled-back Ghidra
+transaction, checks whole-Program declarations/types, the existing ABI fixtures,
+exact call/return anchors and per-address source/compiler nonincrease. The
+independent before compiler control must reproduce the accepted library debt.
+`library-return-apply-trial` tests the exact promoted candidate on a fresh
+temporary reimport of the packed checkpoint, then saves and reopens that clone.
+It does not update the authoritative Program or accept the library ABI. Read
+`docs/library-return-trial.md` for the commands and proof restrictions.
+
+The first verified trial proves one return (`006E3A70`) and checks all 10,407
+Program declarations. Both 26-TU compiler controls retain 19 errors/64 warnings;
+this corrects the hidden EAX/void contradiction only. A real saved/reopened
+temporary clone reproduces the candidate semantic fingerprint, but the
+authoritative Program/corpus/source/checkpoint are unchanged. The compact
+`return_trial_audit/` report is not a new acceptance receipt. There are 281
+passing Python tests and 112 compiled Java sources. A real stale-plan test
+exposed a shared runner bug (logging disabled shell fail-fast inside function
+commands); that is fixed with an explicit negative regression test.
+
+Continue with coupled shared output-buffer/forwarded-return proofs, then
+linked-node and consumer-local payload domains. The old lock-helper label was
+incorrect: the inspected routines traverse/insert/remove linked nodes; names
+must not establish types. Shared helpers extend beyond the 26 selected functions
+into accepted game boundaries. Preserve manual/imported work and require a new
+accepted Program/export/source/snapshot cycle after any persistent production
+change. Read `docs/library-boundary.md`. Q-057–Q-059 stay closed; no mass library
 implementation, CRT replacement or linking yet.
 
 The current headless export receipt is `passed` with Program semantic hash
