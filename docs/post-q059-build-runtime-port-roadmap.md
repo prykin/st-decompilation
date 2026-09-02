@@ -1173,10 +1173,13 @@ the independent debt audit. No library ABI is accepted. See
 without mutating the Program: seven of 26 library TUs compile and 41 errors
 remain. A declaration-only compiler control exposes 18 previously hidden
 writable-string warnings (64 total); the final view adds none to that control.
-Next is Q-064's bounded continuation/SSA proof for 22 resumable INT3 sites,
-followed by the separately recorded 19 call/value-domain cases and their caller
-coverage gaps. No library ABI is accepted and no linking is enabled by these
-source views. Q-057–Q-059 remain closed.
+Q-064 now proves the continuation/SSA projection of all 22 resumable INT3
+sites without changing the Program. Its independent 26-TU source projection
+has 18 compiling TUs, 19 errors and 64 warnings; per-address checks reject new
+diagnostics, changed signatures and generic declaration/tower growth. Next is
+Q-065's scoped machine inspection of the 28 missing recorded callers and proof
+queue for those 19 call/value-domain diagnostics. No library ABI is accepted
+and no linking is enabled by these source views. Q-057–Q-059 remain closed.
 
 ## Acceptance discipline for later work
 

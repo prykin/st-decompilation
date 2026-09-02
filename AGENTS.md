@@ -84,6 +84,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   computed/dynamic frontiers, and the distinction between PE IAT cells and
   ExternalManager associated addresses. ELF32 object probing is discovery only,
   not Windows ABI/provider acceptance. See `docs/linker-surface.md`.
+- Quarantined library INT3 projections use `docker/run.sh library-breakpoints`:
+  change only the session callback for the exact one-byte language contract,
+  require the exact High CFG continuation, and execute a real resumable trap.
+  Never replace it with abort, a no-op or a fabricated call result. Preserve
+  the Program, original reference and frozen per-address compiler baseline;
+  only `st_source_tree.py` writes the separate `src/library-projections/` tree.
 - `docker/run.sh library-scope LIBRARY_* [LIBRARY_* ...]` is the opt-in,
   receipt-bound read-only library selection/shadow audit. Exact tags and entry
   witnesses select candidates; boundary reads never expand mutation scope.

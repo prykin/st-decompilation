@@ -1,0 +1,19 @@
+{
+  "files": {
+    "diagnostics.tsv": "613bb86592a080e6833f6709102cc99fcc8c6b0d6573570cf8aa14df29bbd278",
+    "gate.json": "6e19ab77dad61e44509a8f5090dc9cb425aae31bb954653cbfc43993c1d95108",
+    "members.tsv": "77dc698854aa0e0f769c93aae05465917a2c7990315998dcec7ee52a995de66c",
+    "summary.json": "9b0985a7f6ed04a1806b38f4f5b14b741858de521a8ea9a6f7dac8c92046bd8f"
+  },
+  "projection_sha256": "5c6a3eb6ce27e63ece0661e422bb36e5d2fb2d143fb83b22feb660ef3e454c97",
+  "schema": "st-library-breakpoints-v1",
+  "source_sha256": "335453c88180a93fdc8dd678565b42bb86eb0060e02a77bb909e4c66eaccd97e",
+  "tools": {
+    "config/library-breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
+    "config/library-reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
+    "tools/st_compile_audit.py": "64338a80a86903ae8a0f0815224dffdcfde6d1a3db7754feeccaf5256fbc9a1a",
+    "tools/st_library_breakpoints.py": "77f8fe794255ce01cc16e578df80459f23c4b0a3c968f0e014facd03bbb3a03d",
+    "tools/st_library_views.py": "1cedd3e978265f318bf3d6ad8725015c3b0f1fa6ea81a5cb96793a868fecc933",
+    "tools/st_source_tree.py": "33894ec658b735362d2f3f83ed5543506972b9134d0aac729e68c7348e259b4c"
+  }
+}

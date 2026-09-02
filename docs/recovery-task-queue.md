@@ -1259,16 +1259,41 @@ normalized source, proofs and compiler reports. This is not library ABI acceptan
 
 ### Q-064 Recover resumable library breakpoint continuations
 
-Status: planned; exact SAPP selection, starting with the 22 INT3 sites in
-19 functions from `source_views/proofs.tsv`. Recover the continuation and
-necessary SSA values from the machine CFG; preserve setup instructions, labels,
-and actual reachable return paths. Explore a separately fingerprinted temporary
-decompiler view if necessary, never an unreviewed edit to the authoritative
-Program or accepted game export. No `swi` stub, abort substitution, guessed
-fallthrough, or arbitrary source cast. Raw reference and per-address compiler
-controls remain mandatory. Only after the CFG frontier is resolved should a
-separate scoped ABI stage fill the recorded caller-coverage gaps and consider
-the 19 call/value-domain diagnostics. No linking or CRT replacement yet.
+Status: complete as a quarantined, session-local control-flow projection, not
+library ABI or runtime acceptance. `docker/run.sh library-breakpoints
+LIBRARY_OURLIB_SAPP` freshly decompiles the exact 26-member selection with
+`STLibraryControlFlowView`. Only exact one-byte INT3 callback responses change:
+the opaque output-free breakpoint continues at the next decoded instruction.
+Every other instruction delegates to the unchanged default callback; the
+authoritative Program and accepted game remain unchanged.
+
+All 22 sites in 19 functions have complete token coverage and one verified
+High CFG successor at the exact continuation. Non-INT3 call/return anchors,
+direct targets, signatures/protection and all seven unaffected bodies are
+unchanged. Per-address generic declarations/pointer towers do not increase.
+The source helper executes a real resumable breakpoint, not abort or a stub;
+an ILP32 SIGTRAP fixture exercises actual delivery and continuation.
+
+Fresh storage proofs and the frozen Q-063 compiler baseline accompany the
+independent `src/library-projections/OURLIB/SAPP` tree. The result is **18/26
+compiling TUs, 19 errors, 64 warnings**: all 22 breakpoint errors removed, no
+new diagnostic at any address. Raw C/ASM and Q-063's normalized reference are
+retained. Read `docs/library-reference.md` for contracts and artifact roots.
+Validation: 246 Python tests, all 110 Java sources, ILP32 real-breakpoint fixture,
+byte-identical fresh machine/markup facts and proof-publication replay, both
+library compiler gates, unchanged accepted game/corpus/snapshot hashes.
+
+### Q-065 Close scoped SAPP boundary coverage and classify remaining ABI debt
+
+Status: next; read-only machine evidence and exact proof/refusal queue before
+any protected mutation. Cover the 28 additional recorded callers required by
+the 19 remaining diagnostics, retaining the 26 selected library members and
+all existing ownership. Inspect exact parameter/storage, return/caller use,
+callable and owner-field domains; no compiler-directed casts or type votes.
+Record complete versus open caller/CFG/frontier coverage and a proposed
+machine-backed repair or explicit refusal for every diagnostic. `USER_DEFINED`
+remains protected, not proof. Any necessary protected transition must be
+separately reviewed; do not enable broad recovery or implement providers here.
 
 ## Definition of done for one queue item
 

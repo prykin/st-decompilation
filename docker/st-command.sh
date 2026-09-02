@@ -737,6 +737,35 @@ library_views() {
     python3 "$repo/tools/st_library_reference.py" verify-debt --repo "$repo" --scope "$scope_dir" || return
 }
 
+library_breakpoints() {
+    local family=$1 scope_dir staging diagnostic status before after
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    python3 "$repo/tools/st_library_reference.py" verify --repo "$repo" --scope "$scope_dir"
+    staging=$(mktemp -d "$repo/.st-local/library-breakpoints.XXXXXX")
+    diagnostic="$staging/headless.log"
+    before=$(project_tree_sha256)
+    set +e
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
+        -postScript STLibraryBreakpointExport.java "$scope_dir" "$staging/raw" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project changed during read-only breakpoint projection"
+    if (( status != 0 )) || grep -Eq \
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryBreakpointExport' "$diagnostic"; then
+        tail -80 "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_breakpoints.py" publish --repo "$repo" --scope "$scope_dir" --raw "$staging/raw"
+    python3 "$repo/tools/st_source_tree.py" --repo "$repo" --library-reference "$scope_dir" --library-breakpoints
+    python3 "$repo/tools/st_library_breakpoints.py" compile --repo "$repo" --scope "$scope_dir" --jobs "${ST_COMPILE_JOBS:-4}"
+    python3 "$repo/tools/st_library_breakpoints.py" verify-debt --repo "$repo" --scope "$scope_dir"
+}
+
 doctor() {
     require_project
     echo "repository=$repo"
@@ -845,6 +874,10 @@ case "$command" in
         (( $# == 1 )) || fail "library-views requires one audited LIBRARY_* tag"
         run_logged library-views library_views "$1"
         ;;
+    library-breakpoints)
+        (( $# == 1 )) || fail "library-breakpoints requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-breakpoints library_breakpoints "$1"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -894,7 +927,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

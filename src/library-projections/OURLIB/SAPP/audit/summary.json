@@ -1,0 +1,18 @@
+{
+  "abi_accepted": false,
+  "issue_counts": {
+    "duplicate_field_name": 3,
+    "host_type_reused": 1,
+    "missing_type_path": 2,
+    "type_name_collision": 2
+  },
+  "mode": "reference_only",
+  "statistics": {
+    "body_functions": 26,
+    "exported_function_records": 10407,
+    "exported_type_records": 11113,
+    "external_call_identities": 264,
+    "referenced_string_literal_rewrites": 82,
+    "translation_units": 26
+  }
+}

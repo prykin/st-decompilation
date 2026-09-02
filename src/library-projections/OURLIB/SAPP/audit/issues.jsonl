@@ -1,0 +1,8 @@
+{"detail": "/-BAD-", "kind": "missing_type_path"}
+{"detail": "/SubmarineTitans/Recovered/PointerShapes/AnonShape_0052D0A0_90C708AF:entries renamed to entries_dup2", "kind": "duplicate_field_name"}
+{"detail": "/SubmarineTitans/Recovered/PointerShapes/AnonShape_006A58B0_8049417A:entries renamed to entries_dup2", "kind": "duplicate_field_name"}
+{"detail": "/SubmarineTitans/Recovered/PointerShapes/AnonShape_006A58B0_CDE73679:entries renamed to entries_dup2", "kind": "duplicate_field_name"}
+{"detail": "<empty>", "kind": "missing_type_path"}
+{"detail": "GUID: selected /guiddef.h/GUID; aliases /GUID, /guiddef.h/GUID", "kind": "type_name_collision"}
+{"detail": "ULONG: selected /wtypes.h/ULONG; aliases /WinDef.h/ULONG, /wtypes.h/ULONG", "kind": "type_name_collision"}
+{"detail": "skipped exported struct tm", "kind": "host_type_reused"}

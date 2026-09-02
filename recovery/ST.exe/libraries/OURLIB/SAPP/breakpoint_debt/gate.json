@@ -1,0 +1,4 @@
+{
+  "policy": "per-address errors/warnings and diagnostic families nonincreasing; Listing/High signatures and protections unchanged",
+  "status": "passed"
+}

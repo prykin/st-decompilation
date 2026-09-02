@@ -185,6 +185,12 @@ retains raw reference bodies, refuses new per-function errors and validates
 storage views against a declaration-only diagnostic control,
 and leaves control-flow/ABI ambiguities in an explicit review queue.
 
+`docker/run.sh library-breakpoints LIBRARY_OURLIB_SAPP` independently verifies
+resumable INT3 continuations in a temporary decompiler session and generates
+`src/library-projections/OURLIB/SAPP`. Original references and the Program are
+unchanged; remaining ABI/type conflicts stay quarantined with per-address
+compiler checks. This is not a linked executable or library ABI acceptance.
+
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the
 ignored `.st-local/` profile. Compiler/environment output stays out of the

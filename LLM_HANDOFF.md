@@ -97,14 +97,25 @@ writable-string warnings: the control has 50 errors/64 warnings, the final view
 41/64. No warning is suppressed. The per-address gate rejects new errors and
 any additional diagnostic beyond that control; no ABI or member type changes.
 
-Next is Q-064: 22 INT3 sites in 19 SAPP functions have synthetic High
-`swi`/CALLIND/RETURN tails but real machine continuations. Recover continuation
-and SSA agreement in an isolated proof-bound view; do not insert abort, a swi
-provider, guessed fallthrough or a broad Program change. The separate 19
-call/value-domain diagnostics span eight functions; six rows need inspection
-of 28 additional recorded callers. Their current types and USER_DEFINED flags
-are not ABI evidence. Q-057–Q-059 stay closed. Do not enable broad recovery,
-mass library implementation, CRT replacement or linking in Q-064.
+Q-064 adds `docker/run.sh library-breakpoints LIBRARY_OURLIB_SAPP`: an isolated
+read-only callback projection replaces only the exact synthetic INT3 p-code
+tail with an output-free real breakpoint and machine-proved continuation.
+All 22 sites in 19 functions have complete High CFG/token proofs. Non-INT3
+call/return anchors and direct targets, Listing/High signatures, protections
+and the seven unaffected bodies remain unchanged. The real SIGTRAP fixture
+continues after INT3; no abort, no-op or guessed source tail is used.
+`breakpoint_view/` and `breakpoint_debt/` below the scope bind evidence/baseline
+and compiler results; `src/library-projections/OURLIB/SAPP` is the separate
+sole-generator-owned result, not the accepted game or raw library reference.
+All 27 storage adapters are re-proved against the new markup. **18/26 TUs now
+compile, 19 errors and the same 64 warnings remain**. The per-address compiler,
+signature and generic-declaration/tower checks pass; no member ABI is accepted.
+
+Next is Q-065: the 19 call/value-domain diagnostics span eight functions; six
+rows require inspection of 28 additional recorded callers. Fill that read-only
+coverage and produce exact machine proof/refusal rows before protected repairs.
+Current types and USER_DEFINED flags are not ABI evidence. Q-057–Q-059 stay
+closed; no mass library implementation, CRT replacement or linking yet.
 
 The current headless export receipt is `passed` with Program semantic hash
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`

@@ -124,6 +124,7 @@ The accepted post-recovery baseline has separate read-only commands:
 ./docker/run.sh library-scope LIBRARY_OURLIB_SAPP
 ./docker/run.sh library-reference LIBRARY_OURLIB_SAPP
 ./docker/run.sh library-views LIBRARY_OURLIB_SAPP
+./docker/run.sh library-breakpoints LIBRARY_OURLIB_SAPP
 ```
 
 The second consumes the first command's accepted inventory, does not decompile
@@ -144,6 +145,12 @@ control under ignored `.st-local/`, regenerates the isolated library source,
 and checks every TU without hiding warnings. The authoritative Program and
 accepted game tree are unchanged. An unresolved INT3 continuation or ABI remains
 explicit review debt, not a placeholder implementation.
+
+The fifth command opens Ghidra read-only and changes only a session-local
+decompiler callback for exact resumable INT3 instructions. It verifies every
+continuation and emits a separate `src/library-projections/` tree with a frozen
+per-address compiler control. Both the saved Program and original library
+reference remain unchanged; unresolved ABI conflicts stay in the debt audit.
 
 ```sh
 ./docker/run.sh core

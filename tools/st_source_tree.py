@@ -9649,12 +9649,15 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
     retyping, thunk signature propagation, arity guesses, or fallback stubs.
     """
 
-    def __init__(self, repo: Path, scope_path: Path, storage_views: bool = False, declaration_probe: bool = False):
+    def __init__(self, repo: Path, scope_path: Path, storage_views: bool = False, declaration_probe: bool = False,
+                 breakpoints: bool = False):
         import st_library_reference as reference
         self.library_scope = scope_path
         self.library_manifest = reference.verify(repo, scope_path)
         self.library_family, roots, _ = reference.context(repo, scope_path)
         self.library_corpus = roots["decomp"]
+        self.library_body_root = self.library_corpus
+        self.library_breakpoints = breakpoints
         self.library_views = None
         self.library_declaration_probe = declaration_probe
         if storage_views:
@@ -9664,6 +9667,13 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
                          repo / "recovery/ST.exe/export_receipt.json")
         if declaration_probe:
             self.output = repo / ".st-local/library-declaration-probe" / self.library_family
+        if breakpoints:
+            if storage_views or declaration_probe:
+                raise GenerationError("breakpoint projection has its own exact storage proofs and compiler baseline")
+            import st_library_breakpoints as bp
+            self.library_views = bp.verify(repo, scope_path)
+            projection, self.output = bp.roots(repo, scope_path)
+            self.library_body_root = projection / "machine"
 
     def _reference_body(self, function: Mapping[str, Any], body: str) -> str:
         """Only exact symbol identity and string spelling; preserve operations."""
@@ -9722,8 +9732,11 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         self.input_hashes["library/reference_manifest.json"] = sha256_file(self.library_corpus / "reference_manifest.json")
         self.input_hashes["library/scope_manifest.json"] = sha256_file(self.library_scope / "manifest.json")
         if self.library_views is not None:
-            self.input_hashes["library/source_views/manifest.json"] = sha256_file(self.library_scope / "source_views/manifest.json")
+            view_kind = "breakpoint_view" if self.library_breakpoints else "source_views"
+            self.input_hashes[f"library/{view_kind}/manifest.json"] = sha256_file(self.library_scope / view_kind / "manifest.json")
             self.input_hashes["library/reference-views.hpp"] = sha256_file(self.repo / "config/library-reference-views.hpp")
+        if self.library_breakpoints:
+            self.input_hashes["library/breakpoint.hpp"] = sha256_file(self.repo / "config/library-breakpoint.hpp")
         assert self.type_emitter is not None
         # No wrappers or inferred members in the quarantine. Emit the accepted
         # physical declarations only; missing views stay compiler/audit debt.
@@ -9735,7 +9748,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             f = self.function_by_address[address]
             if not f.get("library") or self.library_family not in f["tags"]:
                 raise GenerationError("reference member lost library ownership: " + address)
-            raw = (self.library_corpus / "functions" / address / "decomp.c").read_text(encoding="utf-8")
+            raw = (self.library_body_root / "functions" / address / "decomp.c").read_text(encoding="utf-8")
             if self.library_views is not None:
                 import st_library_views as views
                 raw = views.apply_body(raw, [r for r in self.library_views["edits"] if r["address"] == address and
@@ -9800,6 +9813,9 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         if self.library_views is not None:
             shutil.copyfile(self.repo / "config/library-reference-views.hpp", include / "library_reference_views.hpp")
             view_include = '#include "st/library_reference_views.hpp"\n'
+        if self.library_breakpoints:
+            shutil.copyfile(self.repo / "config/library-breakpoint.hpp", include / "library_breakpoint.hpp")
+            view_include += '#include "st/library_breakpoint.hpp"\n'
         (include / "generated.hpp").write_text(
             '#pragma once\n#include "st/recovered_functions.hpp"\n#include "st/recovered_globals.hpp"\n'
             + view_include + '// Explicit Ghidra ABI receiver spelling only; no C++ virtual layout.\n#define this st_this\n', encoding="utf-8")
@@ -9808,7 +9824,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             relative = Path("source") / (address + ".cpp")
             path = root / relative
             path.parent.mkdir(exist_ok=True)
-            origin = (self.library_corpus / "functions" / address / "decomp.c").relative_to(self.repo).as_posix()
+            origin = (self.library_body_root / "functions" / address / "decomp.c").relative_to(self.repo).as_posix()
             path.write_text('#include "st/generated.hpp"\n' + f'// {self.library_family}; reference only\n#line 1 "{origin}"\n' +
                             "\n".join(line.rstrip() for line in body.rstrip().splitlines()) + "\n", encoding="utf-8")
             units.append(relative)
@@ -9829,7 +9845,11 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             "Raw decompilation is retained separately. No semantic member/type inference, new casts, fallback prototypes,\n"
             "zero definitions, local retyping, or thunk ABI propagation are permitted in this mode.\n"
             "Compiler errors and warnings are expected debt, not application regressions.\n"
-            "This tree is independently manifested and is not included in the accepted game build.\n", encoding="utf-8")
+            "This tree is independently manifested and is not included in the accepted game build.\n" +
+            ("\nThis is a session-local INT3 control-flow projection. Every breakpoint retains a real resumable INT3\n"
+             "and one machine-proved continuation. The Program and original reference are unchanged;\n"
+             "the debugger is assumed to resume without editing the interrupted register context.\n"
+             if self.library_breakpoints else ""), encoding="utf-8")
 
     def _write_manifest(self, root: Path) -> None:
         super()._write_manifest(root)
@@ -9838,7 +9858,9 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         manifest.update(mode="reference_only", abi_accepted=False, library_family=self.library_family,
                         library_reference_sha256=sha256_file(self.library_corpus / "reference_manifest.json"),
                         scope_manifest_sha256=sha256_file(self.library_scope / "manifest.json"))
-        if self.library_views is not None:
+        if self.library_breakpoints:
+            manifest["library_breakpoints_sha256"] = sha256_file(self.library_scope / "breakpoint_view/manifest.json")
+        elif self.library_views is not None:
             manifest["library_views_sha256"] = sha256_file(self.library_scope / "source_views/manifest.json")
             manifest["library_declaration_probe"] = self.library_declaration_probe
         path.write_text(json_dump(manifest), encoding="utf-8")
@@ -9862,6 +9884,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--library-reference", help="verified library scope; isolated reference-only source mode")
     parser.add_argument("--library-views", action="store_true", help="replay verified machine-bound library storage views")
     parser.add_argument("--library-declaration-probe", action="store_true", help="ignored, declaration-only compiler reachability control")
+    parser.add_argument("--library-breakpoints", action="store_true", help="isolated machine-proved resumable INT3 source projection")
     return parser.parse_args(argv)
 
 
@@ -9878,10 +9901,10 @@ def main(argv: Sequence[str] = ()) -> int:
             if arguments.library_declaration_probe and not arguments.library_views:
                 raise GenerationError("declaration probe requires verified library views")
             generator = LibraryReferenceGenerator(repo, Path(arguments.library_reference).resolve(), arguments.library_views,
-                                                  arguments.library_declaration_probe)
+                                                  arguments.library_declaration_probe, arguments.library_breakpoints)
             output = generator.output
         else:
-            if arguments.library_views or arguments.library_declaration_probe:
+            if arguments.library_views or arguments.library_declaration_probe or arguments.library_breakpoints:
                 raise GenerationError("--library-views requires --library-reference")
             generator = SourceTreeGenerator(repo, corpus, output, receipt)
         generator.generate()

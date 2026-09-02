@@ -1,0 +1,10 @@
+{
+  "abi_accepted": false,
+  "breakpoint_functions": 19,
+  "breakpoint_sites": 22,
+  "functions": 26,
+  "mutation_enabled": false,
+  "schema": "st-library-breakpoints-v1",
+  "status": "proved_reference_projection",
+  "storage_adapters": 27
+}

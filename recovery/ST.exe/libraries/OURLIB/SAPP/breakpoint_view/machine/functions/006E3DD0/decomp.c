@@ -1,0 +1,155 @@
+
+/* Recovered from embedded debug metadata:
+   E:\Ourlib\Sapp.cpp
+   AppClassTy::SendMessage
+
+   Statically linked library function [OURLIB_SAPP].
+   Evidence: E:\Ourlib\Sapp.cpp
+   Implementation is intentionally excluded from the LLM decompilation corpus.
+
+   [STPrototypeApplier] Propagated parameter 3.
+   Evidence: 006E3DB0 -> 006E3DD0 @ 006E3DBF; FUN_006e3db0 parameter param_2 */
+
+int __thiscall
+AppClassTy::SendMessage
+          (AppClassTy *this,uint param_1,int param_2,RecoveredRecord_006E3DB0_0F66DDCF *param_3)
+
+{
+  AppClassTy *pAVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  byte *pbVar5;
+  uint uVar6;
+  InternalExceptionFrame local_a4;
+  InternalExceptionFrame local_60;
+  int *local_1c;
+  int local_18;
+  uint local_14;
+  undefined4 *local_10;
+  AppClassTy *local_c;
+  int local_8;
+
+  local_8 = -1;
+  local_60.previous = g_currentExceptionFrame;
+  g_currentExceptionFrame = &local_60;
+  local_c = this;
+  iVar2 = Library::MSVCRT::__setjmp3(local_60.jumpBuffer,0);
+  pAVar1 = local_c;
+  if (iVar2 != 0) {
+    g_currentExceptionFrame = local_60.previous;
+    iVar4 = ReportDebugMessage(s_E__Ourlib_Sapp_cpp_007ee78c,0x124,0,iVar2,&DAT_007a4ccc,
+                               s_AppClassTy__SendMessage_Error___007ee8d8);
+    if (iVar4 != 0) {
+      STLibraryBreakpoint();
+    }
+    RaiseInternalException(iVar2,0,s_E__Ourlib_Sapp_cpp_007ee78c,0x125);
+    return 0xffff;
+  }
+  param_3->field_000C = param_1;
+  param_3->field_0008 = param_2;
+  switch(param_1 & 0xffffff) {
+  case 0:
+    piVar3 = FUN_006e45a0(local_c,param_2);
+    if ((piVar3 == (int *)0x0) || (((param_1 & 0x80000000) == 0 && (*piVar3 != 1))))
+    goto cf_common_exit_006E4031;
+    iVar2 = (**(code **)(*(int *)piVar3[1] + 0x20))(param_3);
+    break;
+  case 1:
+    iVar2 = (*local_c->vtable->vfunc_18)(local_c,(STMessage *)param_3);
+    break;
+  case 2:
+    iVar2 = Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,&local_10);
+    if ((iVar2 != 0) ||
+       (((param_3->field_000C & 0x80000000) == 0 &&
+        (iVar2 = FUN_006e4d40(pAVar1,(RecoveredRecord_006E4D40_7C2E54EF *)local_10[3]), iVar2 != 1))
+       )) goto cf_common_exit_006E4031;
+    iVar2 = (**(code **)*local_10)(param_3);
+    break;
+  case 3:
+    local_8 = 0;
+    local_a4.previous = g_currentExceptionFrame;
+    g_currentExceptionFrame = &local_a4;
+    iVar2 = Library::MSVCRT::__setjmp3(local_a4.jumpBuffer,0);
+    pAVar1 = local_c;
+    if (iVar2 == 0) {
+      local_1c = &local_c->field_0030;
+      FUN_006b9910(local_1c,(int)&local_18);
+      iVar2 = pAVar1->field_000C;
+      local_14 = 0;
+      uVar6 = *(uint *)(iVar2 + 0xc);
+      if (uVar6 != 0) {
+        if (uVar6 == 0) {
+          iVar4 = 0;
+          goto LAB_006e3ef1;
+        }
+        do {
+          iVar4 = *(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c);
+LAB_006e3ef1:
+          if (*(int *)(*(int *)(iVar4 + 4) + 4) == param_2) {
+            if ((param_3->field_000C & 0x80000000) == 0) {
+              if (local_14 < uVar6) {
+                iVar2 = *(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c);
+              }
+              else {
+                iVar2 = 0;
+              }
+              iVar2 = FUN_006e4d40(pAVar1,*(RecoveredRecord_006E4D40_7C2E54EF **)
+                                           (*(int *)(iVar2 + 4) + 0xc));
+              if (iVar2 != 1) goto LAB_006e3f72;
+            }
+            iVar2 = pAVar1->field_000C;
+            if (local_14 < *(uint *)(iVar2 + 0xc)) {
+              iVar2 = *(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c);
+            }
+            else {
+              iVar2 = 0;
+            }
+            iVar2 = (**(code **)**(undefined4 **)(iVar2 + 4))(param_3);
+            if (iVar2 == 0xffff) {
+              local_8 = 0xffff;
+              break;
+            }
+            iVar2 = pAVar1->field_000C;
+            if (local_14 < *(uint *)(iVar2 + 0xc)) {
+              pbVar5 = (byte *)(*(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c));
+            }
+            else {
+              pbVar5 = (byte *)0x0;
+            }
+            if ((*pbVar5 & 1) != 0) break;
+          }
+LAB_006e3f72:
+          iVar2 = pAVar1->field_000C;
+          local_14 = local_14 + 1;
+          uVar6 = *(uint *)(iVar2 + 0xc);
+        } while (local_14 < uVar6);
+      }
+      FUN_006b98c0(local_1c,&local_18);
+      g_currentExceptionFrame = local_a4.previous;
+    }
+    else {
+      g_currentExceptionFrame = local_a4.previous;
+      FUN_006b98c0(&local_c->field_0030,&local_18);
+      RaiseInternalException(iVar2,0,s_E__Ourlib_Sapp_cpp_007ee78c,0x10b);
+    }
+  default:
+    goto cf_common_exit_006E4031;
+  case 0xf:
+    local_8 = 0;
+    iVar2 = (*local_c->vtable->vfunc_18)(local_c,(STMessage *)param_3);
+    if (iVar2 != 0) {
+      local_8 = iVar2;
+    }
+    iVar2 = SendMessageToAllSystemsInArr(pAVar1,pAVar1->field_0010,(int)param_3);
+    if (iVar2 == 0) goto cf_common_exit_006E4031;
+  }
+  local_8 = iVar2;
+cf_common_exit_006E4031:
+  iVar2 = local_8;
+  if (local_8 == 0xffff) {
+    RaiseInternalException(0xffff,g_overwriteContext_007ED77C,s_E__Ourlib_Sapp_cpp_007ee78c,0x122);
+  }
+  g_currentExceptionFrame = local_60.previous;
+  return iVar2;
+}

@@ -187,16 +187,69 @@ checks, ILP32 compilation and an intentionally failing out-of-bounds fixture.
 A complete repeat of analysis, both source projections and both compiler
 checks produced byte-identical tracked references, source, proofs and reports.
 
-## Next bounded stage: resumable breakpoint control flow
+## Q-064: separately verified resumable breakpoint projection
 
-Q-064 should recover the machine continuation of the 22 INT3 sites in 19 SAPP
-functions. Ghidra currently models these as `swi(3)`, a synthetic indirect call
-and a synthetic return. Declaring `swi`, inserting zero values or using
-`abort()` would hide a real control-flow error. Reconstruct the continuation
-only with complete machine/SSA agreement, or explore a separately fingerprinted
-temporary decompiler view without changing the authoritative Program. Prove
-that resumed paths preserve setup instructions, values, labels and return paths.
-Retain the raw reference, scoped selection, warning visibility and nonregression
-gates. Broader library ABI repair follows only after this CFG obstacle is
-removed and the explicit caller-coverage gaps are filled. No mass body import,
-COFF provider, CRT replacement or linking belongs to this stage.
+```sh
+caffeinate -dims docker/run.sh library-breakpoints LIBRARY_OURLIB_SAPP
+python3 tools/st_library_breakpoints.py verify-debt --scope recovery/ST.exe/libraries/OURLIB/SAPP
+```
+
+This command performs one read-only, no-analysis Ghidra session. It does not
+edit a saved instruction, inject a Program override, change a type or open a
+transaction. The wrapper also compares the complete project-file content hash
+before and after the session. `STLibraryControlFlowView` overrides only the
+decompiler callback for exact one-byte `CC`/`INT3` instructions. Each must have
+the language's precise output-producing `swi(3)`/CALLIND/RETURN raw-p-code
+contract, no user flow override, and the next decoded instruction in the same
+function body. Every other instruction delegates to the original callback.
+
+The temporary model is one opaque, output-free `STLibraryBreakpoint` userop
+with a one-byte fallthrough. A fresh High CFG must retain the breakpoint and
+have exactly one successor at that next machine instruction. The publisher
+requires complete site/token coverage, unchanged Listing/High signatures and
+protection, unchanged non-INT3 call/return anchors and direct targets, unchanged
+bodies without breakpoints, and no new generic declaration/pointer tower at
+any address. Ordinary SSA and structuring are rerun by Ghidra; source text is
+not patched to delete a synthetic tail or manufacture a `goto`.
+
+`config/library-breakpoint.hpp` executes a real resumable `int3`/`__debugbreak`.
+It is not a no-op, an abort, or a noreturn assertion. The model assumes a
+debugger/signal handler resumes without modifying the interrupted register
+context; it does not claim application exception-handler equivalence. An
+independent ILP32 native fixture exercises both the non-trapping branch and
+actual SIGTRAP delivery/continuation with live input values.
+
+Artifacts are intentionally separate:
+
+- `breakpoint_view/` below the scope: bound fresh C, Clang tokens, High p-code,
+  blocks, per-site proofs, recomputed storage adapters and frozen Q-063 baseline;
+- `src/library-projections/OURLIB/SAPP/`: sole-generator-owned, quarantined
+  26-TU projection, not added to the accepted application build;
+- `breakpoint_debt/`: compiler diagnostics, members, nonregression gate and
+  input/tool/file manifests.
+
+Q-062 raw C/ASM and the Q-063 normalized reference remain available at their
+original roots. Their storage recipes are not blindly replayed over different
+local names or line positions: all 27 adapters are independently regenerated
+from the projected markup and machine facts. The Q-063 compiler baseline is
+frozen on the first publication and cannot ratchet forward. Projection errors,
+warnings and diagnostic message/family counts must not increase at any address;
+the verifier recomputes proofs and the gate.
+
+Actual result: **22/22 sites in 19 functions proved; 18/26 TUs compile; 19 errors
+and 64 warnings remain** (from Q-063's 7/26, 41 errors, 64 warnings). All 22
+intrinsic errors disappear; the same seven call-boundary and 12 value-domain
+errors remain. No member ABI is accepted. The accepted game, receipt and packed
+Program hashes are unchanged.
+
+## Next bounded stage: Q-065 boundary machine coverage and proof queue
+
+Inspect the 28 additional recorded callers required by the remaining diagnostic
+families, without broadening the mutation/export selection. Recompute reachable
+machine CFG and exact call/parameter/return consumption, preserving computed
+and address-taken frontiers as open. Build proof/refusal rows for all 19 errors;
+classify shared allocator/output-buffer, callable, local-lifetime and owner-field
+roles without treating current `USER_DEFINED` declarations as evidence. A
+protected mismatch requires an exact reviewed transition, not silent replacement.
+No broad library import, CRT replacement, provider stub or linking belongs to
+this stage.

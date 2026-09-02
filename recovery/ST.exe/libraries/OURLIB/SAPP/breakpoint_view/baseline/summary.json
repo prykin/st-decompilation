@@ -1,0 +1,43 @@
+{
+  "abi_accepted": false,
+  "binding": {
+    "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
+    "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
+    "generator_sha256": "e31bb2411941e88c92ad58b9fef6f6eb220bac0d59d9c79fd86c96a982db561a",
+    "library_inventory_sha256": "a039e5f1cb48bd50cc819a47ebcfd6f8ba01f010e35671795fa098f55008c39a",
+    "mode": "audit_only",
+    "program_semantic_sha256": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
+    "schema": "st-library-scope-v1",
+    "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
+    "source_manifest_sha256": "61783544f94bb833e902b34ef2b5c96d347db93e1dc34903319993af01ab6bdb"
+  },
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "complete_cfg_members": 7,
+  "error_kinds": {
+    "assignment_type": 10,
+    "call_argument_type": 7,
+    "non_callable_value": 1,
+    "other": 1,
+    "undeclared_identifier": 22
+  },
+  "error_layers": {
+    "call_boundary_review": 7,
+    "pseudocode_intrinsic_assembly": 22,
+    "value_domain_review": 12
+  },
+  "error_limit": 0,
+  "errors": 41,
+  "family": "LIBRARY_OURLIB_SAPP",
+  "listing_high_signature_differences": 22,
+  "passing_translation_units": 7,
+  "profile": "Clang ILP32 C++17/MS extensions syntax discovery; not Windows ABI acceptance",
+  "quarantined_member_abis": 26,
+  "schema": "st-library-reference-debt-v1",
+  "translation_units": 26,
+  "value_domain_errors": {
+    "pointer_scalar": 7,
+    "void_value": 1
+  },
+  "warnings": 64,
+  "warnings_included": true
+}
