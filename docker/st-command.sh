@@ -666,6 +666,35 @@ link_surface() {
         --machine "$staging/machine" --objects "$repo/.st-local/link-object-probe"
 }
 
+library_scope() {
+    require_project
+    local staging diagnostic status family before after
+    local families=()
+    for family in "$@"; do families+=(--family "$family"); done
+    staging=$(mktemp -d "$repo/.st-local/library-scope.XXXXXX")
+    diagnostic="$staging/headless.log"
+    python3 "$repo/tools/st_library_scope.py" plan --repo "$repo" \
+        "${families[@]}" --output "$staging/plan"
+    before=$(project_tree_sha256)
+    set +e
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -noanalysis -readOnly \
+        -scriptPath "$repo/scripts" \
+        -postScript STLibraryEvidenceAnalyzer.java "$staging/plan" "$staging/machine" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project files changed during read-only library audit"
+    if (( status != 0 )) || grep -Eq \
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
+        tail -80 "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_scope.py" audit --repo "$repo" \
+        --plan "$staging/plan" --machine "$staging/machine"
+}
+
 doctor() {
     require_project
     echo "repository=$repo"
@@ -762,6 +791,10 @@ case "$command" in
         (( $# == 0 )) || fail "link-surface accepts no additional arguments"
         with_project_read_lock run_logged link-surface link_surface
         ;;
+    library-scope)
+        (( $# > 0 )) || fail "library-scope requires one or more exact LIBRARY_* tags"
+        with_project_read_lock run_logged library-scope library_scope "$@"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -811,7 +844,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

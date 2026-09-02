@@ -1,0 +1,50 @@
+{
+  "artifact_roots": {
+    "LIBRARY_OURLIB_SAPP": {
+      "decomp": "decomp/ST.exe/libraries/OURLIB/SAPP",
+      "source": "src/ST.exe/libraries/OURLIB/SAPP"
+    }
+  },
+  "artifact_roots_materialized": false,
+  "automatic_application": false,
+  "candidate_addresses": [
+    "006E3510",
+    "006E3810",
+    "006E3970",
+    "006E3A70",
+    "006E3B50",
+    "006E3BF0",
+    "006E3DD0",
+    "006E40E0",
+    "006E41D0",
+    "006E4370",
+    "006E4480",
+    "006E44E0",
+    "006E4540",
+    "006E45C0",
+    "006E4650",
+    "006E4D70",
+    "006E4EE0",
+    "006E4FC0",
+    "006E51F0",
+    "006E54B0",
+    "006E5580",
+    "006E5950",
+    "006E5970",
+    "006E5C70",
+    "006E5D90",
+    "006E5F00"
+  ],
+  "families": [
+    "LIBRARY_OURLIB_SAPP"
+  ],
+  "legacy_analyzers_enabled": false,
+  "member_rule": "one authoritative LIBRARY tag and accepted entry/source closure",
+  "mode": "audit_only",
+  "mutation_enabled": false,
+  "schema": "st-library-scope-v1",
+  "scope": "library:OURLIB_SAPP",
+  "selected_analyzers": [
+    "STLibraryEvidenceAnalyzer"
+  ]
+}

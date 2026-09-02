@@ -84,6 +84,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   computed/dynamic frontiers, and the distinction between PE IAT cells and
   ExternalManager associated addresses. ELF32 object probing is discovery only,
   not Windows ABI/provider acceptance. See `docs/linker-surface.md`.
+- `docker/run.sh library-scope LIBRARY_* [LIBRARY_* ...]` is the opt-in,
+  receipt-bound read-only library selection/shadow audit. Exact tags and entry
+  witnesses select candidates; boundary reads never expand mutation scope.
+  `USER_DEFINED`, nominal types and recovery tags alone cannot anchor inference.
+  The scope currently enables only `STLibraryEvidenceAnalyzer`, not legacy
+  recovery/analyzer/applier passes. Audit acceptance is not a library body/ABI
+  receipt. See `docs/library-scope.md` before adding a scoped consumer.
 
 ## Important technical constraints
 

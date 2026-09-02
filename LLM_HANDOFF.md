@@ -61,9 +61,19 @@ frontiers; no absent path is called dead code. The PE has 283 imports/16 DLLs,
 including 35 nested FSGS imports missing from the older 248-entry projection.
 The separate ELF32 object probe produces all 328 objects, retains 6,258
 unresolved symbol spellings after cross-object resolution and 1,477 warnings.
-This is discovery, not Windows ABI or runtime acceptance. Next: the bounded
-library-scope/evidence-trust audit for startup-facing `LIBRARY_OURLIB_SAPP`,
-not another broad recovery pass or mass library implementation.
+This is discovery, not Windows ABI or runtime acceptance.
+
+Q-061 now provides the bounded library-scope/evidence-trust audit:
+`docker/run.sh library-scope LIBRARY_OURLIB_SAPP`. Read `docs/library-scope.md`.
+It selects 26/39 SAPP members and inspects 85 additional boundary functions,
+31,096 instructions, 831 types and 2,496 components without decompilation or
+Program mutation. The shadow ledger has 1,485 rows (309 protected); 19 selected
+signatures are USER_DEFINED, which is protection and not evidence. Full ABI/type
+anchors remain quarantined; 33 complete-CFG RET-cleanup facts do not prove full
+signatures. Direct computed frontiers number 24, transitive computed frontiers
+78, with two dynamic-import and two unclaimed-code frontiers. Next: one scoped
+SAPP reference-body export and its own ABI/compile-debt assessment, not broad
+application recovery or mass library implementation.
 
 The current headless export receipt is `passed` with Program semantic hash
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`
@@ -174,12 +184,14 @@ frontier, and no compile/ABI blocker.
 
 ## Ordered next work
 
-Begin the link-clean 32-bit reference executable milestone described in
-`docs/post-q059-build-runtime-port-roadmap.md`. First generate an address-stable
-linker inventory which separates recovered game definitions, thunks, excluded
-static-library bodies, imports, image-backed data, resources, and genuine dead
-code. Do not satisfy missing definitions with zero-filled globals or no-op
-functions. Preserve the Q-057/Q-059 closure audits as behavior-facing gates.
+Continue the link-clean 32-bit reference milestone in
+`docs/post-q059-build-runtime-port-roadmap.md`. The Q-060 linker inventory and
+Q-061 library-scope shadow audit are complete. Next implement one receipt-bound
+SAPP reference-body export, preserve its LIBRARY ownership, measure its own
+compile/ABI debt and add independently validated evidence adapters before
+enabling scoped mutations. Existing library-skipping analyzers remain disabled
+for this mode. Do not satisfy missing definitions with zero-filled globals or
+no-op functions. Preserve the Q-057/Q-059 closure audits as behavior-facing gates.
 
 ## Historical pre-compiler checkpoints
 

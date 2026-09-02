@@ -1136,12 +1136,56 @@ Accepted result:
 - deterministic regeneration, binding/tamper/closure-witness tests, full Python
   tests, Java compilation and unchanged accepted input hashes pass.
 
-Next bounded item: roadmap step 7's receipt-bound library-scope selector and
-protected-evidence shadow audit, initially `LIBRARY_OURLIB_SAPP` and its exact
-outward startup dependencies. Audit initializer/callback/dynamic-import
-frontiers before claiming a complete startup implementation set. Do not begin
-bulk library recovery, arbitrary thunk/provider stubs, a CRT replacement, or an
-SDL3 backend in that item. See `docs/linker-surface.md` for the full contract.
+The next bounded audit was completed as Q-061 below. See
+`docs/linker-surface.md` for the inventory contract.
+
+### Q-061 Isolate library selection and quarantine unproved protected evidence
+
+Status: complete as the **read-only audit layer** of roadmap step 7. This is not
+library ABI/body/compile acceptance and does not close the rest of step 7 or
+reopen Q-057–Q-059. The accepted Program, corpus, source tree and packed snapshot
+are unchanged.
+
+`docker/run.sh library-scope LIBRARY_OURLIB_SAPP` validates the Q-060 inventory,
+selects exact unambiguously tagged entry-observed addresses, and audits current
+Listing state through `STLibraryScope`/`STLibraryEvidenceAnalyzer`. Several
+family arguments produce a deterministic library-set plan. Boundary inspection
+does not expand selected targets; all mutations and legacy analyzers are disabled.
+
+Accepted SAPP audit:
+
+- 26 selected members out of 39 classified, 85 additional inspected function
+  boundaries, 66 exact outward dependencies;
+- 31,096 instructions, raw instruction p-code and references, 831 recursively
+  inventoried datatypes and 2,496 components;
+- 1,485 symbol/signature/slot shadow rows, including 309 protected rows (109
+  on selected functions); symbol source and signature source are separate;
+- 19/26 selected signatures have USER_DEFINED source; no such flag, nominal
+  type or recovery tag is admitted as independent ABI evidence;
+- seven PE import identities are independently bridged, 71 symbol rows have
+  binary provenance only, and 1,407 semantic/name rows remain unproved;
+- 33 complete-CFG callee-cleanup facts are available, but no full signature or
+  semantic type is inferred from them; zero accepted ABI anchors is **not** a
+  library-recovery convergence claim;
+- 24 direct computed frontiers, 78 including transitive dependencies, two
+  dynamic-import and two unclaimed-code frontiers; data-to-entry and
+  data-to-interior-code pointers remain separate review classes;
+- source-policy inventory finds 56 lexical USER_DEFINED sites in all analyzers,
+  including ten potential trust shortcuts; existing application behavior is
+  preserved rather than silently changing accepted inference;
+- complete manifests, per-component/global refusal reasons, startup witnesses,
+  dynamic-import edges, and the exact scope are published under
+  `recovery/ST.exe/libraries/OURLIB/SAPP`; there are no apply proposals or body
+  receipts in this stage.
+
+Validation: real-snapshot deterministic regeneration, 208 unit tests, compilation
+of 106 Java sources, manifest/tamper checks and byte-identical source project
+before/after the read-only pass. See `docs/library-scope.md`.
+
+Next bounded item: selected SAPP reference-body export into its named library
+tree, independent ABI/compile-debt reporting and narrowly tested evidence-replay
+adapters. Do not bulk-enable old analyzers, mutate legacy protected state,
+reclassify library bodies as game code, substitute CRT or begin SDL3 here.
 
 ## Definition of done for one queue item
 

@@ -117,6 +117,19 @@ script, documentation, and exporter-only commits do not repack the database.
 
 ## Recovery commands
 
+The accepted post-recovery baseline has separate read-only commands:
+
+```sh
+./docker/run.sh link-surface
+./docker/run.sh library-scope LIBRARY_OURLIB_SAPP
+```
+
+The second consumes the first command's accepted inventory, does not decompile
+or mutate Ghidra, and publishes the scoped evidence audit under
+`recovery/ST.exe/libraries/OURLIB/SAPP`. Pass several exact `LIBRARY_*` tags for
+a deterministic library set. It does not enable the legacy recovery pipeline
+for those bodies. See [`library-scope.md`](../docs/library-scope.md).
+
 ```sh
 ./docker/run.sh core
 ./docker/run.sh deep

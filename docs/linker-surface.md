@@ -98,18 +98,17 @@ library-classification changes.
 
 ## Next bounded stage
 
-Implement roadmap step 7: receipt-bound **library-scope selection and evidence
-trust audit**, initially for the startup-facing `LIBRARY_OURLIB_SAPP` family and
-its exact outward dependencies. Select member addresses from this inventory,
-not by directory or namespace name. Produce the family manifest and the shadow
-ledger for legacy protected symbol/signature/type anchors; do not use bare
-`USER_DEFINED` as evidence and do not remove protection.
+The Q-061 audit layer of roadmap step 7 is implemented by
+`docker/run.sh library-scope LIBRARY_OURLIB_SAPP`; see
+[library-scope.md](library-scope.md). It selects 26 SAPP members, inspects 85
+additional boundary functions and quarantines unproved protected ABI/type
+anchors without changing the Program. Runtime registration and dynamic-import
+frontiers remain explicit. Full library recovery/export is not enabled yet.
 
-In the same bounded audit, partition the startup CRT initializer/callback and
-dynamic-import frontiers needed by that family. Do not assume that the current
-observed closure is sufficient to omit the other families. No bulk body export,
-CRT substitution, SDL3 backend, or attempt to fix every unresolved symbol is
-part of the completed inventory stage.
+Next: one receipt-bound SAPP reference-body export and its separate ABI/compile
+debt assessment. Do not assume the observed closure permits omitting other
+families. CRT substitution, SDL3 and resolving all linker errors remain outside
+that bounded item.
 
 ## Accepted inventory snapshot
 

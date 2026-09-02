@@ -158,7 +158,8 @@ guessing. Proven physical-vtable slots and uniquely owned non-virtual
 `__thiscall` functions are also exposed as ordinary forwarding class methods;
 the address-stable free function remains the implementation identity and no
 host `virtual` layout or inheritance is synthesized. It does not mutate Ghidra
-and the generated object target does not yet fully compile or link. See
+and the generated translation units compile independently; a linkable executable
+is the next separate milestone. See
 [`docs/source-tree-generation.md`](docs/source-tree-generation.md).
 
 After the accepted recovery/source checkpoint, `docker/run.sh link-surface`
@@ -166,6 +167,12 @@ builds the read-only, receipt-bound linker inventory and PE-entry dependency
 closure. It preserves excluded library ownership and unresolved runtime
 frontiers; it does not supply stubs or modify the generated source tree.
 See [`docs/linker-surface.md`](docs/linker-surface.md).
+
+`docker/run.sh library-scope LIBRARY_OURLIB_SAPP` selects an entry-observed
+library family and audits protected names, signatures, storage and types against
+read-only machine evidence. It neither exports library bodies nor trusts
+`USER_DEFINED` as ABI evidence. See
+[`docs/library-scope.md`](docs/library-scope.md).
 
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the

@@ -1161,9 +1161,15 @@ Steps 5–6 are implemented by `docker/run.sh link-surface`; consult
 `recovery/ST.exe/link_surface/summary.json` and `docs/linker-surface.md` for the
 bound snapshot and limitations. This is the least fixed point of recorded
 machine/source edges, with explicit dynamic frontiers, not a claim that every
-runtime target is known. The next bounded implementation is step 7's
-library-scope/evidence-trust audit, starting with the startup-facing
-`LIBRARY_OURLIB_SAPP` family and its recorded outward dependencies.
+runtime target is known. Step 7's bounded library-scope/evidence-trust audit
+is now implemented as Q-061, starting with
+the startup-facing `LIBRARY_OURLIB_SAPP` family and its recorded outward
+dependencies. See `docs/library-scope.md`. This completes the bounded audit
+layer of step 7, not the complete scoped recovery/body-export pipeline: library
+source/decomp roots are declared but no body receipt has been issued. The next
+bounded item is a selected SAPP reference-body export and its independent
+ABI/compile-debt assessment, before enabling legacy inference or library
+mutation. Q-057–Q-059 remain closed.
 
 ## Acceptance discipline for later work
 

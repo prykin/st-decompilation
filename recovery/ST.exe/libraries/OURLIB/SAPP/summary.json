@@ -1,0 +1,60 @@
+{
+  "automatically_applicable_changes": 0,
+  "boundary_functions": 85,
+  "classified_family_members": 39,
+  "complete_cfg_cleanup_facts": 33,
+  "components": 2496,
+  "direct_frontier_counts": {
+    "computed_flow": 24
+  },
+  "dynamic_import_edges": 16,
+  "families": [
+    "LIBRARY_OURLIB_SAPP"
+  ],
+  "frontier_counts": {
+    "computed_flow": 78,
+    "dynamic_resource_or_import": 2,
+    "unclaimed_executable_target": 2
+  },
+  "global_review_rows": 60,
+  "inspected_functions": 111,
+  "instructions": 31096,
+  "limitations": [
+    "shadow audit acceptance is not library ABI/body/compile acceptance",
+    "existing recovery tags and source flags are hints, not replayed evidence receipts",
+    "RET CFG facts do not prove signatures; no inference propagation through legacy signatures",
+    "source-policy scan inventories lexical flag sites, not complete Java dataflow",
+    "transitive frontiers do not imply scope expansion or proved dead code"
+  ],
+  "mode": "audit_only",
+  "outward_dependencies": 66,
+  "potential_trust_shortcuts": 10,
+  "protected_rows": 309,
+  "runtime_closure_complete": false,
+  "schema": "st-library-scope-v1",
+  "selected_functions": 26,
+  "selected_protected_rows": 109,
+  "selected_signature_sources": {
+    "ANALYSIS": 7,
+    "USER_DEFINED": 19
+  },
+  "selected_symbol_sources": {
+    "DEFAULT": 7,
+    "USER_DEFINED": 19
+  },
+  "shadow_dispositions": {
+    "binary_provenance_only": 71,
+    "independently_proved": 7,
+    "legacy_unproven": 1407
+  },
+  "shadow_rows": 1485,
+  "source_flag_sites": 56,
+  "status": "passed",
+  "stored_target_boundary_rows": 84,
+  "stored_target_roles": {
+    "function_entry_pointer": 60,
+    "interior_code_pointer": 24
+  },
+  "trusted_signature_or_type_anchors": 0,
+  "types": 831
+}
