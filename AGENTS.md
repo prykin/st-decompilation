@@ -77,6 +77,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   silently replacing `USER_DEFINED`/`IMPORTED` work.
 - Do not emit wall-clock start/end timestamps into committed corpus, recovery,
   or handoff artifacts. Elapsed durations are diagnostic and may be retained.
+- Q-057–Q-059 are accepted. Post-recovery linker work uses the read-only
+  `docker/run.sh link-surface` inventory; do not reopen general recovery without
+  a proved regression. The entry-rooted recorded-edge closure is not a runtime
+  completeness or dead-code proof. Preserve `LIBRARY_*` ownership, explicit
+  computed/dynamic frontiers, and the distinction between PE IAT cells and
+  ExternalManager associated addresses. ELF32 object probing is discovery only,
+  not Windows ABI/provider acceptance. See `docs/linker-surface.md`.
 
 ## Important technical constraints
 

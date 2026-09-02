@@ -51,6 +51,20 @@ have been checked.
 
 ## Current authoritative state
 
+The first bounded post-recovery stage is now complete: Q-060 implements roadmap
+steps 5–6, the receipt-bound linker inventory and recorded-edge PE startup
+closure. Run `docker/run.sh link-surface`; read `docs/linker-surface.md` and
+`recovery/ST.exe/link_surface/summary.json`. It did not change the accepted
+Program, corpus, source tree, or Q-057–Q-059 acceptance. The closure has 2,948
+identities including 427 excluded library bodies, with explicit open runtime
+frontiers; no absent path is called dead code. The PE has 283 imports/16 DLLs,
+including 35 nested FSGS imports missing from the older 248-entry projection.
+The separate ELF32 object probe produces all 328 objects, retains 6,258
+unresolved symbol spellings after cross-object resolution and 1,477 warnings.
+This is discovery, not Windows ABI or runtime acceptance. Next: the bounded
+library-scope/evidence-trust audit for startup-facing `LIBRARY_OURLIB_SAPP`,
+not another broad recovery pass or mass library implementation.
+
 The current headless export receipt is `passed` with Program semantic hash
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`
 and corpus manifest hash
@@ -64,7 +78,8 @@ embed a soon-stale commit identifier in this handoff.
 
 The accepted corpus contains 10,407 function records, 5,035 bodies, zero failed
 bodies, 1,546 excluded library functions, 3,826 thunks, and 3,192 typed
-physical-vtable slots. Export and ABI gates pass with zero errors or warnings.
+physical-vtable slots. Export and ABI gates pass; the export receipt retains
+four non-blocking warnings and zero hard regressions.
 
 The canonical Git/LFS Program checkpoint is the deterministic normalized
 `ghidra/ST.exe.gzf`: 29,424,163 bytes with packed SHA-256

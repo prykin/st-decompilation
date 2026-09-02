@@ -161,6 +161,12 @@ host `virtual` layout or inheritance is synthesized. It does not mutate Ghidra
 and the generated object target does not yet fully compile or link. See
 [`docs/source-tree-generation.md`](docs/source-tree-generation.md).
 
+After the accepted recovery/source checkpoint, `docker/run.sh link-surface`
+builds the read-only, receipt-bound linker inventory and PE-entry dependency
+closure. It preserves excluded library ownership and unresolved runtime
+frontiers; it does not supply stubs or modify the generated source tree.
+See [`docs/linker-surface.md`](docs/linker-surface.md).
+
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the
 ignored `.st-local/` profile. Compiler/environment output stays out of the

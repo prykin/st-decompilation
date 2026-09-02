@@ -642,6 +642,30 @@ audit_q057() {
         --compile-summary "$repo/.st-local/source-compile-audit-docker/ST.exe/summary.json"
 }
 
+link_surface() {
+    require_project
+    local staging diagnostic status
+    staging=$(mktemp -d "$repo/.st-local/link-surface.XXXXXX")
+    diagnostic="$staging/headless.log"
+    set +e
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -noanalysis -readOnly \
+        -scriptPath "$repo/scripts" \
+        -postScript STLinkSurfaceAnalyzer.java "$staging/machine" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    if (( status != 0 )) || grep -Eq \
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLinkSurfaceAnalyzer' "$diagnostic"; then
+        tail -80 "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_object_surface.py" --repo "$repo" \
+        --output "$repo/.st-local/link-object-probe" --jobs "${ST_COMPILE_JOBS:-4}"
+    python3 "$repo/tools/st_link_surface.py" --repo "$repo" \
+        --machine "$staging/machine" --objects "$repo/.st-local/link-object-probe"
+}
+
 doctor() {
     require_project
     echo "repository=$repo"
@@ -734,6 +758,10 @@ case "$command" in
         (( $# == 0 )) || fail "q059-audit accepts no additional arguments"
         run_logged q059-audit audit_q059
         ;;
+    link-surface)
+        (( $# == 0 )) || fail "link-surface accepts no additional arguments"
+        with_project_read_lock run_logged link-surface link_surface
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -783,7 +811,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

@@ -50,7 +50,19 @@ In concise milestone terms:
 
 ## Snapshot and scope caveat
 
-The completed Q-058 checkpoint contains 5,035 exported bodies, 1,546 excluded
+The current accepted post-Q-057 snapshot has Program SHA-256
+`03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`,
+corpus manifest
+`f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`,
+and source manifest
+`61783544f94bb833e902b34ef2b5c96d347db93e1dc34903319993af01ab6bdb`.
+Its 328/328 TUs pass the syntax audit with zero errors/warnings; independent
+Q-057 and revalidated Q-059 closure audits pass. Steps 1–4 below are complete.
+The linker inventory in [linker-surface.md](linker-surface.md) implements
+steps 5–6 without changing that Program or source tree. Its explicit open
+frontiers must not be mistaken for proved unreachable code.
+
+For historical comparison, the completed Q-058 checkpoint contains 5,035 exported bodies, 1,546 excluded
 library functions, 3,826 thunks, 3,192 typed physical-vtable slots, 459
 body-scope raw indirect calls, and 305 body-scope ownerless `__thiscall`
 functions. Its generated source passes 312 of 328 translation units with 35
@@ -59,8 +71,8 @@ addressed errors and no compiler-regression growth.
 The historical drop from 1,318 raw indirect calls is not entirely a new ABI
 recovery result. Part of it is a corrected scope boundary: linked-library and
 COM runtime bodies no longer count as game bodies. A post-Q-059 assessment must
-still regenerate `src/ST.exe` from the final accepted receipt before comparing
-counts or compiler results.
+compare only receipt-bound source/corpus counts. The final source regeneration
+has already been accepted; no repeat semantic-recovery pass is required here.
 
 ## What the resulting corpus should contain
 
@@ -881,7 +893,11 @@ library.
 
 ### 6. Resolve external DLL imports
 
-The current PE imports 248 functions or data objects from 15 DLL families:
+The PE-header/IAT inventory now confirms **283 imports from 16 DLLs**. The
+older `imports.json` projection listed 248/15: it omitted 35 imported functions
+under the nested `FSGS.DLL::CFsgsConnection` namespace. The new independent
+read-only linker inventory records all PE cells and external identities without
+changing the accepted corpus or its receipt.
 
 | DLL | Current imports | Expected initial strategy |
 | --- | ---: | --- |
@@ -896,6 +912,7 @@ The current PE imports 248 functions or data objects from 15 DLL families:
 | `DPLAYX.DLL` | 3 | Reference DirectPlay only |
 | `DSOUND.DLL` | 2 | Reference audio backend |
 | `ST_STRING.DLL` | 2 data imports | Use the user's matching original DLL |
+| `FSGS.DLL` | 35 | Preserve the original decorated/ordinal import contracts; networking provider remains unselected |
 | `D3DRM.DLL` | 1 | Replace vector modulus with ordinary math later |
 | `DDRAW.DLL` | 1 | Reference display backend |
 | `DINPUT.DLL` | 1 | Reference input backend |
@@ -1139,6 +1156,14 @@ The shortest evidence-preserving path is:
 19. Port input, resource/media, fonts, and audio as independent compatibility
     layers.
 20. Port networking last, with explicit serialization and replay tests.
+
+Steps 5–6 are implemented by `docker/run.sh link-surface`; consult
+`recovery/ST.exe/link_surface/summary.json` and `docs/linker-surface.md` for the
+bound snapshot and limitations. This is the least fixed point of recorded
+machine/source edges, with explicit dynamic frontiers, not a claim that every
+runtime target is known. The next bounded implementation is step 7's
+library-scope/evidence-trust audit, starting with the startup-facing
+`LIBRARY_OURLIB_SAPP` family and its recorded outward dependencies.
 
 ## Acceptance discipline for later work
 

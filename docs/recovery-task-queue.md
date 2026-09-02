@@ -1094,6 +1094,55 @@ Accepted Q-059 result:
   compiler regression gates pass. The canonical packed snapshot is the verified
   deterministic image of that same semantic Program.
 
+### Q-060 Inventory the post-recovery linker surface and startup closure
+
+Status: complete as the bounded implementation of roadmap steps 5–6. Q-057,
+Q-058 and Q-059 remain accepted; no Program, corpus or source-tree change was
+made. Program/corpus/source identities remain those of the accepted Q-057
+result above.
+
+`STLinkSurfaceAnalyzer` supplies read-only machine references and original
+PE-entry/TLS/IAT evidence; `tools/st_link_surface.py` binds that evidence to the
+passed export and source manifests. `docker/run.sh link-surface` publishes the
+deterministic inventory under `recovery/ST.exe/link_surface/` and keeps objects
+and raw runner logs under ignored `.st-local/`.
+
+Accepted result:
+
+- 123,645 function/external/image-storage identities have categories and
+  reasons; every entry-included identity has a deterministic predecessor path;
+- 2,942 nodes are reached from the PE entry through recorded machine edges,
+  increasing to 2,948 with generated-source requirements. This includes 558
+  game bodies, 282 thunks, 427 excluded library bodies (250 MSVCRT and 177
+  others), and 161 external imports;
+- all 50 `LIBRARY_*` families retain their classification. Each lists included
+  addresses and outward dependencies; 1,119 excluded library bodies have no
+  recorded startup path and are **not** declared dead;
+- original PE imports total 283 across 16 DLLs. The former 248/15 export count
+  omitted 35 functions in nested `FSGS.DLL::CFsgsConnection` namespaces. The
+  independent linker audit captures them without rewriting the accepted corpus;
+- the closure retains 481 computed-flow, three dynamic resource/import, 23
+  unclaimed executable-target and four unmapped-reference frontiers. It is a
+  complete fixed point of recorded edges, not a proof of complete runtime target
+  discovery. Proven-unreachable count is zero;
+- the ELF32 discovery probe emits 328/328 objects, zero errors, and records
+  6,258 remaining symbols after resolving 534 of the 6,792 undefined spellings
+  against other emitted objects. This is neither a Windows link nor the minimal
+  startup linker set; every symbol has an image/provider category or an explicit
+  compiler-support contract;
+- 1,477 warning-visible object diagnostics are retained by address. The older
+  syntax audit filtered warnings. No diagnostic was used to infer a new type,
+  weaken an ABI gate, or reopen Q-057–Q-059;
+- deterministic regeneration, binding/tamper/closure-witness tests, full Python
+  tests, Java compilation and unchanged accepted input hashes pass.
+
+Next bounded item: roadmap step 7's receipt-bound library-scope selector and
+protected-evidence shadow audit, initially `LIBRARY_OURLIB_SAPP` and its exact
+outward startup dependencies. Audit initializer/callback/dynamic-import
+frontiers before claiming a complete startup implementation set. Do not begin
+bulk library recovery, arbitrary thunk/provider stubs, a CRT replacement, or an
+SDL3 backend in that item. See `docs/linker-surface.md` for the full contract.
+
 ## Definition of done for one queue item
 
 - No embedded ST image address or hand-authored type/name allow-list in the

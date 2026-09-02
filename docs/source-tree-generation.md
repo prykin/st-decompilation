@@ -5,6 +5,11 @@ deterministic C++17 projection under `src/ST.exe`. It is deliberately an
 offline consumer: it does not open Ghidra, mutate the Program, or infer a fact
 which is absent from the export.
 
+The next post-recovery boundary is now `docker/run.sh link-surface`:
+see [linker-surface.md](linker-surface.md) for the receipt-bound function/data
+closure, PE import inventory, and optional ELF32 object-symbol probe. These
+tools never hand-edit this generated tree or supply placeholder definitions.
+
 ## Running it
 
 From the repository root:
