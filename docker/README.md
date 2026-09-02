@@ -125,6 +125,7 @@ The accepted post-recovery baseline has separate read-only commands:
 ./docker/run.sh library-reference LIBRARY_OURLIB_SAPP
 ./docker/run.sh library-views LIBRARY_OURLIB_SAPP
 ./docker/run.sh library-breakpoints LIBRARY_OURLIB_SAPP
+./docker/run.sh library-boundary LIBRARY_OURLIB_SAPP
 ```
 
 The second consumes the first command's accepted inventory, does not decompile
@@ -151,6 +152,13 @@ decompiler callback for exact resumable INT3 instructions. It verifies every
 continuation and emits a separate `src/library-projections/` tree with a frozen
 per-address compiler control. Both the saved Program and original library
 reference remain unchanged; unresolved ABI conflicts stay in the debt audit.
+
+The sixth command uses existing diagnostics and exact SSA/machine forwarding
+chains to derive additional caller inspection. It reads machine facts with
+`-noanalysis -readOnly`, verifies the unchanged project, and replays an anchored
+proof/refusal queue. It neither decompiles the additional callers nor expands
+the selected library bodies or changes any prototype. See
+[`library-boundary.md`](../docs/library-boundary.md).
 
 ```sh
 ./docker/run.sh core

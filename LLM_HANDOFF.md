@@ -111,11 +111,26 @@ All 27 storage adapters are re-proved against the new markup. **18/26 TUs now
 compile, 19 errors and the same 64 warnings remain**. The per-address compiler,
 signature and generic-declaration/tower checks pass; no member ABI is accepted.
 
-Next is Q-065: the 19 call/value-domain diagnostics span eight functions; six
-rows require inspection of 28 additional recorded callers. Fill that read-only
-coverage and produce exact machine proof/refusal rows before protected repairs.
-Current types and USER_DEFINED flags are not ABI evidence. Q-057–Q-059 stay
-closed; no mass library implementation, CRT replacement or linking yet.
+Q-065 adds `docker/run.sh library-boundary LIBRARY_OURLIB_SAPP`. It keeps the
+26-member selection but expands read-only inspection from 111 to 323 functions
+(212 additional callers), covering 119,218 instructions and 470 exact direct
+sites into 15 relevant targets. The earlier 28-caller estimate missed SSA
+producers and machine forwarding chains. All 19 errors have explicit evidence/
+refusal rows. Two transparent wrappers and one all-path full-EAX constant
+callee also expose a hidden void-return conflict at `006E3A70`; its helper
+returns 0/0xFFFFFFFC and the wrapper's caller tests the unchanged full EAX.
+This is machine evidence, not a compiler-directed type proposal. Computed and
+dynamic frontiers remain open. No ABI/type mutation occurred; source debt is
+still 19 errors/64 warnings. `boundary_audit/` binds the plan, fresh machine
+facts, caller/parameter/return reports and fully replayed summary.
+
+Next is Q-066: coupled shared output-buffer/forwarded-return proof and repair,
+then lock-helper and consumer-local payload domains. Shared helpers extend
+beyond the 26 selected functions into accepted game boundaries: promote that
+mutation scope explicitly, preserve manual/imported work and require a new
+accepted Program/export/source/snapshot cycle after approved changes. Read
+`docs/library-boundary.md`. Q-057–Q-059 stay closed; no mass library
+implementation, CRT replacement or linking yet.
 
 The current headless export receipt is `passed` with Program semantic hash
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`

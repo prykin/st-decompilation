@@ -1176,10 +1176,15 @@ writable-string warnings (64 total); the final view adds none to that control.
 Q-064 now proves the continuation/SSA projection of all 22 resumable INT3
 sites without changing the Program. Its independent 26-TU source projection
 has 18 compiling TUs, 19 errors and 64 warnings; per-address checks reject new
-diagnostics, changed signatures and generic declaration/tower growth. Next is
-Q-065's scoped machine inspection of the 28 missing recorded callers and proof
-queue for those 19 call/value-domain diagnostics. No library ABI is accepted
-and no linking is enabled by these source views. Q-057–Q-059 remain closed.
+diagnostics, changed signatures and generic declaration/tower growth. Q-065
+now closes the recorded inspection gaps: exact SSA producers and forwarding
+chains require 212 additional callers (323 total), not the earlier estimate of
+28. Its 19 diagnostic rows, 470 exact direct sites into 15 targets and one
+additional hidden void-return conflict remain a proof/refusal queue, not ABI
+acceptance. See `docs/library-boundary.md`. Next is Q-066's explicitly scoped
+shared output/return repair; accepted game boundaries require a new accepted
+snapshot cycle if changed. No linking is enabled by these source views.
+Q-057–Q-059 remain closed.
 
 ## Acceptance discipline for later work
 

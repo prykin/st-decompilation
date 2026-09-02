@@ -1,0 +1,3 @@
+"function"	"target"	"values"	"caller_test_anchors"	"recorded_direct_test_coverage_complete"	"rendered_void"	"automatic_apply"	"status"	"reason"
+"006E3A70"	"006E3450"	"00000000|FFFFFFFC"	"006E3DD0:006E3E4E"	"True"	"True"	"0"	"conflict"	"call-free/x87-free callee defines full EAX constants on every RET; wrapper preserves EAX; exact caller tests consume all 32 bits; source signedness not inferred"
+"006E5360"	"006E3450"	"00000000|FFFFFFFC"	"006E56B0:006E56D4|006E56B0:006E56FA|006E5970:006E5A0B"	"True"	"False"	"0"	"review"	"call-free/x87-free callee defines full EAX constants on every RET; wrapper preserves EAX; exact caller tests consume all 32 bits; source signedness not inferred"

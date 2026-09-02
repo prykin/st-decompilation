@@ -1,0 +1,119 @@
+# Scoped library boundary evidence
+
+Q-065 closes the **inspection** gaps behind the SAPP compiler diagnostics. It
+does not close their ABI/type obligations, modify Ghidra, or expand the selected
+26-member library export. Q-057–Q-059 and the accepted 328-TU game stay closed.
+
+```sh
+caffeinate -dims docker/run.sh library-boundary LIBRARY_OURLIB_SAPP
+python3 tools/st_library_boundary.py verify --scope recovery/ST.exe/libraries/OURLIB/SAPP
+```
+
+The first command requires the accepted linker/scope inventory and verified
+Q-064 breakpoint projection. It derives a diagnostic-rooted inspection plan,
+opens Ghidra with `-noanalysis -readOnly`, and compares the full project-file
+content hash before and after. The existing `STLibraryEvidenceAnalyzer` reads
+instructions, raw p-code, references, Listing storage and protection. It does
+not decompile these additional callers or run recovery appliers.
+
+## Actual bound result
+
+| Measurement | Result |
+| --- | ---: |
+| Selected library bodies | 26, unchanged |
+| Inspected functions | 323 |
+| Additional recorded callers beyond Q-061's 111 inspected functions | 212 |
+| Inspected instructions | 119,218 |
+| Diagnostic owners | 8 |
+| Explicit compiler-error rows | 19 |
+| Relevant producer/callee/owner targets | 15 |
+| Exact direct callsites into those targets | 470 |
+| Missing recorded callers | 0 |
+| Exact incoming-frame operand facts, not inferred types | 51 |
+| Exact transparent wrappers / constant-return callees | 2 / 1 |
+| Additional machine-proven, source-hidden return conflict | 1 |
+| Automatic mutations / accepted library ABIs | 0 / 0 |
+
+The earlier estimate of 28 missing callers considered nearby diagnostic call
+boundaries only. Following the diagnostic value's exact High SSA definition
+also reaches `DArrayCreate`: its 186 recorded callers included 182 outside the
+old inspection. Following exact machine forwarding wrappers adds the remaining
+shared-helper callers. The union is 212, not an arbitrary radius or a broad
+call-graph ownership expansion.
+
+The separate Q-064 source still has **18/26 compiling TUs, 19 errors and 64
+warnings**. This audit changes neither source nor that compiler result.
+
+## Evidence contracts
+
+- A producer traversal crosses only same-width `COPY`, `CAST` and
+  `MULTIEQUAL`; it retains all reaching producers. Loads, arithmetic, partial
+  widths, unresolved definitions and the bounded traversal limit remain named
+  frontiers. Reaching a call selects inspection, not trust in its return type.
+- An exact direct call requires one machine `CALL` target. A computed-call
+  reference is not promoted to a direct edge. Recorded callers, observed
+  direct sites and other incoming reference kinds remain separate columns.
+- CFG closure uses only Q-064's independently proved INT3 continuations.
+  Computed jumps remain open at `006E3E37` and `006E59D5`; inspecting every
+  recorded caller cannot prove every runtime target or return path.
+- An `EBP + offset` operand records its exact width and read/write/address role,
+  with `entry_type_proved=0`. Frame origin, pre-write input lifetime, escapes
+  and callee output effects still require independent proof.
+- A transparent wrapper has one contiguous exact frame/push/call/cleanup/return
+  sequence. Argument order and one unadjusted receiver-member load are recorded.
+  No post-call EAX or x87 modification is allowed. Forwarding alone does not
+  decide whether EAX, x87 or neither is the source return.
+- Constant-return analysis requires a closed, call-free and x87-free reachable
+  CFG. Every return must define a complete EAX constant. Unknown/partial writes,
+  unsupported implicit definitions and missing paths fail closed. This proves
+  a machine word, not signedness, an enum, a pointer or a semantic class.
+
+`006E3A70` illustrates why compiler errors alone are insufficient. Its source
+currently says `void`; the machine wrapper forwards `006E3450`'s unchanged EAX.
+The callee's three reachable returns produce exactly `0` or `0xFFFFFFFC`, with
+no calls or x87 operations. The wrapper's recorded caller immediately executes
+`TEST EAX,EAX` at `006E3E4E`. A coupled output-buffer and return correction is
+needed: fixing only the currently reported pointer-depth argument error would
+expose the hidden void-value error. `006E5360` forwards the same helper but
+already renders a non-void return. These addresses are generated examples, not
+rules embedded in the analyzer.
+
+## Reports and replay
+
+Everything is under
+`recovery/ST.exe/libraries/OURLIB/SAPP/boundary_audit/`:
+
+| Artifact | Meaning |
+| --- | --- |
+| `plan/` | Exact selection, additional inspection, diagnostic/producer/caller reasons and input bindings |
+| `machine/` | Read-only Program facts for all 323 inspected functions |
+| `coverage.tsv`, `callsite_coverage.tsv` | Recorded callers versus exact direct sites, other references and open CFG/runtime coverage |
+| `parameter_accesses.tsv`, `machine_facts.tsv` | Exact operand facts and conservative reachable-CFG summary |
+| `review_queue.tsv` | All 19 errors with machine/p-code anchors, observed storage/domains, protection and explicit proof obligations |
+| `wrapper_forwarding.tsv`, `constant_returns.tsv`, `return_review.tsv` | Replayable machine chains and the additional hidden return conflict |
+| `summary.json`, `manifest.json` | Counts, audit-only status and all input/tool/file hashes |
+
+Verification derives the plan again and replays every evidence table, CFG fact
+and summary. It rejects changed input receipts, source-debt bindings, machine
+facts, tool hashes or unexplained output. No workstation path or run timestamp
+is introduced. Fresh read-only inspection and publication replay are deterministic.
+
+The 19 error rows split into five owner-field pointer-role, four output-buffer
+indirection, three local-domain, two call-boundary, two callable-member, two
+heterogeneous-payload and one array-argument obligations. Every row is review
+only; current nominal types and `USER_DEFINED` are never independent evidence.
+
+## Next bounded work
+
+Q-066 should prove the shared output-buffer/forwarded-return chains first,
+followed by lock-helper domains and consumer-local payload lifetimes. The
+required shared helpers extend beyond the 26 selected library functions and
+include accepted game boundaries. Their mutation needs an explicit scope
+promotion and a new accepted Program/export/source/snapshot cycle; this
+read-only inspection plan does not authorize it. Protected declarations remain
+separately reviewed, not silently overwritten.
+
+Physical callback-slot ABI and context-dependent virtual forwarding are a
+separate obligation; a slot currently typed `void *` is not permission to cast
+it into a callable. There is no mass library recovery, provider stub, CRT
+replacement or link target in Q-065.

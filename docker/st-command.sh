@@ -766,6 +766,33 @@ library_breakpoints() {
     python3 "$repo/tools/st_library_breakpoints.py" verify-debt --repo "$repo" --scope "$scope_dir"
 }
 
+library_boundary() {
+    local family=$1 scope_dir staging diagnostic status before after
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    staging=$(mktemp -d "$repo/.st-local/library-boundary.XXXXXX")
+    diagnostic="$staging/headless.log"
+    python3 "$repo/tools/st_library_boundary.py" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan"
+    before=$(project_tree_sha256)
+    set +e
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
+        -postScript STLibraryEvidenceAnalyzer.java "$staging/plan" "$staging/machine" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project changed during read-only boundary audit"
+    if (( status != 0 )) || grep -Eq \
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
+        tail -80 "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_boundary.py" publish --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --machine "$staging/machine"
+    python3 "$repo/tools/st_library_boundary.py" verify --repo "$repo" --scope "$scope_dir"
+}
+
 doctor() {
     require_project
     echo "repository=$repo"
@@ -878,6 +905,10 @@ case "$command" in
         (( $# == 1 )) || fail "library-breakpoints requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-breakpoints library_breakpoints "$1"
         ;;
+    library-boundary)
+        (( $# == 1 )) || fail "library-boundary requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-boundary library_boundary "$1"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -927,7 +958,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

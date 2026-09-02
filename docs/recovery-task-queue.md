@@ -1285,15 +1285,42 @@ library compiler gates, unchanged accepted game/corpus/snapshot hashes.
 
 ### Q-065 Close scoped SAPP boundary coverage and classify remaining ABI debt
 
-Status: next; read-only machine evidence and exact proof/refusal queue before
-any protected mutation. Cover the 28 additional recorded callers required by
-the 19 remaining diagnostics, retaining the 26 selected library members and
-all existing ownership. Inspect exact parameter/storage, return/caller use,
-callable and owner-field domains; no compiler-directed casts or type votes.
-Record complete versus open caller/CFG/frontier coverage and a proposed
-machine-backed repair or explicit refusal for every diagnostic. `USER_DEFINED`
-remains protected, not proof. Any necessary protected transition must be
-separately reviewed; do not enable broad recovery or implement providers here.
+Status: complete as a read-only evidence/inspection layer, not ABI repair.
+`docker/run.sh library-boundary LIBRARY_OURLIB_SAPP` inspects 323 functions and
+119,218 instructions, preserving the 26 selected library members. Exact SSA
+producer and machine-wrapper discovery expands the former 28-caller estimate
+to **212 additional callers**; all recorded callers for 15 relevant targets
+are inspected, with 470 exact direct sites and zero missing recorded callers.
+Computed/dynamic frontiers are not declared closed.
+
+All 19 compiler errors have anchored proof/refusal rows. Two exact forwarding
+wrappers and one all-path full-EAX constant-return callee additionally expose
+one hidden `void` return conflict in `006E3A70`. No semantic prototype follows
+from the compiler diagnostic or a `USER_DEFINED` flag. All mutation flags are
+zero; the separate library source remains 18/26 compiling TUs, 19 errors and
+64 warnings. The Program, accepted game/source, receipt and packed checkpoint
+are unchanged. See `docs/library-boundary.md` for evidence contracts and reports.
+
+Validation: 263 Python tests, the read-only/no-analysis runner, deterministic
+plan/proof publication replay, complete report/CFG/summary reconstruction and
+the unchanged Q-063/Q-064 proof/compiler gates. The existing 110 Java sources
+remain unchanged by this stage.
+
+### Q-066 Prove and repair scoped shared output/return boundaries
+
+Status: next; shared-helper mutation scope requires explicit promotion beyond
+the existing 26-member library selection. Start with the exact output-buffer
+and forwarded-EAX chains from Q-065, including their complete caller coverage.
+Prove entry storage, pointee writes and post-call lifetimes independently;
+return and output-buffer changes must be assessed together so fixing one error
+does not expose an unrecorded void-value contradiction. Follow with the
+lock-helper domains and consumer-local payload views, not global DArray retypes.
+
+Keep protected/manual/imported work intact and review exact transitions where
+needed. Any approved mutation requires the ABI gate, fresh accepted export,
+source generation, full game/library compiler and readability gates, confirming
+no-change pass and verified snapshot. Do not re-open Q-057–Q-059 generally,
+cast a `void *` slot into a callable, or enable mass library recovery.
 
 ## Definition of done for one queue item
 

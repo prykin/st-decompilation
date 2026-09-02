@@ -242,14 +242,17 @@ intrinsic errors disappear; the same seven call-boundary and 12 value-domain
 errors remain. No member ABI is accepted. The accepted game, receipt and packed
 Program hashes are unchanged.
 
-## Next bounded stage: Q-065 boundary machine coverage and proof queue
+## Q-065: boundary machine coverage and proof queue
 
-Inspect the 28 additional recorded callers required by the remaining diagnostic
-families, without broadening the mutation/export selection. Recompute reachable
-machine CFG and exact call/parameter/return consumption, preserving computed
-and address-taken frontiers as open. Build proof/refusal rows for all 19 errors;
-classify shared allocator/output-buffer, callable, local-lifetime and owner-field
-roles without treating current `USER_DEFINED` declarations as evidence. A
-protected mismatch requires an exact reviewed transition, not silent replacement.
-No broad library import, CRT replacement, provider stub or linking belongs to
-this stage.
+`docker/run.sh library-boundary LIBRARY_OURLIB_SAPP` now inspects 323 functions,
+212 beyond the original scope inspection, without broadening the 26-member
+mutation/export selection. Exact SSA producers and forwarding wrappers exposed
+the additional caller requirements missed by the earlier 28-caller estimate.
+All 19 errors have proof/refusal rows; 15 relevant targets have 470 exact direct
+callsites and no missing recorded callers. Runtime/computed frontiers stay open.
+
+Two machine forwarding wrappers plus an all-path EAX constant proof expose one
+additional hidden `void` return conflict. No ABI is applied or accepted, and
+compiler counts remain 19 errors/64 warnings. See
+[`library-boundary.md`](library-boundary.md) for replay contracts, artifact roots
+and the next bounded shared-helper repair scope.

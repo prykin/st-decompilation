@@ -1,0 +1,29 @@
+{
+  "abi_accepted": false,
+  "added_callers": 212,
+  "automatic_apply": 0,
+  "categories": {
+    "array_argument_domain": 1,
+    "call_boundary_domain": 2,
+    "callable_member": 2,
+    "heterogeneous_payload_view": 2,
+    "local_value_domain": 3,
+    "output_buffer_indirection": 4,
+    "owner_field_pointer_role": 5
+  },
+  "constant_return_callees": 1,
+  "diagnostic_rows": 19,
+  "exact_direct_callsites": 470,
+  "hidden_return_conflicts": 1,
+  "inspected_functions": 323,
+  "instructions": 119218,
+  "missing_recorded_callers": 0,
+  "mode": "audit_only",
+  "mutation_enabled": false,
+  "parameter_operand_facts": 51,
+  "reason": "inspection coverage closed, not dynamic ABI/type/lifetime proof; all unresolved obligations remain explicit",
+  "relevant_targets": 15,
+  "schema": "st-library-boundary-v1",
+  "selected_functions": 26,
+  "transparent_wrappers": 2
+}

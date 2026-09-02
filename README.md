@@ -191,6 +191,12 @@ resumable INT3 continuations in a temporary decompiler session and generates
 unchanged; remaining ABI/type conflicts stay quarantined with per-address
 compiler checks. This is not a linked executable or library ABI acceptance.
 
+`docker/run.sh library-boundary LIBRARY_OURLIB_SAPP` expands read-only caller
+inspection from exact diagnostic/producer/forwarding evidence without expanding
+that library selection. It records machine-backed repair obligations and hidden
+return conflicts, not compiler-directed type changes. See
+[`docs/library-boundary.md`](docs/library-boundary.md).
+
 `python3 tools/st_compile_audit.py` then compiles every generated translation
 unit independently and writes an address-stable diagnostic queue under the
 ignored `.st-local/` profile. Compiler/environment output stays out of the

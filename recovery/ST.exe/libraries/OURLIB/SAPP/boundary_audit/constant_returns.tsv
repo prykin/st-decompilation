@@ -1,0 +1,2 @@
+"function"	"return_sites"	"eax_values"	"return_domain"	"x87"
+"006E3450"	"006E34AB|006E34B2|006E34BC"	"00000000|FFFFFFFC"	"full EAX machine word; source signedness/enum not inferred"	"no reachable x87 or call"

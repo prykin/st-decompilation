@@ -84,6 +84,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   computed/dynamic frontiers, and the distinction between PE IAT cells and
   ExternalManager associated addresses. ELF32 object probing is discovery only,
   not Windows ABI/provider acceptance. See `docs/linker-surface.md`.
+- `docker/run.sh library-boundary` expands read-only caller inspection from
+  exact diagnostic SSA producers and machine forwarding chains, not the
+  selected library mutation/export scope. Recorded caller coverage is not
+  dynamic ABI closure. A forwarded full-EAX contract and a callee's constant
+  returns do not prove source signedness or output pointee type. Shared-helper
+  mutations require an explicit bounded scope and fresh accepted gates/snapshot;
+  see `docs/library-boundary.md`.
 - Quarantined library INT3 projections use `docker/run.sh library-breakpoints`:
   change only the session callback for the exact one-byte language contract,
   require the exact High CFG continuation, and execute a real resumable trap.
