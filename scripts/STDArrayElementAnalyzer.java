@@ -141,6 +141,11 @@ public class STDArrayElementAnalyzer extends GhidraScript {
             ", local_type_splits=" + analysis.locals.stream()
                 .filter(row -> row.apply && row.splitRequired).count() +
             ", failures=" + failures.size());
+        long retainedText = decompiled.values().stream().mapToLong(v -> v.c.length()).sum();
+        long retainedTokens = decompiled.values().stream()
+            .mapToLong(v -> v.tokens.text.size()).sum();
+        println("Bounded decompiler state: native_results_retained=0, rendered_chars=" +
+            retainedText + ", token_facts=" + retainedTokens);
     }
 
     private void decompileCreationFunctions() throws Exception {
@@ -202,9 +207,9 @@ public class STDArrayElementAnalyzer extends GhidraScript {
                         result.getDecompiledFunction() == null)
                     return new BatchResult(function, "",
                         result.getErrorMessage() == null ?
-                            "decompile failed" : result.getErrorMessage(), result);
+                            "decompile failed" : result.getErrorMessage(), TokenFacts.EMPTY);
                 return new BatchResult(function,
-                    result.getDecompiledFunction().getC(), "", result);
+                    result.getDecompiledFunction().getC(), "", tokenFacts(result));
             }
         };
         callback.setTimeout(timeout);
@@ -220,7 +225,7 @@ public class STDArrayElementAnalyzer extends GhidraScript {
                 }
                 Structure owner = owners.get(result.function.getEntryPoint());
                 decompiled.put(result.function.getEntryPoint(),
-                    new Decompiled(result.function, owner, result.c, result.results));
+                    new Decompiled(result.function, owner, result.c, result.tokens));
             }
         }
         finally {
@@ -382,18 +387,8 @@ public class STDArrayElementAnalyzer extends GhidraScript {
     private String darrayAssignmentAddress(Decompiled unit, String alias,
             Set<String> arrayBases) {
         try {
-            Object markup = unit.results.getClass()
-                .getMethod("getCCodeMarkup").invoke(unit.results);
-            @SuppressWarnings("unchecked")
-            Iterator<Object> iterator = (Iterator<Object>)markup.getClass()
-                .getMethod("tokenIterator", boolean.class).invoke(markup, true);
-            List<Object> tokens = new ArrayList<>();
-            List<String> text = new ArrayList<>();
-            while (iterator.hasNext()) {
-                Object token = iterator.next();
-                tokens.add(token);
-                text.add((String)token.getClass().getMethod("getText").invoke(token));
-            }
+            List<Address> tokens = unit.tokens.addresses;
+            List<String> text = unit.tokens.text;
             Set<String> sites = new LinkedHashSet<>();
             for (int index = 0; index < tokens.size(); index++) {
                 if (!alias.equals(text.get(index))) continue;
@@ -415,7 +410,7 @@ public class STDArrayElementAnalyzer extends GhidraScript {
                     }
                 }
                 if (!matches) continue;
-                Address site = tokenAddress(tokens.get(index));
+                Address site = tokens.get(index);
                 if (site != null) sites.add(addr(site));
             }
             return sites.size() == 1 ? sites.iterator().next() : "";
@@ -429,6 +424,27 @@ public class STDArrayElementAnalyzer extends GhidraScript {
         for (int index = start; index < tokens.size(); index++)
             if (!tokens.get(index).isBlank()) return index;
         return -1;
+    }
+
+    // Extract the exact same markup facts while the callback owns High state.
+    // Do not retain DecompileResults/HighFunction for every function in the corpus.
+    private TokenFacts tokenFacts(DecompileResults result) {
+        try {
+            Object markup = result.getClass().getMethod("getCCodeMarkup").invoke(result);
+            @SuppressWarnings("unchecked")
+            Iterator<Object> iterator = (Iterator<Object>)markup.getClass()
+                .getMethod("tokenIterator", boolean.class).invoke(markup, true);
+            List<String> text = new ArrayList<>();
+            List<Address> addresses = new ArrayList<>();
+            while (iterator.hasNext()) {
+                Object token = iterator.next();
+                text.add((String)token.getClass().getMethod("getText").invoke(token));
+                addresses.add(tokenAddress(token));
+            }
+            return new TokenFacts(List.copyOf(text),
+                java.util.Collections.unmodifiableList(addresses));
+        }
+        catch (Exception ignored) { return TokenFacts.EMPTY; }
     }
 
     private Address tokenAddress(Object token) {
@@ -811,7 +827,7 @@ public class STDArrayElementAnalyzer extends GhidraScript {
 
         for (SubjectRegion region : subjects) {
             Decompiled scoped = new Decompiled(unit.function, unit.owner,
-                unit.c.substring(region.start, region.end), unit.results);
+                unit.c.substring(region.start, region.end), unit.tokens);
             for (RenderedCall call : parseRenderedCalls(scoped.c)) {
                 for (int argumentIndex = 0;
                         argumentIndex < call.arguments.size(); argumentIndex++) {
@@ -1695,9 +1711,12 @@ public class STDArrayElementAnalyzer extends GhidraScript {
     }
     private record Candidate(Function function, Structure owner) { }
     private record BatchResult(Function function, String c, String error,
-        DecompileResults results) { }
+        TokenFacts tokens) { }
     private record Decompiled(Function function, Structure owner, String c,
-        DecompileResults results) {}
+        TokenFacts tokens) {}
+    private record TokenFacts(List<String> text, List<Address> addresses) {
+        private static final TokenFacts EMPTY = new TokenFacts(List.of(), List.of());
+    }
     private record FieldTarget(long offset) {}
     private record PointerDeclaration(String elementType, int elementWidth) {}
     private record LocalCandidate(Address function, Key key, String alias,

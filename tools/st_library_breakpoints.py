@@ -17,6 +17,7 @@ import tempfile
 import st_library_reference as reference
 import st_library_views as views
 import st_link_surface as link
+from sttool.snapshot import verified
 
 SCHEMA = "st-library-breakpoints-v1"
 PROFILE = "default-options;decompile;C+syntax-tree;INT3-session-callback;timeout=120"
@@ -142,10 +143,16 @@ def publish(repo, plan, raw):
         stage.mkdir()
         if output.exists():
             old = link.read_json(output / "manifest.json")
-            if old["reference_sha256"] != link.sha(original / "reference_manifest.json"):
-                raise link.InventoryError("new raw reference requires a separately reviewed breakpoint baseline")
             reference.check_files(output / "baseline", {p.removeprefix("baseline/"): h for p, h in old["files"].items() if p.startswith("baseline/")})
-            shutil.copytree(output / "baseline", stage / "baseline")
+            if old["reference_sha256"] == link.sha(original / "reference_manifest.json"):
+                shutil.copytree(output / "baseline", stage / "baseline")
+            else:
+                reference.verify_debt(repo, plan)
+                _, rr, _ = reference.context(repo, plan)
+                if not views.equivalent_compiler_baseline(output / "baseline", plan / "reference_debt", rr["source"]):
+                    raise link.InventoryError("new raw reference changes source/compiler payload; requires separate review")
+                shutil.copytree(plan / "reference_debt", stage / "baseline")
+                shutil.copyfile(rr["source"] / "source_manifest.json", stage / "baseline/source_manifest.json")
         else:
             reference.verify_debt(repo, plan)
             _, rr, _ = reference.context(repo, plan)
@@ -170,6 +177,7 @@ def publish(repo, plan, raw):
     return summary
 
 
+@verified
 def verify(repo, plan):
     output, _ = roots(repo, plan)
     _, original = machine_inputs(repo, plan, output / "machine")
@@ -254,6 +262,7 @@ def compile_debt(repo, plan, jobs):
     return summary
 
 
+@verified
 def verify_debt(repo, plan):
     verify(repo, plan)
     output, source = roots(repo, plan)

@@ -42,160 +42,10 @@ public class STRecoveryPipeline extends GhidraScript {
     private static final int MAX_DEEP_PASSES = 12;
     private static final int MAX_RUN_HISTORY = 3;
     private static final String ANALYZER_CACHE_SCHEMA = "1";
-    private static final Map<String, List<String>> CACHEABLE_ANALYZER_OUTPUTS = Map.ofEntries(
-        Map.entry("STDArrayElementAnalyzer.java", List.of(
-            "darray_element_proposals.tsv", "darray_element_field_proposals.tsv",
-            "darray_element_local_proposals.tsv", "darray_element_decompile_failures.tsv",
-            "darray_element_summary.txt")),
-        Map.entry("STDArrayPointerElementAnalyzer.java", List.of(
-            "darray_pointer_element_proposals.tsv",
-            "darray_pointer_output_proposals.tsv",
-            "darray_pointer_element_failures.tsv",
-            "darray_pointer_element_summary.txt")),
-        Map.entry("STPointerShapeAnalyzer.java", List.of(
-            "pointer_shape_type_proposals.tsv", "pointer_shape_field_proposals.tsv",
-            "pointer_shape_target_proposals.tsv", "pointer_shape_decompile_failures.tsv",
-            "pointer_shape_call_type_edges.tsv", "pointer_shape_summary.txt")),
-        Map.entry("STSwitchEnumAnalyzer.java", List.of(
-            "switch_enum_proposals.tsv", "switch_enum_decompile_retries.tsv",
-            "switch_enum_decompile_failures.tsv", "switch_enum_domains.tsv",
-            "switch_enum_composition_audit.tsv",
-            "switch_enum_summary.txt")),
-        Map.entry("STJumpTableBoundaryAnalyzer.java", List.of(
-            "jump_table_boundary_proposals.tsv",
-            "jump_table_boundary_summary.txt")),
-        Map.entry("STDiscriminatedPayloadAnalyzer.java", List.of(
-            "discriminated_payload_proposals.tsv",
-            "discriminated_stack_proposals.tsv",
-            "discriminated_payload_summary.txt")),
-        Map.entry("STPointerRoleRepairAnalyzer.java", List.of(
-            "pointer_role_repair_proposals.tsv",
-            "pointer_role_repair_failures.tsv",
-            "pointer_role_repair_summary.txt")),
-        Map.entry("STPrototypeAnalyzer.java", List.of(
-            "prototype_proposals.tsv", "prototype_callsite_audit.tsv",
-            "prototype_undefined_boundary_audit.tsv",
-            "prototype_byte_buffer_audit.tsv", "prototype_summary.txt")),
-        Map.entry("STLocalLifetimeAnalyzer.java", List.of(
-            "local_lifetime_proposals.tsv", "local_lifetime_failures.tsv",
-            "local_lifetime_summary.txt")),
-        Map.entry("STControlFlowLabelAnalyzer.java", List.of(
-            "control_flow_label_proposals.tsv", "control_flow_label_unresolved.tsv",
-            "control_flow_label_summary.txt")),
-        Map.entry("STFunctionPointerParameterAnalyzer.java", List.of(
-            "function_pointer_parameter_proposals.tsv",
-            "function_pointer_parameter_summary.txt")),
-        Map.entry("STFunctionPointerFieldAnalyzer.java", List.of(
-            "function_pointer_field_proposals.tsv",
-            "function_pointer_field_machine_stores.tsv",
-            "function_pointer_field_failures.tsv",
-            "function_pointer_field_summary.txt")),
-        Map.entry("STAllocationRecordAnalyzer.java", List.of(
-            "allocation_record_proposals.tsv",
-            "allocation_record_machine_audit.tsv",
-            "allocation_record_summary.txt")),
-        Map.entry("STRecursivePointeeAnalyzer.java", List.of(
-            "recursive_pointee_proposals.tsv",
-            "recursive_pointee_audit.tsv",
-            "recursive_pointee_failures.tsv",
-            "recursive_pointee_summary.txt")),
-        Map.entry("STTypeFamilyAnalyzer.java", List.of(
-            "type_family_groups.tsv", "anon_named_type_matches.tsv",
-            "anonymous_type_audit.tsv", "contextual_record_promotions.tsv",
-            "record_identity_view_audit.tsv",
-            "type_family_proposals.tsv", "polymorphic_receiver_callsites.tsv",
-            "type_family_summary.txt")),
-        Map.entry("STClassLayoutAnalyzer.java", List.of(
-            "class_layout_proposals.tsv", "class_field_proposals.tsv",
-            "class_nested_type_proposals.tsv", "class_nested_field_proposals.tsv",
-            "class_layout_summary.txt")),
-        Map.entry("STAbiConsistencyAnalyzer.java", List.of(
-            "abi_consistency_proposals.tsv", "abi_consistency_scalar_audit.tsv",
-            "abi_consistency_summary.txt")),
-        Map.entry("STClassArrayAnalyzer.java", List.of(
-            "class_array_proposals.tsv", "class_record_array_type_proposals.tsv",
-            "class_record_array_field_proposals.tsv", "class_array_summary.txt")),
-        Map.entry("STInlineAggregateAnalyzer.java", List.of(
-            "inline_aggregate_proposals.tsv", "inline_aggregate_summary.txt")),
-        Map.entry("STStackObjectAnalyzer.java", List.of(
-            "stack_object_proposals.tsv", "stack_object_summary.txt")),
-        Map.entry("STStackOutputArrayAnalyzer.java", List.of(
-            "stack_output_array_proposals.tsv",
-            "stack_output_array_summary.txt")),
-        Map.entry("STObjectFactoryAnalyzer.java", List.of(
-            "object_factory_registry.tsv", "object_factory_proposals.tsv",
-            "object_type_consumer_proposals.tsv", "object_factory_summary.txt")),
-        Map.entry("STVTableAnalyzer.java", List.of(
-            "vtable_proposals.tsv", "vtable_slots.tsv", "vtable_relations.tsv",
-            "vtable_summary.txt")),
-        Map.entry("STMethodOwnerAnalyzer.java", List.of(
-            "method_owner_proposals.tsv", "method_owner_summary.txt")),
-        Map.entry("STGlobalRecordAnalyzer.java", List.of(
-            "global_record_proposals.tsv", "global_record_field_proposals.tsv",
-            "global_record_evidence.tsv", "global_record_summary.txt")),
-        Map.entry("STGlobalAggregateAnalyzer.java", List.of(
-            "global_aggregate_proposals.tsv", "global_aggregate_summary.txt")),
-        Map.entry("STGlobalDataAnalyzer.java", List.of(
-            "global_data_proposals.tsv", "global_call_boundary_audit.tsv",
-            "global_pointer_audit.tsv", "global_pointer_summary.txt",
-            "global_data_summary.txt")),
-        Map.entry("STIndirectCallAnalyzer.java", List.of(
-            "indirect_call_proposals.tsv", "indirect_call_sites.tsv",
-            "indirect_call_summary.txt")),
-        Map.entry("STIndirectCallsiteAnalyzer.java", List.of(
-            "indirect_callsite_proposals.tsv",
-            "callable_family_audit.tsv",
-            "indirect_callsite_summary.txt")),
-        Map.entry("STCallableReceiverAnalyzer.java", List.of(
-            "callable_receiver_proposals.tsv",
-            "callable_receiver_type_proposals.tsv",
-            "callable_receiver_slot_proposals.tsv",
-            "callable_receiver_summary.txt")),
-        Map.entry("STCallResultViewAnalyzer.java", List.of(
-            "call_result_view_proposals.tsv",
-            "call_result_view_summary.txt")));
-    private static final Map<String, List<String>> CACHEABLE_ANALYZER_INPUTS = Map.ofEntries(
-        Map.entry("STDArrayElementAnalyzer.java", List.of()),
-        Map.entry("STDArrayPointerElementAnalyzer.java", List.of()),
-        Map.entry("STPointerShapeAnalyzer.java", List.of()),
-        Map.entry("STSwitchEnumAnalyzer.java", List.of("switch_enum_domains.tsv")),
-        Map.entry("STJumpTableBoundaryAnalyzer.java", List.of()),
-        Map.entry("STDiscriminatedPayloadAnalyzer.java", List.of()),
-        Map.entry("STPointerRoleRepairAnalyzer.java", List.of()),
-        Map.entry("STPrototypeAnalyzer.java", List.of()),
-        Map.entry("STLocalLifetimeAnalyzer.java", List.of()),
-        Map.entry("STControlFlowLabelAnalyzer.java", List.of()),
-        Map.entry("STFunctionPointerParameterAnalyzer.java", List.of()),
-        Map.entry("STFunctionPointerFieldAnalyzer.java", List.of()),
-        Map.entry("STAllocationRecordAnalyzer.java", List.of()),
-        Map.entry("STRecursivePointeeAnalyzer.java", List.of()),
-        Map.entry("STTypeFamilyAnalyzer.java", List.of(
-            "vtable_proposals.tsv", "callable_family_audit.tsv",
-            "prototype_callsite_audit.tsv", "pointer_shape_call_type_edges.tsv")),
-        Map.entry("STClassLayoutAnalyzer.java", List.of(
-            "constructor_class_sizes.tsv", "constructor_hierarchy.tsv",
-            "vtable_proposals.tsv",
-            "class_array_proposals.tsv", "class_record_array_type_proposals.tsv",
-            "class_record_array_field_proposals.tsv",
-            "inline_aggregate_proposals.tsv")),
-        Map.entry("STAbiConsistencyAnalyzer.java", List.of()),
-        Map.entry("STClassArrayAnalyzer.java", List.of()),
-        Map.entry("STInlineAggregateAnalyzer.java", List.of()),
-        Map.entry("STStackObjectAnalyzer.java", List.of()),
-        Map.entry("STStackOutputArrayAnalyzer.java", List.of()),
-        Map.entry("STObjectFactoryAnalyzer.java", List.of()),
-        Map.entry("STVTableAnalyzer.java", List.of()),
-        Map.entry("STMethodOwnerAnalyzer.java", List.of()),
-        Map.entry("STGlobalRecordAnalyzer.java", List.of()),
-        Map.entry("STGlobalAggregateAnalyzer.java", List.of()),
-        Map.entry("STGlobalDataAnalyzer.java", List.of()),
-        Map.entry("STIndirectCallAnalyzer.java", List.of("vtable_proposals.tsv")),
-        Map.entry("STIndirectCallsiteAnalyzer.java", List.of(
-            "indirect_call_proposals.tsv", "indirect_call_sites.tsv",
-            "polymorphic_receiver_callsites.tsv")),
-        Map.entry("STCallableReceiverAnalyzer.java", List.of(
-            "callable_family_audit.tsv")),
-        Map.entry("STCallResultViewAnalyzer.java", List.of()));
+    private static final Map<String, List<String>> CACHEABLE_ANALYZER_OUTPUTS =
+        STPipelineRegistry.outputs();
+    private static final Map<String, List<String>> CACHEABLE_ANALYZER_INPUTS =
+        STPipelineRegistry.inputs();
     private static final Set<String> MUTATING_STATUSES = Set.of(
         "applied", "created", "converted", "updated", "partial", "renamed", "repaired",
         "replaced", "removed", "reverted");
@@ -1327,9 +1177,9 @@ public class STRecoveryPipeline extends GhidraScript {
     }
 
     private String analyzerSourceHash(String script) throws Exception {
-        for (BuildRow build : builds)
-            if (build.script.equals(script)) return build.sourceHash;
-        return sha256(repository.resolve("scripts").resolve(script));
+        // Build logs retain the literal source hash. Reuse keys bind helpers too;
+        // do not fold implementation identity into semantic function fingerprints.
+        return STImplementationIdentity.digest(repository.resolve("scripts").resolve(script));
     }
 
     private String analyzerDependencyToken(String script) throws Exception {
@@ -1403,6 +1253,7 @@ public class STRecoveryPipeline extends GhidraScript {
      * therefore remains a host-level Ghidra logging boundary.
      */
     private void preflightScripts() throws Exception {
+        STPipelineRegistry.validateSources(repository.resolve("scripts"));
         section("script load preflight");
         Path directory = activeRun.resolve("build");
         Path manifest = activeRun.resolve("build_manifest.tsv");
@@ -1438,23 +1289,8 @@ public class STRecoveryPipeline extends GhidraScript {
             try (PrintWriter compiler = new PrintWriter(diagnostics, true)) {
                 if (script.equals(getScriptName())) status = "already_loaded";
                 else {
-                    ResourceFile located = GhidraScriptUtil.findScriptByName(script);
-                    if (located == null)
-                        throw new IllegalStateException(
-                            "Script is not visible to Ghidra Script Manager: " + script);
-                    Path locatedPath = Path.of(located.getAbsolutePath())
-                        .toAbsolutePath().normalize();
-                    if (!Files.isSameFile(source, locatedPath))
-                        throw new IllegalStateException("Ghidra resolves " + script + " to " +
-                            locatedPath + " instead of repository source " + source);
-                    GhidraScriptProvider provider = GhidraScriptUtil.getProvider(located);
-                    if (provider == null)
-                        throw new IllegalStateException("No Ghidra script provider for " + script);
-                    GhidraScript instance = provider.getScriptInstance(located, compiler);
+                    status = STScriptLoading.load(source, compiler).kind();
                     compiler.flush();
-                    if (instance == null)
-                        throw new IllegalStateException(
-                            "Ghidra compiler returned no script instance for " + script);
                 }
             }
             catch (Throwable problem) {

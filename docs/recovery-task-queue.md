@@ -5,6 +5,29 @@ last accepted repository state rather than from a rejected Ghidra Program.
 Generated `recovery/` or `decomp/` output is evidence, not an implementation
 surface.
 
+## Tooling engineering track
+
+The whole-tooling audit and ordered `T-001`–`T-009` refactoring plan live in
+[tooling-refactor-roadmap.md](tooling-refactor-roadmap.md). The first bounded
+implementation is described in [tooling.md](tooling.md): provider loading and
+logging are fail-closed; library verification has a command-local content seal;
+source assembly has one facade/writer over responsibility modules; neutral Java
+facts, transitive producer identity, cache/command registries, subprocess
+budgets and a payload-equivalence gate are in place. This engineering track is
+not a semantic-recovery acceptance criterion. Higher-risk proof-engine and
+exporter decomposition remains staged behind exact old/new proposal and source
+payload comparisons.
+Q-057–Q-059 remain closed; Q-066 remains in progress at the state recorded below.
+
+The first tooling checkpoint passed its full local replay: 305 Python tests,
+123 compiled Java sources, real loading of 111 scripts and 12 helpers, exact
+old/new Prototype and DArray analyzer payloads, 339-file source equivalence,
+328/328 game TUs with zero diagnostics, and semantic snapshot verification.
+The regenerated source manifest
+`39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761`
+differs from the accepted pre-refactor manifest only through transitive producer
+metadata. It is not a new recovery acceptance state and does not close Q-066.
+
 ## Historical safety rollback baseline
 
 - Commit: `39097bd736` (`Infer callback fields and exact inline aggregates`).

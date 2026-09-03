@@ -1,4 +1,6 @@
 from copy import deepcopy
+from pathlib import Path
+import tempfile
 import unittest
 import st_library_return_trial as trial
 import st_link_surface as link
@@ -68,6 +70,23 @@ class ReturnTrialTests(unittest.TestCase):
                                  (new, plan + plan), (new, [dict(function="00004000")])):
             with self.assertRaises(link.InventoryError):
                 trial.gate(old, after, proposals)
+
+    def test_trial_plan_keeps_raw_file_hash_distinct_from_producer_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            tools = repo / "tools"
+            tools.mkdir()
+            entry = tools / "entry.py"
+            helper = tools / "helper.py"
+            entry.write_text("from helper import value\n")
+            helper.write_text("value = 1\n")
+            first = trial.tool_bindings(repo, ("tools/entry.py",))
+            self.assertEqual(first["tools/entry.py"], link.digest(entry))
+            helper.write_text("value = 2\n")
+            second = trial.tool_bindings(repo, ("tools/entry.py",))
+            self.assertEqual(first["tools/entry.py"], second["tools/entry.py"])
+            self.assertNotEqual(first["producer:tools/entry.py"],
+                                second["producer:tools/entry.py"])
 
 
 if __name__ == "__main__":

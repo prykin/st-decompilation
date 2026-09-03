@@ -65,5 +65,20 @@ class TrialCompilerTests(unittest.TestCase):
         with self.assertRaises(link.InventoryError):
             t.compiler_gate([old], [new], [], [diagnostic])
 
+    def test_java_promotion_hash_is_raw_and_python_identity_is_transitive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tools = Path(directory) / "tools"
+            tools.mkdir()
+            entry = tools / "entry.py"
+            helper = tools / "helper.py"
+            entry.write_text("from helper import value\n")
+            helper.write_text("value = 1\n")
+            first = t.compiler_driver_bindings(entry)
+            self.assertEqual(first[0], link.digest(entry))
+            helper.write_text("value = 2\n")
+            second = t.compiler_driver_bindings(entry)
+            self.assertEqual(first[0], second[0])
+            self.assertNotEqual(first[1], second[1])
+
 if __name__ == "__main__":
     unittest.main()

@@ -51,6 +51,31 @@ have been checked.
 
 ## Current authoritative state
 
+The latest request is the tooling refactor in `docs/tooling-refactor-roadmap.md`;
+use `docs/tooling.md` as its short maintenance entry point. The first bounded
+implementation fixes provider/helper discovery and complete process/log status,
+adds command-local content-sealed artifact/proof reuse and transitive producer
+identity, splits the sole Python source writer behind its stable facade,
+extracts neutral Java machine/IO helpers plus a Program-epoch instruction index,
+and introduces exact command/cache registries, child-process budgets and a
+source-payload equivalence gate. Do not treat the remaining T-006–T-008 proof
+engine/exporter/scheduler decomposition as permission to change evidence rules.
+Q-066 and all accepted semantic fingerprints remain unchanged.
+
+The checkpoint has completed its private-snapshot acceptance replay. All 123
+Java sources compile; the real provider loads 111 scripts plus 12 helpers; 305
+Python/negative-process tests pass; Prototype and DArray analyzer outputs are
+exactly identical to the frozen implementations. The regenerated game tree is
+payload-equivalent over 339 files and 328 TUs and compiles 328/328 with zero
+diagnostics. Its manifest is
+`39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761`;
+only transitive generator metadata differs from the prior accepted source
+manifest. Snapshot verification still yields Program semantic fingerprint
+`03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`.
+The full SAPP projection/boundary/rollback-trial chain also passes with its
+existing raw 5/26, view 7/26 and breakpoint 18/26 compiler baselines. This is
+tooling equivalence, not Q-066 completion.
+
 The first bounded post-recovery stage is now complete: Q-060 implements roadmap
 steps 5–6, the receipt-bound linker inventory and recorded-edge PE startup
 closure. Run `docker/run.sh link-surface`; read `docs/linker-surface.md` and

@@ -10,9 +10,11 @@ import subprocess
 from pathlib import Path
 
 from st_compile_audit import CompileAudit
+from sttool.process import run as run_bounded, supervised
 from st_link_surface import sha, write_json, write_tsv, read_json, tsv_writer_sha256
 
 
+@supervised
 def probe(repo, output, jobs=4):
     output.mkdir(parents=True, exist_ok=True)
     source = repo / "src/ST.exe"
@@ -35,11 +37,11 @@ def probe(repo, output, jobs=4):
         obj = output / (sha(unit) + ".o")
         cmd = ["-c" if arg == "-fsyntax-only" else arg for arg in audit.command(unit)]
         cmd += ["-O0", "-ffunction-sections", "-fdata-sections", "-fno-pic", "-fno-pie", "-o", str(obj)]
-        result = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        result = run_bounded(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         diagnostic = result.stdout.replace(str(repo), "<repo>")
         if result.returncode:
             return relative, result.returncode, diagnostic, []
-        nm = subprocess.run(["nm", "-P", "-g", str(obj)], text=True, capture_output=True, check=True)
+        nm = run_bounded(["nm", "-P", "-g", str(obj)], text=True, capture_output=True, check=True)
         symbols = []
         for line in nm.stdout.splitlines():
             parts = line.split()
@@ -50,7 +52,7 @@ def probe(repo, output, jobs=4):
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         results = sorted(pool.map(one, units))
     names = sorted({name for _, _, _, symbols in results for name, _ in symbols})
-    demangler = subprocess.run(["c++filt"], input="\n".join(names) + "\n", capture_output=True, text=True, check=True)
+    demangler = run_bounded(["c++filt"], input="\n".join(names) + "\n", capture_output=True, text=True, check=True)
     demangled = dict(zip(names, demangler.stdout.splitlines()))
     rows = [dict(translation_unit=tu, symbol=name, demangled=demangled[name], kind=kind)
             for tu, _, _, symbols in results for name, kind in symbols]

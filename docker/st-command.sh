@@ -59,6 +59,7 @@ require_project() {
 }
 
 run_logged() {
+    (
     local name=$1
     shift
     mkdir -p "$log_root"
@@ -76,7 +77,14 @@ run_logged() {
     # retained latest/previous diagnostic logs.
     (
         local elapsed=0 hours minutes seconds
-        while sleep "$heartbeat_interval"; do
+        local sleeper=
+        trap '[[ -z "$sleeper" ]] || kill "$sleeper" 2>/dev/null || true' EXIT
+        trap 'exit 0' TERM INT
+        while true; do
+            sleep "$heartbeat_interval" &
+            sleeper=$!
+            wait "$sleeper" || break
+            sleeper=
             elapsed=$((elapsed + heartbeat_interval))
             hours=$((elapsed / 3600))
             minutes=$(((elapsed % 3600) / 60))
@@ -86,18 +94,36 @@ run_logged() {
         done
     ) &
     local heartbeat_pid=$!
-
+    local task_pid=
+    trap 'kill "$heartbeat_pid" 2>/dev/null || true; wait "$heartbeat_pid" 2>/dev/null || true' EXIT
+    # One owned process group contains the producer and logger. Do not signal
+    # the caller's group (which may contain the desktop or another command).
+    set -m
     set +e
     # Capture the pipeline status without disabling fail-fast inside a shell
     # function command. Otherwise a failed gate can fall through to later work
     # and a final successful echo can conceal the original failure.
-    ( set -e; "$@" ) 2>&1 | tee "$current"
-    local status=${PIPESTATUS[0]}
-    kill "$heartbeat_pid" 2>/dev/null || true
-    wait "$heartbeat_pid" 2>/dev/null || true
+    (
+        set +m
+        ( set -e; "$@" ) 2>&1 | tee "$current"
+        statuses=("${PIPESTATUS[@]}")
+        status=${statuses[0]}
+        if (( statuses[1] != 0 )); then
+            printf 'Log writer failed for %s: exit=%s\n' "$name" "${statuses[1]}" >&2
+            (( status != 0 )) || status=${statuses[1]}
+        fi
+        exit "$status"
+    ) &
+    task_pid=$!
+    set +m
+    trap 'kill -TERM -- "-$task_pid" 2>/dev/null || true; wait "$task_pid" 2>/dev/null || true; exit 130' INT
+    trap 'kill -TERM -- "-$task_pid" 2>/dev/null || true; wait "$task_pid" 2>/dev/null || true; exit 143' TERM
+    wait "$task_pid"
+    local status=$?
     set -e
     mv -f "$current" "$latest"
     return "$status"
+    )
 }
 
 with_project_lock() {
@@ -660,7 +686,7 @@ link_surface() {
     set -e
     if (( status != 0 )) || grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLinkSurfaceAnalyzer' "$diagnostic"; then
-        tail -80 "$diagnostic"
+        tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/st_object_surface.py" --repo "$repo" \
@@ -691,7 +717,7 @@ library_scope() {
     [[ "$before" == "$after" ]] || fail "project files changed during read-only library audit"
     if (( status != 0 )) || grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
-        tail -80 "$diagnostic"
+        tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/st_library_scope.py" audit --repo "$repo" \
@@ -719,7 +745,7 @@ library_reference() {
     [[ "$before" == "$after" ]] || fail "project changed during read-only reference export"
     if (( status != 0 )) || grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryBodyExport' "$diagnostic"; then
-        tail -80 "$diagnostic"
+        tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/st_library_reference.py" publish --repo "$repo" --scope "$scope_dir" --raw "$staging/raw"
@@ -760,7 +786,7 @@ library_breakpoints() {
     [[ "$before" == "$after" ]] || fail "project changed during read-only breakpoint projection"
     if (( status != 0 )) || grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryBreakpointExport' "$diagnostic"; then
-        tail -80 "$diagnostic"
+        tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/st_library_breakpoints.py" publish --repo "$repo" --scope "$scope_dir" --raw "$staging/raw"
@@ -789,7 +815,7 @@ library_return_trial() {
     [[ "$before" == "$after" ]] || fail "project changed during rollback-only return trial"
     if (( status != 0 )) || grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryReturnTrial' "$diagnostic"; then
-        tail -80 "$diagnostic"
+        tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/st_library_return_trial.py" verify --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" || return
@@ -832,7 +858,7 @@ library_return_apply_trial() {
     after=$(project_tree_sha256)
     [[ "$before" == "$after" ]] || fail "authoritative project changed during clone application test"
     if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:' "$staging/"*.log; then
-        tail -60 "$staging/"*.log
+        tail -n 60 -- "$staging/"*.log
         return 1
     fi
     python3 "$repo/tools/st_library_return_trial.py" verify-applied --repo "$repo" --scope "$scope_dir" \
@@ -860,7 +886,7 @@ library_boundary() {
     [[ "$before" == "$after" ]] || fail "project changed during read-only boundary audit"
     if (( status != 0 )) || grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
-        tail -80 "$diagnostic"
+        tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/st_library_boundary.py" publish --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --machine "$staging/machine"
@@ -881,6 +907,29 @@ doctor() {
     git lfs version
     echo "scripts=$(find "$repo/scripts" -maxdepth 1 -type f -name 'ST*.java' | wc -l)"
     echo "doctor=passed"
+}
+
+script_load_audit() {
+    require_project
+    local output
+    output=$(mktemp -d "$repo/.st-local/script-load.XXXXXX")
+    "$headless" "$project_root" "$project_name" \
+        -process "$program" -readOnly -noanalysis \
+        -scriptPath "$repo/scripts" -postScript STScriptLoadAudit.java "$output"
+    [[ -s "$output/script_load_audit.tsv" ]] || fail "script loading audit did not complete"
+    printf 'Script loading audit: %s\n' "$output/script_load_audit.tsv"
+}
+
+tooling_proof_audit() {
+    require_project
+    local sources=$1 script=$2 output
+    [[ "$sources" == "$repo/"* && -d "$sources" ]] || fail "expected repository-local source directory"
+    [[ "$script" =~ ^ST[A-Za-z0-9_]+Analyzer\.java$ ]] || fail "expected analyzer basename"
+    output=$(mktemp -d "$repo/.st-local/tooling-proof.XXXXXX")
+    "$headless" "$project_root" "$project_name" -process "$program" -readOnly -noanalysis \
+        -scriptPath "$sources;$repo/scripts" -postScript STToolingProofAudit.java "$sources" "$script" "$output"
+    [[ -s "$output/tooling-proof-passed.txt" ]] || fail "read-only proof audit did not complete"
+    printf 'Proof replay: %s\n' "$output"
 }
 
 headless_smoke() {
@@ -911,7 +960,9 @@ run_script() {
         -process "$program" -noanalysis \
         -scriptPath "$repo/scripts" \
         -postScript "$script" "$@" 2>&1 | tee "$diagnostic"
-    status=${PIPESTATUS[0]}
+    local -a statuses=("${PIPESTATUS[@]}")
+    status=${statuses[0]}
+    if (( status == 0 && statuses[1] != 0 )); then status=${statuses[1]}; fi
     set -e
     if (( status == 0 )) && grep -Eq \
             'REPORT SCRIPT ERROR:|> Error running script:' "$diagnostic"; then
@@ -923,8 +974,20 @@ run_script() {
 
 command=${1:-full-export}
 shift || true
+source "$repo/docker/commands.sh"
+st_validate_command "$command" "$#" "$repo/docker/commands.tsv" ||
+    fail "unknown command or invalid arguments: $command (see docker/commands.tsv)"
 
 case "$command" in
+    tooling-proof-audit)
+        (( $# == 2 )) || fail "tooling-proof-audit requires a source directory and analyzer basename"
+        with_project_read_lock run_logged tooling-proof-audit tooling_proof_audit "$@"
+        ;;
+    tooling-check)
+        (( $# == 0 )) || fail "tooling-check accepts no arguments"
+        run_logged tooling-check python3 "$repo/tools/st_tooling.py" check
+        run_logged tooling-java-contracts bash "$repo/docker/test-java-contracts.sh"
+        ;;
     core|deep|abi-refresh|callable-refresh|call-result-refresh|corpus-export|full|export|full-export)
         (( $# == 0 )) || fail "$command accepts no additional arguments"
         with_project_lock run_logged "recovery-$command" run_recovery "$command"
@@ -932,7 +995,7 @@ case "$command" in
     build-scripts)
         (( $# == 0 )) || fail "build-scripts accepts no additional arguments"
         require_repository
-        run_logged script-build /usr/local/bin/st-build-scripts
+        run_logged script-build bash "$repo/docker/build-scripts.sh"
         ;;
     source-tree)
         (( $# == 0 )) || fail "source-tree accepts no additional arguments"
@@ -1005,6 +1068,10 @@ case "$command" in
     headless-smoke)
         (( $# == 0 )) || fail "headless-smoke accepts no additional arguments"
         with_project_read_lock run_logged headless-smoke headless_smoke
+        ;;
+    script-load-audit)
+        (( $# == 0 )) || fail "$command accepts no additional arguments"
+        with_project_read_lock run_logged script-load-audit script_load_audit
         ;;
     indirect-callsite-audit)
         (( $# == 0 )) || fail "indirect-callsite-audit accepts no additional arguments"

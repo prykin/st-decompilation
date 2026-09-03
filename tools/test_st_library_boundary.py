@@ -90,7 +90,8 @@ class BoundaryTests(unittest.TestCase):
 
     def test_runner_uses_current_script_and_read_only_project(self):
         repo = Path(__file__).resolve().parents[1]
-        self.assertIn("|library-boundary|", (repo / "docker/run.sh").read_text())
+        self.assertIn('st_command_contract', (repo / "docker/run.sh").read_text())
+        self.assertIn("library-boundary\t1\t1\tread", (repo / "docker/commands.tsv").read_text())
         wrapper = (repo / "docker/st-command.sh").read_text()
         self.assertIn("with_project_read_lock run_logged library-boundary", wrapper)
         command = wrapper.split("library_boundary() {", 1)[1].split("\n}\n", 1)[0]

@@ -225,18 +225,6 @@ public class STDecompExport extends GhidraScript {
         "[ \\t]*>>[ \\t]*\\((?:\\(uint\\))?\\k<index>[ \\t]*&[ \\t]*7\\)" +
         "[ \\t]*&[ \\t]*1"
     );
-    private static final String SIMPLE_ARITHMETIC_VALUE =
-        "\\*?[A-Za-z_$][A-Za-z0-9_$]*(?:\\[[^\\]\\r\\n]+\\])?";
-    private static final Pattern SIGNED_DIVIDE_BY_FOUR = Pattern.compile(
-        "\\(int\\)\\([ \\t]*(?<value>" + SIMPLE_ARITHMETIC_VALUE + ")" +
-        "[ \\t]*\\+[ \\t]*\\([ \\t]*(?:\\(int\\)[ \\t]*)?\\k<value>" +
-        "[ \\t]*>>[ \\t]*0x1f[ \\t]*&[ \\t]*3U\\)[ \\t]*\\)" +
-        "[ \\t]*>>[ \\t]*2"
-    );
-    private static final Pattern FIXED_16_ROUND = Pattern.compile(
-        "(?<value>" + SIMPLE_ARITHMETIC_VALUE + ")" +
-        "[ \\t]*\\+[ \\t]*0x8000[ \\t]*>>[ \\t]*0x10"
-    );
     private static final Pattern BULK_ZERO_MEMSET_LINE = Pattern.compile(
         "^(?<indent>[ \\t]*)memset\\((?<pointer>[A-Za-z_$][A-Za-z0-9_$]*),[ \\t]*0,[ \\t]*" +
         "(?<bytes>0x[0-9A-Fa-f]+|[0-9]+)\\);[ \\t]*" +
@@ -311,10 +299,6 @@ public class STDecompExport extends GhidraScript {
     private static final Pattern SCIENTIFIC_LITERAL = Pattern.compile(
         "(?<![A-Za-z0-9_.])[-+]?(?:[0-9]+\\.[0-9]*|[0-9]*\\.[0-9]+)" +
         "(?:[eE][-+]?[0-9]+)(?![A-Za-z0-9_.])");
-    private static final Pattern TYPED_NULL_POINTER = Pattern.compile(
-        "\\((?:const\\s+)?(?:struct\\s+|class\\s+)?" +
-        "[A-Za-z_$][A-Za-z0-9_$:<>]*(?:\\s+[A-Za-z_$][A-Za-z0-9_$:<>]*)*" +
-        "\\s*\\*+\\s*\\)\\s*0x0\\b");
     private static final Pattern SIMPLE_PARTIAL_PIECE = Pattern.compile(
         "(?<![A-Za-z0-9_$])(?<base>[A-Za-z_$][A-Za-z0-9_$]*" +
         "(?:(?:->|\\.)[A-Za-z_$][A-Za-z0-9_$]*|\\[[^]\\r\\n]+\\])*)" +
@@ -363,14 +347,8 @@ public class STDecompExport extends GhidraScript {
         "[A-Za-z_$][A-Za-z0-9_$]*\\b");
     private static final Pattern NULLPTR_DEDUCED_LOCAL = Pattern.compile(
         "\\bauto\\s+[A-Za-z_$][A-Za-z0-9_$]*\\s*=\\s*nullptr\\s*;");
-    private static final Pattern NULLPTR_SWITCH_CASE = Pattern.compile(
-        "(?m)^(?<indent>[ \\t]*)case[ \\t]+nullptr[ \\t]*:");
     private static final Pattern RAW_OFFSET_DEREFERENCE = Pattern.compile(
         "\\*\\([^)]*\\*\\)\\([^;]*(?:param_|local_|->)[^;]*[+-]\\s*0x[0-9A-Fa-f]+");
-    private static final Pattern SIMPLE_BYTE_OFFSET_DEREFERENCE = Pattern.compile(
-        "\\*\\s*\\(\\s*(?<type>byte|char|undefined1)\\s*\\*\\s*\\)\\s*" +
-        "\\(\\s*(?<base>[A-Za-z_$][A-Za-z0-9_$]*)\\s*" +
-        "(?<operator>[+-])\\s*(?<offset>0[xX][0-9A-Fa-f]+|[0-9]+)\\s*\\)");
     private static final Pattern SCALAR_BASE_OFFSET_DEREFERENCE = Pattern.compile(
         "\\*\\s*\\(\\s*(?<type>[A-Za-z_$][A-Za-z0-9_$:<> ]*)\\s*\\*\\s*\\)\\s*" +
         "\\(\\s*(?<base>[A-Za-z_$][A-Za-z0-9_$]*)\\s*" +
@@ -506,7 +484,7 @@ public class STDecompExport extends GhidraScript {
     private Listing listing;
     private ReferenceManager references;
     private SymbolTable symbols;
-    private DecompInterface decompiler;
+    private STDecompilerAdapter decompiler;
     private int programFunctionCount;
     private int exportedFunctionCount;
     private int externalFunctionCount;
@@ -584,14 +562,9 @@ public class STDecompExport extends GhidraScript {
         functionsRoot = programRoot.resolve("functions");
         Files.createDirectories(functionsRoot);
 
-        decompiler = new DecompInterface();
-        decompiler.toggleCCode(true);
-        decompiler.toggleSyntaxTree(true);
         boolean promoted = false;
-        try {
-            if (!decompiler.openProgram(currentProgram))
-                throw new IOException(
-                    "Decompiler could not open " + currentProgram.getName());
+        try (STDecompilerAdapter owned = new STDecompilerAdapter(currentProgram)) {
+            decompiler = owned;
             println("Exporting " + currentProgram.getName() + " to " +
                 finalProgramRoot + " via transactional staging");
             exportProgram();
@@ -613,7 +586,6 @@ public class STDecompExport extends GhidraScript {
             println("STDecompExport complete: " + finalProgramRoot);
         }
         finally {
-            decompiler.dispose();
             if (!promoted) {
                 try {
                     deleteTree(stagingProgramRoot);
@@ -1048,7 +1020,7 @@ public class STDecompExport extends GhidraScript {
                 status = "skipped_thunk";
             }
             else {
-                DecompileResults result = decompiler.decompileFunction(
+                DecompileResults result = decompiler.decompile(
                     function, decompileTimeoutSeconds(function), monitor);
                 String cCode = "";
                 if (result != null && result.decompileCompleted() && result.getDecompiledFunction() != null) {
@@ -2678,18 +2650,8 @@ public class STDecompExport extends GhidraScript {
      * by an int parameter boundary.  Ghidra's nested {@code (int)(short)} keeps
      * a machine-width detail visible twice without changing the value. */
     private NormalizedCode normalizeRedundantSignedNarrowPromotions(String code) {
-        if (code == null || code.isEmpty() || !code.contains("(int)"))
-            return new NormalizedCode(code, 0);
-        Matcher matcher = Pattern.compile("\\(int\\)\\s*(?=\\(short\\))")
-            .matcher(code);
-        StringBuffer output = new StringBuffer();
-        int replacements = 0;
-        while (matcher.find()) {
-            matcher.appendReplacement(output, "");
-            replacements++;
-        }
-        matcher.appendTail(output);
-        return new NormalizedCode(output.toString(), replacements);
+        var result = STExportText.normalizeRedundantSignedNarrowPromotions(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -2701,20 +2663,8 @@ public class STDecompExport extends GhidraScript {
      * alone because they may be packed transport words or real record fields.
      */
     private NormalizedCode normalizeSimpleByteOffsetDereferences(String code) {
-        if (code == null || code.isEmpty()) return new NormalizedCode(code, 0);
-        Matcher matcher = SIMPLE_BYTE_OFFSET_DEREFERENCE.matcher(code);
-        StringBuffer output = new StringBuffer();
-        int replacements = 0;
-        while (matcher.find()) {
-            String offset = matcher.group("offset");
-            if (matcher.group("operator").equals("-")) offset = "-" + offset;
-            String replacement = "((" + matcher.group("type") + " *)" +
-                matcher.group("base") + ")[" + offset + "]";
-            matcher.appendReplacement(output, Matcher.quoteReplacement(replacement));
-            replacements++;
-        }
-        matcher.appendTail(output);
-        return new NormalizedCode(output.toString(), replacements);
+        var result = STExportText.normalizeSimpleByteOffsetDereferences(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -2793,15 +2743,8 @@ public class STDecompExport extends GhidraScript {
 
     /** The corpus is a C++ projection; every typed `(T *)0x0` is the same null value. */
     private NormalizedCode normalizeTypedNullPointers(String code) {
-        Matcher matcher = TYPED_NULL_POINTER.matcher(code);
-        StringBuffer output = new StringBuffer();
-        int replacements = 0;
-        while (matcher.find()) {
-            matcher.appendReplacement(output, "nullptr");
-            replacements++;
-        }
-        matcher.appendTail(output);
-        return new NormalizedCode(output.toString(), replacements);
+        var result = STExportText.normalizeTypedNullPointers(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -2811,18 +2754,8 @@ public class STDecompExport extends GhidraScript {
      * machine value and original source-level case are unambiguously integer zero.
      */
     private NormalizedCode normalizeNullSwitchCases(String code) {
-        if (code == null || code.isEmpty() || !code.contains("case nullptr"))
-            return new NormalizedCode(code, 0);
-        Matcher matcher = NULLPTR_SWITCH_CASE.matcher(code);
-        StringBuffer output = new StringBuffer();
-        int replacements = 0;
-        while (matcher.find()) {
-            matcher.appendReplacement(output,
-                Matcher.quoteReplacement(matcher.group("indent") + "case 0:"));
-            replacements++;
-        }
-        matcher.appendTail(output);
-        return new NormalizedCode(output.toString(), replacements);
+        var result = STExportText.normalizeNullSwitchCases(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -6326,16 +6259,8 @@ public class STDecompExport extends GhidraScript {
      * operand; the helper first narrows to the original 32-bit machine word.
      */
     private NormalizedCode normalizeSignedQuartering(String code) {
-        Matcher matcher = SIGNED_DIVIDE_BY_FOUR.matcher(code);
-        StringBuffer output = new StringBuffer();
-        int replacements = 0;
-        while (matcher.find()) {
-            matcher.appendReplacement(output, Matcher.quoteReplacement(
-                "STSignedDiv4(" + matcher.group("value") + ")"));
-            replacements++;
-        }
-        matcher.appendTail(output);
-        return new NormalizedCode(output.toString(), replacements);
+        var result = STExportText.normalizeSignedQuartering(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -6344,16 +6269,8 @@ public class STDecompExport extends GhidraScript {
      * is presentation recovery, not a claim about the value's game semantics.
      */
     private NormalizedCode normalizeFixed16Rounding(String code) {
-        Matcher matcher = FIXED_16_ROUND.matcher(code);
-        StringBuffer output = new StringBuffer();
-        int replacements = 0;
-        while (matcher.find()) {
-            matcher.appendReplacement(output, Matcher.quoteReplacement(
-                "STRoundFixed16(" + matcher.group("value") + ")"));
-            replacements++;
-        }
-        matcher.appendTail(output);
-        return new NormalizedCode(output.toString(), replacements);
+        var result = STExportText.normalizeFixed16Rounding(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -6532,24 +6449,8 @@ public class STDecompExport extends GhidraScript {
      * preserving, including for an intentionally empty while/for body.
      */
     private NormalizedCode normalizeDetachedSemicolons(String code) {
-        String[] lines = code.split("\\R", -1);
-        List<String> output = new ArrayList<>();
-        int replacements = 0;
-        for (String line : lines) {
-            if (line.trim().equals(";")) {
-                int previous = output.size() - 1;
-                while (previous >= 0 && output.get(previous).trim().isEmpty())
-                    previous--;
-                if (previous >= 0 && output.get(previous).stripTrailing().endsWith(")")) {
-                    output.set(previous, output.get(previous).stripTrailing() + ";");
-                    replacements++;
-                    continue;
-                }
-            }
-            output.add(line);
-        }
-        return new NormalizedCode(
-            String.join(System.lineSeparator(), output), replacements);
+        var result = STExportText.normalizeDetachedSemicolons(code);
+        return new NormalizedCode(result.code(), result.replacements());
     }
 
     /**
@@ -9826,7 +9727,7 @@ public class STDecompExport extends GhidraScript {
             addQualityMatches(evidence, "nullptr_deduced_local",
                 NULLPTR_DEDUCED_LOCAL, line, index + 1);
             addQualityMatches(evidence, "nullptr_switch_case",
-                NULLPTR_SWITCH_CASE, line, index + 1);
+                STExportText.NULLPTR_SWITCH_CASE, line, index + 1);
             addQualityMatches(evidence, "packed_or_unaligned_piece",
                 PACKED_PIECE, line, index + 1);
             if (containsSuspiciousSubnormal(line))
@@ -13144,57 +13045,27 @@ public class STDecompExport extends GhidraScript {
     }
 
     private void writeJson(Path path, String json) throws IOException {
-        writeText(path, json + System.lineSeparator());
+        STExportArtifacts.writeJson(path, json);
     }
 
     private void writeJsonArray(Path path, List<String> rows) throws IOException {
-        atomicWrite(path, writer -> {
-            writer.write("[\n");
-            for (int i = 0; i < rows.size(); i++) {
-                writer.write("  " + rows.get(i));
-                writer.write(i + 1 == rows.size() ? "\n" : ",\n");
-            }
-            writer.write("]\n");
-        });
+        STExportArtifacts.writeJsonArray(path, rows);
     }
 
     private void writeText(Path path, String text) throws IOException {
-        atomicWrite(path, writer -> writer.write(text));
+        STExportArtifacts.writeText(path, text);
     }
 
     private void atomicWrite(Path path, WriterAction action) throws IOException {
-        Files.createDirectories(path.getParent());
-        Path temporary = path.resolveSibling(path.getFileName().toString() + ".tmp");
-        try (BufferedWriter writer = Files.newBufferedWriter(
-                temporary, StandardCharsets.UTF_8)) {
-            action.write(writer);
-        }
-        try {
-            Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING,
-                StandardCopyOption.ATOMIC_MOVE);
-        }
-        catch (java.nio.file.AtomicMoveNotSupportedException exception) {
-            Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING);
-        }
+        STExportArtifacts.atomicWrite(path, action::write);
     }
 
     private String sha256Text(String value) throws Exception {
-        MessageDigest digest = MessageDigest.getInstance("SHA-256");
-        digest.update(value.getBytes(StandardCharsets.UTF_8));
-        StringBuilder result = new StringBuilder();
-        for (byte item : digest.digest())
-            result.append(String.format("%02x", item & 0xff));
-        return result.toString();
+        return STExportArtifacts.sha256Text(value);
     }
 
     private String sha256File(Path path) throws IOException {
-        try {
-            return sha256Text(Files.readString(path, StandardCharsets.UTF_8));
-        }
-        catch (Exception exception) {
-            throw new IOException("Could not hash " + path + ": " +
-                exception.getMessage(), exception);
-        }
+        return STExportArtifacts.sha256File(path);
     }
 
     private record CachedFunctionAnalysis(String fingerprint, int normalizationCount,

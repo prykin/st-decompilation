@@ -17,6 +17,8 @@ import st_library_reference as reference
 import st_library_scope as scope
 import st_link_surface as link
 import st_x86_forwarding as forwarding
+from sttool.producers import producer_digest
+from sttool.snapshot import digest, verified
 
 SCHEMA = "st-library-return-trial-v1"
 TOOLS = ("tools/st_library_return_trial.py", "tools/st_x86_forwarding.py",
@@ -27,6 +29,13 @@ TOOLS = ("tools/st_library_return_trial.py", "tools/st_x86_forwarding.py",
          "scripts/STLibraryScope.java", "scripts/STLibraryViewFacts.java",
          "scripts/STLibraryReturnApplier.java", "scripts/STAbiRegressionGate.java", "scripts/STEvidenceLedger.java",
          "config/abi-regression-rules.tsv", "config/abi-regression-transitions.tsv", "recovery/ST.exe/abi_fixture_baseline.tsv")
+
+
+def tool_bindings(repo, tools=TOOLS):
+    """Return distinct cross-language byte and Python dependency identities."""
+    result = {name: digest(repo / name) for name in tools}
+    result.update({"producer:" + name: producer_digest(repo / name) for name in tools})
+    return result
 
 
 def infer(functions, slots, instructions, references, recorded, selected):
@@ -112,11 +121,17 @@ def plan(repo, parent, output):
     bindings = dict(schema=SCHEMA, mode="rollback_only", boundary_sha256=link.sha(parent / "boundary_audit/manifest.json"),
         program_semantic_sha256=link.read_json(repo / "recovery/ST.exe/export_receipt.json")["program_semantic_sha256"])
     bindings.update({n: link.sha(output / n) for n in ("proposals.tsv", "review.tsv", "functions.tsv")})
-    bindings.update({n: link.sha(repo / n) for n in TOOLS})
+    # The Ghidra-side verifier can and must compare the exact bytes of every
+    # cross-language input.  Keep that raw digest under the historical path
+    # key.  Python additionally binds the complete local implementation
+    # closure under a disjoint key; a transitive producer identity is not a
+    # substitute for the file hash Java is able to recompute.
+    bindings.update(tool_bindings(repo))
     link.write_tsv(output / "binding.tsv", ["key", "value"], [dict(key=k, value=v) for k, v in sorted(bindings.items())])
     return proposals
 
 
+@verified
 def verify_plan(repo, parent, proposal_root):
     with tempfile.TemporaryDirectory(prefix="st-return-plan-") as temp:
         expected = Path(temp)
@@ -146,6 +161,7 @@ def gate(before, after, proposals):
     return dict(status="passed", changed_returns=len(allowed), policy="whole-Program declarations unchanged except machine-proved full-EAX return fields; no parameter/local/type changes")
 
 
+@verified
 def verify_trial(repo, parent, proposal_root, trial):
     proposals = verify_plan(repo, parent, proposal_root)
     mm_rows = link.read_tsv(trial / "manifest.tsv")

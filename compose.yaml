@@ -12,6 +12,8 @@ services:
         GHIDRA_RELEASE_DATE: 20260605
         GHIDRA_SHA256: b62e81a0390618466c019c60d8c2f796ced2509c4c1aea4a37644a77272cf99d
     init: true
+    mem_limit: ${ST_CONTAINER_MEMORY:-10g}
+    cpus: ${ST_CONTAINER_CPUS:-4.0}
     network_mode: none
     hostname: st-ghidra
     extra_hosts:
@@ -27,6 +29,7 @@ services:
       ST_HOST_GID: ${ST_HOST_GID:-1000}
       ST_JAVA_HEAP: ${ST_JAVA_HEAP:-6g}
       ST_COMPILE_JOBS: ${ST_COMPILE_JOBS:-4}
+      ST_TOOL_TIMEOUT_SECONDS: ${ST_TOOL_TIMEOUT_SECONDS:-900}
     volumes:
       - type: bind
         source: .

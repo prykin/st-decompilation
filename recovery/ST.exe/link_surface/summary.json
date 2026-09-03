@@ -112,7 +112,7 @@
   ],
   "schema": "st-link-surface-v1",
   "scope": "PE32 entry + TLS roots; all recorded branches/tables; no guessed startup-only cut",
-  "source_manifest_sha256": "61783544f94bb833e902b34ef2b5c96d347db93e1dc34903319993af01ab6bdb",
+  "source_manifest_sha256": "39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761",
   "source_surface_symbols": 13219,
   "status": "passed",
   "symbols": 123645,

@@ -164,6 +164,33 @@ class LibraryViewTests(unittest.TestCase):
             with self.assertRaises(link.InventoryError):
                 views.regression_gate(Path("scope"), [row], [new], [row], [new])
 
+    def test_producer_only_baseline_rebind_requires_exact_payload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            baseline, debt, source = (root / name for name in ("baseline", "debt", "source"))
+            for path in (baseline, debt, source):
+                path.mkdir()
+            for name in views.BASELINE_REPORT_PAYLOADS:
+                (baseline / name).write_text(name + "\n")
+                (debt / name).write_text(name + "\n")
+            link.write_json(baseline / "summary.json", {"binding": {"producer": "old"}, "errors": 3})
+            link.write_json(debt / "summary.json", {"binding": {"producer": "new"}, "errors": 3})
+            manifest = {key: key for key in views.BASELINE_SOURCE_KEYS}
+            manifest["files"] = [{"path": "source/00001000.cpp", "sha256": "abc", "size": 3}]
+            link.write_json(baseline / "source_manifest.json", manifest)
+            link.write_json(source / "source_manifest.json", dict(manifest, generator_sha256="changed"))
+            self.assertTrue(views.equivalent_compiler_baseline(baseline, debt, source))
+            (debt / "diagnostics.tsv").write_text("new diagnostic\n")
+            self.assertFalse(views.equivalent_compiler_baseline(baseline, debt, source))
+            (debt / "diagnostics.tsv").write_text("diagnostics.tsv\n")
+            changed = dict(manifest)
+            changed["files"] = [{"path": "source/00001000.cpp", "sha256": "def", "size": 3}]
+            link.write_json(source / "source_manifest.json", changed)
+            self.assertFalse(views.equivalent_compiler_baseline(baseline, debt, source))
+            link.write_json(source / "source_manifest.json", manifest)
+            link.write_json(debt / "summary.json", {"binding": {"producer": "new"}, "errors": 4})
+            self.assertFalse(views.equivalent_compiler_baseline(baseline, debt, source))
+
 
 if __name__ == "__main__":
     unittest.main()

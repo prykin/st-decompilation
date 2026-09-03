@@ -17,8 +17,15 @@ import st_library_return_trial as trial_gate
 import st_library_reference as reference
 import st_link_surface as link
 from st_source_tree import LibraryReferenceGenerator, SourceTreeGenerator
+from sttool.producers import producer_digest
+from sttool.snapshot import digest
 
 REPORTS = ("before_members.tsv", "after_members.tsv", "before_diagnostics.tsv", "after_diagnostics.tsv")
+
+
+def compiler_driver_bindings(path=Path(__file__)):
+    """Identity understood by Java plus the transitive Python identity."""
+    return digest(path), producer_digest(path)
 
 
 class TrialSourceInputs(LibraryReferenceGenerator):
@@ -208,9 +215,11 @@ def promotion(repo, parent, plan, trial):
     files = {str(p.resolve().relative_to(repo.resolve())): link.sha(p) for p in bound}
     index = trial.parent / "promotion_files.tsv"
     link.write_tsv(index, ["path", "sha256"], [dict(path=p, sha256=h) for p, h in sorted(files.items())])
+    driver_file, driver_producer = compiler_driver_bindings()
     values = dict(schema="st-library-return-promotion-v1", status="passed", plan_sha256=link.sha(plan / "binding.tsv"),
         trial_sha256=link.sha(trial / "manifest.tsv"), compiler_gate_sha256=link.sha(report / "gate.json"),
-        compiler_driver_sha256=link.sha(Path(__file__)), files_sha256=link.sha(index))
+        compiler_driver_sha256=driver_file, compiler_driver_producer_sha256=driver_producer,
+        files_sha256=link.sha(index))
     link.write_tsv(trial.parent / "promotion.tsv", ["key", "value"], [dict(key=k, value=v) for k, v in sorted(values.items())])
     return values
 

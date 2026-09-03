@@ -19,6 +19,10 @@ import tempfile
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
+from sttool.artifacts import InventoryError, read_json, read_jsonl, read_tsv, write_tsv, write_json
+from sttool.producers import producer_digest
+from sttool.snapshot import digest, verified
+
 SCHEMA = "st-link-surface-v1"
 MACHINE_FILES = ("function_ranges.tsv", "data_ranges.tsv", "references.tsv",
                  "computed_flows.tsv", "indexed_data.tsv", "imports.tsv", "pe_imports.tsv", "roots.tsv", "relocations.tsv")
@@ -27,42 +31,12 @@ CORPUS_FILES = ("manifest.json", "program.json", "memory_map.json", "functions.j
                 "imports.json", "exports.json", "unclaimed_ranges.jsonl")
 
 
-class InventoryError(RuntimeError):
-    pass
-
-
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def read_json(path):
-    return json.loads(path.read_text())
-
-
-def read_jsonl(path):
-    with path.open() as stream:
-        return [json.loads(line) for line in stream if line.strip()]
-
-
-def read_tsv(path):
-    with path.open(newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\t"))
-
-
-def write_tsv(path, columns, rows):
-    with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_ALL)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({k: re.sub(r"[\t\r\n]+", " ", str(row.get(k, ""))) for k in columns})
+    return producer_digest(path) if Path(path).suffix == ".py" else digest(path)
 
 
 def tsv_writer_sha256():
     return hashlib.sha256(inspect.getsource(write_tsv).encode()).hexdigest()
-
-
-def write_json(path, data):
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
 def address(value):
@@ -203,6 +177,7 @@ def verify_object_inputs(repo, objects, source_hash):
     return manifest
 
 
+@verified
 def verify_inventory(repo, output):
     manifest = read_json(output / "manifest.json")
     if manifest.get("schema") != SCHEMA or manifest.get("generator_sha256") != sha(Path(__file__)):

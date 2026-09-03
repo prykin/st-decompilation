@@ -150,9 +150,7 @@ public class STPrototypeApplier extends GhidraScript {
     }
 
     private Parameter explicitParameter(Function function, int ordinal) {
-        for (Parameter parameter : function.getParameters())
-            if (!parameter.isAutoParameter() && parameter.getOrdinal() == ordinal) return parameter;
-        return null;
+        return STMachineFacts.explicitParameter(function, ordinal);
     }
     private DataType resolveType(String specification) {
         if (specification == null || specification.isBlank()) return null;
@@ -248,22 +246,10 @@ public class STPrototypeApplier extends GhidraScript {
         return value == null ? "" : value.toString().toUpperCase(Locale.ROOT);
     }
     private static String tsv(String value) {
-        if (value == null) return "";
-        return value.replace("\\", "\\\\").replace("\t", "\\t")
-            .replace("\r", "\\r").replace("\n", "\\n");
+        return STArtifactIO.escapeLegacy(value);
     }
     private static String unt(String value) {
-        if (value == null) return "";
-        StringBuilder out = new StringBuilder(); boolean escaped = false;
-        for (char ch : value.toCharArray()) {
-            if (!escaped && ch == '\\') { escaped = true; continue; }
-            if (escaped) {
-                if (ch == 't') out.append('\t'); else if (ch == 'r') out.append('\r');
-                else if (ch == 'n') out.append('\n'); else out.append(ch); escaped = false;
-            }
-            else out.append(ch);
-        }
-        if (escaped) out.append('\\'); return out.toString();
+        return STArtifactIO.unescapeLegacy(value);
     }
     private static String message(Exception exception) {
         String value = exception.getMessage();

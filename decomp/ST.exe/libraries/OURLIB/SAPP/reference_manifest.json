@@ -3,13 +3,13 @@
   "binding": {
     "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
-    "generator_sha256": "e31bb2411941e88c92ad58b9fef6f6eb220bac0d59d9c79fd86c96a982db561a",
-    "library_inventory_sha256": "a039e5f1cb48bd50cc819a47ebcfd6f8ba01f010e35671795fa098f55008c39a",
+    "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
+    "library_inventory_sha256": "4b6a92066fa25123d4873b4894ec5209f57479fb080fa52230a7517bee430626",
     "mode": "audit_only",
     "program_semantic_sha256": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
     "schema": "st-library-scope-v1",
     "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
-    "source_manifest_sha256": "61783544f94bb833e902b34ef2b5c96d347db93e1dc34903319993af01ab6bdb"
+    "source_manifest_sha256": "39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761"
   },
   "family": "LIBRARY_OURLIB_SAPP",
   "files": {
@@ -69,15 +69,15 @@
     "functions/006E5F00/disasm.txt": "1d9bc4d1806cfd1d693ca14e1df66195a311325e021d2e2dc03602ef234c801e",
     "high_ops.tsv": "77810115dba6c5b928dca9635f92de607163ea09f45415a1617bbc427884f901",
     "image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "manifest.tsv": "56e1f364419221ef6b36bd8b4227d0a52918d8af2b8e3e3e7b0585e810264c13",
+    "manifest.tsv": "d578d43191a04917cfccfda41b2deab5d3f01c097bc5bad194c7db1e387cb5cd",
     "tokens.tsv": "db04a4b96358dbc911be513d242991331d79f33bafcfa6fe7bf006dcf6570064"
   },
   "integrity_status": "complete",
   "mode": "reference_only",
   "mutation_enabled": false,
-  "publisher_sha256": "419587c7b98a91739ec1ee077055fa3782aad33146da5a597efeafa19cd6a620",
+  "publisher_sha256": "2ec4a6d5cc5bff74c1a632597c786d6b3460693d0520282cffdb022a329cc38f",
   "schema": "st-library-reference-v1",
-  "scope_manifest_sha256": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1",
+  "scope_manifest_sha256": "cf97d1fa74d9cb839b447b388b30f939e631ec6802657fb3129fee5cbc46cf25",
   "selected_addresses": [
     "006E3510",
     "006E3810",

@@ -118,7 +118,9 @@ if [[ ${1:-} == build-image ]]; then
     : > "$current"
     set +e
     "${compose[@]}" build "$@" ghidra 2>&1 | tee "$current"
-    status=${PIPESTATUS[0]}
+    statuses=("${PIPESTATUS[@]}")
+    status=${statuses[0]}
+    if (( status == 0 && statuses[1] != 0 )); then status=${statuses[1]}; fi
     set -e
     mv -f "$current" "$latest"
     exit "$status"
@@ -127,10 +129,8 @@ fi
 # image may legitimately predate a newly added internal recovery mode, while
 # /workspace/docker/st-command.sh is always the current source.  An explicit
 # shell remains passed to the image entry point unchanged.
-case ${1:-} in
-    core|deep|abi-refresh|callable-refresh|call-result-refresh|corpus-export|full|export|full-export|build-scripts|source-tree|compile-audit|compile-audit-baseline|source-audit|q057-audit|q059-audit|link-surface|library-scope|library-reference|library-views|library-breakpoints|library-boundary|library-return-trial|library-return-apply-trial|import|doctor|version|headless-smoke|indirect-callsite-audit|run-script|snapshot|snapshot-verify|snapshot-publish|project-hydrate)
-        exec "${compose[@]}" run --rm ghidra \
-            shell /workspace/docker/st-command.sh "$@"
-        ;;
-esac
+source "$repo/docker/commands.sh"
+if [[ ${1:-} != shell ]] && st_command_contract "${1:-full-export}" "$repo/docker/commands.tsv" >/dev/null; then
+    exec "${compose[@]}" run --rm ghidra shell /workspace/docker/st-command.sh "$@"
+fi
 exec "${compose[@]}" run --rm ghidra "$@"

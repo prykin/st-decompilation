@@ -178,14 +178,14 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "461db7269dc9325d827f7615947d199efe49944bd80f459fbdf29565aa233071",
+  "generator_sha256": "2ec4a6d5cc5bff74c1a632597c786d6b3460693d0520282cffdb022a329cc38f",
   "input_files": {
     "call_relations.jsonl": "ed42f1afe246561e67520efcebf97e32b497e2f19e2a655e29c7744dcce4bb73",
     "functions.json": "8b42760ff54dfebf5a75f3da8e74e075e140892757c1a6cc72a569db5fabbb97",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
-    "library/reference_manifest.json": "74ec990e1406712606137c0c03364a722880c4a41acffe2e5a2108766f6b00ce",
-    "library/scope_manifest.json": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1",
+    "library/reference_manifest.json": "a9a1cb5b86d78f0d7d6d528a2f7f2c6b59c0f77789ef4eebbc6bee0502dc4b80",
+    "library/scope_manifest.json": "cf97d1fa74d9cb839b447b388b30f939e631ec6802657fb3129fee5cbc46cf25",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -194,10 +194,10 @@
   },
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "74ec990e1406712606137c0c03364a722880c4a41acffe2e5a2108766f6b00ce",
+  "library_reference_sha256": "a9a1cb5b86d78f0d7d6d528a2f7f2c6b59c0f77789ef4eebbc6bee0502dc4b80",
   "mode": "reference_only",
   "program_semantic_sha256": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "de1b50f00b3639f5e5d52608b9270470c3d2670f2369e4e2eadec69e1f5befc1"
+  "scope_manifest_sha256": "cf97d1fa74d9cb839b447b388b30f939e631ec6802657fb3129fee5cbc46cf25"
 }

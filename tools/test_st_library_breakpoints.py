@@ -95,7 +95,8 @@ class BreakpointTests(unittest.TestCase):
     def test_runner_dispatches_projection_to_current_workspace_wrapper(self):
         repo = Path(__file__).resolve().parents[1]
         runner = (repo / "docker/run.sh").read_text()
-        self.assertIn("|library-breakpoints|", runner)
+        self.assertIn('st_command_contract', runner)
+        self.assertIn("library-breakpoints\t1\t1\tread", (repo / "docker/commands.tsv").read_text())
         wrapper = (repo / "docker/st-command.sh").read_text()
         self.assertIn("with_project_read_lock run_logged library-breakpoints", wrapper)
         command = wrapper.split("library_breakpoints() {", 1)[1].split("\n}\n", 1)[0]

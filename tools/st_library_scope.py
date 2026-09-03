@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import st_link_surface as link
+from sttool.snapshot import verified
 
 SCHEMA = "st-library-scope-v1"
 MACHINE_FILES = ("functions.tsv", "slots.tsv", "types.tsv", "components.tsv", "type_links.tsv", "type_details.tsv",
@@ -137,6 +138,7 @@ def write_plan(data, output):
     link.write_tsv(output / "binding.tsv", ["key", "value"], [dict(key=k, value=v) for k, v in sorted(binding.items())])
 
 
+@verified
 def verify_plan(repo, inventory, plan):
     scope = link.read_json(plan / "scope.json")
     data = selection(repo, inventory, scope["families"])
@@ -390,7 +392,7 @@ def audit(repo, inventory, plan, machine, output):
         link.write_tsv(stage / "registration_review.tsv", ["source", "target", "kind", "anchor", "from_address", "to_address", "direction", "role", "disposition", "reason"], tables)
         link.write_json(stage / "summary.json", summary)
         manifest = dict(schema=SCHEMA, status="passed", mode="audit_only", binding=data["binding"],
-                        policy_sources={p.name: link.sha(p) for p in sorted((repo / "scripts").glob("ST*Analyzer.java"))},
+                        policy_sources={p.name: link.producer_digest(p) for p in sorted((repo / "scripts").glob("ST*Analyzer.java"))},
                         files={str(p.relative_to(stage)): link.sha(p) for p in sorted(stage.rglob("*")) if p.is_file()})
         link.write_json(stage / "manifest.json", manifest)
         output.mkdir(exist_ok=True)
@@ -403,12 +405,13 @@ def audit(repo, inventory, plan, machine, output):
     return summary
 
 
+@verified
 def verify(repo, inventory, output):
     data = verify_plan(repo, inventory, output)
     manifest = link.read_json(output / "manifest.json")
     if manifest.get("binding") != data["binding"] or manifest.get("schema") != SCHEMA:
         raise link.InventoryError("library audit input binding changed")
-    if manifest["policy_sources"] != {p.name: link.sha(p) for p in sorted((repo / "scripts").glob("ST*Analyzer.java"))}:
+    if manifest["policy_sources"] != {p.name: link.producer_digest(p) for p in sorted((repo / "scripts").glob("ST*Analyzer.java"))}:
         raise link.InventoryError("analyzer policy inventory changed")
     for name, digest in manifest["files"].items():
         path = Path(name)

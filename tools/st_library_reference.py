@@ -18,11 +18,13 @@ from pathlib import Path
 
 import st_library_scope as scope
 import st_link_surface as link
+from sttool.snapshot import artifact_paths, verified
 
 SCHEMA = "st-library-reference-v1"
 PROFILE = "default-options;decompile;C+syntax-tree;timeout=120"
 
 
+@verified
 def context(repo, plan):
     scope.verify(repo, repo / "recovery/ST.exe/link_surface", plan)
     spec = link.read_json(plan / "scope.json")
@@ -44,7 +46,7 @@ def context(repo, plan):
 
 def file_hashes(root, exclude=()):
     result = {}
-    for path in sorted(root.rglob("*")):
+    for path in artifact_paths(root):
         if path.is_symlink():
             raise link.InventoryError("symlinks are not reference artifacts")
         if path.is_file() and path.relative_to(root).as_posix() not in exclude:
@@ -132,6 +134,7 @@ def publish(repo, plan, raw):
     return manifest
 
 
+@verified
 def verify(repo, plan):
     _, roots, binding = context(repo, plan)
     output = roots["decomp"]
@@ -302,6 +305,7 @@ def compile_debt(repo, plan, jobs):
     return summary
 
 
+@verified
 def verify_debt(repo, plan):
     reference = verify(repo, plan)
     _, roots, _ = context(repo, plan)

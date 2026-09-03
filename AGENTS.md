@@ -14,6 +14,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
 
 ## Working model
 
+- Tooling maintenance starts at `docs/tooling.md`. Stable script/CLI names are
+  facades; shared implementation changes must invalidate their transitive
+  producer identities, not semantic function fingerprints. Use the tooling
+  equivalence gate before accepting a structural source-generator refactor.
+  Java compilation and actual Ghidra provider loading are independent checks.
+
 - Use an ordinary Git/LFS checkout on a local filesystem. Synchronize through
   `origin`; do not inspect, edit, or run the project through a network mirror.
 - The preferred reproducible runner is `docker/run.sh`. Its Compose image pins

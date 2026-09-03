@@ -27,6 +27,8 @@ from typing import Any, Iterable, Sequence
 
 
 SCHEMA = "st-source-compile-audit"
+from sttool.process import run as run_bounded, supervised
+
 SCHEMA_VERSION = 4
 REGRESSION_SCHEMA = "st-source-compile-regression-baseline"
 REGRESSION_SCHEMA_VERSION = 1
@@ -411,7 +413,7 @@ class CompileAudit:
         if compiler_path is None:
             raise AuditError(f"compiler not found: {self.compiler}")
         self.compiler = compiler_path
-        version = subprocess.run(
+        version = run_bounded(
             [self.compiler, "--version"],
             check=False,
             stdout=subprocess.PIPE,
@@ -453,7 +455,7 @@ class CompileAudit:
 
     def compile_one(self, unit: Path) -> CompileResult:
         relative = unit.relative_to(self.source_tree).as_posix()
-        process = subprocess.run(
+        process = run_bounded(
             self.command(unit),
             check=False,
             stdout=subprocess.PIPE,
@@ -503,6 +505,7 @@ class CompileAudit:
             ))
         return CompileResult(relative, process.returncode, tuple(diagnostics))
 
+    @supervised
     def run(
         self, baseline: Mapping[str, Any] | None = None
     ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:

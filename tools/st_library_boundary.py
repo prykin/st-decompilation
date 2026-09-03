@@ -20,6 +20,7 @@ import st_library_scope as scope
 import st_library_views as views
 import st_link_surface as link
 import st_x86_forwarding as forwarding
+from sttool.snapshot import verified
 
 SCHEMA = "st-library-boundary-v1"
 TOOLS = ("tools/st_library_boundary.py", "tools/st_library_scope.py", "tools/st_library_views.py", "tools/st_x86_forwarding.py",
@@ -140,6 +141,7 @@ def expanded_plan(repo, parent, output):
     return rows
 
 
+@verified
 def verify_plan(repo, parent, plan):
     with tempfile.TemporaryDirectory(prefix="st-boundary-plan-") as temp:
         expected = Path(temp)
@@ -356,6 +358,7 @@ def publish(repo, parent, plan, machine):
     return summary
 
 
+@verified
 def verify(repo, parent):
     output = parent / "boundary_audit"
     manifest = link.read_json(output / "manifest.json")

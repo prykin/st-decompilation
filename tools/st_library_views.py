@@ -17,6 +17,7 @@ import tempfile
 
 import st_library_reference as reference
 import st_link_surface as link
+from sttool.snapshot import verified
 
 SCHEMA = "st-library-source-views-v1"
 TOOLS = ("tools/st_library_views.py", "tools/st_source_tree.py", "config/library-reference-views.hpp")
@@ -245,6 +246,39 @@ def apply_body(body, edits):
     return body
 
 
+BASELINE_REPORT_PAYLOADS = ("abi_debt.tsv", "diagnostics.tsv", "members.tsv")
+BASELINE_SOURCE_KEYS = ("schema", "schema_version", "mode", "program_semantic_sha256",
+                        "library_family", "abi_accepted", "function_identity", "files")
+
+
+def equivalent_compiler_baseline(baseline, current_debt, current_source):
+    """Prove a producer-only rebind without ratcheting compiler/source debt.
+
+    Manifests and tool identities may legitimately change after a tooling
+    refactor.  The complete generated source payload and every accepted
+    compiler diagnostic/member row may not.  Callers must verify both trees
+    before using this predicate.
+    """
+    try:
+        if any((baseline / name).read_bytes() != (current_debt / name).read_bytes()
+               for name in BASELINE_REPORT_PAYLOADS):
+            return False
+        old_summary = link.read_json(baseline / "summary.json")
+        new_summary = link.read_json(current_debt / "summary.json")
+        # Producer/source bindings are provenance, not compiler debt.  Every
+        # count, compiler identity, coverage field and quarantine flag must
+        # remain exact after removing that one metadata object.
+        old_summary.pop("binding", None)
+        new_summary.pop("binding", None)
+        if old_summary != new_summary:
+            return False
+        old = link.read_json(baseline / "source_manifest.json")
+        new = link.read_json(current_source / "source_manifest.json")
+        return all(old.get(key) == new.get(key) for key in BASELINE_SOURCE_KEYS)
+    except (OSError, KeyError, TypeError):
+        return False
+
+
 def analyze(repo, plan):
     reference.verify(repo, plan)
     _, roots, binding = reference.context(repo, plan)
@@ -259,12 +293,18 @@ def analyze(repo, plan):
         stage.mkdir()
         if output.exists():
             # Keep the first unadapted compile baseline, never ratchet it to
-            # the current normalized output or silently accept a new snapshot.
+            # the current normalized output.  A producer-only manifest change
+            # may be rebound only when all source/compiler payload is exact.
             old = link.read_json(output / "manifest.json")
-            if old["reference_sha256"] != link.sha(raw / "reference_manifest.json"):
-                raise link.InventoryError("new reference requires a fresh isolated view baseline")
             reference.check_files(output / "baseline", {p.removeprefix("baseline/"): h for p, h in old["files"].items() if p.startswith("baseline/")})
-            shutil.copytree(output / "baseline", stage / "baseline")
+            if old["reference_sha256"] == link.sha(raw / "reference_manifest.json"):
+                shutil.copytree(output / "baseline", stage / "baseline")
+            else:
+                reference.verify_debt(repo, plan)
+                if not equivalent_compiler_baseline(output / "baseline", plan / "reference_debt", roots["source"]):
+                    raise link.InventoryError("new reference changes source/compiler payload; requires separate review")
+                shutil.copytree(plan / "reference_debt", stage / "baseline")
+                shutil.copyfile(roots["source"] / "source_manifest.json", stage / "baseline/source_manifest.json")
         else:
             reference.verify_debt(repo, plan)
             sm = link.read_json(roots["source"] / "source_manifest.json")
@@ -331,6 +371,7 @@ def boundary_review(facts, diagnostics, plan, repo):
     return rows
 
 
+@verified
 def verify(repo, plan):
     reference.verify(repo, plan)
     _, roots, _ = reference.context(repo, plan)

@@ -18,6 +18,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -78,6 +79,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
     private final Map<TargetKey, ByteBufferProof> byteBufferProofs = new TreeMap<>();
     private Map<TargetKey, String> inferredSeeds = Map.of();
     private DataTypeManager dataTypes;
+    private STMachineIndex machine;
     private int reverseReturnEvidence;
     private int sccComponents, sccTargets;
     private int propagationCycleLength, propagationCycleDroppedSeeds;
@@ -90,6 +92,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
         File selected = outputDirectory(); if (selected == null) return;
         Path directory = programDirectory(selected); Files.createDirectories(directory);
         dataTypes = currentProgram.getDataTypeManager();
+        machine = new STMachineIndex(currentProgram);
         definiteOutputTypes.clear();
         byteBufferProofs.clear();
         int functionsSeen = 0, callSites = 0, propagationPasses = 0;
@@ -98,6 +101,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
         seedHistory.add(new TreeMap<>(inferredSeeds));
         seedStateIndex.put(seedStateFingerprint(inferredSeeds), 0);
         for (int pass = 1; pass <= MAX_TYPE_PROPAGATION_PASSES; pass++) {
+            long passStarted = System.nanoTime();
             println("Prototype propagation pass " + pass + "/" +
                 MAX_TYPE_PROPAGATION_PASSES);
             evidence.clear();
@@ -119,6 +123,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
             addNarrowRawStorageFallbacks();
             addStronglyConnectedBoundaryEvidence();
             Map<TargetKey, String> nextSeeds = qualifiedInferredSeeds();
+            println("Prototype pass " + pass + " elapsed=" +
+                elapsed(System.nanoTime() - passStarted) + ", seeds=" + nextSeeds.size());
             propagationPasses = pass;
             if (nextSeeds.equals(inferredSeeds)) break;
             String nextFingerprint = seedStateFingerprint(nextSeeds);
@@ -148,12 +154,15 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 reverseReturnEvidence = 0;
                 sccComponents = 0;
                 sccTargets = 0;
+                long finalScanStarted = System.nanoTime();
                 ScanCounts finalCounts = scanAllFunctions();
                 functionsSeen = finalCounts.functions;
                 callSites = finalCounts.callSites;
                 addAddressedStackParameterScalarEvidence();
                 addNarrowRawStorageFallbacks();
                 addStronglyConnectedBoundaryEvidence();
+                println("Prototype conservative cycle scan elapsed=" +
+                    elapsed(System.nanoTime() - finalScanStarted));
                 propagationPasses = pass + 1;
                 break;
             }
@@ -161,6 +170,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
             seedHistory.add(new TreeMap<>(nextSeeds));
             inferredSeeds = nextSeeds;
         }
+        machine.requireUnchanged();
         seedPreviouslyAppliedTargets();
         List<Proposal> proposals = makeProposals();
         writeTsv(directory.resolve("prototype_proposals.tsv"), proposals);
@@ -180,6 +190,14 @@ public class STPrototypeAnalyzer extends GhidraScript {
             (propagationCycleLength == 0 ? "" :
                 ", cycle_length: " + propagationCycleLength +
                 ", cycle_seeds_dropped: " + propagationCycleDroppedSeeds));
+        println("Machine index: functions=" + machine.scannedFunctions() +
+            ", reused_instruction_lists=" + machine.cacheHits());
+    }
+
+    private String elapsed(long nanos) {
+        long seconds = Math.max(0, nanos / 1_000_000_000L);
+        return String.format(Locale.ROOT, "%02d:%02d:%02d",
+            seconds / 3600, seconds / 60 % 60, seconds % 60);
     }
 
     private String seedStateFingerprint(Map<TargetKey, String> state) {
@@ -208,7 +226,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
 
     private ScanCounts scanAllFunctions() throws Exception {
         int functions = 0, calls = 0;
-        FunctionIterator iterator = currentProgram.getFunctionManager().getFunctions(true);
+        Iterator<Function> iterator = machine.functions().iterator();
         while (iterator.hasNext()) {
             monitor.checkCancelled();
             Function function = iterator.next();
@@ -240,13 +258,12 @@ public class STPrototypeAnalyzer extends GhidraScript {
         }
         if (byFrameOffset.isEmpty()) return;
 
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
+            String mnemonic = machine.mnemonic(instruction);
             String[] operands =
-                splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+                splitOperands(machine.text(instruction));
             for (int operandIndex = 0; operandIndex < operands.length; operandIndex++) {
                 MemoryExpr memory = memoryExpr(operands[operandIndex]);
                 if (memory == null || !"EBP".equals(memory.register)) continue;
@@ -360,9 +377,9 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 proof.failure = "incomplete_cfg";
                 break;
             }
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
+            String mnemonic = machine.mnemonic(instruction);
             String[] operands = splitOperands(
-                instruction.toString().toUpperCase(Locale.ROOT));
+                machine.text(instruction));
             int aliases = state.registerAliases;
             Set<Long> stackAliases = new TreeSet<>(state.stackAliases);
             String site = addr(instruction.getAddress()) + " " + instruction;
@@ -737,13 +754,12 @@ public class STPrototypeAnalyzer extends GhidraScript {
         Set<Long> offsets = parameterFrameOffsets(function, parameter);
         int reads = 0;
         List<String> sites = new ArrayList<>();
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
+            String mnemonic = machine.mnemonic(instruction);
             String[] operands =
-                splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+                splitOperands(machine.text(instruction));
             for (int index = 0; index < operands.length; index++) {
                 MemoryExpr memory = memoryExpr(operands[index]);
                 if (memory == null || !"EBP".equals(memory.register) ||
@@ -856,8 +872,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
         boolean stackStateComplete = true;
         boolean wrapper = caller.getBody().getNumAddresses() <= 64 && directCalls(caller).size() == 1;
         int calls = 0;
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(caller.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(caller).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
             if (!instruction.getAddress().equals(caller.getEntryPoint()) &&
@@ -878,8 +893,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 pushes.clear();
                 stackStateComplete = false;
             }
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
-            String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+            String mnemonic = machine.mnemonic(instruction);
+            String[] operands = splitOperands(machine.text(instruction));
             observeParameterMemoryGeometry(caller, operands, registers);
             if ("PUSH".equals(mnemonic)) {
                 pushes.add(sourceValue(instruction, 0, operands.length == 0 ? "" : operands[0],
@@ -1089,8 +1104,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
         Instruction instruction = currentProgram.getListing().getInstructionBefore(callSite);
         for (int distance = 0; instruction != null && distance < 12; distance++) {
             if (!caller.getBody().contains(instruction.getAddress())) return false;
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
-            String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+            String mnemonic = machine.mnemonic(instruction);
+            String[] operands = splitOperands(machine.text(instruction));
             if ("PUSH".equals(mnemonic)) return true;
             if ("POP".equals(mnemonic) || "CALL".equals(mnemonic) ||
                     "RET".equals(mnemonic) || instruction.getFlowType().isJump()) return false;
@@ -1197,13 +1212,12 @@ public class STPrototypeAnalyzer extends GhidraScript {
         Set<Long> offsets = parameterFrameOffsets(function, parameter);
         Set<String> domains = new TreeSet<>();
         Set<String> loaded = new HashSet<>();
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
+            String mnemonic = machine.mnemonic(instruction);
             String[] operands = splitOperands(
-                instruction.toString().toUpperCase(Locale.ROOT));
+                machine.text(instruction));
             if (("MOVSX".equals(mnemonic) || "MOVZX".equals(mnemonic)) &&
                     operands.length >= 2 && isFullRegister(operands[0])) {
                 MemoryExpr memory = memoryExpr(operands[1]);
@@ -1269,14 +1283,13 @@ public class STPrototypeAnalyzer extends GhidraScript {
         if (function == null || parameter == null || !parameter.hasStackStorage()) return -1;
         Set<Long> offsets = parameterFrameOffsets(function, parameter);
         Set<Integer> widths = new TreeSet<>();
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
+            String mnemonic = machine.mnemonic(instruction);
             if ("LEA".equals(mnemonic)) continue;
             String[] operands = splitOperands(
-                instruction.toString().toUpperCase(Locale.ROOT));
+                machine.text(instruction));
             for (int index = 0; index < operands.length; index++) {
                 MemoryExpr memory = memoryExpr(operands[index]);
                 if (memory == null || !"EBP".equals(memory.register) ||
@@ -1730,12 +1743,11 @@ public class STPrototypeAnalyzer extends GhidraScript {
             return false;
 
         boolean afterCall = false, sawReturn = false;
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
-            String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+            String mnemonic = machine.mnemonic(instruction);
+            String[] operands = splitOperands(machine.text(instruction));
             if ("CALL".equals(mnemonic)) {
                 if (afterCall) return false;
                 afterCall = true;
@@ -1787,8 +1799,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
         Set<Address> reachedReturns = new HashSet<>();
         pending.add(new AccumulatorState(entry.getAddress(), false));
         int totalReturns = 0;
-        InstructionIterator count = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> count = machine.instructions(function).iterator();
         while (count.hasNext())
             if (count.next().getMnemonicString().toUpperCase(Locale.ROOT).startsWith("RET"))
                 totalReturns++;
@@ -1802,8 +1813,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 .getInstructionAt(state.address);
             if (instruction == null ||
                     !function.getBody().contains(instruction.getAddress())) return false;
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
-            String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+            String mnemonic = machine.mnemonic(instruction);
+            String[] operands = splitOperands(machine.text(instruction));
             boolean defined = state.fullPointer;
             if ("CALL".equals(mnemonic)) {
                 Function called = resolveThunk(directCalledFunction(instruction));
@@ -1896,8 +1907,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
         Set<Address> reachedReturns = new HashSet<>();
         pending.add(new OutputState(entry.getAddress(), 0, false));
         int totalReturns = 0;
-        InstructionIterator count = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> count = machine.instructions(function).iterator();
         while (count.hasNext())
             if (count.next().getMnemonicString().toUpperCase(Locale.ROOT).startsWith("RET"))
                 totalReturns++;
@@ -1911,8 +1921,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 .getInstructionAt(state.address);
             if (instruction == null ||
                     !function.getBody().contains(instruction.getAddress())) return "";
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
-            String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+            String mnemonic = machine.mnemonic(instruction);
+            String[] operands = splitOperands(machine.text(instruction));
             int aliases = state.aliases;
             boolean wrote = state.wrote;
 
@@ -1961,7 +1971,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
         for (Reference reference : instruction.getOperandReferences(operand))
             if (reference instanceof StackReference stack && parameter.isStackVariable() &&
                     stack.getStackOffset() == parameter.getStackOffset()) return true;
-        String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+        String[] operands = splitOperands(machine.text(instruction));
         if (operand < operands.length && parameter.isStackVariable()) {
             MemoryExpr memory = memoryExpr(operands[operand]);
             // In an EBP frame Ghidra's parameter stack offset excludes the saved frame
@@ -2399,13 +2409,12 @@ public class STPrototypeAnalyzer extends GhidraScript {
         if (receiver == null) return Map.of();
         Map<String, Integer> writes = new HashMap<>();
         Set<String> candidates = new HashSet<>();
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         int inspected = 0;
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
-            String mnemonic = instruction.getMnemonicString().toUpperCase(Locale.ROOT);
-            String[] operands = splitOperands(instruction.toString().toUpperCase(Locale.ROOT));
+            String mnemonic = machine.mnemonic(instruction);
+            String[] operands = splitOperands(machine.text(instruction));
             if (operands.length == 0) continue;
             String destination = cleanRegister(operands[0]);
             if (destination != null && isFullRegister(operands[0]) &&
@@ -2441,8 +2450,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
 
     private Set<Function> directCalls(Function function) {
         Set<Function> result = new HashSet<>();
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
             if (!"CALL".equalsIgnoreCase(instruction.getMnemonicString())) continue;
@@ -2454,8 +2462,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
     private Set<Address> basicBlockStarts(Function function) {
         Set<Address> result = new HashSet<>();
         result.add(function.getEntryPoint());
-        InstructionIterator instructions = currentProgram.getListing()
-            .getInstructions(function.getBody(), true);
+        Iterator<Instruction> instructions = machine.instructions(function).iterator();
         while (instructions.hasNext()) {
             Instruction instruction = instructions.next();
             if (!instruction.getFlowType().isJump()) continue;
@@ -2469,11 +2476,7 @@ public class STPrototypeAnalyzer extends GhidraScript {
     }
 
     private Function directCalledFunction(Instruction instruction) {
-        for (Address flow : instruction.getFlows()) {
-            Function function = currentProgram.getFunctionManager().getFunctionAt(flow);
-            if (function != null) return function;
-        }
-        return null;
+        return STMachineFacts.directCalledFunction(currentProgram, instruction);
     }
 
     private Function calledFunction(Instruction instruction) {
@@ -2521,15 +2524,10 @@ public class STPrototypeAnalyzer extends GhidraScript {
     }
 
     private List<Parameter> explicitParameters(Function function) {
-        List<Parameter> result = new ArrayList<>();
-        for (Parameter parameter : function.getParameters())
-            if (!parameter.isAutoParameter()) result.add(parameter);
-        return result;
+        return STMachineFacts.explicitParameters(function);
     }
     private Parameter explicitParameter(Function function, int ordinal) {
-        for (Parameter parameter : function.getParameters())
-            if (!parameter.isAutoParameter() && parameter.getOrdinal() == ordinal) return parameter;
-        return null;
+        return STMachineFacts.explicitParameter(function, ordinal);
     }
 
     private boolean trustedParameter(Function function, Parameter parameter) {
