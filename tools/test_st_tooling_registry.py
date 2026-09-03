@@ -27,3 +27,18 @@ class RegistryTests(unittest.TestCase):
         self.assertIn('STAbiRegressionGate.java',pipeline)
         self.assertIn('requireNoOpenTransaction',pipeline)
         self.assertIn('STImplementationIdentity.digest',pipeline)
+
+    def test_mutating_headless_commands_reject_save_failures(self):
+        root=Path(__file__).resolve().parents[1]
+        wrapper=(root/'docker/st-command.sh').read_text()
+        save_guard=re.search(
+            r'ghidra_save_failed\(\) \{(.*?)^\}',wrapper,re.M|re.S)
+        self.assertIsNotNone(save_guard)
+        self.assertIn('Error during analysis:',save_guard.group(1))
+        self.assertIn('Save failed for processed file:',save_guard.group(1))
+        recovery=re.search(r'run_recovery\(\) \{(.*?)^\}',wrapper,re.M|re.S)
+        script=re.search(r'run_script\(\) \{(.*?)^\}',wrapper,re.M|re.S)
+        self.assertIsNotNone(recovery)
+        self.assertIsNotNone(script)
+        self.assertGreaterEqual(recovery.group(1).count('ghidra_save_failed'),2)
+        self.assertIn('ghidra_save_failed',script.group(1))

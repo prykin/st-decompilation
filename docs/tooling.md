@@ -122,3 +122,61 @@ audit. Snapshot verification retained semantic fingerprint
 The current generated source manifest is
 `39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761`;
 the change from the accepted pre-refactor manifest is producer metadata only.
+
+The second bounded checkpoint adds three contracts without changing recovery
+policy:
+
+- Prototype propagation caches immutable per-function contributions only inside
+  one analyzer invocation and invalidates them from exact inferred-seed reads.
+  Never persist this cache across a Program mutation.
+- `STExportFingerprint` composes the exact per-function body-cache key while
+  `STDecompExport` still discovers Program, CFG, datatype and call dependencies.
+  Changes to unrelated global types therefore do not invalidate a function
+  whose complete dependency input is unchanged.
+- `STPipelineRegistry.ABI_REFRESH` is the first declarative execution plan.
+  Registry validation rejects missing artifact producers, undeclared dependency
+  cycles, duplicate outputs and missing pair sources. `STRecoveryPipeline`
+  continues to execute the plan and retains transaction, auto-analysis, ABI-gate
+  and convergence authority.
+- Ghidra provider preflight resolves the running pipeline's and loader's nested
+  runtime classes before loading changed sibling sources. The provider audit
+  rechecks those classes after the complete source bundle has loaded; a stale
+  OSGi wiring failure is therefore a hard loading failure, not a surprise at
+  the first pipeline step. The contract build also rejects compiler-synthetic
+  numeric pipeline classes such as the lazy enum-switch `$1` table.
+
+Accepted-snapshot replay retained the corpus manifest
+`f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`;
+all 10,407 function records and all 5,035 quality entries were reused without
+decompilation. The ABI gate has zero errors and warnings after removing its
+already-consumed transition record.
+
+An export-only mode which creates no analyzer stamps preserves the existing
+ignored semantic analyzer cache. It must never publish an empty replacement;
+each retained entry is still revalidated against Program semantics, transitive
+source identity, declared input digests and exact output digests before reuse.
+
+Git LFS is intentionally narrow: the packed Program, recursive decompiler
+JSONL, and `recovery/**/machine/pcode.tsv` use LFS. Do not add whole generated
+directories to LFS; ordinary TSV/JSON reports and generated C++ need useful
+text diffs and are not opaque binary assets.
+
+The completed replay confirms 328/328 warning-free translation units, 306
+Python tests, the full 125-source Java compilation, 111 provider-loaded scripts
+plus 14 helpers, and a matching packed-snapshot semantic fingerprint. The
+four-entry analyzer cache survived a corpus-only export byte-for-byte; the
+export reused all 10,407 function records and all 5,035 quality entries.
+
+Do not trust the headless process exit code by itself for mutating commands.
+Ghidra 12.1.2 can emit `Error during analysis: File error during save` after a
+successful script and still exit zero. `run_recovery` and `run_script` retain
+the complete diagnostic stream and turn both known save-failure forms into a
+hard failure. A call-result cleanup restart is accepted only when that save
+guard is clear.
+
+`docker/run.sh source-tree` has a content-bound no-op path for the accepted game
+tree. It checks the receipt, corpus and transitive producer identities, every
+declared input, the ownership marker, the exact 339-file set and every size/hash
+before skipping generation. A missing, edited, extra or symlinked payload is a
+cache miss and invokes the normal transactional writer. The independent
+`src/ST.exe/libraries/` subtree is deliberately outside this reuse decision.

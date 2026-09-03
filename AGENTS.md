@@ -22,6 +22,10 @@ Original binaries are local under ignored `bin/` and must not be committed.
 
 - Use an ordinary Git/LFS checkout on a local filesystem. Synchronize through
   `origin`; do not inspect, edit, or run the project through a network mirror.
+- Keep Git LFS narrow and attribute-driven: packed `ghidra/*.gzf`, recursive
+  `decomp/**/*.jsonl`, and exact heavy `recovery/**/machine/pcode.tsv` tables.
+  Do not put all of `recovery/`, `decomp/`, or generated `src/` in LFS; their
+  ordinary reports and source are reviewable text and need useful diffs.
 - The preferred reproducible runner is `docker/run.sh`. Its Compose image pins
   Ghidra 12.1.2 and JDK 21, mounts the working tree at `/workspace`, mounts
   `.git` read-only, and has no repository credentials. Hydrate `proj/` first
@@ -47,6 +51,9 @@ Original binaries are local under ignored `bin/` and must not be committed.
   `caffeinate -dims`. A busy Java process does not itself prevent idle sleep.
 - Analyzers are read-only and write proposals to `recovery/ST.exe/`; appliers
   consume the exact proposal TSV and mutate Ghidra transactionally.
+- A mutating headless run is successful only when both the command and database
+  save succeed. Ghidra 12.1.2 may log a save failure while returning zero; keep
+  the runner's full-log save guard and never accept process status alone.
 - Never bulk-enable `apply=0` or related review flags. Preserve `USER_DEFINED`,
   `IMPORTED`, stale baselines, edited generated types, and explicit conflicts.
 - Run `STDecompExport` with the repository's `decomp/` directory only after the
@@ -67,6 +74,10 @@ Original binaries are local under ignored `bin/` and must not be committed.
   large `decomp.c` example.
 - `tools/st_source_tree.py` is the only writer for generated `src/ST.exe`.
   Run it only against a `passed` receipt; do not hand-edit its generated tree.
+  The `source-tree` command may skip that writer only after
+  `st_source_reuse.py` verifies the current receipt, corpus/producer/input
+  binding, exact generated file set and every payload digest. Independent
+  `src/ST.exe/libraries/` projections are outside this game-tree cache.
   Internal source identity is `st::fn_ADDRESS`, while recovered names and paths
   remain provenance. Treat `src/ST.exe/audit/` and compiler diagnostics as a
   review queue, never as permission to add arbitrary casts or zero-filled stubs.

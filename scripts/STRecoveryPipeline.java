@@ -120,6 +120,7 @@ public class STRecoveryPipeline extends GhidraScript {
         long started = System.nanoTime();
         startRun(options.mode, started);
         try {
+            preloadRuntimeTypes();
             preflightScripts();
             section("startup ABI validation");
             runAbiRegressionGate("startup");
@@ -202,6 +203,22 @@ public class STRecoveryPipeline extends GhidraScript {
                 "returns, save normally. If it is disabled, Ghidra reports that the Program has " +
                 "no unsaved changes; close the project normally and verify a recovered symbol " +
                 "after reopening before committing its project files.");
+    }
+
+    /**
+     * Ghidra's Java provider may replace the source bundle while preflight
+     * loads another changed script.  A nested pipeline class first resolved
+     * after that replacement can then be rejected through the old bundle
+     * wiring even though the enclosing script is already running.  Resolve
+     * every compiler-emitted nested runtime type before provider preflight;
+     * this is automatic for future records/helpers and does not execute a
+     * pipeline step or touch the Program.
+     */
+    public static void preloadRuntimeTypes() throws Exception {
+        STScriptLoading.preloadRuntimeTypes();
+        ClassLoader loader = STRecoveryPipeline.class.getClassLoader();
+        for (Class<?> type : STRecoveryPipeline.class.getDeclaredClasses())
+            Class.forName(type.getName(), true, loader);
     }
 
     /** Fast structural loop: types/debug names, message ABI, exact entries, factories and classes. */
@@ -385,16 +402,10 @@ public class STRecoveryPipeline extends GhidraScript {
      */
     private void runAbiRefresh() throws Exception {
         section("ABI prototype and return refresh");
+        STPipelineRegistry.FixedPoint plan = STPipelineRegistry.ABI_REFRESH;
         boolean converged = false;
-        for (int pass = 1; pass <= MAX_DEEP_PASSES; pass++) {
-            int changed = pair("STAbiConsistencyAnalyzer.java",
-                "STAbiConsistencyApplier.java", "abi_consistency_proposals.tsv",
-                "abi_consistency_apply_report.tsv");
-            changed += pair("STReturnSemanticsAnalyzer.java",
-                "STReturnSemanticsApplier.java", "return_semantics_proposals.tsv",
-                "return_semantics_apply_report.tsv");
-            changed += runPrototypeCycle();
-            runAbiRegressionGate("abi-refresh-pass-" + pass);
+        for (int pass = 1; pass <= plan.maxPasses(); pass++) {
+            int changed = executePlan(plan.repeated(), pass);
             println("ABI refresh pass " + pass + ": mutating rows=" + changed);
             if (changed == 0) {
                 converged = true;
@@ -403,16 +414,48 @@ public class STRecoveryPipeline extends GhidraScript {
         }
         if (!converged)
             throw new IllegalStateException("ABI refresh did not reach a fixed point in " +
-                MAX_DEEP_PASSES + " passes; inspect prototype, return-semantics and " +
+                plan.maxPasses() + " passes; inspect prototype, return-semantics and " +
                 "ABI-consistency apply reports under " + recoveryProgram);
 
-        runLocalLifetimeFixpoint();
-        // Lifetime splitting can retire or merge generated anonymous records just
-        // like the end of the broad deep pipeline.  Keep this first-class ABI
-        // refresh mode semantically complete so an interrupted finalization can
-        // be resumed without rerunning every unrelated whole-program analyzer.
-        runTypeLifecycleFixpoint();
-        runAbiRegressionGate("abi-refresh-final");
+        executePlan(plan.finalizers(), 0);
+    }
+
+    private int executePlan(List<STPipelineRegistry.Action> actions, int pass)
+            throws Exception {
+        int changed = 0;
+        for (STPipelineRegistry.Action action : actions) {
+            int actionChanged;
+            // An enum switch emits a compiler-synthetic STRecoveryPipeline$1
+            // table. Ghidra can invalidate the running source bundle during
+            // provider preflight before that hidden class is first resolved.
+            // Direct comparisons keep the dispatch in this already loaded
+            // class and make the source schedule explicit.
+            if (action.kind() == STPipelineRegistry.ActionKind.PAIR) {
+                STPipelineRegistry.Pair pair = action.pair();
+                actionChanged = pair(pair.analyzer(), pair.applier(),
+                    pair.proposals(), pair.report());
+            }
+            else if (action.kind() == STPipelineRegistry.ActionKind.PROTOTYPE_CYCLE)
+                actionChanged = runPrototypeCycle();
+            else if (action.kind() == STPipelineRegistry.ActionKind.ABI_GATE) {
+                runAbiRegressionGate(action.phase(pass));
+                actionChanged = 0;
+            }
+            else if (action.kind() ==
+                    STPipelineRegistry.ActionKind.LOCAL_LIFETIME_FIXPOINT)
+                actionChanged = runLocalLifetimeFixpoint();
+            else if (action.kind() ==
+                    STPipelineRegistry.ActionKind.TYPE_LIFECYCLE_FIXPOINT) {
+                // Lifetime splitting can retire or merge generated anonymous records
+                // just like the end of the broad deep pipeline.
+                runTypeLifecycleFixpoint();
+                actionChanged = 0;
+            }
+            else throw new IllegalStateException(
+                "Unsupported pipeline action: " + action.kind());
+            if (action.contributesMutations()) changed += actionChanged;
+        }
+        return changed;
     }
 
     private void runExport() throws Exception {
@@ -1117,8 +1160,8 @@ public class STRecoveryPipeline extends GhidraScript {
         // A mode which reached no cacheable analyzer must not erase a valid
         // semantic-keyed cache. If the Program changed, the recorded semantic
         // simply fails validation on the next run.
-        if (runMode.equals("export") && analyzerStamps.isEmpty()) {
-            logLine("analyzer_cache_preserved export_only=true");
+        if (analyzerStamps.isEmpty()) {
+            logLine("analyzer_cache_preserved no_analyzer_stamps=true mode=" + runMode);
             return;
         }
         String semantic = evidenceSemanticFingerprint();

@@ -78,6 +78,9 @@ public class STPrototypeAnalyzer extends GhidraScript {
     private final List<ByteBufferAudit> byteBufferAudits = new ArrayList<>();
     private final Map<TargetKey, ByteBufferProof> byteBufferProofs = new TreeMap<>();
     private Map<TargetKey, String> inferredSeeds = Map.of();
+    private final Map<Address, FunctionContribution> functionContributions =
+        new HashMap<>();
+    private Set<TargetKey> activeSeedReads;
     private DataTypeManager dataTypes;
     private STMachineIndex machine;
     private int reverseReturnEvidence;
@@ -96,6 +99,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
         definiteOutputTypes.clear();
         byteBufferProofs.clear();
         int functionsSeen = 0, callSites = 0, propagationPasses = 0;
+        int functionsRescanned = 0, functionsReused = 0;
+        Set<TargetKey> changedSeeds = Set.of();
         List<Map<TargetKey, String>> seedHistory = new ArrayList<>();
         Map<String, Integer> seedStateIndex = new LinkedHashMap<>();
         seedHistory.add(new TreeMap<>(inferredSeeds));
@@ -104,27 +109,20 @@ public class STPrototypeAnalyzer extends GhidraScript {
             long passStarted = System.nanoTime();
             println("Prototype propagation pass " + pass + "/" +
                 MAX_TYPE_PROPAGATION_PASSES);
-            evidence.clear();
-            boundaryEdges.clear();
-            localPointerOutputTargets.clear();
-            aggregatePointerOutputTargets.clear();
-            definiteOutputReusedParameters.clear();
-            addressedStackParameters.clear();
-            addressedStackScalarDomains.clear();
-            callSiteAudits.clear();
-            byteBufferAudits.clear();
-            reverseReturnEvidence = 0;
             sccComponents = 0;
             sccTargets = 0;
-            ScanCounts counts = scanAllFunctions();
+            ScanCounts counts = scanAllFunctions(changedSeeds);
             functionsSeen = counts.functions;
             callSites = counts.callSites;
+            functionsRescanned += counts.rescanned;
+            functionsReused += counts.reused;
             addAddressedStackParameterScalarEvidence();
             addNarrowRawStorageFallbacks();
             addStronglyConnectedBoundaryEvidence();
             Map<TargetKey, String> nextSeeds = qualifiedInferredSeeds();
             println("Prototype pass " + pass + " elapsed=" +
-                elapsed(System.nanoTime() - passStarted) + ", seeds=" + nextSeeds.size());
+                elapsed(System.nanoTime() - passStarted) + ", seeds=" + nextSeeds.size() +
+                ", rescanned=" + counts.rescanned + ", reused=" + counts.reused);
             propagationPasses = pass;
             if (nextSeeds.equals(inferredSeeds)) break;
             String nextFingerprint = seedStateFingerprint(nextSeeds);
@@ -138,36 +136,32 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 for (Map<TargetKey, String> state : cycle)
                     union.addAll(state.keySet());
                 propagationCycleDroppedSeeds = union.size() - consensus.size();
+                Set<TargetKey> cycleChanges =
+                    STDependencyWorklist.changedKeys(inferredSeeds, consensus);
                 inferredSeeds = consensus;
 
                 // Proposal evidence must correspond to the conservative cycle
                 // intersection, not to an arbitrary MAX_PASS parity.
-                evidence.clear();
-                boundaryEdges.clear();
-                localPointerOutputTargets.clear();
-                aggregatePointerOutputTargets.clear();
-                definiteOutputReusedParameters.clear();
-                addressedStackParameters.clear();
-                addressedStackScalarDomains.clear();
-                callSiteAudits.clear();
-                byteBufferAudits.clear();
-                reverseReturnEvidence = 0;
                 sccComponents = 0;
                 sccTargets = 0;
                 long finalScanStarted = System.nanoTime();
-                ScanCounts finalCounts = scanAllFunctions();
+                ScanCounts finalCounts = scanAllFunctions(cycleChanges);
                 functionsSeen = finalCounts.functions;
                 callSites = finalCounts.callSites;
+                functionsRescanned += finalCounts.rescanned;
+                functionsReused += finalCounts.reused;
                 addAddressedStackParameterScalarEvidence();
                 addNarrowRawStorageFallbacks();
                 addStronglyConnectedBoundaryEvidence();
                 println("Prototype conservative cycle scan elapsed=" +
-                    elapsed(System.nanoTime() - finalScanStarted));
+                    elapsed(System.nanoTime() - finalScanStarted) + ", rescanned=" +
+                    finalCounts.rescanned + ", reused=" + finalCounts.reused);
                 propagationPasses = pass + 1;
                 break;
             }
             seedStateIndex.put(nextFingerprint, seedHistory.size());
             seedHistory.add(new TreeMap<>(nextSeeds));
+            changedSeeds = STDependencyWorklist.changedKeys(inferredSeeds, nextSeeds);
             inferredSeeds = nextSeeds;
         }
         machine.requireUnchanged();
@@ -191,7 +185,9 @@ public class STPrototypeAnalyzer extends GhidraScript {
                 ", cycle_length: " + propagationCycleLength +
                 ", cycle_seeds_dropped: " + propagationCycleDroppedSeeds));
         println("Machine index: functions=" + machine.scannedFunctions() +
-            ", reused_instruction_lists=" + machine.cacheHits());
+            ", reused_instruction_lists=" + machine.cacheHits() +
+            ", propagation_function_rescans=" + functionsRescanned +
+            ", propagation_function_reuses=" + functionsReused);
     }
 
     private String elapsed(long nanos) {
@@ -224,19 +220,126 @@ public class STPrototypeAnalyzer extends GhidraScript {
         return result;
     }
 
-    private ScanCounts scanAllFunctions() throws Exception {
-        int functions = 0, calls = 0;
+    private ScanCounts scanAllFunctions(Set<TargetKey> changedSeeds) throws Exception {
+        int functions = 0, calls = 0, rescanned = 0, reused = 0;
+        List<FunctionContribution> pass = new ArrayList<>();
         Iterator<Function> iterator = machine.functions().iterator();
         while (iterator.hasNext()) {
             monitor.checkCancelled();
             Function function = iterator.next();
             if (function.isThunk() || function.isExternal() || isLibrary(function)) continue;
             functions++;
+            FunctionContribution contribution =
+                functionContributions.get(function.getEntryPoint());
+            if (contribution == null || STDependencyWorklist.affected(
+                    contribution.seedDependencies, changedSeeds)) {
+                contribution = scanFunction(function);
+                functionContributions.put(function.getEntryPoint(), contribution);
+                rescanned++;
+            }
+            else reused++;
+            calls += contribution.callSites;
+            pass.add(contribution);
+        }
+        clearScanAccumulators();
+        for (FunctionContribution contribution : pass)
+            mergeContribution(contribution);
+        return new ScanCounts(functions, calls, rescanned, reused);
+    }
+
+    private FunctionContribution scanFunction(Function function) throws Exception {
+        clearScanAccumulators();
+        activeSeedReads = new TreeSet<>();
+        try {
             addLocalParameterEvidence(function);
             addLocalByteBufferEvidence(function);
-            calls += analyze(function);
+            int calls = analyze(function);
+            return captureContribution(calls, activeSeedReads);
         }
-        return new ScanCounts(functions, calls);
+        finally {
+            activeSeedReads = null;
+        }
+    }
+
+    private String inferredSeed(TargetKey key) {
+        if (activeSeedReads != null) activeSeedReads.add(key);
+        return inferredSeeds.getOrDefault(key, "");
+    }
+
+    private void clearScanAccumulators() {
+        evidence.clear();
+        boundaryEdges.clear();
+        localPointerOutputTargets.clear();
+        aggregatePointerOutputTargets.clear();
+        definiteOutputReusedParameters.clear();
+        addressedStackParameters.clear();
+        addressedStackScalarDomains.clear();
+        callSiteAudits.clear();
+        byteBufferAudits.clear();
+        reverseReturnEvidence = 0;
+    }
+
+    private FunctionContribution captureContribution(int calls,
+            Set<TargetKey> seedDependencies) {
+        Map<TargetKey, Evidence> evidenceCopy = new TreeMap<>();
+        evidence.forEach((key, value) -> evidenceCopy.put(key, copyEvidence(value)));
+        Map<TargetKey, Set<TargetKey>> edgeCopy = new TreeMap<>();
+        boundaryEdges.forEach((key, value) -> edgeCopy.put(key, new TreeSet<>(value)));
+        Map<TargetKey, Set<String>> scalarCopy = new TreeMap<>();
+        addressedStackScalarDomains.forEach(
+            (key, value) -> scalarCopy.put(key, new TreeSet<>(value)));
+        return new FunctionContribution(evidenceCopy, edgeCopy,
+            new TreeSet<>(localPointerOutputTargets),
+            new TreeSet<>(aggregatePointerOutputTargets),
+            new TreeSet<>(definiteOutputReusedParameters),
+            new TreeSet<>(addressedStackParameters), scalarCopy,
+            List.copyOf(callSiteAudits), List.copyOf(byteBufferAudits),
+            reverseReturnEvidence, calls, Set.copyOf(seedDependencies));
+    }
+
+    private Evidence copyEvidence(Evidence source) {
+        Evidence result = new Evidence();
+        result.types.putAll(source.types);
+        result.names.putAll(source.names);
+        result.sites.addAll(source.sites);
+        result.strongSites.addAll(source.strongSites);
+        source.typeSites.forEach(
+            (key, value) -> result.typeSites.put(key, new TreeSet<>(value)));
+        source.strongTypeSites.forEach(
+            (key, value) -> result.strongTypeSites.put(key, new TreeSet<>(value)));
+        result.strongCount = source.strongCount;
+        return result;
+    }
+
+    private void mergeContribution(FunctionContribution contribution) {
+        contribution.evidence.forEach((key, source) -> {
+            Evidence target = evidence.computeIfAbsent(key, ignored -> new Evidence());
+            source.names.forEach((name, count) ->
+                target.names.merge(name, count, Integer::sum));
+            target.sites.addAll(source.sites);
+            target.strongSites.addAll(source.strongSites);
+            source.typeSites.forEach((type, sites) ->
+                target.typeSites.computeIfAbsent(type, ignored -> new TreeSet<>())
+                    .addAll(sites));
+            source.strongTypeSites.forEach((type, sites) ->
+                target.strongTypeSites.computeIfAbsent(type, ignored -> new TreeSet<>())
+                    .addAll(sites));
+            target.typeSites.forEach((type, sites) ->
+                target.types.put(type, sites.size()));
+            target.strongCount = target.strongSites.size();
+        });
+        contribution.boundaryEdges.forEach((key, targets) ->
+            boundaryEdges.computeIfAbsent(key, ignored -> new TreeSet<>()).addAll(targets));
+        localPointerOutputTargets.addAll(contribution.localPointerOutputTargets);
+        aggregatePointerOutputTargets.addAll(contribution.aggregatePointerOutputTargets);
+        definiteOutputReusedParameters.addAll(contribution.definiteOutputReusedParameters);
+        addressedStackParameters.addAll(contribution.addressedStackParameters);
+        contribution.addressedStackScalarDomains.forEach((key, domains) ->
+            addressedStackScalarDomains.computeIfAbsent(key, ignored -> new TreeSet<>())
+                .addAll(domains));
+        callSiteAudits.addAll(contribution.callSiteAudits);
+        byteBufferAudits.addAll(contribution.byteBufferAudits);
+        reverseReturnEvidence += contribution.reverseReturnEvidence;
     }
 
     /**
@@ -927,8 +1030,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
                         instruction.getAddress(), wrapper);
                     applyDefiniteStackSlotOutputs(caller, called, pushes,
                         stackSpills, instruction.getAddress());
-                    String returnedType = inferredSeeds.getOrDefault(
-                        new TargetKey(called.getEntryPoint(), "return", -1), "");
+                    String returnedType = inferredSeed(
+                        new TargetKey(called.getEntryPoint(), "return", -1));
                     boolean inferredReturn = !returnedType.isBlank();
                     if (returnedType.isBlank() &&
                             !scriptAppliedTarget(called, "return", -1))
@@ -1162,8 +1265,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
                     source.getOrdinal()),
                 new TargetKey(called.getEntryPoint(), "parameter",
                     target.getOrdinal()));
-        String inferredTarget = inferredSeeds.getOrDefault(
-            new TargetKey(called.getEntryPoint(), "parameter", target.getOrdinal()), "");
+        String inferredTarget = inferredSeed(
+            new TargetKey(called.getEntryPoint(), "parameter", target.getOrdinal()));
         String type = !inferredTarget.isBlank() ? inferredTarget :
             trustedParameter(called, target) ?
                 meaningfulType(target.getDataType()) : "";
@@ -2377,9 +2480,8 @@ public class STPrototypeAnalyzer extends GhidraScript {
             boolean trusted = trustedParameter(function, parameter);
             boolean scriptOwned = scriptAppliedTarget(function, "parameter",
                 parameter.getOrdinal());
-            String type = inferredSeeds.getOrDefault(
-                new TargetKey(function.getEntryPoint(), "parameter",
-                    parameter.getOrdinal()), "");
+            String type = inferredSeed(new TargetKey(function.getEntryPoint(), "parameter",
+                parameter.getOrdinal()));
             if (!type.isBlank()) trusted = true;
             else type = scriptOwned ? "" : meaningfulType(parameter.getDataType());
             String name = scriptOwned ? "" : trustedParameterName(parameter) ?
@@ -3526,7 +3628,20 @@ public class STPrototypeAnalyzer extends GhidraScript {
         final Map<String, Set<String>> strongTypeSites = new TreeMap<>();
         int strongCount;
     }
-    private record ScanCounts(int functions, int callSites) { }
+    private record FunctionContribution(
+        Map<TargetKey, Evidence> evidence,
+        Map<TargetKey, Set<TargetKey>> boundaryEdges,
+        Set<TargetKey> localPointerOutputTargets,
+        Set<TargetKey> aggregatePointerOutputTargets,
+        Set<TargetKey> definiteOutputReusedParameters,
+        Set<TargetKey> addressedStackParameters,
+        Map<TargetKey, Set<String>> addressedStackScalarDomains,
+        List<CallSiteAudit> callSiteAudits,
+        List<ByteBufferAudit> byteBufferAudits,
+        int reverseReturnEvidence,
+        int callSites,
+        Set<TargetKey> seedDependencies) { }
+    private record ScanCounts(int functions, int callSites, int rescanned, int reused) { }
     private static class Proposal {
         final Address address; final String expectedFunction, kind, expectedTargetName,
             expectedTargetType, expectedTargetSource, proposedName, proposedType,

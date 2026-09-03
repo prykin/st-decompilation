@@ -47,4 +47,3 @@ info	accepted-refresh	fixture	protected_boolean_boundary_c	token:extraout_	0	0		
 info	accepted-refresh	fixture	protected_boolean_boundary_c	token:in_stack_	0	0			ok	Preserve an accepted boolean ABI against generic family widening
 info	accepted-refresh	fixture	protected_boolean_boundary_c	token:unaff_	0	0			ok	Preserve an accepted boolean ABI against generic family widening
 info	accepted-refresh	fixture	protected_boolean_boundary_c	token:CONCAT31(	0	0			ok	Preserve an accepted boolean ABI against generic family widening
-warning	accepted-refresh	policy	vtable:table:007905A0@20	transition_lifecycle	b71502301cdcbf06a9825e973f843f1424c0247d736abdb8a36d7c69f3ba82f6	6704db2f3c1ed644de417455cf5a9a5591cec5541fd87b1501fbc824fa68a7f9			unused_transition	Remove transition boat_stopmove_remove_phantom_parameter after its candidate ABI becomes the accepted baseline, or correct its fingerprints if the reviewed candidate changed

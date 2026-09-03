@@ -452,3 +452,81 @@ T-006 through T-008 remain deliberately partial as shown in the checkpoint
 table. Continue them one evidence family at a time with exact old/new replay;
 do not infer that the successful infrastructure checkpoint authorizes a broad
 proof-engine or scheduler rewrite.
+
+## Second implementation checkpoint
+
+The next bounded slice keeps the same accepted Program and corpus while making
+the three remaining high-risk packets independently testable:
+
+- **T-006:** `STPrototypeAnalyzer` now retains immutable per-function
+  contributions during one unchanged Program epoch and rescans only functions
+  whose exact inferred-boundary seeds changed. Its SCC intersection and cycle
+  rescan remain authoritative. On the accepted Program the seven propagation
+  scans examined 8,186 function contributions and reused 27,059; all five
+  proposal/audit payloads were byte-identical to the frozen analyzer.
+- **T-007:** the exact canonical and legacy padded-call-fixup function cache
+  digests are composed by the pure `STExportFingerprint` helper. Program/CFG
+  dependency discovery remains in the exporter. A full corpus export reused
+  10,407/10,407 function records and 5,035/5,035 quality-analysis entries; the
+  accepted corpus manifest stayed
+  `f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`.
+- **T-008:** analyzer artifact dependencies now distinguish ordinary inputs,
+  explicit external producers and previous-epoch feedback. Missing producers,
+  undeclared cycles and ambiguous output ownership fail neutral contract tests.
+  The ABI-refresh fixed point is the first execution slice whose exact pair,
+  gate and finalizer order comes from a validated declarative plan; the existing
+  pipeline still owns transactions, settling, evidence and convergence.
+
+The ABI transition used to accept the earlier `STBoatC::StopMove` correction
+was also removed after its candidate became the accepted baseline. The normal
+accepted-refresh gate now has zero errors and zero warnings. This is lifecycle
+cleanup required by the existing policy, not a new ABI change.
+
+The real provider replay also exposed a Ghidra source-bundle lifetime edge:
+loading a changed sibling source can invalidate the currently running script's
+old bundle wiring before one of its compiler-emitted nested classes is first
+resolved. Pipeline/runtime-loader nested classes are now resolved before the
+provider preflight. `script-load-audit` repeats that order and then resolves the
+same nested classes again after every source has loaded, so this failure cannot
+silently return as a late first-step `NoClassDefFoundError`.
+Enum-switch dispatch in the running pipeline is forbidden for the same reason:
+`javac` otherwise creates an undiscoverable lazy `$1` switch-map class. The Java
+contract build rejects such a compiler-synthetic pipeline class.
+
+An unrelated cache-lifecycle defect found by this replay is fixed as well.
+`corpus-export` used to replace the ignored semantic analyzer cache with an
+empty file because that mode intentionally produced no analyzer stamps. A mode
+which runs no cacheable analyzer now preserves the prior content-bound cache;
+stale entries still fail their Program/source/dependency/artifact checks at the
+next consumer.
+
+The Java contract harness compiles the complete current `ST*.java` source set
+against the pinned Ghidra classpath instead of maintaining another helper-name
+list. Heavy exact machine p-code tables under `recovery/**/machine/pcode.tsv`
+are now Git LFS objects. Smaller review tables, generated source and ordinary
+manifests remain normal Git text so diffs and local tooling stay useful.
+
+The confirming replay is complete. `abi-refresh` reached zero mutations, then
+`corpus-export` retained its four validated analyzer-cache entries byte-for-byte,
+reused 10,407/10,407 function records and 5,035/5,035 quality entries, and kept
+the accepted corpus manifest. The regenerated 328-unit source tree passes the
+328/328 warning-free compile gate, the provider audit reports 111 scripts plus
+14 helpers, all 306 Python tests and the complete Java-source contract build
+pass, and snapshot verification reproduces the accepted semantic fingerprint.
+
+The replay also found a runner-level false success: Ghidra can log a failed
+database save after a successful script while returning process status zero.
+Both mutating recovery and `run-script` commands now scan their complete
+headless diagnostic stream and fail on either Ghidra save-failure form. The
+expected call-result cleanup restart remains distinct and is allowed only when
+no save failure occurred.
+
+The next bounded T-004/T-009 optimization avoids a demonstrated no-op cost
+without moving source semantics. Before invoking the sole game source writer,
+`st_source_reuse.py` verifies the passed receipt, corpus manifest, transitive
+generator digest, exact input hashes, ownership marker, complete 339-file set,
+sizes and payload hashes. Independent library projections are excluded. A
+single mismatch falls back to the ordinary transactional full generation; the
+fast path never repairs, rewrites or accepts a partially generated tree. The
+accepted tree now reuses in roughly five seconds instead of repeating the
+observed 22-minute render, with an unchanged source manifest.

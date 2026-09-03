@@ -126,6 +126,14 @@ run_logged() {
     )
 }
 
+ghidra_save_failed() {
+    grep -Eq 'ERROR .* Error during analysis:|REPORT: Save failed for processed file:' "$1"
+}
+
+ghidra_script_failed() {
+    grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:' "$1"
+}
+
 with_project_lock() {
     require_project
     exec 9>"$log_root/project-writer.lock"
@@ -565,22 +573,32 @@ run_recovery() {
     echo "mode=$mode"
     echo "ghidra=$ghidra_home"
     java -version
-    local status bootstrap_staging restart_sentinel restart_count
+    local status bootstrap_staging restart_sentinel restart_count diagnostic
     bootstrap_staging="$repo/recovery/$program/pipeline_bootstrap.log.tmp"
     restart_sentinel="$repo/.st-local/restart-after-call-result-cleanup"
     restart_count=0
     while true; do
         rm -f -- "$restart_sentinel"
+        diagnostic=$(mktemp "$log_root/recovery-headless-diagnostic.XXXXXX")
         set +e
         "$headless" "$project_root" "$project_name" \
             -process "$program" -noanalysis \
             -scriptPath "$repo/scripts" \
-            -postScript STRecoveryLauncher.java "$run_mode"
-        status=$?
+            -postScript STRecoveryLauncher.java "$run_mode" 2>&1 | tee "$diagnostic"
+        local -a statuses=("${PIPESTATUS[@]}")
+        status=${statuses[0]}
+        if (( status == 0 && statuses[1] != 0 )); then status=${statuses[1]}; fi
         set -e
+        if ghidra_save_failed "$diagnostic"; then
+            status=1
+        fi
         if [[ -f "$restart_sentinel" ]]; then
+            if (( status != 0 )) && ghidra_save_failed "$diagnostic"; then
+                rm -f -- "$restart_sentinel" "$diagnostic"
+                return "$status"
+            fi
             restart_count=$((restart_count + 1))
-            rm -f -- "$restart_sentinel" "$bootstrap_staging"
+            rm -f -- "$restart_sentinel" "$bootstrap_staging" "$diagnostic"
             (( restart_count <= 8 )) ||
                 fail "call-result cleanup did not converge after 8 fresh Ghidra processes"
             echo "Restarting Ghidra after committed call-result override cleanup ($restart_count/8)"
@@ -591,6 +609,10 @@ run_recovery() {
             run_mode=call-result-refresh
             continue
         fi
+        if (( status == 0 )) && ghidra_script_failed "$diagnostic"; then
+            status=1
+        fi
+        rm -f -- "$diagnostic"
         (( status == 0 )) || return "$status"
         [[ ! -f "$bootstrap_staging" ]] ||
             fail "Ghidra reported a script failure; inspect $bootstrap_staging and the retained run logs"
@@ -620,6 +642,13 @@ import_program() {
 
 generate_source() {
     require_repository
+    if python3 "$repo/tools/st_source_reuse.py" \
+            --repo "$repo" \
+            --corpus "$repo/decomp/ST.exe" \
+            --receipt "$repo/recovery/ST.exe/export_receipt.json" \
+            --output "$repo/src/ST.exe"; then
+        return
+    fi
     python3 "$repo/tools/st_source_tree.py" \
         --repo "$repo" \
         --corpus "$repo/decomp/ST.exe" \
@@ -964,8 +993,8 @@ run_script() {
     status=${statuses[0]}
     if (( status == 0 && statuses[1] != 0 )); then status=${statuses[1]}; fi
     set -e
-    if (( status == 0 )) && grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:' "$diagnostic"; then
+    if (( status == 0 )) &&
+            { ghidra_script_failed "$diagnostic" || ghidra_save_failed "$diagnostic"; }; then
         status=1
     fi
     rm -f -- "$diagnostic"

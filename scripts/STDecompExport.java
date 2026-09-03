@@ -959,16 +959,16 @@ public class STDecompExport extends GhidraScript {
             List<String> comments = collectComments(function);
             callRelationRows.addAll(functionCallRelations(function));
             Path decompPath = dir.resolve("decomp.c");
-            FunctionFingerprints fingerprints = functionFingerprints(function, tags, callers,
+            STExportFingerprint.Result fingerprints = functionFingerprints(function, tags, callers,
                 callees, stringsUsed, globalsUsed, comments, calledFunctions, decompPath);
-            String fingerprint = fingerprints.canonical;
+            String fingerprint = fingerprints.canonical();
             Path fingerprintPath = dir.resolve("fingerprint.sha256");
             Path metaPath = dir.resolve("meta.json");
             String storedFingerprint = Files.exists(fingerprintPath) ?
                 Files.readString(fingerprintPath, StandardCharsets.UTF_8).trim() : "";
             boolean reusable = Files.exists(metaPath) &&
                 (fingerprint.equals(storedFingerprint) ||
-                    fingerprints.paddedCallFixup.equals(storedFingerprint)) &&
+                    fingerprints.paddedCallFixup().equals(storedFingerprint)) &&
                 (!bodyExported ||
                     (Files.exists(decompPath) && Files.exists(dir.resolve("listing.asm")) &&
                         cachedDecompileSucceeded(metaPath)));
@@ -1044,7 +1044,7 @@ public class STDecompExport extends GhidraScript {
                 // Recompute after writing so a first export records those scoped dependencies
                 // immediately instead of requiring a second pass.
                 fingerprint = functionFingerprints(function, tags, callers, callees,
-                    stringsUsed, globalsUsed, comments, calledFunctions, decompPath).canonical;
+                    stringsUsed, globalsUsed, comments, calledFunctions, decompPath).canonical();
                 catalogAndCache(function, cCode, fingerprint, currentFunctionAnalysis);
                 writeFunctionListing(function, dir.resolve("listing.asm"));
             }
@@ -11190,83 +11190,48 @@ public class STDecompExport extends GhidraScript {
             field("recommended_resolution", resolution)));
     }
 
-    private FunctionFingerprints functionFingerprints(Function function, List<String> tags,
+    private STExportFingerprint.Result functionFingerprints(Function function, List<String> tags,
             List<String> callers,
             List<String> callees, List<String> stringsUsed, List<String> globalsUsed,
             List<String> comments, Set<Function> calledFunctions, Path renderedCode)
             throws Exception {
-        MessageDigest digest = MessageDigest.getInstance("SHA-256");
-        MessageDigest padded = MessageDigest.getInstance("SHA-256");
         String typeFingerprint =
             functionDataTypesFingerprint(function, calledFunctions, renderedCode);
-        updateDigests(digest, padded, typeFingerprint);
-        updateDigests(digest, padded, function.getName(true));
-        updateDigests(digest, padded, function.getSignature().getPrototypeString(true));
-        updateDigests(digest, padded, nullToEmpty(function.getCallingConventionName()));
-        String callFixup = nullToEmpty(function.getCallFixup());
-        if (!callFixup.isEmpty()) updateDigests(digest, padded, callFixup);
-        else updateDigest(padded, "");
-        updateDigests(digest, padded, Boolean.toString(function.isThunk()));
-        if (function.isThunk()) {
-            Function target = function.getThunkedFunction(true);
-            updateDigests(digest, padded, target == null ? "" : functionId(target));
-        }
-        updateDigests(digest, padded, Boolean.toString(function.hasNoReturn()));
-        updateDigests(digest, padded, Boolean.toString(function.hasVarArgs()));
-        updateDigests(digest, padded, nullToEmpty(function.getComment()));
-        updateDigests(digest, padded, nullToEmpty(function.getRepeatableComment()));
-        updateDigests(digest, padded, variablesJson(function.getParameters()));
-        updateDigests(digest, padded, variablesJson(function.getLocalVariables()));
-        updateDigests(digest, padded, String.join("\n", tags));
-        updateDigests(digest, padded, String.join("\n", callers));
-        updateDigests(digest, padded, String.join("\n", callees));
-        List<String> calleeSignatures = new ArrayList<>();
-        List<String> paddedCalleeSignatures = new ArrayList<>();
+        List<STExportFingerprint.Callee> calleeSignatures = new ArrayList<>();
         for (Function callee : calledFunctions) {
-            String base = functionId(callee) + "\u0000" +
-                callee.getSignature().getPrototypeString(true) + "\u0000" +
-                nullToEmpty(callee.getCallingConventionName());
-            String calleeFixup = nullToEmpty(callee.getCallFixup());
-            calleeSignatures.add(calleeFixup.isEmpty() ? base : base + "\u0000" + calleeFixup);
-            paddedCalleeSignatures.add(base + "\u0000" + calleeFixup);
+            calleeSignatures.add(new STExportFingerprint.Callee(functionId(callee),
+                callee.getSignature().getPrototypeString(true),
+                nullToEmpty(callee.getCallingConventionName()),
+                nullToEmpty(callee.getCallFixup())));
         }
-        calleeSignatures.sort(Comparator.naturalOrder());
-        paddedCalleeSignatures.sort(Comparator.naturalOrder());
-        updateDigest(digest, String.join("\n", calleeSignatures));
-        updateDigest(padded, String.join("\n", paddedCalleeSignatures));
-        updateDigests(digest, padded, String.join("\n", stringsUsed));
-        updateDigests(digest, padded, String.join("\n", globalsUsed));
-        updateDigests(digest, padded, String.join("\n", comments));
-        updateDigests(digest, padded, functionSymbolsFingerprint(function));
         String compositeStringGuard = compositeStringCandidateFingerprint(function);
-        if (!compositeStringGuard.isEmpty())
-            updateDigests(digest, padded, compositeStringGuard);
+        List<STExportFingerprint.CodeUnitBytes> instructionBytes = new ArrayList<>();
         InstructionIterator instructions = listing.getInstructions(function.getBody(), true);
         while (instructions.hasNext()) {
             checkCancelled();
             Instruction instruction = instructions.next();
-            updateDigests(digest, padded, addr(instruction.getAddress()));
             try {
-                byte[] bytes = instruction.getBytes();
-                digest.update(bytes);
-                padded.update(bytes);
+                instructionBytes.add(new STExportFingerprint.CodeUnitBytes(
+                    addr(instruction.getAddress()), instruction.getBytes(), ""));
             }
             catch (ghidra.program.model.mem.MemoryAccessException exception) {
-                updateDigests(digest, padded, instruction.toString());
+                instructionBytes.add(new STExportFingerprint.CodeUnitBytes(
+                    addr(instruction.getAddress()), null, instruction.toString()));
             }
         }
-        return new FunctionFingerprints(hexDigest(digest), hexDigest(padded));
-    }
-
-    private void updateDigests(MessageDigest first, MessageDigest second, String value) {
-        updateDigest(first, value);
-        updateDigest(second, value);
-    }
-
-    private String hexDigest(MessageDigest digest) {
-        StringBuilder hex = new StringBuilder();
-        for (byte value : digest.digest()) hex.append(String.format("%02x", value & 0xff));
-        return hex.toString();
+        Function thunkTarget = function.isThunk() ? function.getThunkedFunction(true) : null;
+        return STExportFingerprint.compute(new STExportFingerprint.Input(
+            typeFingerprint, function.getName(true),
+            function.getSignature().getPrototypeString(true),
+            nullToEmpty(function.getCallingConventionName()),
+            nullToEmpty(function.getCallFixup()), function.isThunk(),
+            thunkTarget == null ? "" : functionId(thunkTarget), function.hasNoReturn(),
+            function.hasVarArgs(), nullToEmpty(function.getComment()),
+            nullToEmpty(function.getRepeatableComment()),
+            variablesJson(function.getParameters()),
+            variablesJson(function.getLocalVariables()), tags, callers, callees,
+            calleeSignatures, stringsUsed, globalsUsed, comments,
+            functionSymbolsFingerprint(function), compositeStringGuard, instructionBytes));
     }
 
     private String functionSymbolsFingerprint(Function function) {
@@ -12178,7 +12143,6 @@ public class STDecompExport extends GhidraScript {
             boolean alreadyNormalized) { }
     private record ReturnedParameterAssignment(int start, int end,
             String replacement) { }
-    private record FunctionFingerprints(String canonical, String paddedCallFixup) { }
     private record StackObjectPresentation(String name, long bytes) { }
     private record FixedZeroStore(long offset, int width) { }
     private record ScalarPointerCopy(int line, int end, String indent,

@@ -76,6 +76,60 @@ The full SAPP projection/boundary/rollback-trial chain also passes with its
 existing raw 5/26, view 7/26 and breakpoint 18/26 compiler baselines. This is
 tooling equivalence, not Q-066 completion.
 
+The second tooling checkpoint is complete from that exact accepted state.
+Prototype propagation now uses an invocation-local dependency worklist: on the
+same Program it rescanned 8,186 and reused 27,059 function contributions across
+the seven propagation/cycle scans, while its five complete output files remained
+byte-identical to the frozen implementation. `STExportFingerprint` is the first
+pure semantic-cache composer extracted from `STDecompExport`; a real export
+reused 10,407/10,407 function records and 5,035/5,035 quality entries and kept
+corpus manifest
+`f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`.
+The ABI-refresh mode is the first schedule slice executed from a declarative
+registry plan; dependency validation distinguishes ordinary inputs, explicit
+external roots and previous-epoch feedback. Transactions, settling, mutation
+counts and ABI barriers remain in `STRecoveryPipeline`. The consumed
+`STBoatC::StopMove` ABI transition was removed after acceptance, and the current
+accepted-refresh ABI gate has zero errors and zero warnings.
+
+Real provider replay additionally found that a changed sibling Java source can
+invalidate the running Ghidra source bundle before a lazy nested class is first
+resolved. Pipeline/loader nested classes are pre-resolved, and enum-switch
+dispatch is not used in the running pipeline because `javac` hides its lazy
+switch table in an undeclared numeric `$1` class. The Java contract build rejects
+that class and `script-load-audit` rechecks named runtime classes after all
+sources load. `corpus-export` also no longer replaces the ignored analyzer cache
+with an empty file merely because it emits no fresh analyzer stamps; retained
+entries still require their ordinary semantic/source/dependency/artifact proof.
+
+The confirming `abi-refresh` reached no semantic mutation. A following
+`corpus-export` retained the four-entry analyzer cache byte-for-byte, reused the
+complete function/quality corpus and passed ABI/export gates. Source generation
+still produces 328 translation units, and all 328 compile without warnings or
+errors. The provider audit loads 111 runnable scripts and 14 helpers; the neutral
+suite currently has 306 Python tests plus the complete Java-source contract
+build. Snapshot verification still reproduces the accepted Program fingerprint.
+
+One confirming run exposed a transient Ghidra database-save failure which
+Ghidra 12.1.2 reported only in its log while returning process status zero. The
+project remained readable and a subsequent save succeeded, but mutating recovery
+and single-script runners now treat either headless save-failure spelling as a
+hard command failure. Never accept a run from process status alone.
+
+Unchanged game source regeneration now has a separate strict no-op gate.
+`docker/run.sh source-tree` first verifies the passed receipt, current corpus
+manifest, transitive source-generator digest, all bound input hashes, the exact
+339-file inventory and every generated payload digest. Only then may it reuse
+`src/ST.exe`; any mismatch runs the sole writer normally. Independent library
+projections are excluded from this binding. The accepted tree reused in about
+five seconds instead of repeating the observed 22-minute render, without
+changing its source manifest or any payload.
+
+Git LFS now also covers only `recovery/**/machine/pcode.tsv`, in addition to the
+packed Ghidra checkpoint and recursive decompiler JSONL. Do not widen this to
+all of `recovery/`, `decomp/` or `src/`: ordinary reports and generated source
+are reviewable text and should retain normal Git diffs.
+
 The first bounded post-recovery stage is now complete: Q-060 implements roadmap
 steps 5–6, the receipt-bound linker inventory and recorded-edge PE startup
 closure. Run `docker/run.sh link-surface`; read `docs/linker-surface.md` and

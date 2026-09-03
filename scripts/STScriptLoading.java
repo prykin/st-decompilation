@@ -14,6 +14,13 @@ public final class STScriptLoading {
 
     public record Loaded(String kind, Class<?> type) {}
 
+    /** Resolve compiler-emitted helper classes before a provider bundle refresh. */
+    public static void preloadRuntimeTypes() throws ClassNotFoundException {
+        ClassLoader loader = STScriptLoading.class.getClassLoader();
+        for (Class<?> type : STScriptLoading.class.getDeclaredClasses())
+            Class.forName(type.getName(), true, loader);
+    }
+
     public static Loaded load(Path source, PrintWriter diagnostics) throws Exception {
         String name = source.getFileName().toString();
         ResourceFile located = GhidraScriptUtil.findScriptByName(name);
