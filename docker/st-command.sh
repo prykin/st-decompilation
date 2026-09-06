@@ -1031,6 +1031,11 @@ st_validate_command "$command" "$#" "$repo/docker/commands.tsv" ||
     fail "unknown command or invalid arguments: $command (see docker/commands.tsv)"
 
 case "$command" in
+    windows-toolchain-check)
+        (( $# <= 1 )) && [[ ${1:-} == "" || ${1:-} == --coff-only ]] ||
+            fail "windows-toolchain-check accepts only optional --coff-only"
+        run_logged windows-toolchain-check python3 "$repo/tools/st_windows_x86_probe.py" --repo "$repo" "$@"
+        ;;
     tooling-proof-audit)
         (( $# == 2 )) || fail "tooling-proof-audit requires a source directory and analyzer basename"
         with_project_read_lock run_logged tooling-proof-audit tooling_proof_audit "$@"
@@ -1163,7 +1168,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-return-trial, library-return-apply-trial, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

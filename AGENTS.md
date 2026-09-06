@@ -115,6 +115,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   persistent return application must reproduce that exact passed candidate.
   Protected declarations require reviewed transitions, not permanent trust or
   bulk removal. See `docs/library-return-trial.md`.
+- `windows-toolchain-check --coff-only` is an SDK-free compiler fixture, not a
+  recovered-library build. Keep its real i386 COFF/archive/PE checks, missing-
+  provider rejection and explicit incomplete-CRT status. Never reuse fixture
+  entries, `/nodefaultlib`, `/GS-` or fake runtime symbols as game providers.
+  Microsoft CRT/STL/SDK installation requires local license authorization;
+  component payloads and raw compiler artifacts remain outside Git. See
+  `docs/windows-x86-toolchain.md`.
 - Quarantined library INT3 projections use `docker/run.sh library-breakpoints`:
   change only the session callback for the exact one-byte language contract,
   require the exact High CFG continuation, and execute a real resumable trap.

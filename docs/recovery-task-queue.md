@@ -1497,13 +1497,19 @@ and no arbitrary stub or zero definition. Commit each independently accepted
 group with ordinary commit timestamps. Full game export/source/ABI/readability
 gates and a verified snapshot accompany any persistent shared-Program change.
 Recorded-edge closure remains an inspection scope, not runtime completeness.
-The current container supplies the ILP32 Linux compiler audit, not a configured
-Windows SDK/COFF build profile. Configuring and independently checking that
-profile is an explicit prerequisite; ELF compilation is not a completed `.lib`.
-A direct toolchain probe confirms that Clang can emit an i386 COFF object for a
-header-free fixture, but an ordinary C++17 fixture fails at `<cstdint>` for the
-`i686-pc-windows-msvc` target. No `llvm-lib`, `llvm-ar`, `lld-link`, `clang-cl`
-or MinGW C++ driver is currently on PATH. The user has selected a Linux-hosted
+The container's independent ILP32 Linux audit remains in place. LLVM 18.1.3
+COFF/archive/link tools are now provisioned as a separate fixture prerequisite;
+see `windows-x86-toolchain.md`. The SDK-free control verifies exact i386 COFF
+members, symbol decoration, calling-convention/packed/x87 fixtures, deterministic
+archives, a real PE32 fixture link and refusal when its providers are missing.
+It neither builds a recovered library nor supplies Microsoft C++ headers/CRT.
+The actual control passes twice with byte-identical artifacts and a rejected
+missing-provider link; the full SDK/CRT acceptance command still refuses.
+410 public tests and a read-only Ghidra smoke pass. Replaying all 328 game TUs
+on the rebuilt image retains zero errors, all 1,477 existing warnings and
+per-address nonincrease. No accepted game/Program artifact changes.
+An ordinary C++17/SDK `/MT` profile still requires separately licensed, pinned
+Microsoft components and complete runtime/link controls. The user has selected a Linux-hosted
 cross-build, not a required Windows build machine. Provision native Linux
 `clang-cl`, `lld-link` and `llvm-lib` with a pinned compatible Microsoft
 CRT/STL and Windows SDK for `i686-pc-windows-msvc`; retain the planned `/MT`
@@ -1517,7 +1523,7 @@ Wine is the future execution layer, separate from Docker cross-compilation.
 Its installation is deferred until a meaningful runtime smoke target exists;
 the user's existing macOS Whisky-fork setup remains untouched. This decision
 removes the pending build-host choice, not the remaining Q-066 proof work or
-the SDK/toolchain provisioning work. No library build or Wine run is accepted
+the remaining SDK/runtime provisioning work. No recovered library build or Wine run is accepted
 by this planning update.
 
 ## Definition of done for one queue item

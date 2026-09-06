@@ -42,6 +42,15 @@ ENV GHIDRA_HOME=/opt/ghidra
 ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 ENV PATH=/opt/ghidra/support:/usr/lib/jvm/java-21-openjdk-amd64/bin:${PATH}
 
+# Keep the Windows object/archive/link tools in a late layer: installing them
+# must not redownload Ghidra or change the established Linux Clang audit driver.
+# Microsoft CRT/STL/SDK payloads are separately licensed, local-only inputs.
+ARG ST_LLVM_PACKAGE_VERSION=1:18.1.3-1ubuntu1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        "llvm-18=${ST_LLVM_PACKAGE_VERSION}" \
+        "lld-18=${ST_LLVM_PACKAGE_VERSION}" \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --chmod=0755 docker/container-entrypoint.sh /usr/local/bin/st-container-entrypoint
 COPY --chmod=0755 docker/st-command.sh /usr/local/bin/st-command
 COPY --chmod=0755 docker/build-scripts.sh /usr/local/bin/st-build-scripts

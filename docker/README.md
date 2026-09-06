@@ -5,6 +5,13 @@ repository remains the working volume and the Ghidra project remains
 authoritative. The image contains JDK 21, Python, Git LFS, Clang, and the
 official Ghidra release verified against its published SHA-256.
 
+The image also supplies pinned LLVM 18 COFF/archive/link tools. The isolated
+`windows-toolchain-check --coff-only` command checks a deterministic Windows/x86
+fixture chain without changing the game's Linux compiler audit or accepting a
+library ABI. Microsoft CRT/STL/SDK provisioning is separate and still required
+for the complete `/MT` profile. See
+[`windows-x86-toolchain.md`](../docs/windows-x86-toolchain.md).
+
 The official Ghidra archive contains Linux x86-64 native components. Compose
 therefore defaults to `linux/amd64`; Docker Desktop emulates that platform on an
 ARM Mac. Override `ST_DOCKER_PLATFORM` only when the selected Ghidra archive has

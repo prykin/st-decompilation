@@ -135,8 +135,15 @@ unchanged game compiler diagnostics, passed per-address library controls and
 snapshot verification of the same Program. The 19 SAPP errors remain open.
 The same-receiver slot-4 forwarding body behind App/STApp slot 8 remains a
 separate open obligation. Q-067 is not started: Clang
-can emit a header-free i386 COFF fixture, but the Windows C++ headers/SDK,
-archive and link tools are not configured. No real `.lib` has been produced.
+can emit a header-free i386 COFF fixture. Its LLVM archive/link prerequisites
+are now installed and checked by `windows-toolchain-check --coff-only`, with
+deterministic real fixture `.obj`/`.lib`/PE32 outputs and ABI/negative-link
+controls. These are not recovered library providers; Microsoft C++ headers,
+CRT and SDK remain unconfigured. See `docs/windows-x86-toolchain.md`.
+The native image/fixture checkpoint passes 410 tests, read-only Ghidra startup
+and full game compiler/error/warning controls (328/328, zero errors, the same
+1,477 warnings). The no-SDK full-profile command correctly fails. All accepted
+Program/corpus/source payloads remain unchanged; no library ABI is accepted.
 
 The following incoming-consumer audit adds three exact outgoing pointer-result
 edges into two independent callee entry loads and six dword accesses. Reports

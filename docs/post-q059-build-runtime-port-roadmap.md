@@ -570,6 +570,11 @@ without requiring a Windows-hosted `cl.exe` for every build. It is a selected
 profile to provision and validate, not an already configured build environment.
 A Windows MSVC build can later provide an independent comparison control.
 
+The native LLVM part now has a pinned Docker implementation and an SDK-free
+COFF/archive/PE32 fixture gate, documented in `windows-x86-toolchain.md`.
+Microsoft CRT/STL/SDK provisioning and the complete `/MT` link/runtime controls
+remain open; the fixture is not a recovered-library provider or ABI acceptance.
+
 Compiler, target ABI, SDK and runtime are separate dependencies. Clang's MSVC
 compatibility is not a claim of complete VC6 compatibility; neither a modern
 Microsoft compiler nor UCRT reproduces the original static VC6 runtime. Keep
