@@ -1461,10 +1461,22 @@ profile is an explicit prerequisite; ELF compilation is not a completed `.lib`.
 A direct toolchain probe confirms that Clang can emit an i386 COFF object for a
 header-free fixture, but an ordinary C++17 fixture fails at `<cstdint>` for the
 `i686-pc-windows-msvc` target. No `llvm-lib`, `llvm-ar`, `lld-link`, `clang-cl`
-or MinGW C++ driver is currently on PATH. Choose an available Windows/MSVC+SDK
-builder or explicitly provision and validate a cross-build profile before
-claiming a Windows library build. The probe objects/logs are ignored; they are
-not game providers or implementations.
+or MinGW C++ driver is currently on PATH. The user has selected a Linux-hosted
+cross-build, not a required Windows build machine. Provision native Linux
+`clang-cl`, `lld-link` and `llvm-lib` with a pinned compatible Microsoft
+CRT/STL and Windows SDK for `i686-pc-windows-msvc`; retain the planned `/MT`
+runtime profile. Validate the complete C++/COFF/archive/PE fixture chain before
+claiming a Windows library build. This choice does not make modern CRT/EH
+contracts interchangeable with VC6. The probe objects/logs are ignored; they
+are not game providers or implementations. See the selected profile in
+`post-q059-build-runtime-port-roadmap.md`.
+
+Wine is the future execution layer, separate from Docker cross-compilation.
+Its installation is deferred until a meaningful runtime smoke target exists;
+the user's existing macOS Whisky-fork setup remains untouched. This decision
+removes the pending build-host choice, not the remaining Q-066 proof work or
+the SDK/toolchain provisioning work. No library build or Wine run is accepted
+by this planning update.
 
 ## Definition of done for one queue item
 

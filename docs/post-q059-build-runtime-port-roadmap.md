@@ -561,11 +561,37 @@ Microsoft's current CRT split and `/MT`/`/MD` selection are documented at:
 - <https://learn.microsoft.com/en-us/cpp/c-runtime-library/crt-library-features?view=msvc-170>
 - <https://learn.microsoft.com/en-us/cpp/build/reference/md-mt-ld-use-run-time-library?view=msvc-170>
 
-The current baseline recommendation is **MSVC v143 x86 with `/MT`** for the
-first standalone reference executable. It gives one statically linked new
-allocator/runtime in the final EXE, integrates naturally with MSVC-compatible
-MASM/COFF objects, and removes a deployment dependency while the runtime
-boundary is still being audited.
+The selected build host is **Linux in Docker**, targeting **Windows/x86 PE32**,
+not a Linux executable. The planned compiler/linker profile is native Linux
+LLVM **`clang-cl` + `lld-link` + `llvm-lib`**, targeting
+`i686-pc-windows-msvc`, with a pinned compatible **MSVC v143 CRT/STL and Windows
+SDK**, initially **`/MT`**. This retains the modern Microsoft runtime choice
+without requiring a Windows-hosted `cl.exe` for every build. It is a selected
+profile to provision and validate, not an already configured build environment.
+A Windows MSVC build can later provide an independent comparison control.
+
+Compiler, target ABI, SDK and runtime are separate dependencies. Clang's MSVC
+compatibility is not a claim of complete VC6 compatibility; neither a modern
+Microsoft compiler nor UCRT reproduces the original static VC6 runtime. Keep
+the existing per-contract compatibility ledger, especially for EH/SEH,
+`setjmp`/`longjmp`, allocation ownership and x87 behavior. Do not silently
+substitute MinGW headers or a different CRT when the selected SDK is missing.
+See [Clang's MSVC compatibility](https://clang.llvm.org/docs/MSVCCompatibility.html),
+[LLD's Windows support](https://lld.llvm.org/windows_support.html), and
+[Microsoft's binary compatibility boundaries](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017?view=msvc-170).
+
+Provisioning must pin the LLVM/SDK/CRT versions and record content identities,
+use legitimately obtained Microsoft components without committing their
+payloads, and verify ordinary C++ headers, x86 COFF objects, deterministic
+archives and a fixture PE link. Add calling-convention, packed-layout and
+floating-return controls before accepting real library providers. Fixture
+success is toolchain validation, not game ABI or runtime acceptance. Keep the
+existing Linux ILP32 audit as an independent discovery gate, not as a
+substitute for this target build.
+
+The `/MT` choice gives one statically linked new allocator/runtime in the final
+EXE and reduces CRT deployment dependencies while the runtime boundary is still
+being audited. It does not remove the game's platform or third-party DLL needs.
 
 Use **MSVC x86 `/MD`** instead when several newly reconstructed modules must
 share CRT-owned allocation, `FILE`, locale, or related state. Every new module
@@ -945,6 +971,18 @@ reference build which retains the original platform APIs and the user's
 matching data/DLL files. This should precede the SDL3 rewrite because it creates
 an executable reference for differential tests.
 
+Keep build and execution environments separate. The native Linux cross-build
+does not require Wine. Configure Wine when there is a meaningful executable
+smoke target, not as a prerequisite for Q-066's machine-boundary repairs.
+The user's existing community Whisky-fork environment on macOS is a possible
+first local runner; do not replace or modify that installation implicitly.
+A later repeatable Wine runner may use a separate Linux/x86 environment or
+container. Docker alone supplies neither x86 execution on an ARM host nor
+graphics/audio integration; those dependencies need their own validated
+profile. Record the Wine build, prefix setup and local asset/DLL identities
+separately from build receipts. Wine smoke success is behavioral evidence,
+not proof of identical behavior on Windows.
+
 ### Milestone A: startup smoke
 
 Require the reconstructed process to:
@@ -1138,10 +1176,11 @@ The shortest evidence-preserving path is:
 7. Add the named per-family `decomp`/`src` artifact trees and a receipt-bound
    library-scope pipeline; audit and quarantine bare legacy `USER_DEFINED`
    signature/type anchors before using library results as evidence.
-8. Generate receipt-bound, entry-reachable DKW/Ourlib reference bodies as C++
+8. Provision and validate the Linux-hosted Windows/x86 cross-build profile
+   above, then generate receipt-bound, entry-reachable DKW/Ourlib bodies as C++
    or reviewed relocatable x86 assembly, then archive their COFF objects into
    new internal legacy `.lib` files.
-9. Establish the MSVC v143 x86 `/MT` reference profile, produce the
+9. Using that pinned Microsoft-runtime `/MT` profile, produce the
    entry-reachable `st_vc6_compat.lib` provider ledger, and switch to `/MD` only
    if reconstructed DLLs must deliberately share new-CRT-owned state.
 10. Add explicit Win32/system adapters and the local image-data definitions

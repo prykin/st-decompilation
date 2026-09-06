@@ -104,6 +104,18 @@ not an address allow-list or completed repairs. Q-067 is not started: Clang
 can emit a header-free i386 COFF fixture, but the Windows C++ headers/SDK,
 archive and link tools are not configured. No real `.lib` has been produced.
 
+The build-host choice is now explicit: native Linux tools in Docker must
+cross-compile Windows/x86 binaries. Use the planned `clang-cl`/`lld-link`/
+`llvm-lib` profile with pinned compatible Microsoft CRT/STL and Windows SDK,
+initially `/MT`; do not wait for a Windows build machine or silently switch to
+MinGW. Provisioning and ABI fixtures remain to be implemented. A modern MSVC
+ABI/runtime profile is not drop-in VC6 compatibility. Wine is a separate,
+later execution environment, not a build prerequisite. The user's existing
+macOS community Whisky fork is a potential local runner and must remain
+untouched. See the selected cross-build/runtime plan in
+`docs/post-q059-build-runtime-port-roadmap.md`. This documentation decision
+changes no Program, corpus, source or acceptance state.
+
 ### Historical tooling checkpoint
 
 The completed tooling refactor is in `docs/tooling-refactor-roadmap.md`;
