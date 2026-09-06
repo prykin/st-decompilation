@@ -242,6 +242,13 @@ intrinsic errors disappear; the same seven call-boundary and 12 value-domain
 errors remain. No member ABI is accepted. The accepted game, receipt and packed
 Program hashes are unchanged.
 
+The Q-066 neutral stack-storage rule additionally finds two oversized zero
+footprints and three scalar locals sharing those same bytes. It retains the
+raw C and signatures, but the generated reference/projection uses full 32-byte
+carriers and exact contained stores. See
+[`library-stack-storage.md`](library-stack-storage.md). These eight additional
+storage edits do not establish a semantic message type or accept a library ABI.
+
 ## Q-065: boundary machine coverage and proof queue
 
 `docker/run.sh library-boundary LIBRARY_OURLIB_SAPP` now inspects 323 functions,

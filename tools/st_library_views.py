@@ -189,9 +189,11 @@ def storage_candidate(facts, address, body, match, piece):
 
 def generate(facts, bodies, images):
     from st_source_tree import code_mask
+    from st_library_stack_views import generate as stack_views
     rows, declarations = [], {}
     for address, body in sorted(bodies.items()):
         mask = code_mask(body)
+        rows.extend(stack_views(facts, address, body, mask))
         for pattern, piece in ((PIECE, True), (GAP, False)):
             for match in pattern.finditer(mask):
                 rows.append(storage_candidate(facts, address, body, match, piece))
@@ -428,12 +430,16 @@ def regression_gate(plan, members, diagnostics, probe_members=None, probe_diagno
     probe_errors = Counter((d["address"], d["kind"], d["message"]) for d in (probe_diagnostics if probe_diagnostics is not None else diagnostics) if d["severity"] == "error")
     if probe_errors - before_errors:
         raise link.InventoryError("new error introduced by exact image declaration probe")
-    new = Counter((d["address"], d["kind"], d["message"]) for d in diagnostics)
-    if new - (control if probe_diagnostics is not None else old):
-        raise link.InventoryError("new diagnostic family after library source views")
+    from st_library_diagnostic_views import comparison
+    comparable, extent_changes = comparison(plan, probe_diagnostics if probe_diagnostics is not None else
+        link.read_tsv(plan / "source_views/baseline/diagnostics.tsv"), diagnostics)
+    new = Counter((d["address"], d["kind"], d["message"]) for d in comparable)
+    growth = new - (control if probe_diagnostics is not None else old)
+    if growth:
+        raise link.InventoryError("new diagnostic family after library source views: " + str(dict(growth)))
     return dict(status="passed", policy="per-address errors nonincreasing from raw; errors/warnings and diagnostic families nonincreasing from declaration-only control; signatures unchanged",
                 newly_visible_probe_diagnostics=sum((control - old).values()) if probe_diagnostics is not None else 0,
-                members=comparisons)
+                members=comparisons, proved_carrier_extent_diagnostics=extent_changes)
 
 
 def main():

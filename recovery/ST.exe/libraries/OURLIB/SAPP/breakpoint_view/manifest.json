@@ -1,5 +1,5 @@
 {
-  "accepted_return_epoch_sha256": "a73a9676521c1dda2291c8425eba44b0e6a363eb8119b5e1d9bd2046b2aecc31",
+  "accepted_return_epoch_sha256": "8cfc2d3e4d833bddb2dd2aabae677e3af6d924f02e8daec08a9974a54c81499a",
   "files": {
     "baseline/abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
     "baseline/declaration_probe_diagnostics.tsv": "6526dd30ee2cc877c585f235bc686a7f48b268666bf11575b4d3301fe130e463",
@@ -43,21 +43,21 @@
     "machine/functions/006E5F00/decomp.c": "0b90b406d7158f4ebac83cf208911ed5cb073f14be97449b68482574a18f1e81",
     "machine/high_ops.tsv": "66f362cdfe4ad113b3a3f85871148ae05e6cfe56862c04c58b71b496648704b3",
     "machine/image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "machine/manifest.tsv": "cbf7697ea6db922bc1bd236e83a02fb7f2c05847c91fff31371799fd997aaf29",
+    "machine/manifest.tsv": "002437e885f5b6765325cb7c8594fedf1994d2d9b58121c3c7cf25d943564e02",
     "machine/tokens.tsv": "88ed67ce89ef02ed76fbf911d73b3355c5aa8441b606b71c517692ee4231fd87",
-    "storage_views.tsv": "f89be4fcbb17a3fb05d2c03162eef9953d994256ab39c44878bde73cc098db67",
-    "summary.json": "bb6e233d511b61591e9f68955d958c7e63f2eddf533738b6ed0d72d25e430f80",
-    "views.json": "93ebcd2721dff0dd1a32c666fd8e3cf0dfc5923bd0bcfa554da14bd95df82192"
+    "storage_views.tsv": "961ac4ad6ab4edf7bf2a6d71ce913c1158e45a816eca997411d3f78d5498fbf6",
+    "summary.json": "54dd5661b91481dd761e8e6a57c28caf7d625cf58c9330dfc8d7bb200b216dfa",
+    "views.json": "56c9cb0ab5e6ebf40528bb9a50e8d5c5e451daf1bcc2acddb98e12cd18fe05ad"
   },
-  "reference_sha256": "f7a2083b0ec7976b882b645d47a7d604ecdde3b5794b60470f1a8f6b84bb41a1",
+  "reference_sha256": "1ae557e2025cb95c83c34e065f7b700bcaacc694bb9f60ad1bd8ae80a284d5d1",
   "schema": "st-library-breakpoints-v1",
-  "scope_sha256": "585be61a1cf02aa582f5ccfbeddb4065b221f40ee600d9c0f40e2453f4d66b67",
+  "scope_sha256": "512dcdce2e19032052c647d77f2da31914c826a1c9146621f0a458f3e45e69e8",
   "tools": {
     "config/library-breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
     "config/library-reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
     "tools/st_compile_audit.py": "e8b7f4b870417f3ef7ae80c202d943adf3165df67b4df3c15f16dccc95d57d8f",
-    "tools/st_library_breakpoints.py": "629410a4a9a2466d592f0988c0ea398588e28c3802fb36b70d0da4f6834e0d0e",
-    "tools/st_library_views.py": "629410a4a9a2466d592f0988c0ea398588e28c3802fb36b70d0da4f6834e0d0e",
-    "tools/st_source_tree.py": "629410a4a9a2466d592f0988c0ea398588e28c3802fb36b70d0da4f6834e0d0e"
+    "tools/st_library_breakpoints.py": "fc4647114d848b252cc22a6670e1813922acfe899db604bfea78fcc555e1b44b",
+    "tools/st_library_views.py": "fc4647114d848b252cc22a6670e1813922acfe899db604bfea78fcc555e1b44b",
+    "tools/st_source_tree.py": "fc4647114d848b252cc22a6670e1813922acfe899db604bfea78fcc555e1b44b"
   }
 }

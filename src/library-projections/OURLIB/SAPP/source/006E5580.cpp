@@ -21,9 +21,9 @@ st::fn_006E5580
   int iVar3;
   undefined4 *puVar4;
   InternalExceptionFrame local_6c;
-  undefined4 local_28 [4];
-  undefined4 local_18;
-  undefined4 local_14;
+  undefined4 local_28 [8];
+
+
   SystemClassTy *local_8;
 
   local_6c.previous = g_currentExceptionFrame;
@@ -37,8 +37,8 @@ st::fn_006E5580
       *puVar4 = 0;
       puVar4 = puVar4 + 1;
     }
-    local_18 = 2;
-    local_14 = param_4;
+    STLibraryView<undefined4, 0x10>(local_28) = 2;
+    STLibraryView<undefined4, 0x14>(local_28) = param_4;
     iVar1 = (**(code **)*puVar2)(local_28);
     if (iVar1 == 0xffff) {
       st::fn_006A5E40(0xffff,g_overwriteContext_007ED77C,"E:\\Ourlib\\Sapp.cpp",0x3c1)

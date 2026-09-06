@@ -87,6 +87,22 @@ bits in EAX. Caller consumption, exact pointee identity, incoming ABI and local
 lifetimes still need separate proof before a prototype can change. This layer
 does not add automatic pointer-return proposals to `library-return-trial`.
 
+`return_consumers.tsv` slices each exact direct call result through full GPR
+copies. `return_accesses.tsv` records first-level byte offsets/widths;
+`return_flows.tsv` records exact outgoing PUSH slots and unchanged return
+forwarding. `return_frontiers.tsv` keeps calls, spills, adjusted/narrow uses,
+unsupported instructions and unresolved control flow explicit. The slice stops
+only when every exact register copy is dead, returned or proven zero by an
+adjacent full-word test. Paths remain separate at joins; a same-location reload
+is not an alias. No convention label silently preserves a register across a
+call. An unrelated unresolved caller block after the value is dead does not
+invalidate that local slice. This is not a memory-safety or termination proof.
+
+`return_coverage.tsv` separately compares the recorded callers with inspected
+machine sites and retains non-call incoming references. A closed register slice
+is not a closed interprocedural ABI: outgoing argument roles, pointee identity,
+saved-register preservation and escaped memory still need their own proofs.
+
 ## Current verified result
 
 The 18 boundary targets yield three complete leaf CFGs and 15 explicit
@@ -109,7 +125,26 @@ These generated examples are not embedded address rules. The two corresponding
 assignment diagnostics remain review-only until the concrete consumer/storage
 and protected-transition obligations close.
 
-The public tooling suite has 362 tests, including synthetic positive/negative
+The consumer layer covers 12 sites: two calls of the recursive root and ten
+calls of its wrapper across nine callers. Six register slices close; six retain
+seven call-boundary frontiers. Twelve direct accesses cover dword offsets 0,
+4 and 8; five flow rows record exact forwarding. There are no observed narrow
+or arithmetic consumers in these bounded slices, but that does not discharge
+the remaining frontiers or prove a complete 12-byte record type.
+
+The next bounded consumer work is not another whole-corpus scan. The seven
+current frontiers split into two calls of the recursive child walker, two calls
+of the recursive dispatch helper, one second lookup, one computed slot-`0x20`
+call and one exception-reporting call. The exact incoming word is loaded from
+`[EBP+8]` and used as a memory base in both child/dispatch helpers; the former
+reads `+8`, while the latter reads `+0/+4/+8`. That establishes inspection
+targets and byte roles, not a common nominal record. Prove saved-register
+restoration, outgoing argument effects and receiver/callback obligations
+before continuing those slices or changing a return prototype. In particular,
+the computed-call and exception paths cannot borrow preservation merely from
+a convention label or a matching record layout.
+
+The public tooling suite has 396 tests, including synthetic positive/negative
 CFG, alias/reload, partial-register, argument-width and publication cases.
 Publication seals its inputs and completed staging output before the atomic
 move; repeated publication is byte-identical and a modified report is rejected.

@@ -1,0 +1,6 @@
+"function"	"callsite"	"target"	"anchor"	"kind"	"consumer"	"storage"	"push"
+"006E4540"	"006E4581"	"006E4540"	"006E4592"	"return"	"006E4540"	"EAX:4"	""
+"006E45A0"	"006E45AB"	"006E4540"	"006E45B1"	"return"	"006E45A0"	"EAX:4"	""
+"006E4620"	"006E462F"	"006E45A0"	"006E4637"	"argument"	"006E45C0"	"stack:4"	"006E4634"
+"006E4650"	"006E46CA"	"006E45A0"	"006E46EC"	"argument"	"006E45C0"	"stack:4"	"006E46E9"
+"006E4B80"	"006E4B8F"	"006E45A0"	"006E4B9B"	"argument"	"006E4BB0"	"stack:4"	"006E4B98"

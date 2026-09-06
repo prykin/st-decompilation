@@ -21,6 +21,15 @@
   "missing_callers": 0,
   "mode": "machine_effect_audit",
   "mutation_enabled": false,
+  "return_accesses": 12,
+  "return_consumers": {
+    "closed_register_slice": 6,
+    "review": 6
+  },
+  "return_flows": 5,
+  "return_frontiers": {
+    "call_boundary": 7
+  },
   "return_roles": {
     "proved_pointer_role": 1,
     "review": 17

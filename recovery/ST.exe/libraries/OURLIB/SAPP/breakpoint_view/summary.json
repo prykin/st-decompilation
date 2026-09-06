@@ -6,5 +6,5 @@
   "mutation_enabled": false,
   "schema": "st-library-breakpoints-v1",
   "status": "proved_reference_projection",
-  "storage_adapters": 27
+  "storage_adapters": 35
 }

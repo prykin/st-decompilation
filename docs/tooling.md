@@ -119,7 +119,7 @@ scripts and 12 helpers), exact Prototype/DArray analyzer payloads, 339-file
 source equivalence across 328 TUs, and a fresh 328/328 zero-error compile
 audit. Snapshot verification retained semantic fingerprint
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`.
-The current generated source manifest is
+The generated source manifest at that checkpoint was
 `39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761`;
 the change from the accepted pre-refactor manifest is producer metadata only.
 

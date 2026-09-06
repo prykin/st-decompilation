@@ -145,6 +145,18 @@ Original binaries are local under ignored `bin/` and must not be committed.
   any additional diagnostic introduced by the storage views. `INT3` is resumable: do not
   turn its synthetic Ghidra `swi`/CALLIND/RETURN tail into abort, a stub, or an
   unproved fallthrough. Its continuation/SSA repair is a separate review layer.
+- A quarantined library source may widen an existing `undefinedN[]` carrier
+  to an exact REP-STOS footprint only when machine count/root/width and the
+  forward High cursor agree, the footprint ends at a distinct stack object,
+  and every swallowed local is unprotected, generic, and completely mapped
+  back to the same stack bytes. Keep the zero loop and call arguments intact;
+  contained non-escaping stores use exact object-representation views. This
+  is neutral storage assembly, not an inferred semantic array or message type.
+- A surviving library argument error may change only the displayed length of
+  that proved neutral carrier. Compare it through the replayed extent proof
+  and identical machine argument anchor, retaining both full diagnostics in
+  the gate. Never erase array lengths generally, suppress the error, change
+  its parameter/element domain, or ratchet the frozen compiler baseline.
 
 ## Important technical constraints
 

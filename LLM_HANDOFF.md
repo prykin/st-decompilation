@@ -67,7 +67,7 @@ checkpoint have semantic fingerprint
 The game corpus manifest remains
 `f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`;
 the current regenerated source manifest is
-`09281880f15ff8707ac0f1f600de1567b91fc62772ae1876b54e5953c32f76da`.
+`a136f8a4c930a4048281da6d5d2531d81e270462d3678947e6dbfcd50b1df494`.
 The only game-tree declaration delta is the exact return word; all game bodies
 remain unchanged. ABI/export/compile gates and packed snapshot verification
 pass. This does not close the 19 remaining SAPP compiler errors or Q-066.
@@ -88,7 +88,8 @@ read-only tools no longer invalidates the game generator identity.
 Read-only caller planning now reaches a fixed point: 324 inspected functions,
 18 relevant targets, five exact forwarding wrappers and 474 direct callsites.
 The previously missing `00581BF0` caller is included; output effects now have
-86 argument witnesses and no missing recorded callers. 362 public tests pass.
+86 argument witnesses and no missing recorded callers. The current public
+tooling suite passes 396 tests.
 The wrapper proof rejects a computed call even if it has one known reference;
 the memory-effect proof rejects later EBP resets and reentered prologues.
 All current source payloads remain byte-equivalent to the pre-tooling game
@@ -97,7 +98,7 @@ The fresh return-only confirming analyzer independently revalidates the
 accepted `006E3A70` repair and produces zero new return proposals. This does
 not close the remaining Q-066 output/layout/lifetime obligations.
 
-The latest read-only layer recognizes callee-cleaned forwarding only from a
+The return-role layer recognizes callee-cleaned forwarding only from a
 closed unanimous `RET n` matching the exact pushes, and rejects double cleanup.
 `st_x86_return_roles.py` independently proves the recursive search
 `006E4540` exits with a pointer/zero/unchanged self-call EAX domain; wrapper
@@ -107,13 +108,33 @@ dereference uses and recursive calls have separate anchors; current nominal
 types are never evidence. This is not a pointer-prototype proposal: concrete
 pointee, complete caller consumption and exact protected/lifetime transitions
 remain to be proved. All 19 SAPP compiler diagnostics therefore remain open.
-The confirming constant-EAX analyzer still proposes no change. No Program,
-game source, accepted receipt or packed-snapshot change was made in this step.
+The confirming constant-EAX analyzer still proposes no change. That read-only
+checkpoint made no Program, game source, receipt or packed-snapshot change.
 
-Remaining Q-066 leads are in the queue, including the 32-byte REP-STOS span
-misrepresented by a 16-byte source array in `006E5D90`, and the same-receiver
-slot-4 forwarding body behind App/STApp slot 8. These are proof obligations,
-not an address allow-list or completed repairs. Q-067 is not started: Clang
+The latest Q-066 layer adds exact return-consumer slices and neutral stack views.
+`return_consumers.tsv` covers 12 root/wrapper callsites: six closed register
+slices and six with seven call-boundary frontiers, 12 first-level dword accesses
+at offsets 0/4/8, and five exact argument/return forwarding rows. This does not
+license assigning a current `AnonShape` or accepting a pointer-return ABI.
+Use the exact outgoing callee/preservation frontiers as the next proof queue.
+
+`st_library_stack_views.py` proves two 32-byte REP-STOS carriers (`006E5580`,
+`006E5D90`) which High incorrectly renders as 16-byte arrays, and three scalar
+locals which occupy the same bytes. The source-view rule widens the existing
+neutral word carrier and emits exact contained stores; it preserves the zero
+loop and call arguments. It does not install a Program array/message type.
+See `docs/library-stack-storage.md` for complete rejection conditions.
+The replay admits eight storage edits (35 total adapters) and keeps the same
+19 errors/64 warnings in the final SAPP projection. The existing argument
+error's `[4]` to `[8]` spelling change is retained and matched only through its
+proved footprint and identical machine argument anchor. The frozen controls
+are unchanged; no compiler error or ABI obligation is removed by that match.
+Game equivalence covers all 339 files; only producer metadata changes.
+The complete replay finishes successfully: zero confirming return proposals,
+unchanged game compiler diagnostics, passed per-address library controls and
+snapshot verification of the same Program. The 19 SAPP errors remain open.
+The same-receiver slot-4 forwarding body behind App/STApp slot 8 remains a
+separate open obligation. Q-067 is not started: Clang
 can emit a header-free i386 COFF fixture, but the Windows C++ headers/SDK,
 archive and link tools are not configured. No real `.lib` has been produced.
 
@@ -147,7 +168,7 @@ Java sources compile; the real provider loads 111 scripts plus 12 helpers; 305
 Python/negative-process tests pass; Prototype and DArray analyzer outputs are
 exactly identical to the frozen implementations. The regenerated game tree is
 payload-equivalent over 339 files and 328 TUs and compiles 328/328 with zero
-diagnostics. Its manifest is
+errors. That default audit did not collect warnings. Its manifest is
 `39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761`;
 only transitive generator metadata differs from the prior accepted source
 manifest. Snapshot verification still yields Program semantic fingerprint
@@ -185,8 +206,10 @@ entries still require their ordinary semantic/source/dependency/artifact proof.
 The confirming `abi-refresh` reached no semantic mutation. A following
 `corpus-export` retained the four-entry analyzer cache byte-for-byte, reused the
 complete function/quality corpus and passed ABI/export gates. Source generation
-still produces 328 translation units, and all 328 compile without warnings or
-errors. The provider audit loads 111 runnable scripts and 14 helpers; the neutral
+still produces 328 translation units, and all 328 compile without errors.
+The default report omitted warnings; the later warning-inclusive controls
+document 1,477 existing warnings. The provider audit loads 111 runnable scripts
+and 14 helpers; the neutral
 suite currently has 306 Python tests plus the complete Java-source contract
 build. Snapshot verification still reproduces the accepted Program fingerprint.
 

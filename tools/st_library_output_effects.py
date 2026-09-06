@@ -19,6 +19,7 @@ import st_x86_forwarding as forwarding
 import st_x86_memory_effects as memory
 import st_x86_call_arguments as arguments
 import st_x86_return_roles as return_roles
+import st_x86_result_uses as result_uses
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
 
@@ -32,11 +33,16 @@ TABLES = {
     "return_roles.tsv": ("function", "status", "return_sites", "domains", "pointer_anchors", "recursive_calls", "cleanup", "reason"),
     "return_paths.tsv": ("function", "return_site", "domains", "witnesses"),
     "forwarded_return_roles.tsv": ("function", "callsite", "target", "root", "caller_cleanup", "callee_cleanup", "callee_return_sites", "status", "reason"),
+    "return_consumers.tsv": ("function", "callsite", "target", "status", "dereferences", "null_tests", "equality_tests", "forwarded_calls", "scalar_uses", "frontiers", "return_forwards", "cycles", "reason"),
+    "return_accesses.tsv": ("function", "callsite", "target", "anchor", "offset", "width", "access", "register"),
+    "return_flows.tsv": ("function", "callsite", "target", "anchor", "kind", "consumer", "storage", "push"),
+    "return_frontiers.tsv": ("function", "callsite", "target", "anchor", "kind", "reason"),
+    "return_coverage.tsv": ("function", "root", "recorded_callers", "inspected_callers", "missing_callers", "noncall_references", "callsites", "status", "reason"),
     "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
 }
 
 
-def infer(instructions, queue, recorded=None):
+def infer(instructions, queue, recorded=None, references=None):
     by_function = defaultdict(list)
     for row in instructions:
         by_function[row["function"]].append(row)
@@ -121,6 +127,21 @@ def infer(instructions, queue, recorded=None):
                 callee_return_sites=w["callee_return_sites"], status="proved_forwarding_role",
                 reason="unchanged full EAX from independent pointer-role root; exact stack cleanup; caller consumption, pointee and protected ABI transition still required"))
     forwarded_roles.sort(key=lambda r: r["function"])
+    consumers, return_coverage = [], []
+    for target, root in sorted(roots.items()):
+        calls = [r for r in instructions if r["mnemonic"] == "CALL" and r["targets"] == target]
+        inspected = {r["function"] for r in calls if result_uses.direct_call(r, target)}
+        known = recorded.get(target, set()) if recorded is not None else set()
+        incoming = [r for r in references or [] if r["to"] == target and "CALL" not in r["kind"]]
+        missing = known - inspected
+        return_coverage.append(dict(function=target, root=root, recorded_callers="|".join(sorted(known)),
+            inspected_callers="|".join(sorted(inspected)), missing_callers="|".join(sorted(missing)),
+            noncall_references="|".join(sorted({r["from"] + ":" + r["kind"] for r in incoming})),
+            callsites=len(calls), status="unavailable" if recorded is None or references is None else
+            "review" if missing or incoming else "recorded_covered",
+            reason="direct machine sites only; source-symbol/table/dynamic targets and downstream callee contracts are independent obligations"))
+        consumers.extend(result_uses.analyze(r["function"], by_function[r["function"]], r["address"], target)
+                         for r in sorted(calls, key=lambda r: (r["function"], r["address"])))
     reviews = []
     for row in queue:
         relevant = {row["function"]}
@@ -138,7 +159,11 @@ def infer(instructions, queue, recorded=None):
                 "; exact pointee/caller ABI and local lifetime remain unproved" if relevant & roots.keys() else "",
                 "protected declarations require reviewed transitions; nominal types are not evidence"]))))
     return dict(zip(TABLES, (functions, stores, wrappers, caller_arguments, coverage,
-                            [{k: r[k] for k in TABLES["return_roles.tsv"]} for r in roles], paths, forwarded_roles, reviews)))
+                            [{k: r[k] for k in TABLES["return_roles.tsv"]} for r in roles], paths, forwarded_roles,
+                            [{k: r[k] for k in TABLES["return_consumers.tsv"]} for r in consumers],
+                            [a for r in consumers for a in r["accesses"]],
+                            [a for r in consumers for a in r["flows"]],
+                            [a for r in consumers for a in r["issues"]], return_coverage, reviews)))
 
 
 def derive(repo, parent):
@@ -146,7 +171,8 @@ def derive(repo, parent):
     root = parent / "boundary_audit"
     recorded = {r["address"]: {str(c).split(" ", 1)[0] for c in r.get("callers", [])}
                 for r in link.read_json(repo / "decomp/ST.exe/functions.json")}
-    return infer(link.read_tsv(root / "machine/instructions.tsv"), link.read_tsv(root / "review_queue.tsv"), recorded)
+    return infer(link.read_tsv(root / "machine/instructions.tsv"), link.read_tsv(root / "review_queue.tsv"), recorded,
+                 link.read_tsv(root / "machine/references.tsv"))
 
 
 def render(repo, parent, out):
@@ -165,6 +191,10 @@ def render(repo, parent, out):
     summary["missing_callers"] = len({a for r in data["caller_coverage.tsv"] for a in r["missing_callers"].split("|") if a})
     summary["return_roles"] = dict(sorted(Counter(r["status"] for r in data["return_roles.tsv"]).items()))
     summary["forwarded_pointer_returns"] = len(data["forwarded_return_roles.tsv"])
+    summary["return_consumers"] = dict(sorted(Counter(r["status"] for r in data["return_consumers.tsv"]).items()))
+    summary["return_accesses"] = len(data["return_accesses.tsv"])
+    summary["return_flows"] = len(data["return_flows.tsv"])
+    summary["return_frontiers"] = dict(sorted(Counter(r["kind"] for r in data["return_frontiers.tsv"]).items()))
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

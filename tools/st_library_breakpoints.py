@@ -215,10 +215,13 @@ def regression_gate(before, after, diagnostics_before, diagnostics_after, *, sco
             int(row["errors"]) > int(prior["errors"]) or int(row["warnings"]) > int(prior["warnings"])):
             raise link.InventoryError("per-address projection compiler/signature regression: " + row["address"])
     key = lambda d: (d["address"], d["severity"], d["kind"], d["message"])
-    new = Counter(map(key, diagnostics_after)) - Counter(map(key, diagnostics_before))
+    from st_library_diagnostic_views import comparison
+    comparable, extent_changes = comparison(scope, diagnostics_before, diagnostics_after, projected=True, repo=repo) if scope is not None else (diagnostics_after, [])
+    new = Counter(map(key, comparable)) - Counter(map(key, diagnostics_before))
     if new:
         raise link.InventoryError("new diagnostic after breakpoint projection: " + str(dict(new)))
-    return dict(status="passed", policy="per-address errors/warnings and diagnostic families nonincreasing; Listing/High signatures and protections unchanged")
+    return dict(status="passed", policy="per-address errors/warnings and diagnostic families nonincreasing; Listing/High signatures and protections unchanged",
+                proved_carrier_extent_diagnostics=extent_changes)
 
 
 def compile_debt(repo, plan, jobs):

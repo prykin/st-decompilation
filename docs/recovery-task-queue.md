@@ -22,7 +22,9 @@ Q-057–Q-059 remain closed; Q-066 remains in progress at the state recorded bel
 The first tooling checkpoint passed its full local replay: 305 Python tests,
 123 compiled Java sources, real loading of 111 scripts and 12 helpers, exact
 old/new Prototype and DArray analyzer payloads, 339-file source equivalence,
-328/328 game TUs with zero diagnostics, and semantic snapshot verification.
+328/328 game TUs with zero errors, and semantic snapshot verification. The
+default compiler report omitted warnings; the later Q-066 controls retain
+1,477 existing warnings without increase.
 The regenerated source manifest
 `39aa75403027efe2f7f8b45ea4e0574e753baf8c304f1ff6c7ed945da42d3761`
 differs from the accepted pre-refactor manifest only through transitive producer
@@ -1365,7 +1367,7 @@ The current linker/library projections have been rebuilt through their owning
 writers. `accepted_return_epoch.json` retains the original frozen compiler
 controls byte-for-byte and permits only the exact accepted return transition.
 The current source manifest is
-`09281880f15ff8707ac0f1f600de1567b91fc62772ae1876b54e5953c32f76da`;
+`a136f8a4c930a4048281da6d5d2531d81e270462d3678947e6dbfcd50b1df494`;
 the tooling-only replay changes metadata, not the 339-file game payload.
 See `docs/library-accepted-epochs.md`; never rehash a baseline manually.
 
@@ -1382,7 +1384,7 @@ fixed-point boundary inspection now includes 324 functions, five transparent
 wrappers and 474 exact direct callsites, with zero missing recorded callers.
 The previously omitted `00581BF0` caller is included without expanding the
 26-member library export/mutation selection. The public tooling suite passes
-362 tests, including publication/replay/tampering, frame-reset, false-direct-
+396 tests, including publication/replay/tampering, frame-reset, false-direct-
 call, callee-cleanup and recursive-return controls. This is closed recorded
 inspection, not completed ABI recovery.
 The fresh return-only confirming analyzer produces zero proposals and
@@ -1425,14 +1427,32 @@ recursive edges, and the output chains need the additional caller exposed by
 the effect audit. Neither a generic callee signature nor a caller's nominal
 structure is an independent return/pointee anchor.
 
-Additional machine-proven source obligation: `006E5D90:006E5E32` performs
-`REP STOSD`, ECX=8, from `[EBP-0x28]`, whereas the current High/source local is
-only `undefined4 local_2c[4]`. The 32-byte span also contains the distinct
-`[EBP-0x18]` write at `006E5E34`; treating that as a separate C++ local does
-not reproduce the original object representation. Recover the full neutral
-stack extent and exact contained views, with lifetime/overlap checks, before
-runtime acceptance. This is not evidence for a semantic message type and is
-not excused by eliminating compiler errors.
+The additional machine-proven stack obligation now has a generic source-view
+rule. Both `006E5580` and `006E5D90` zero 32 bytes while High declares only a
+16-byte array. The rule retains the neutral word carrier and zero loop, widens
+the exact footprint, and represents three contained scalar stores in those
+same bytes. Eight source edits are admitted only with complete frame, raw
+width, High cursor, object-boundary and unprotected subspan proofs. These are
+quarantined source views, not persistent stack retypes or semantic message
+arrays. See `docs/library-stack-storage.md`; compiler success alone would not
+have detected this out-of-bounds/storage-alias defect.
+The projection/compiler replay passes with 35 total storage adapters and the
+same 19 errors/64 warnings. Exactly two C++ bodies change, with unchanged
+headers/signatures and per-address nonincrease. One existing argument error
+changes its displayed carrier length; both diagnostics and the identical
+machine argument anchor remain explicit in the gate. No baseline is replaced
+and that incoming-ABI obligation remains open.
+The final read-only confirming analysis has zero new return proposals; source
+reuse/binding and packed-snapshot verification pass with the same Program and
+corpus. This accepts the bounded stack/consumer-proof step, not Q-066 closure.
+
+The return-consumer slice now covers all 12 recorded root/wrapper sites. Six
+register slices close; six retain seven explicit call-boundary frontiers.
+Twelve exact dword accesses cover offsets 0/4/8; five rows retain outgoing
+argument or return forwarding. No concrete pointee or pointer-return ABI is
+applied from this geometry. Continue from the exact callee argument and
+register-preservation obligations in `output_effect_audit/return_frontiers.tsv`,
+not from the current `AnonShape` name. See `docs/library-output-effects.md`.
 
 The callable-slot debt has an exact forwarding lead: the physical App table
 cell `0079E174` points at thunk `00402B44`, resolving to `0056A820`. That body

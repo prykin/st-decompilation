@@ -23,8 +23,8 @@ int __thiscall st::fn_006E5D90(SystemClassTy *this)
   undefined4 *puVar7;
   bool bVar8;
   InternalExceptionFrame local_70;
-  undefined4 local_2c [4];
-  undefined4 local_1c;
+  undefined4 local_2c [8];
+
   SystemClassTy *local_c;
   int local_8;
 
@@ -73,7 +73,7 @@ int __thiscall st::fn_006E5D90(SystemClassTy *this)
     *puVar7 = 0;
     puVar7 = puVar7 + 1;
   }
-  local_1c = 0;
+  STLibraryView<undefined4, 0x10>(local_2c) = 0;
   iVar5 = st::fn_006E5C70(this_00,local_2c);
   if (iVar5 == 0xffff) {
     st::fn_006A5E40(0xffff,g_overwriteContext_007ED77C,"E:\\Ourlib\\Sapp.cpp",0x48a);

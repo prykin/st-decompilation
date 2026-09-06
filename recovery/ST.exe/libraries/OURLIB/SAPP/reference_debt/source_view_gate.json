@@ -237,5 +237,20 @@
   ],
   "newly_visible_probe_diagnostics": 18,
   "policy": "per-address errors nonincreasing from raw; errors/warnings and diagnostic families nonincreasing from declaration-only control; signatures unchanged",
+  "proved_carrier_extent_diagnostics": [
+    {
+      "address": "006E5D90",
+      "after_count": 8,
+      "after_line": 74,
+      "after_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[8]' (aka 'unsigned int[8]')",
+      "anchor": "006E5E37",
+      "before_count": 4,
+      "before_line": 74,
+      "before_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')",
+      "reason": "same surviving argument error and machine anchor; only the independently proved neutral carrier extent changed",
+      "span_anchor": "006E5E32",
+      "storage": "local_2c"
+    }
+  ],
   "status": "passed"
 }

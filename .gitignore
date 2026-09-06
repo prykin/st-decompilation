@@ -55,6 +55,14 @@ decomp/*/.function_analysis_cache.tsv
 src/.*.source-staging-*/
 src/.*.source-previous-*/
 
+# Atomic library-report staging. Only published report trees belong in Git.
+recovery/**/.output-effects-stage-*/
+recovery/**/.view-stage-*/
+recovery/**/.debt-stage-*/
+recovery/**/.breakpoint-stage-*/
+recovery/**/.breakpoint-debt-*/
+decomp/**/.reference-stage-*/
+
 # Local Java/Ghidra script compilation output.
 *.class
 
