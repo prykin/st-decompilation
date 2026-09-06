@@ -1464,6 +1464,18 @@ pre-existing result-consumer report; 405 tests cover prefix/alias/CFG refusal
 and deterministic replay. No Program or generated source change is accepted
 by this evidence-only step.
 
+The bounded shared-parameter trial now probes 36 incoming words, deriving four
+coupled hypotheses from exact address and pointer-storage transport rather than
+nominal types. It captures 54 functions per control, all 47 recorded callsites,
+and 94 per-parameter transport rows (77 unresolved origins remain explicit).
+The public `void **` candidate is rejected: it contaminates a caller's following
+count/payload words and introduces generic locals in that caller and the helper.
+The accepted Program/corpus/source stay unchanged; this is not a reduction of
+the 19 library errors. Next: a private exact link-slot/prefix view with neutral
+heterogeneous-node boundaries, then complete shared game/library compiler
+controls. No parameter promotion is available.
+See `docs/library-parameter-trial.md` for the rollback and refusal contracts.
+
 The callable-slot debt has an exact forwarding lead: the physical App table
 cell `0079E174` points at thunk `00402B44`, resolving to `0056A820`. That body
 is precisely `MOV EAX,[ECX]; JMP [EAX+4]`, forwarding to slot 4 of the same

@@ -59,6 +59,17 @@ no arbitrary stubs, source casts or manually authored game types are allowed.
 Q-057–Q-059 stay accepted. The outgoing-effect proof layer is documented in
 `docs/library-output-effects.md`; it grants no automatic mutation by itself.
 
+The shared-helper parameter trial is available as `library-parameter-trial`.
+It inspects 36 incoming words and stages four hypotheses across two helpers,
+47 callsites and 54 functions. The candidate is **rejected**, not applied:
+public `void **` propagation contaminates the count/payload tail in `0054EB20`,
+and `006B9910` gains generic locals. All changes roll back, including the
+semantic Program fingerprint; the 19 SAPP compiler errors remain open.
+Do not repeat blanket pointer-depth conversion or relax the gate. Next: prove
+private exact link-slot/prefix views with neutral incoming node boundaries,
+then full shared game/library source controls. Read
+`docs/library-parameter-trial.md`; no parameter applier/promotion exists yet.
+
 The first persistent Q-066 return repair is accepted: the exact rollback-tested
 `006E3A70` full-EAX return is now `/uint`, without parameter, local, physical
 type or ownership changes. The authoritative Program and published packed

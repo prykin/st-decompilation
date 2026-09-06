@@ -1,5 +1,10 @@
 # Machine-derived library return trial
 
+Shared transaction/declaration/rollback machinery also supports the independent
+[parameter trial](library-parameter-trial.md). Its proof and exact allowed
+delta differ; parameter trials cannot consume a return promotion or pass the
+return-only persistent applier.
+
 This is the first Q-066 acceptance layer. It does not infer a class, enum or
 pointer from an existing manual declaration. `USER_DEFINED` is protection, not
 evidence; a protected contradiction must have an exact reviewed transition

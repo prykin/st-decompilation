@@ -236,4 +236,6 @@ def analyze(function, rows, budget=100000):
                       "conditional_or_path_dependent", return_sites="|".join(returns),
                       reason="exact converged incoming-slot store; pointer domain only from the same whole-register value used as a memory base; reloads require separate alias/consumer proof")
     return dict(function=function, status="analyzed", reason="complete call-free CFG; no semantic signature inferred",
-                effects=effects, reachable_instructions=len(states), return_sites="|".join(returns))
+                effects=effects, reachable_instructions=len(states), return_sites="|".join(returns),
+                load_origins=[dict(anchor=v.identity, origin=a.text(), pointer_uses="|".join(sorted(set(dereferences.get(v, [])))))
+                              for v, a in sorted(loads.items(), key=lambda item: item[0].identity) if a is not None])

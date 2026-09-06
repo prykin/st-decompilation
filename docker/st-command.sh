@@ -834,31 +834,39 @@ library_output_effects() {
 }
 
 library_return_trial() {
-    local family=$1 scope_dir staging diagnostic status before after
+    local family=$1 mode=${2:-return} scope_dir staging diagnostic status before after driver script
+    case "$mode" in
+        return) driver=st_library_return_trial.py; script=STLibraryReturnTrial.java ;;
+        parameter) driver=st_library_parameter_trial.py; script=STLibraryParameterTrial.java ;;
+        *) fail "unsupported library ABI trial mode" ;;
+    esac
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
     family=${family#LIBRARY_}
     scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
-    staging=$(mktemp -d "$repo/.st-local/library-return-trial.XXXXXX") || return
+    staging=$(mktemp -d "$repo/.st-local/library-$mode-trial.XXXXXX") || return
     diagnostic="$staging/headless.log"
-    python3 "$repo/tools/st_library_return_trial.py" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" || return
+    python3 "$repo/tools/$driver" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" || return
     before=$(project_tree_sha256) || return
     set +e
     "$headless" "$project_root" "$project_name" \
         -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
-        -postScript STLibraryReturnTrial.java "$staging/plan" "$staging/trial" \
+        -postScript "$script" "$staging/plan" "$staging/trial" \
         >"$diagnostic" 2>&1
     status=$?
     set -e
     after=$(project_tree_sha256)
-    [[ "$before" == "$after" ]] || fail "project changed during rollback-only return trial"
+    [[ "$before" == "$after" ]] || fail "project changed during rollback-only $mode trial"
     if (( status != 0 )) || grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryReturnTrial' "$diagnostic"; then
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter)Trial' "$diagnostic"; then
         tail -n 80 -- "$diagnostic"
         return 1
     fi
-    python3 "$repo/tools/st_library_return_trial.py" verify --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" || return
-    python3 "$repo/tools/st_library_trial_compile.py" --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" --jobs "${ST_COMPILE_JOBS:-4}" || return
-    echo "Return trial staged at $staging; no persistent application"
+    python3 "$repo/tools/$driver" verify --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" || return
+    if [[ "$mode" == return ]]; then
+        python3 "$repo/tools/st_library_trial_compile.py" --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" --jobs "${ST_COMPILE_JOBS:-4}" || return
+    fi
+    echo "$mode trial staged at $staging; no persistent application"
+    [[ "$mode" != parameter ]] || echo "Parameter trial is NOT compiler/provider/ABI acceptance; full affected game/library source controls are still required"
 }
 
 library_return_apply_trial() {
@@ -1111,6 +1119,10 @@ case "$command" in
         (( $# == 1 )) || fail "library-return-trial requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-return-trial library_return_trial "$1"
         ;;
+    library-parameter-trial)
+        (( $# == 1 )) || fail "library-parameter-trial requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-parameter-trial library_return_trial "$1" parameter
+        ;;
     library-return-apply-trial)
         (( $# == 2 )) || fail "library-return-apply-trial requires one LIBRARY_* tag and a passed trial staging directory"
         with_project_read_lock run_logged library-return-apply-trial library_return_apply_trial "$1" "$2"
@@ -1168,7 +1180,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-parameter-trial, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

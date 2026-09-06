@@ -16,6 +16,23 @@ public class STLibraryReturnTrial extends GhidraScript {
     private final Map<String, String> hashes = new TreeMap<>();
     private Path out;
     protected boolean persistentApplication() { return false; }
+    protected String schema() { return "st-library-return-trial-v1"; }
+    protected List<String> planFiles() { return List.of("proposals.tsv", "review.tsv", "functions.tsv"); }
+    protected String proposalKey(Map<String, String> row) { return row.get("function"); }
+    protected void validateProposal(Function f, Map<String, String> row) throws Exception {
+        if (!f.getReturnType().getPathName().equals(row.get("expected_return_type")) ||
+            !f.getReturn().getSource().toString().equals(row.get("expected_return_source")) ||
+            !f.getReturn().getVariableStorage().toString().equals(row.get("expected_return_storage")) ||
+            protectedSource(f.getReturn().getSource()) ||
+            !"/uint".equals(row.get("proposed_return_type")) || !"EAX:4".equals(row.get("proposed_return_storage")))
+            throw new IllegalStateException("Stale/protected/unproved return: " + row.get("function"));
+    }
+    protected void applyProposals(List<Map<String, String>> proposals) throws Exception {
+        DataType word = currentProgram.getDataTypeManager().getDataType("/uint");
+        if (word == null || word.getLength() != 4 || currentProgram.getDefaultPointerSize() != 4)
+            throw new IllegalStateException("No installed exact 32-bit unsigned storage type");
+        for (var row : proposals) getFunctionAt(toAddr(row.get("function"))).setReturnType(word, SourceType.ANALYSIS);
+    }
     @Override protected void run() throws Exception {
         end(true);
         if (currentProgram == null || getScriptArgs().length != (persistentApplication() ? 3 : 2))
@@ -28,14 +45,14 @@ public class STLibraryReturnTrial extends GhidraScript {
         Map<String, String> binding = new TreeMap<>();
         for (var r : STLibraryScope.rows(plan.resolve("binding.tsv")))
             if (binding.put(r.get("key"), r.get("value")) != null) throw new IllegalArgumentException("Duplicate binding");
-        if (!"st-library-return-trial-v1".equals(binding.get("schema")) || !"rollback_only".equals(binding.get("mode")))
+        if (!schema().equals(binding.get("schema")) || !"rollback_only".equals(binding.get("mode")))
             throw new IllegalArgumentException("Trial does not grant persistent mutation authority");
-        for (String file : List.of("proposals.tsv", "review.tsv", "functions.tsv"))
+        for (String file : planFiles())
             if (!STLibraryScope.sha(plan.resolve(file)).equals(binding.get(file))) throw new IllegalStateException("Changed proposal input");
         Path repository = getSourceFile().getFile(false).toPath().getParent().getParent();
         for (var entry : binding.entrySet())
             if (entry.getKey().startsWith("scripts/") || entry.getKey().startsWith("tools/") ||
-                entry.getKey().startsWith("config/") || entry.getKey().startsWith("recovery/"))
+                entry.getKey().startsWith("config/") || entry.getKey().startsWith("recovery/") || entry.getKey().startsWith("decomp/"))
                 if (!STLibraryScope.sha(repository.resolve(entry.getKey())).equals(entry.getValue()))
                     throw new IllegalStateException("Changed inference/trial tool: " + entry.getKey());
         String beforeSemantic = fingerprint("before-state");
@@ -64,20 +81,18 @@ public class STLibraryReturnTrial extends GhidraScript {
             if (paths.isEmpty()) throw new IllegalStateException("Empty promotion file coverage");
         }
         List<Map<String, String>> proposals = STLibraryScope.rows(plan.resolve("proposals.tsv"));
-        if (proposals.isEmpty()) throw new IllegalStateException("No automatically proved return changes");
-        Set<String> changed = new TreeSet<>();
+        if (proposals.isEmpty()) throw new IllegalStateException("No independently proved ABI proposals");
+        Set<String> changed = new TreeSet<>(), keys = new TreeSet<>();
         for (var row : proposals) {
             Function f = getFunctionAt(toAddr(row.get("function")));
-            if (f == null || !changed.add(row.get("function")) || !"proposed".equals(row.get("status")) ||
+            if (f == null || !keys.add(proposalKey(row)) || !"proposed".equals(row.get("status")) ||
                 !f.getName(true).equals(row.get("expected_name")) ||
                 !f.getPrototypeString(false, false).equals(row.get("expected_prototype")) ||
                 !f.getSignatureSource().toString().equals(row.get("expected_source")) ||
-                !f.getReturnType().getPathName().equals(row.get("expected_return_type")) ||
-                !f.getReturn().getSource().toString().equals(row.get("expected_return_source")) ||
-                !f.getReturn().getVariableStorage().toString().equals(row.get("expected_return_storage")) ||
-                protectedSource(f.getSignatureSource()) || protectedSource(f.getReturn().getSource()) ||
-                !"/uint".equals(row.get("proposed_return_type")) || !"EAX:4".equals(row.get("proposed_return_storage")))
-                throw new IllegalStateException("Stale/protected/unproved return: " + row.get("function"));
+                protectedSource(f.getSignatureSource()))
+                throw new IllegalStateException("Stale/protected declaration: " + row.get("function"));
+            validateProposal(f, row);
+            changed.add(row.get("function"));
         }
         List<Function> selected = new ArrayList<>();
         for (var row : STLibraryScope.rows(plan.resolve("functions.tsv"))) {
@@ -85,16 +100,13 @@ public class STLibraryReturnTrial extends GhidraScript {
             if (f == null || f.isExternal()) throw new IllegalStateException("Missing trial function");
             selected.add(f);
         }
-        DataType word = currentProgram.getDataTypeManager().getDataType("/uint");
-        if (word == null || word.getLength() != 4 || currentProgram.getDefaultPointerSize() != 4)
-            throw new IllegalStateException("No installed exact 32-bit unsigned storage type");
         String typeState = typeState();
         dump("before", selected);
         int transaction = currentProgram.startTransaction(persistentApplication() ?
             "Apply exactly verified machine return ABI" : "Probe independently proved return ABI (always rollback)");
         boolean commit = false;
         try {
-            for (String address : changed) getFunctionAt(toAddr(address)).setReturnType(word, SourceType.ANALYSIS);
+            applyProposals(proposals);
             dump("after", selected);
             if (!typeState.equals(typeState())) throw new IllegalStateException("Trial changed physical datatype definitions");
             Path gate = out.resolve("abi-gate"); Files.createDirectories(gate);
@@ -119,7 +131,7 @@ public class STLibraryReturnTrial extends GhidraScript {
         String finalSemantic = fingerprint("restored-state");
         if (!(commit ? hashes.get("candidate_semantic_sha256") : beforeSemantic).equals(finalSemantic))
             throw new IllegalStateException("Final Program differs from the trial/rollback contract");
-        hashes.put("schema", "st-library-return-trial-v1");
+        hashes.put("schema", schema());
         hashes.put("plan_sha256", STLibraryScope.sha(plan.resolve("binding.tsv")));
         hashes.put("rollback_verified", Boolean.toString(!commit));
         hashes.put("persistent_application", Boolean.toString(commit));
@@ -127,7 +139,7 @@ public class STLibraryReturnTrial extends GhidraScript {
         StringBuilder m = new StringBuilder(STLibraryViewFacts.row("key", "value") + "\n");
         for (var item : hashes.entrySet()) m.append(STLibraryViewFacts.row(item.getKey(), item.getValue())).append('\n');
         Files.writeString(out.resolve("manifest.tsv"), m, StandardCharsets.UTF_8);
-        println("Return stage complete: " + changed.size() + " proved returns; persistent application=" + commit);
+        println("ABI stage complete: " + proposals.size() + " proposals in " + changed.size() + " functions; persistent application=" + commit);
     }
 
     private String fingerprint(String subdirectory) throws Exception {
@@ -135,7 +147,7 @@ public class STLibraryReturnTrial extends GhidraScript {
         runScript("STEvidenceLedger.java", new String[]{"fingerprint", root.toString()});
         return Files.readString(root.resolve(currentProgram.getName()).resolve("program_semantic.sha256")).trim();
     }
-    private boolean protectedSource(SourceType source) { return source == SourceType.USER_DEFINED || source == SourceType.IMPORTED; }
+    protected boolean protectedSource(SourceType source) { return source == SourceType.USER_DEFINED || source == SourceType.IMPORTED; }
     private String at(Function f) { return f.getEntryPoint().toString().toUpperCase(Locale.ROOT); }
     private String variable(Variable v) {
         return STLibraryViewFacts.row(v.getName(), v.getDataType().getPathName(), v.getVariableStorage(), v.getSource(), v.getFirstUseOffset());

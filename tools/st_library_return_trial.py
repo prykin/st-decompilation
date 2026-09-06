@@ -9,6 +9,7 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 import re
+import sys
 import tempfile
 
 import st_library_boundary as boundary
@@ -21,6 +22,16 @@ from sttool.producers import producer_digest
 from sttool.snapshot import digest, verified
 
 SCHEMA = "st-library-return-trial-v1"
+
+
+class TrialReadabilityError(link.InventoryError):
+    """A fully rolled-back trial which passed structural checks, not acceptance."""
+    def __init__(self, findings, abi):
+        self.findings, self.abi = findings, abi
+        super().__init__("new generic declarations/pointer towers in trial: " +
+                         ", ".join(r["function"] for r in findings))
+
+
 TOOLS = ("tools/st_library_return_trial.py", "tools/st_x86_forwarding.py",
          "tools/st_library_trial_compile.py", "tools/st_source_tree.py", "tools/st_compile_audit.py",
          "tools/st_library_boundary.py", "tools/st_library_breakpoints.py", "tools/st_library_reference.py",
@@ -162,11 +173,14 @@ def gate(before, after, proposals):
 
 
 @verified
-def verify_trial(repo, parent, proposal_root, trial):
-    proposals = verify_plan(repo, parent, proposal_root)
+def verify_trial(repo, parent, proposal_root, trial, contract=None):
+    # Parameter trials share rollback, all-Program and machine-boundary checks,
+    # but supply their own proof and exact declaration-delta contract.
+    contract = contract or sys.modules[__name__]
+    proposals = contract.verify_plan(repo, parent, proposal_root)
     mm_rows = link.read_tsv(trial / "manifest.tsv")
     mm = {r["key"]: r["value"] for r in mm_rows}
-    if len(mm) != len(mm_rows) or mm.get("schema") != SCHEMA or mm.get("plan_sha256") != link.sha(proposal_root / "binding.tsv"):
+    if len(mm) != len(mm_rows) or mm.get("schema") != contract.SCHEMA or mm.get("plan_sha256") != link.sha(proposal_root / "binding.tsv"):
         raise link.InventoryError("wrong return trial binding")
     if mm.get("rollback_verified") != "true" or mm.get("datatype_definitions_unchanged") != "true" or mm.get("persistent_application") != "false":
         raise link.InventoryError("trial did not restore the accepted Program")
@@ -180,7 +194,7 @@ def verify_trial(repo, parent, proposal_root, trial):
     for key, value in mm.items():
         if key.startswith(("before/", "after/", "abi-gate/")) and link.sha(trial / key) != value:
             raise link.InventoryError("changed trial artifact: " + key)
-    abi = gate(link.read_tsv(trial / "before/abi.tsv"), link.read_tsv(trial / "after/abi.tsv"), proposals)
+    abi = contract.gate(link.read_tsv(trial / "before/abi.tsv"), link.read_tsv(trial / "after/abi.tsv"), proposals)
     binding = {r["key"]: r["value"] for r in link.read_tsv(proposal_root / "binding.tsv")}
     for phase in ("before-state", "restored-state"):
         if (trial / phase / "ST.exe/program_semantic.sha256").read_text().strip() != binding["program_semantic_sha256"]:
@@ -192,7 +206,8 @@ def verify_trial(repo, parent, proposal_root, trial):
     for phase in ("before", "after"):
         if {r["address"] for r in link.read_tsv(trial / phase / "functions.tsv")} != selected:
             raise link.InventoryError("incomplete trial decompilation")
-    for a in selected:
+    readability_failures = []
+    for a in sorted(selected):
         old = (trial / "before/functions" / a / "decomp.c").read_text()
         new = (trial / "after/functions" / a / "decomp.c").read_text()
         baseline = parent / "breakpoint_view/machine/functions" / a / "decomp.c"
@@ -201,10 +216,14 @@ def verify_trial(repo, parent, proposal_root, trial):
         affected = {r["function"] for r in proposals} | {c.split(":", 1)[0] for r in proposals for c in r["consumers"].split("|")}
         if a not in affected and old != new:
             raise link.InventoryError("unrelated trial body changed: " + a)
-        if any(n > o for o, n in zip(bp.readability_metrics(old), bp.readability_metrics(new))):
-            raise link.InventoryError("new generic declarations/pointer towers in trial: " + a)
+        before_metrics, after_metrics = bp.readability_metrics(old), bp.readability_metrics(new)
+        if any(n > o for o, n in zip(before_metrics, after_metrics)):
+            readability_failures.append(dict(function=a, before_declarations=before_metrics[0],
+                after_declarations=after_metrics[0], before_generic_depth=before_metrics[1],
+                after_generic_depth=after_metrics[1]))
     for phase in ("before", "after"):
-        bp.replay(parent, trial / phase)  # Independent continuation/storage proof, not copied edits.
+        bp.replay(contract.machine_scope(parent) if hasattr(contract, "machine_scope") else parent,
+                  trial / phase)  # Independent continuation/storage proof, not copied edits.
     def calls(phase):
         traps = {(r["function"], r["address"].upper()) for r in link.read_tsv(trial / phase / "breakpoints.tsv")}
         return Counter((r["function"], r["anchor"], r["opcode"], r["inputs"].split("|")[0] if r["opcode"] == "CALL" else "")
@@ -212,6 +231,8 @@ def verify_trial(repo, parent, proposal_root, trial):
             if r["opcode"] in {"CALL", "CALLIND", "RETURN"} and (r["function"], r["anchor"]) not in traps)
     if calls("before") != calls("after"):
         raise link.InventoryError("trial changed machine call/return anchors or direct targets")
+    if readability_failures:
+        raise TrialReadabilityError(readability_failures, abi)
     return abi
 
 

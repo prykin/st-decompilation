@@ -22,6 +22,6 @@
     "stores.tsv": "39d06f35dd69d4454f01a7f268d5652f7643f7a4786d95a221c5c6238164abf3",
     "summary.json": "5676faf5a8af7fa43972f87ebf20bff11a7d93b2c298e068b7a549914bb644c5"
   },
-  "producer_sha256": "4714fc4d1a2edfe3ac250ad64e7938cb36d309f3f8e98125cd0e63d79ee1abf0",
+  "producer_sha256": "2916848e669e8be372a3e27abbf3b1fa6b1fa144fe84483e17a35de27eca0ad7",
   "schema": "st-library-output-effects-v1"
 }

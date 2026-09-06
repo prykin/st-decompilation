@@ -175,6 +175,13 @@ the real commit/save/reopen path in a new temporary project, never in `proj/st.g
 See [`library-return-trial.md`](../docs/library-return-trial.md). Neither command
 promotes the accepted corpus, source tree or packed checkpoint.
 
+`./docker/run.sh library-parameter-trial LIBRARY_OURLIB_SAPP` probes exact
+machine-derived pointer-storage hypotheses, including shared game callers,
+with the same rollback/physical-type/ABI controls. It provides no persistent
+promotion or compiler/provider acceptance. The current coupled hypothesis is
+rejected by the per-address readability gate; see
+[`library-parameter-trial.md`](../docs/library-parameter-trial.md).
+
 ```sh
 ./docker/run.sh core
 ./docker/run.sh deep

@@ -21,6 +21,7 @@ library-reference	1	1	read
 library-return-apply-trial	2	2	read
 library-return-trial	1	1	read
 library-output-effects	1	1	read
+library-parameter-trial	1	1	read
 library-scope	1	*	read
 library-views	1	1	none
 link-surface	0	0	read

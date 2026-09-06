@@ -115,6 +115,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   persistent return application must reproduce that exact passed candidate.
   Protected declarations require reviewed transitions, not permanent trust or
   bulk removal. See `docs/library-return-trial.md`.
+- `library-parameter-trial` is rollback-only and includes shared game callers.
+  An exact pointer-bearing word is not an unbounded `void **` array contract.
+  Keep heterogeneous count/payload tails and private link-slot views separate;
+  a caller or helper readability regression rejects the coupled candidate.
+  The command supplies no persistent parameter promotion or compiler/provider
+  acceptance. See `docs/library-parameter-trial.md`.
 - `windows-toolchain-check --coff-only` is an SDK-free compiler fixture, not a
   recovered-library build. Keep its real i386 COFF/archive/PE checks, missing-
   provider rejection and explicit incomplete-CRT status. Never reuse fixture
