@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Replayable Q-066 outgoing memory-effect and exact wrapper-flow audit.
+
+Instruction effects are independent of declarations. This first layer keeps
+full caller/alias/lifetime obligations explicit and grants no mutation from a
+matching storage width or a protected type name.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from pathlib import Path
+import tempfile
+
+import st_library_boundary as boundary
+import st_library_reference as reference
+import st_link_surface as link
+import st_x86_forwarding as forwarding
+import st_x86_memory_effects as memory
+import st_x86_call_arguments as arguments
+from sttool.producers import producer_digest
+from sttool.snapshot import VerificationContext, file_digest
+
+SCHEMA = "st-library-output-effects-v1"
+TABLES = {
+    "functions.tsv": ("function", "status", "reason", "reachable_instructions", "return_sites"),
+    "stores.tsv": ("function", "stack_offset", "store", "width", "source", "domain", "pointer_uses", "reload_role_witnesses", "write_guarantee", "return_sites", "reason"),
+    "forwarding.tsv": ("function", "callsite", "target", "target_stack_offset", "incoming_origin", "store_function", "store", "domain", "reason"),
+    "caller_arguments.tsv": ("caller", "callsite", "target", "stack_offset", "kind", "offset", "anchor", "expression", "reason"),
+    "caller_coverage.tsv": ("function", "stack_offsets", "recorded_callers", "exact_inspected_callers", "missing_callers", "status", "reason"),
+    "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
+}
+
+
+def infer(instructions, queue, recorded=None):
+    by_function = defaultdict(list)
+    for row in instructions:
+        by_function[row["function"]].append(row)
+    # Include the diagnostic owners and exact inspected callees/producers only.
+    targets = {r["function"] for r in queue}
+    for row in queue:
+        for key in ("direct_callees", "producer_callees", "forwarded_callees"):
+            targets.update(filter(None, row[key].split("|")))
+    functions, stores, wrappers = [], [], []
+    results = {}
+    for address in sorted(targets):
+        result = memory.analyze(address, by_function[address])
+        results[address] = result
+        functions.append({k: result.get(k, "") for k in TABLES["functions.tsv"]})
+        stores.extend(result["effects"])
+    effects_by_owner = {a: list(r["effects"]) for a, r in results.items() if r["effects"]}
+    pending = {a: w for a in sorted(by_function)
+               if (w := forwarding.linear_wrapper(a, by_function[a])) is not None}
+    # Inspect forwarding callers too, not only wrappers already named by a
+    # compiler error. Each closed wrapper is processed once after its callee;
+    # cycles without an independent leaf effect never become evidence.
+    while True:
+        ready = [a for a, w in pending.items() if w["target"] in effects_by_owner]
+        if not ready:
+            break
+        for address in ready:
+            wrapper = pending.pop(address)
+            forwarded_arguments = wrapper["arguments"].split("|")
+            inherited = []
+            for effect in effects_by_owner[wrapper["target"]]:
+                index = effect["stack_offset"] // 4 - 1
+                if not 0 <= index < len(forwarded_arguments):
+                    continue
+                origin = forwarded_arguments[index]
+                wrappers.append(dict(function=address, callsite=wrapper["callsite"], target=wrapper["target"],
+                    target_stack_offset=effect["stack_offset"], incoming_origin=origin,
+                    store_function=effect["function"], store=effect["store"], domain=effect["domain"],
+                    reason="exact stack argument forwarding; no new semantic type or all-path output-write guarantee"))
+                if origin.startswith("stack:"):
+                    inherited.append(dict(effect, stack_offset=int(origin.split(":")[1])))
+            effects_by_owner[address] = inherited
+    wrappers.sort(key=lambda r: (r["function"], r["target_stack_offset"], r["store_function"], r["store"]))
+    required_slots = defaultdict(set)
+    for effect in stores:
+        required_slots[effect["function"]].add(effect["stack_offset"])
+    for effect in wrappers:
+        if effect["incoming_origin"].startswith("stack:"):
+            required_slots[effect["function"]].add(int(effect["incoming_origin"].split(":")[1]))
+    caller_arguments = []
+    exact_callers = defaultdict(set)
+    for ins in sorted(instructions, key=lambda r: (r["function"], r["address"])):
+        target = ins["targets"]
+        if ins["mnemonic"] != "CALL" or target not in required_slots:
+            continue
+        exact_callers[target].add(ins["function"])
+        for offset in sorted(required_slots[target]):
+            fact = arguments.argument(by_function[ins["function"]], ins["address"], target, offset)
+            caller_arguments.append(dict(caller=ins["function"], callsite=ins["address"], target=target, stack_offset=offset, **fact))
+    coverage = []
+    for function, slots in sorted(required_slots.items()):
+        known = recorded.get(function, set()) if recorded is not None else set()
+        missing = known - exact_callers[function]
+        coverage.append(dict(function=function, stack_offsets="|".join(map(str, sorted(slots))),
+            recorded_callers="|".join(sorted(known)), exact_inspected_callers="|".join(sorted(exact_callers[function])),
+            missing_callers="|".join(sorted(missing)),
+            status="unavailable" if recorded is None else "missing" if missing else "recorded_covered",
+            reason="recorded direct edges only; address-taken/dynamic coverage, alias and post-call consumption remain separate obligations"))
+    reviews = []
+    for row in queue:
+        relevant = {row["function"]}
+        for key in ("direct_callees", "producer_callees", "forwarded_callees"):
+            relevant.update(filter(None, row[key].split("|")))
+        found = [e for e in stores if e["function"] in relevant]
+        reviews.append(dict(id=row["id"], function=row["function"], category=row["category"],
+            callees="|".join(sorted(relevant - {row["function"]})),
+            proved_store_effects="|".join(e["function"] + ":" + e["store"] + ":" + e["domain"] for e in found),
+            status="review", reason="; ".join(filter(None, [
+                "exact callee stores available; require full caller consumption, alias and post-call lifetime proof" if found else
+                "no complete call-free outgoing effect proof in the inspected boundary",
+                "same-location reload is not the same SSA value" if any(e["reload_role_witnesses"] for e in found) else "",
+                "protected declarations require reviewed transitions; nominal types are not evidence"]))))
+    return dict(zip(TABLES, (functions, stores, wrappers, caller_arguments, coverage, reviews)))
+
+
+def derive(repo, parent):
+    boundary.verify(repo, parent)
+    root = parent / "boundary_audit"
+    recorded = {r["address"]: {str(c).split(" ", 1)[0] for c in r.get("callers", [])}
+                for r in link.read_json(repo / "decomp/ST.exe/functions.json")}
+    return infer(link.read_tsv(root / "machine/instructions.tsv"), link.read_tsv(root / "review_queue.tsv"), recorded)
+
+
+def render(repo, parent, out):
+    data = derive(repo, parent)
+    out.mkdir(parents=True)
+    for name, rows in data.items():
+        link.write_tsv(out / name, TABLES[name], rows)
+    summary = dict(schema=SCHEMA, status="passed", mode="machine_effect_audit", mutation_enabled=False,
+                   inspected_targets=len(data["functions.tsv"]),
+                   function_results=dict(sorted(Counter(r["status"] for r in data["functions.tsv"]).items())),
+                   stores=len(data["stores.tsv"]), store_domains=dict(sorted(Counter(r["domain"] for r in data["stores.tsv"]).items())),
+                   wrapper_effects=len(data["forwarding.tsv"]), diagnostic_rows=len(data["review.tsv"]), automatic_apply=0)
+    summary["caller_argument_kinds"] = dict(sorted(Counter(r["kind"] for r in data["caller_arguments.tsv"]).items()))
+    summary["caller_arguments"] = len(data["caller_arguments.tsv"])
+    summary["caller_coverage"] = dict(sorted(Counter(r["status"] for r in data["caller_coverage.tsv"]).items()))
+    summary["missing_callers"] = len({a for r in data["caller_coverage.tsv"] for a in r["missing_callers"].split("|") if a})
+    link.write_json(out / "summary.json", summary)
+    # These files are newly produced output, not input artifacts. Do not seal
+    # the incomplete directory before its manifest has been written.
+    payload = {p.relative_to(out).as_posix(): file_digest(p) for p in sorted(out.rglob("*")) if p.is_file()}
+    link.write_json(out / "manifest.json", dict(schema=SCHEMA,
+        boundary_manifest_sha256=link.sha(parent / "boundary_audit/manifest.json"),
+        producer_sha256=producer_digest(Path(__file__)), files=payload))
+    return summary
+
+
+def run(repo, parent, mode):
+    target = parent / "output_effect_audit"
+    boundary.scope.require_safe_output(repo, target)
+    # Publication uses rename; staging must share the bind-mounted filesystem.
+    with tempfile.TemporaryDirectory(prefix=".output-effects-stage-", dir=parent) as temp:
+        expected = Path(temp) / "tree"
+        # Seal every input and replay artifact while the temporary tree still
+        # exists. Publication is a write, not a memoized read-only verifier.
+        with VerificationContext(repo):
+            summary = render(repo, parent, expected)
+            if mode == "verify":
+                reference.check_files(target, reference.file_hashes(expected))
+        if mode == "publish":
+            reference.promote(expected, target, "manifest.json")
+        return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("publish", "verify"))
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--scope", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        print(run(args.repo, args.scope, args.mode))
+    except (OSError, ValueError, KeyError, link.InventoryError) as exc:
+        parser.exit(1, f"Library outgoing-effect audit rejected: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()

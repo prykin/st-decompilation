@@ -1,0 +1,33 @@
+{
+  "automatic_apply": 0,
+  "caller_argument_kinds": {
+    "constant": 6,
+    "null": 2,
+    "stack_address": 8,
+    "stack_value": 9,
+    "unknown": 60
+  },
+  "caller_arguments": 85,
+  "caller_coverage": {
+    "missing": 1,
+    "recorded_covered": 6
+  },
+  "diagnostic_rows": 19,
+  "function_results": {
+    "analyzed": 3,
+    "review": 12
+  },
+  "inspected_targets": 15,
+  "missing_callers": 1,
+  "mode": "machine_effect_audit",
+  "mutation_enabled": false,
+  "schema": "st-library-output-effects-v1",
+  "status": "passed",
+  "store_domains": {
+    "opaque_word": 3,
+    "pointer_word": 1,
+    "zero_word": 1
+  },
+  "stores": 5,
+  "wrapper_effects": 8
+}

@@ -1,5 +1,5 @@
 {
-  "breakpoint_debt_sha256": "c5fb5e64f2d5382e7bd176b8f439408ad129bce5ebf368c7a71bfb3ffa3d9cec",
+  "breakpoint_debt_sha256": "4e00d7c76681cd2842917a2e8a7111840175325438916289a99e7f8629a1703d",
   "files": {
     "callsite_coverage.tsv": "3de1c0f8cb977b711f62a3ec70ae79f0d405bdf01a2fefb653b7dd6aa9bb6ab4",
     "constant_returns.tsv": "010f0f2aa47fa17a97f30bf1fec47c74daaee514d7289d9a2de3a59821f69c56",
@@ -8,7 +8,7 @@
     "machine/functions.tsv": "4ddba798fbe265d136130a8861f27c8d94a7a85151d6cc2d39992d766d0e982f",
     "machine/globals.tsv": "70bef25eb08acc03340e432f05a1b65dc60d30a08de46949b0d6b4ed10fa80bb",
     "machine/instructions.tsv": "1e5bf47a59a071255552656615ed5c0a3557a2b0584f58eefa6eee39d4f03a86",
-    "machine/manifest.tsv": "234d34898e2c5357b825a9b9401903e9f782455b162dd3c5374a0a06872cdf4d",
+    "machine/manifest.tsv": "d6b9b5596b4e99af6b0d3200e298d1982b78e0f1d64bc911e4e1dff7764d74ee",
     "machine/pcode.tsv": "60a23ac64acf0d04975dae8943ad4134ca65aea3e61c00761fe29ae67b74d7cc",
     "machine/references.tsv": "5d06e67119d596a11768f7de16bca6cd5f17f47c6f8a2a5d717e2961a6de03e5",
     "machine/slots.tsv": "4a4377544c1ef23e2ba0b3d07adc67bfc8155943b6f41a7d023ec3a930f8c8b4",
@@ -18,7 +18,7 @@
     "machine/types.tsv": "174eb638844c3799d568765f65b443ba489b2b817c4587fe9bac707da657f340",
     "machine_facts.tsv": "f50f2d77143d1138a031f20a6c3e20f28e441c16eca80cc93a6e7c27b38c00cf",
     "parameter_accesses.tsv": "80f6d1df32018a0ff3d5f680a974d4dbfd3445a0b41fbf9297d28f3c68471607",
-    "plan/binding.tsv": "0cae57588cdfd6c0747fbd798a725fea1c561706fea4aa7626e7f55be7973d41",
+    "plan/binding.tsv": "0a36304612729b47c5a093a2536a5d724f1a79b73541f0bb581d375ab00b6b45",
     "plan/caller_reasons.tsv": "afe36255b41bd7399f3952cfacf6fa13c19f01c8f4dfbf5d20db3cfeebb52dc0",
     "plan/dependencies.tsv": "b0814ca2c6a391000e3dd45bbbf693336158078e44f55c521078005c1b8b2006",
     "plan/discovery.tsv": "bb46162017d43ae0b2eda177bc45d3142f854cac782a17d5c70f0d1f1b3002a2",
@@ -33,7 +33,7 @@
     "summary.json": "42fe3df8afaf9405eac3b9dd18f6a86b08abaa1a8dab5387925faf5e699d4c0c",
     "wrapper_forwarding.tsv": "088cdf7f8ad6a23b00d6628de31383310bd52b2d4c635d2dc2596e48e7333bde"
   },
-  "parent_scope_sha256": "cf97d1fa74d9cb839b447b388b30f939e631ec6802657fb3129fee5cbc46cf25",
+  "parent_scope_sha256": "d3dbee6c688e33107c40de7ee1a572b40914bb449898e5394c58151bc315ed10",
   "schema": "st-library-boundary-v1",
   "tools": {
     "scripts/STLibraryEvidenceAnalyzer.java": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",

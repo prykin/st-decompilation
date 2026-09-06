@@ -1350,6 +1350,19 @@ sources, existing ABI gate, per-address source/compiler checks and actual
 stale-plan refusal. The common logging wrapper now stops on a failed shell
 function step instead of continuing after a rejected gate.
 
+The outgoing-effect layer is now implemented as `library-output-effects`.
+It reconstructs incoming-frame provenance, exact indirect stores, all-return
+must-write facts and local stack-argument witnesses from machine instructions.
+Same-location reloads remain separate from same-value pointer evidence; caller
+consumption and alias/lifetime obligations remain explicit. This audit alone
+does not authorize a pointer-depth change or close Q-066. See
+`docs/library-output-effects.md` for the replay and negative-test contracts.
+The current replay covers 15 targets, five exact stores, eight forwarded
+effects and 85 argument rows; all 19 diagnostics remain review-only. Forwarding
+closure exposes one missing caller outside the prior 323-function inspection;
+it must be inspected before a whole-chain output-type change. The public
+tooling suite passes 332 tests, including publication/replay/tampering controls.
+
 Continue with the exact output-buffer
 and forwarded-EAX chains from Q-065, including their complete caller coverage.
 Prove entry storage, pointee writes and post-call lifetimes independently;
@@ -1363,6 +1376,33 @@ needed. Any approved mutation requires the ABI gate, fresh accepted export,
 source generation, full game/library compiler and readability gates, confirming
 no-change pass and verified snapshot. Do not re-open Q-057–Q-059 generally,
 cast a `void *` slot into a callable, or enable mass library recovery.
+
+### Q-067 Build the internal-library surface required by the startup closure
+
+Status: authorized, follows Q-066. Select members from the accepted linker
+inventory rather than a manually maintained address list. The current recorded
+entry closure contains **176 DKW/Ourlib bodies across 26 families**, including
+the 26-member SAPP selection. The other excluded closure bodies are 250 MSVCRT
+and one Win32/COM-support entry; they belong to the separate CRT/platform
+provider layer, not automatic copying into the internal-library build.
+
+Proceed by dependency groups: exact scoped reference export, machine-derived
+boundary repairs, independent per-member compilation, then Windows/x86 COFF
+objects and deterministic archives. Preserve library ownership, explicit data,
+import/callback/registration dependencies, and unresolved runtime frontiers.
+Neither a source basename nor a successful archive operation accepts an ABI.
+Use selective exact assembly only with relocation, byte/disassembly, call-graph
+and ABI controls as specified in the post-recovery roadmap.
+
+Every accepted group requires a manifest bound to the actual Program/corpus,
+an explicit public-symbol/provider ledger, complete compiler/object coverage,
+and no arbitrary stub or zero definition. Commit each independently accepted
+group with ordinary commit timestamps. Full game export/source/ABI/readability
+gates and a verified snapshot accompany any persistent shared-Program change.
+Recorded-edge closure remains an inspection scope, not runtime completeness.
+The current container supplies the ILP32 Linux compiler audit, not a configured
+Windows SDK/COFF build profile. Configuring and independently checking that
+profile is an explicit prerequisite; ELF compilation is not a completed `.lib`.
 
 ## Definition of done for one queue item
 

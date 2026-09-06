@@ -51,7 +51,15 @@ have been checked.
 
 ## Current authoritative state
 
-The latest request is the tooling refactor in `docs/tooling-refactor-roadmap.md`;
+The active request is to complete Q-066 and then build the internal libraries
+required by the recorded startup closure (Q-067), committing each meaningful
+accepted step with ordinary timestamps. That closure currently selects 176
+DKW/Ourlib bodies across 26 families. CRT/platform providers remain separate;
+no arbitrary stubs, source casts or manually authored game types are allowed.
+Q-057–Q-059 stay accepted. The outgoing-effect proof layer is documented in
+`docs/library-output-effects.md`; it grants no automatic mutation by itself.
+
+The completed tooling refactor is in `docs/tooling-refactor-roadmap.md`;
 use `docs/tooling.md` as its short maintenance entry point. The first bounded
 implementation fixes provider/helper discovery and complete process/log status,
 adds command-local content-sealed artifact/proof reuse and transitive producer

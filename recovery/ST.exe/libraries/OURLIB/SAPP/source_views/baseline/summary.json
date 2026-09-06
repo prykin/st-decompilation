@@ -4,7 +4,7 @@
     "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
     "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
-    "library_inventory_sha256": "4b6a92066fa25123d4873b4894ec5209f57479fb080fa52230a7517bee430626",
+    "library_inventory_sha256": "eeeb63764a5e5260dc476349576e741aa180db597f3e9df0d059aab35a619fbb",
     "mode": "audit_only",
     "program_semantic_sha256": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
     "schema": "st-library-scope-v1",

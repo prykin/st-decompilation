@@ -14,8 +14,8 @@
   "result_kind": "rollback_and_temporary_project_test_not_acceptance",
   "schema": "st-library-return-trial-report-v1",
   "source_manifests": {
-    "after": "c9d7d116c3f210a3bd431c2264ea1a5b9733a48fbd449ccc4e679eba75c1784c",
-    "before": "fc073cb441c02d73c8f6ccef0de59dc0a93f97e5a8ebc01d24688d3f28edcaa8"
+    "after": "d45a2fbfffd7ffb8a3a4b6b522f4ff79d87724e808cf45233606bb1a39a92922",
+    "before": "5d3993340acc7136cffc7203c140268acda87c065a00754a11fe0991d21077c0"
   },
   "status": "passed",
   "translation_units": 26,

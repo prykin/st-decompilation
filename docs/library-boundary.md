@@ -106,7 +106,7 @@ only; current nominal types and `USER_DEFINED` are never independent evidence.
 ## Next bounded work
 
 Q-066 should prove the shared output-buffer/forwarded-return chains first,
-followed by lock-helper domains and consumer-local payload lifetimes. The
+followed by linked-node helper domains and consumer-local payload lifetimes. The
 required shared helpers extend beyond the 26 selected library functions and
 include accepted game boundaries. Their mutation needs an explicit scope
 promotion and a new accepted Program/export/source/snapshot cycle; this
@@ -117,3 +117,8 @@ Physical callback-slot ABI and context-dependent virtual forwarding are a
 separate obligation; a slot currently typed `void *` is not permission to cast
 it into a callable. There is no mass library recovery, provider stub, CRT
 replacement or link target in Q-065.
+
+The next machine-effect layer is documented in
+[library-output-effects.md](library-output-effects.md). Its exact writes and
+caller argument witnesses remain distinct from mutation proposals and full
+post-call lifetime proof.

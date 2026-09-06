@@ -1,0 +1,14 @@
+{
+  "boundary_manifest_sha256": "611803e6f2dd12ee290933e0f900b372fd5e1027d7b97946826f602df7ca6326",
+  "files": {
+    "caller_arguments.tsv": "73d82c41cd69767f3a949cb2e80c00c79d3680bcfde2200f5c9da3ed364164f3",
+    "caller_coverage.tsv": "6f9baf3c7c607bb3a7f7055939b8b89821f85df3ab8a739716b1d29a37479eb6",
+    "forwarding.tsv": "c47dfbb830af740024853d4730e391cc02c596f9b082938f23c2eae8087ed85a",
+    "functions.tsv": "7c6c676b6d92a458f0ea306bdef414edb2caa4612d2b356e47748dec0e20b77b",
+    "review.tsv": "68cb77551c306a11f9252710205d1ef3ac62d55ce4779df83098e714111b5568",
+    "stores.tsv": "39d06f35dd69d4454f01a7f268d5652f7643f7a4786d95a221c5c6238164abf3",
+    "summary.json": "e3fa93024f378e4cd633429869de50bc07ba264addcc5ac5b646f6a29d6c6c35"
+  },
+  "producer_sha256": "d52030d462707fdd2e86b6c0bc080a9975b5f7b5e180f31198093824b07885a8",
+  "schema": "st-library-output-effects-v1"
+}

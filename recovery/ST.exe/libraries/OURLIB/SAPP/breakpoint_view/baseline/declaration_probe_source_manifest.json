@@ -190,9 +190,9 @@
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
-    "library/reference_manifest.json": "a9a1cb5b86d78f0d7d6d528a2f7f2c6b59c0f77789ef4eebbc6bee0502dc4b80",
-    "library/scope_manifest.json": "cf97d1fa74d9cb839b447b388b30f939e631ec6802657fb3129fee5cbc46cf25",
-    "library/source_views/manifest.json": "f1efa9ca06c51c6d561f0349d3de81e679350fb2d3ffaa4f68f1bb979b11bfac",
+    "library/reference_manifest.json": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
+    "library/scope_manifest.json": "d3dbee6c688e33107c40de7ee1a572b40914bb449898e5394c58151bc315ed10",
+    "library/source_views/manifest.json": "124b6fabbe85318c832c586a824b376902cff42c42cca076184fdbd57b521289",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -202,11 +202,11 @@
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
   "library_declaration_probe": true,
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "a9a1cb5b86d78f0d7d6d528a2f7f2c6b59c0f77789ef4eebbc6bee0502dc4b80",
-  "library_views_sha256": "f1efa9ca06c51c6d561f0349d3de81e679350fb2d3ffaa4f68f1bb979b11bfac",
+  "library_reference_sha256": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
+  "library_views_sha256": "124b6fabbe85318c832c586a824b376902cff42c42cca076184fdbd57b521289",
   "mode": "reference_only",
   "program_semantic_sha256": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "cf97d1fa74d9cb839b447b388b30f939e631ec6802657fb3129fee5cbc46cf25"
+  "scope_manifest_sha256": "d3dbee6c688e33107c40de7ee1a572b40914bb449898e5394c58151bc315ed10"
 }

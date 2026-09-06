@@ -5,9 +5,9 @@
     "members.tsv": "77dc698854aa0e0f769c93aae05465917a2c7990315998dcec7ee52a995de66c",
     "summary.json": "9b0985a7f6ed04a1806b38f4f5b14b741858de521a8ea9a6f7dac8c92046bd8f"
   },
-  "projection_sha256": "3252ae433c48a038fb60595c670fe868650d287a1a4cb01ac043d555391b9831",
+  "projection_sha256": "df20a75e2cff69efa88fc8a62ba6d48bd44a01f6eb64d8186750ad13468bde77",
   "schema": "st-library-breakpoints-v1",
-  "source_sha256": "5a1f67d934b03b63004da5a0c9a882c11860f7f9b5f2eb3e6e61e5109d8651a3",
+  "source_sha256": "972b9b95c31dc3c72cb3330588334e54b38fb51271e9fb801cc82c07c8bd9e4d",
   "tools": {
     "config/library-breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
     "config/library-reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",

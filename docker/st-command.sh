@@ -824,6 +824,15 @@ library_breakpoints() {
     python3 "$repo/tools/st_library_breakpoints.py" verify-debt --repo "$repo" --scope "$scope_dir"
 }
 
+library_output_effects() {
+    local family=$1 scope_dir
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    python3 "$repo/tools/st_library_output_effects.py" publish --repo "$repo" --scope "$scope_dir"
+    python3 "$repo/tools/st_library_output_effects.py" verify --repo "$repo" --scope "$scope_dir"
+}
+
 library_return_trial() {
     local family=$1 scope_dir staging diagnostic status before after
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
@@ -1075,6 +1084,10 @@ case "$command" in
         (( $# == 1 )) || fail "library-boundary requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-boundary library_boundary "$1"
         ;;
+    library-output-effects)
+        (( $# == 1 )) || fail "library-output-effects requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-output-effects library_output_effects "$1"
+        ;;
     library-return-trial)
         (( $# == 1 )) || fail "library-return-trial requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-return-trial library_return_trial "$1"
@@ -1136,7 +1149,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-return-trial, library-return-apply-trial, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-return-trial, library-return-apply-trial, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;
