@@ -11,6 +11,11 @@
   "caller_coverage": {
     "recorded_covered": 7
   },
+  "consumer_parameter_accesses": 6,
+  "consumer_parameter_edges": 3,
+  "consumer_parameters": {
+    "pointer_use_with_frontiers": 2
+  },
   "diagnostic_rows": 19,
   "forwarded_pointer_returns": 1,
   "function_results": {

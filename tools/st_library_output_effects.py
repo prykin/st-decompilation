@@ -20,6 +20,7 @@ import st_x86_memory_effects as memory
 import st_x86_call_arguments as arguments
 import st_x86_return_roles as return_roles
 import st_x86_result_uses as result_uses
+import st_x86_parameter_uses as parameter_uses
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
 
@@ -38,6 +39,11 @@ TABLES = {
     "return_flows.tsv": ("function", "callsite", "target", "anchor", "kind", "consumer", "storage", "push"),
     "return_frontiers.tsv": ("function", "callsite", "target", "anchor", "kind", "reason"),
     "return_coverage.tsv": ("function", "root", "recorded_callers", "inspected_callers", "missing_callers", "noncall_references", "callsites", "status", "reason"),
+    "consumer_parameters.tsv": ("function", "storage", "status", "load", "register", "dereferences", "scalar_uses", "frontiers", "cycles", "cleanup", "return_sites", "reason"),
+    "consumer_parameter_accesses.tsv": ("function", "incoming_storage", "load", "anchor", "offset", "width", "access", "register"),
+    "consumer_parameter_frontiers.tsv": ("function", "incoming_storage", "load", "anchor", "kind", "reason"),
+    "consumer_parameter_edges.tsv": ("function", "callsite", "target", "anchor", "consumer", "storage", "push", "load", "status", "reason"),
+    "consumer_parameter_coverage.tsv": ("function", "storage", "recorded_callers", "inspected_callers", "missing_callers", "noncall_references", "callsites", "status", "reason"),
     "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
 }
 
@@ -143,6 +149,36 @@ def infer(instructions, queue, recorded=None, references=None):
         consumers.extend(result_uses.analyze(r["function"], by_function[r["function"]], r["address"], target)
                          for r in sorted(calls, key=lambda r: (r["function"], r["address"])))
     reviews = []
+    # Follow only exact outgoing PUSH identities from the returned-word slices.
+    # The receiver is deliberately not inferred from a calling-convention name;
+    # computed targets and unproved pushes remain in return_frontiers.tsv.
+    outgoing = [r for c in consumers for r in c["flows"]
+                if r["kind"] == "argument" and r["consumer"] and r["storage"].startswith("stack:")]
+    entry_uses, parameter_coverage = {}, []
+    for function, storage in sorted({(r["consumer"], r["storage"]) for r in outgoing}):
+        entry = parameter_uses.analyze(function, by_function[function], int(storage.split(":")[1]))
+        cleanup = forwarding.return_cleanup(function, by_function[function])
+        entry.update(cleanup=cleanup["cleanup"] if cleanup else "",
+                     return_sites=cleanup["return_sites"] if cleanup else "")
+        entry_uses[function, storage] = entry
+        calls = [r for r in instructions if result_uses.direct_call(r, function)]
+        inspected = {r["function"] for r in calls}
+        known = recorded.get(function, set()) if recorded is not None else set()
+        incoming = [r for r in references or [] if r["to"] == function and "CALL" not in r["kind"]]
+        missing = known - inspected
+        parameter_coverage.append(dict(function=function, storage=storage,
+            recorded_callers="|".join(sorted(known)), inspected_callers="|".join(sorted(inspected)),
+            missing_callers="|".join(sorted(missing)),
+            noncall_references="|".join(sorted({r["from"] + ":" + r["kind"] for r in incoming})),
+            callsites=len(calls), status="unavailable" if recorded is None or references is None else
+            "review" if missing or incoming else "recorded_covered",
+            reason="instruction inspection only; other callers' transported value domains and address-taken/dynamic coverage still require proof"))
+    parameter_edges = []
+    for row in outgoing:
+        entry = entry_uses[row["consumer"], row["storage"]]
+        parameter_edges.append(dict(row, load=entry["load"], status=entry["status"],
+            reason="exact returned-word PUSH to independently inspected incoming word; " +
+                   "register restoration, escaped memory, full entry-use coverage and pointee remain separate; " + entry["reason"]))
     for row in queue:
         relevant = {row["function"]}
         for key in ("direct_callees", "producer_callees", "forwarded_callees", "forwarding_callers"):
@@ -163,7 +199,11 @@ def infer(instructions, queue, recorded=None, references=None):
                             [{k: r[k] for k in TABLES["return_consumers.tsv"]} for r in consumers],
                             [a for r in consumers for a in r["accesses"]],
                             [a for r in consumers for a in r["flows"]],
-                            [a for r in consumers for a in r["issues"]], return_coverage, reviews)))
+                            [a for r in consumers for a in r["issues"]], return_coverage,
+                            [{k: r[k] for k in TABLES["consumer_parameters.tsv"]} for r in entry_uses.values()],
+                            [a for r in entry_uses.values() for a in r["accesses"]],
+                            [a for r in entry_uses.values() for a in r["issues"]], parameter_edges,
+                            parameter_coverage, reviews)))
 
 
 def derive(repo, parent):
@@ -195,6 +235,9 @@ def render(repo, parent, out):
     summary["return_accesses"] = len(data["return_accesses.tsv"])
     summary["return_flows"] = len(data["return_flows.tsv"])
     summary["return_frontiers"] = dict(sorted(Counter(r["kind"] for r in data["return_frontiers.tsv"]).items()))
+    summary["consumer_parameters"] = dict(sorted(Counter(r["status"] for r in data["consumer_parameters.tsv"]).items()))
+    summary["consumer_parameter_edges"] = len(data["consumer_parameter_edges.tsv"])
+    summary["consumer_parameter_accesses"] = len(data["consumer_parameter_accesses.tsv"])
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

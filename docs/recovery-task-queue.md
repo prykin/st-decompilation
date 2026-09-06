@@ -1454,6 +1454,16 @@ applied from this geometry. Continue from the exact callee argument and
 register-preservation obligations in `output_effect_audit/return_frontiers.tsv`,
 not from the current `AnonShape` name. See `docs/library-output-effects.md`.
 
+The next read-only checkpoint binds three exact returned-word pushes to the
+first entry-dominating loads in two downstream callees. Six machine dword
+accesses independently establish address use. The callee slices retain their
+recursive/computed-call and restoration obligations, and all 19 compiler rows
+remain open. The new caller-coverage ledger is separate from those three
+selected value-flow edges. The shared register-slice refactor retains every
+pre-existing result-consumer report; 405 tests cover prefix/alias/CFG refusal
+and deterministic replay. No Program or generated source change is accepted
+by this evidence-only step.
+
 The callable-slot debt has an exact forwarding lead: the physical App table
 cell `0079E174` points at thunk `00402B44`, resolving to `0056A820`. That body
 is precisely `MOV EAX,[ECX]; JMP [EAX+4]`, forwarding to slot 4 of the same

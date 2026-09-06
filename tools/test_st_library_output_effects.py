@@ -99,6 +99,33 @@ class LibraryOutputTests(unittest.TestCase):
                 with self.assertRaises(output.link.InventoryError):
                     output.run(repo, parent, "verify")
 
+    def test_returned_pointer_argument_inspects_callee_without_copying_a_type(self):
+        root = [dict(function="00001000", **r) for r in return_fixtures.ReturnRoleTests().recursive()]
+        texts = ["CALL 0x1000", "PUSH EAX", "CALL 0x3000", "RET"]
+        caller = [dict(function="00002000", **row(f"{0x2000+i:08X}", text,
+                         f"{0x2001+i:08X}" if i < 3 else "")) for i, text in enumerate(texts)]
+        caller[0].update(targets="00001000", flow="UNCONDITIONAL_CALL")
+        caller[2].update(targets="00003000", flow="UNCONDITIONAL_CALL")
+        texts = ["PUSH EBP", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0x8]",
+                 "MOV EAX,dword ptr [EAX + 0x8]", "POP EBP", "RET 0x4"]
+        callee = [dict(function="00003000", **row(f"{0x3000+i:08X}", text,
+                         f"{0x3001+i:08X}" if i < 5 else "")) for i, text in enumerate(texts)]
+        queue = [dict(id="debt", function="00001000", category="local_value_domain")]
+        result = output.infer(root + caller + callee, queue,
+                              {"00003000": {"00002000", "00004000"}}, [])
+        entry = result["consumer_parameters.tsv"][0]
+        self.assertEqual((entry["function"], entry["storage"], entry["load"]),
+                         ("00003000", "stack:4", "00003002"))
+        self.assertEqual(entry["status"], "pointer_use_in_closed_slice")
+        self.assertEqual(entry["cleanup"], 4)
+        edge = result["consumer_parameter_edges.tsv"][0]
+        self.assertEqual((edge["anchor"], edge["push"], edge["load"]),
+                         ("00002002", "00002001", "00003002"))
+        self.assertEqual(result["consumer_parameter_coverage.tsv"][0]["missing_callers"], "00004000")
+        self.assertEqual(result["review.tsv"][0]["status"], "review")
+        self.assertEqual(result, output.infer(list(reversed(root + caller + callee)), queue,
+                                             {"00003000": {"00002000", "00004000"}}, []))
+
 
 if __name__ == "__main__":
     unittest.main()

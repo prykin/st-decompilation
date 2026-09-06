@@ -47,18 +47,35 @@ def analyze(function, rows, callsite, target):
     assumed to terminate. First-level member accesses are facts about bytes,
     never proof of a complete record extent or a semantic field.
     """
-    result = dict(function=function, callsite=callsite, target=target, status="review",
-                  dereferences=0, null_tests=0, equality_tests=0, forwarded_calls=0,
-                  scalar_uses=0, frontiers=0, return_forwards=0, cycles=0,
-                  reason="", accesses=[], flows=[], issues=[])
     by_at = {r["address"]: r for r in rows}
     call = by_at.get(callsite)
     if len(by_at) != len(rows) or call is None or not direct_call(call, target) or not call["fallthrough"]:
-        result["reason"] = "missing/duplicate instructions or no exact direct call continuation"
+        return _empty(function, callsite, target, "missing/duplicate instructions or no exact direct call continuation")
+    return register_slice(function, rows, callsite, target, call["fallthrough"], "EAX")
+
+
+def _empty(function, callsite, target, reason=""):
+    return dict(function=function, callsite=callsite, target=target, status="review",
+                  dereferences=0, null_tests=0, equality_tests=0, forwarded_calls=0,
+                  scalar_uses=0, frontiers=0, return_forwards=0, cycles=0,
+                  reason=reason, accesses=[], flows=[], issues=[])
+
+
+def register_slice(function, rows, anchor, target, continuation, register):
+    """Shared exact-register engine; callers must independently prove the root.
+
+    This primitive grants no entry/return ABI by itself. Public call-result and
+    incoming-parameter adapters validate their own machine anchors first.
+    """
+    callsite = anchor
+    result = _empty(function, callsite, target)
+    by_at = {r["address"]: r for r in rows}
+    if len(by_at) != len(rows) or continuation not in by_at or register not in GPRS:
+        result["reason"] = "missing/duplicate instructions or invalid exact register root"
         return result
     # Each pending PUSH retains its exact root flag until the next CALL. It
     # is not an ABI argument until that CALL is reached without stack surgery.
-    pending = deque([(call["fallthrough"], frozenset({"EAX"}), (), False)])
+    pending = deque([(continuation, frozenset({register}), (), False)])
     seen, graph, accesses, flows, issues, tests, terminals = set(), {}, set(), set(), set(), set(), set()
 
     def issue(at, kind, detail):

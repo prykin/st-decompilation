@@ -1,0 +1,4 @@
+"function"	"incoming_storage"	"load"	"anchor"	"kind"	"reason"
+"006E45C0"	"stack:4"	"006E45C5"	"006E460A"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4BB0"	"stack:4"	"006E4BB8"	"006E4BDA"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4BB0"	"stack:4"	"006E4BB8"	"006E4C20"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"

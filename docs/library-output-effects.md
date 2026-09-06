@@ -103,6 +103,19 @@ machine sites and retains non-call incoming references. A closed register slice
 is not a closed interprocedural ABI: outgoing argument roles, pointee identity,
 saved-register preservation and escaped memory still need their own proofs.
 
+`consumer_parameters.tsv` now follows exact outgoing returned-word PUSHes to
+the callee's entry-dominating incoming-stack load. The prefix must establish
+the ordinary EBP frame and contain no branch, call, join, unknown write, partial
+definition, frame reset or ambiguous memory read before that load. A new read
+of the same slot does not extend the first value's identity. The shared exact
+register engine then records independent callee accesses and every remaining
+call/escape frontier in `consumer_parameter_accesses.tsv` and
+`consumer_parameter_frontiers.tsv`. `consumer_parameter_edges.tsv` binds the
+producer call, outgoing push/call, incoming storage and callee load together.
+`consumer_parameter_coverage.tsv` separately retains all recorded callers and
+non-call references; the three inspected pointer-result edges do not license
+retyping every incoming value of that callee.
+
 ## Current verified result
 
 The 18 boundary targets yield three complete leaf CFGs and 15 explicit
@@ -144,7 +157,13 @@ before continuing those slices or changing a return prototype. In particular,
 the computed-call and exception paths cannot borrow preservation merely from
 a convention label or a matching record layout.
 
-The public tooling suite has 396 tests, including synthetic positive/negative
+The incoming-consumer layer binds three exact outgoing calls to two callee
+entry words. Six independent dword accesses prove that these first loaded
+values are used as addresses. Both retain call/recursive frontiers; this is not
+yet a complete entry ABI, pointee, or register-preservation proof. No signature,
+source payload or remaining compiler diagnostic changes at this checkpoint.
+
+The public tooling suite has 405 tests, including synthetic positive/negative
 CFG, alias/reload, partial-register, argument-width and publication cases.
 Publication seals its inputs and completed staging output before the atomic
 move; repeated publication is byte-identical and a modified report is rejected.

@@ -138,6 +138,17 @@ separate open obligation. Q-067 is not started: Clang
 can emit a header-free i386 COFF fixture, but the Windows C++ headers/SDK,
 archive and link tools are not configured. No real `.lib` has been produced.
 
+The following incoming-consumer audit adds three exact outgoing pointer-result
+edges into two independent callee entry loads and six dword accesses. Reports
+are `consumer_parameter*.tsv` in `output_effect_audit/`. Both callees retain
+recursive/computed-call and restoration frontiers; later slot reloads are not
+silently the same value. All earlier consumer reports and all 339 game source
+payloads remain unchanged. The suite now has 405 passing tests. This read-only
+proof checkpoint applies no signature and closes none of the 19 SAPP errors.
+The active user goal is to continue through Q-066 and Q-067 until the actual
+startup-required internal libraries are built, with ordinary-date commits for
+accepted milestones. Audit success or an ELF archive is not goal completion.
+
 The build-host choice is now explicit: native Linux tools in Docker must
 cross-compile Windows/x86 binaries. Use the planned `clang-cl`/`lld-link`/
 `llvm-lib` profile with pinned compatible Microsoft CRT/STL and Windows SDK,

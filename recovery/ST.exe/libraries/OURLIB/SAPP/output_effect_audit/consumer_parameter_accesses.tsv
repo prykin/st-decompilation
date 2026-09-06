@@ -1,0 +1,7 @@
+"function"	"incoming_storage"	"load"	"anchor"	"offset"	"width"	"access"	"register"
+"006E45C0"	"stack:4"	"006E45C5"	"006E45CB"	"8"	"4"	"read"	"ESI"
+"006E45C0"	"stack:4"	"006E45C5"	"006E45D5"	"8"	"4"	"read"	"ESI"
+"006E4BB0"	"stack:4"	"006E4BB8"	"006E4BBE"	"0"	"4"	"read"	"ESI"
+"006E4BB0"	"stack:4"	"006E4BB8"	"006E4BC3"	"4"	"4"	"read"	"ESI"
+"006E4BB0"	"stack:4"	"006E4BB8"	"006E4BEF"	"8"	"4"	"read"	"ESI"
+"006E4BB0"	"stack:4"	"006E4BB8"	"006E4BFD"	"8"	"4"	"read"	"ESI"

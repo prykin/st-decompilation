@@ -1,0 +1,3 @@
+"function"	"storage"	"recorded_callers"	"inspected_callers"	"missing_callers"	"noncall_references"	"callsites"	"status"	"reason"
+"006E45C0"	"stack:4"	"006E45C0|006E4620|006E4650|006E4960"	"006E45C0|006E4620|006E4650|006E4960"	""	""	"4"	"recorded_covered"	"instruction inspection only; other callers' transported value domains and address-taken/dynamic coverage still require proof"
+"006E4BB0"	"stack:4"	"006E4B80|006E4BB0|006E4C30"	"006E4B80|006E4BB0|006E4C30"	""	""	"3"	"recorded_covered"	"instruction inspection only; other callers' transported value domains and address-taken/dynamic coverage still require proof"
