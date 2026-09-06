@@ -11,6 +11,7 @@
 "0054F1D0"	"0054F309"	"006B9910"	"8"	"stack_value"	"-4"	"0054F2FF"	"dword ptr [EBP + -0x4]"	"exact stack word forwarded to PUSH 0054F307; entry versus overwritten lifetime is not inferred"
 "0054F1D0"	"0054F379"	"006B9910"	"4"	"unknown"	""	""	""	"unsupported implicit instruction effect: MOVSB.REP"
 "0054F1D0"	"0054F379"	"006B9910"	"8"	"unknown"	""	""	""	"unsupported implicit instruction effect: MOVSB.REP"
+"00581BF0"	"00581F99"	"006E5380"	"8"	"stack_address"	"-8"	"00581F8E"	"LEA ECX,[EBP + -0x8]"	"exact LEA of stable EBP storage forwarded unchanged to PUSH 00581F91"
 "00672F00"	"00672F2A"	"006B98C0"	"4"	"unknown"	""	""	""	"no stable machine-proven EBP frame"
 "006736F0"	"00673830"	"006B9910"	"4"	"unknown"	""	""	""	"memory write may replace a pushed argument; alias proof unavailable"
 "006736F0"	"00673830"	"006B9910"	"8"	"unknown"	""	""	""	"memory write may replace a pushed argument; alias proof unavailable"

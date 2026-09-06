@@ -33,6 +33,20 @@ class MemoryEffectsTests(unittest.TestCase):
                                "MOV dword ptr [EAX],ECX", "POP EBP", "RET"])
         self.assertEqual(result["effects"][0]["domain"], "opaque_word")
 
+    def test_later_frame_reset_cannot_recreate_incoming_arguments(self):
+        result = self.analyze(["SUB ESP,0x20", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0x8]",
+                               "MOV dword ptr [EAX],0x0", "RET"])
+        self.assertEqual(result["status"], "review")
+        self.assertEqual(result["effects"], [])
+        self.assertIn("frame reset", result["reason"])
+
+    def test_branch_back_into_prologue_does_not_preserve_original_frame(self):
+        rows = code(["PUSH EBP", "MOV EBP,ESP", "SUB ESP,0x20", "JZ 0x1001", "RET"])
+        rows[3].update(targets="00001001", flow="CONDITIONAL_JUMP")
+        result = effects.analyze("00001000", rows)
+        self.assertEqual(result["status"], "review")
+        self.assertIn("reentered", result["reason"])
+
     def test_store_does_not_kill_its_embedded_base_register(self):
         result = self.analyze(["MOV EAX,dword ptr [EBP + 0x8]", "MOV ECX,dword ptr [EBP + 0xc]",
                                "MOV dword ptr [ECX],0x0", "MOV dword ptr [EAX],ECX", "POP EBP", "RET"])

@@ -135,6 +135,7 @@ def replay(plan, raw):
 
 
 def publish(repo, plan, raw):
+    from st_library_epoch_guard import epoch_binding, retain_frozen_baseline
     files, original = machine_inputs(repo, plan, raw)
     proofs, adapters = replay(plan, raw)
     output, _ = roots(repo, plan)
@@ -145,6 +146,9 @@ def publish(repo, plan, raw):
             old = link.read_json(output / "manifest.json")
             reference.check_files(output / "baseline", {p.removeprefix("baseline/"): h for p, h in old["files"].items() if p.startswith("baseline/")})
             if old["reference_sha256"] == link.sha(original / "reference_manifest.json"):
+                shutil.copytree(output / "baseline", stage / "baseline")
+            elif retain_frozen_baseline(repo, plan, "breakpoint_view", old["reference_sha256"],
+                    output / "baseline", original, old.get("accepted_return_epoch_sha256", "")):
                 shutil.copytree(output / "baseline", stage / "baseline")
             else:
                 reference.verify_debt(repo, plan)
@@ -171,6 +175,7 @@ def publish(repo, plan, raw):
                        storage_adapters=sum(r["status"] == "apply" for r in adapters["edits"]))
         link.write_json(stage / "summary.json", summary)
         link.write_json(stage / "manifest.json", dict(schema=SCHEMA,
+            accepted_return_epoch_sha256=epoch_binding(plan),
             reference_sha256=link.sha(original / "reference_manifest.json"), scope_sha256=link.sha(plan / "manifest.json"),
             tools={p: link.sha(repo / p) for p in TOOLS}, files=reference.file_hashes(stage)))
         reference.promote(stage, output, "manifest.json")
@@ -179,13 +184,16 @@ def publish(repo, plan, raw):
 
 @verified
 def verify(repo, plan):
+    from st_library_epoch_guard import epoch_binding, validated_epoch
     output, _ = roots(repo, plan)
     _, original = machine_inputs(repo, plan, output / "machine")
     manifest = link.read_json(output / "manifest.json")
     if (manifest.get("schema") != SCHEMA or manifest.get("reference_sha256") != link.sha(original / "reference_manifest.json") or
         manifest.get("scope_sha256") != link.sha(plan / "manifest.json") or
-        manifest.get("tools") != {p: link.sha(repo / p) for p in TOOLS}):
+        manifest.get("tools") != {p: link.sha(repo / p) for p in TOOLS} or
+        manifest.get("accepted_return_epoch_sha256", "") != epoch_binding(plan)):
         raise link.InventoryError("stale breakpoint projection binding")
+    validated_epoch(repo, plan)
     reference.check_files(output, manifest["files"], ("manifest.json",))
     proofs, adapters = replay(plan, output / "machine")
     if (link.read_tsv(output / "continuations.tsv") != [{k: str(v) for k, v in r.items()} for r in proofs] or
@@ -194,7 +202,10 @@ def verify(repo, plan):
     return adapters
 
 
-def regression_gate(before, after, diagnostics_before, diagnostics_after):
+def regression_gate(before, after, diagnostics_before, diagnostics_after, *, scope=None, repo=None):
+    if scope is not None:
+        from st_library_epoch_guard import signature_control
+        before = signature_control(scope, "breakpoint_view", before, repo)
     old = {r["address"]: r for r in before}
     if len(after) != len(old) or {r["address"] for r in after} != set(old):
         raise link.InventoryError("projection compiler coverage changed")
@@ -242,7 +253,7 @@ def compile_debt(repo, plan, jobs):
                 location=d.location.replace(str(repo) + "/", "<repo>/"), message=message,
                 layer=reference.debt_layer(d.kind, message), domain=d.value_domain_family))
     gate = regression_gate(link.read_tsv(output / "baseline/members.tsv"), members,
-                           link.read_tsv(output / "baseline/diagnostics.tsv"), diagnostics)
+                           link.read_tsv(output / "baseline/diagnostics.tsv"), diagnostics, scope=plan, repo=repo)
     debt = plan / "breakpoint_debt"
     with tempfile.TemporaryDirectory(prefix=".breakpoint-debt-", dir=plan) as tmp:
         stage = Path(tmp) / "tree"
@@ -277,7 +288,7 @@ def verify_debt(repo, plan):
     reference.check_files(source, {r["path"]: r["sha256"] for r in sm["files"]}, ("source_manifest.json", ".st-generated-source-tree.json"))
     reference.check_files(debt, m["files"], ("manifest.json",))
     gate = regression_gate(link.read_tsv(output / "baseline/members.tsv"), link.read_tsv(debt / "members.tsv"),
-                           link.read_tsv(output / "baseline/diagnostics.tsv"), link.read_tsv(debt / "diagnostics.tsv"))
+                           link.read_tsv(output / "baseline/diagnostics.tsv"), link.read_tsv(debt / "diagnostics.tsv"), scope=plan, repo=repo)
     if link.read_json(debt / "gate.json") != gate:
         raise link.InventoryError("projection gate does not replay")
     return link.read_json(debt / "summary.json")

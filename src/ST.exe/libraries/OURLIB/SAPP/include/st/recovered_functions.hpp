@@ -30,7 +30,7 @@ int __thiscall fn_006E3810(AppClassTy *st_this,STObjectTypeId param_1,undefined4
 // 006E3970: quarantined current declaration; not ABI evidence
 void __thiscall fn_006E3970(AppClassTy *st_this,int param_1);
 // 006E3A70: quarantined current declaration; not ABI evidence
-void __thiscall
+uint __thiscall
 fn_006E3A70(void *st_this,int param_1,int *param_2,undefined4 *param_3);
 // 006E3B50: quarantined current declaration; not ABI evidence
 int __thiscall fn_006E3B50(AppClassTy *st_this,undefined4 *param_1);

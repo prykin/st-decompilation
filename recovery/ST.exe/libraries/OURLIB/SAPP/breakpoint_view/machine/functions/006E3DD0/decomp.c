@@ -17,10 +17,10 @@ AppClassTy::SendMessage
 {
   AppClassTy *pAVar1;
   int iVar2;
-  int *piVar3;
-  int iVar4;
-  byte *pbVar5;
-  uint uVar6;
+  uint uVar3;
+  int *piVar4;
+  int iVar5;
+  byte *pbVar6;
   InternalExceptionFrame local_a4;
   InternalExceptionFrame local_60;
   int *local_1c;
@@ -38,9 +38,9 @@ AppClassTy::SendMessage
   pAVar1 = local_c;
   if (iVar2 != 0) {
     g_currentExceptionFrame = local_60.previous;
-    iVar4 = ReportDebugMessage(s_E__Ourlib_Sapp_cpp_007ee78c,0x124,0,iVar2,&DAT_007a4ccc,
+    iVar5 = ReportDebugMessage(s_E__Ourlib_Sapp_cpp_007ee78c,0x124,0,iVar2,&DAT_007a4ccc,
                                s_AppClassTy__SendMessage_Error___007ee8d8);
-    if (iVar4 != 0) {
+    if (iVar5 != 0) {
       STLibraryBreakpoint();
     }
     RaiseInternalException(iVar2,0,s_E__Ourlib_Sapp_cpp_007ee78c,0x125);
@@ -50,17 +50,17 @@ AppClassTy::SendMessage
   param_3->field_0008 = param_2;
   switch(param_1 & 0xffffff) {
   case 0:
-    piVar3 = FUN_006e45a0(local_c,param_2);
-    if ((piVar3 == (int *)0x0) || (((param_1 & 0x80000000) == 0 && (*piVar3 != 1))))
+    piVar4 = FUN_006e45a0(local_c,param_2);
+    if ((piVar4 == (int *)0x0) || (((param_1 & 0x80000000) == 0 && (*piVar4 != 1))))
     goto cf_common_exit_006E4031;
-    iVar2 = (**(code **)(*(int *)piVar3[1] + 0x20))(param_3);
+    iVar2 = (**(code **)(*(int *)piVar4[1] + 0x20))(param_3);
     break;
   case 1:
     iVar2 = (*local_c->vtable->vfunc_18)(local_c,(STMessage *)param_3);
     break;
   case 2:
-    iVar2 = Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,&local_10);
-    if ((iVar2 != 0) ||
+    uVar3 = Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,&local_10);
+    if ((uVar3 != 0) ||
        (((param_3->field_000C & 0x80000000) == 0 &&
         (iVar2 = FUN_006e4d40(pAVar1,(RecoveredRecord_006E4D40_7C2E54EF *)local_10[3]), iVar2 != 1))
        )) goto cf_common_exit_006E4031;
@@ -77,18 +77,18 @@ AppClassTy::SendMessage
       FUN_006b9910(local_1c,(int)&local_18);
       iVar2 = pAVar1->field_000C;
       local_14 = 0;
-      uVar6 = *(uint *)(iVar2 + 0xc);
-      if (uVar6 != 0) {
-        if (uVar6 == 0) {
-          iVar4 = 0;
+      uVar3 = *(uint *)(iVar2 + 0xc);
+      if (uVar3 != 0) {
+        if (uVar3 == 0) {
+          iVar5 = 0;
           goto LAB_006e3ef1;
         }
         do {
-          iVar4 = *(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c);
+          iVar5 = *(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c);
 LAB_006e3ef1:
-          if (*(int *)(*(int *)(iVar4 + 4) + 4) == param_2) {
+          if (*(int *)(*(int *)(iVar5 + 4) + 4) == param_2) {
             if ((param_3->field_000C & 0x80000000) == 0) {
-              if (local_14 < uVar6) {
+              if (local_14 < uVar3) {
                 iVar2 = *(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c);
               }
               else {
@@ -112,18 +112,18 @@ LAB_006e3ef1:
             }
             iVar2 = pAVar1->field_000C;
             if (local_14 < *(uint *)(iVar2 + 0xc)) {
-              pbVar5 = (byte *)(*(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c));
+              pbVar6 = (byte *)(*(int *)(iVar2 + 8) * local_14 + *(int *)(iVar2 + 0x1c));
             }
             else {
-              pbVar5 = (byte *)0x0;
+              pbVar6 = (byte *)0x0;
             }
-            if ((*pbVar5 & 1) != 0) break;
+            if ((*pbVar6 & 1) != 0) break;
           }
 LAB_006e3f72:
           iVar2 = pAVar1->field_000C;
           local_14 = local_14 + 1;
-          uVar6 = *(uint *)(iVar2 + 0xc);
-        } while (local_14 < uVar6);
+          uVar3 = *(uint *)(iVar2 + 0xc);
+        } while (local_14 < uVar3);
       }
       FUN_006b98c0(local_1c,&local_18);
       g_currentExceptionFrame = local_a4.previous;

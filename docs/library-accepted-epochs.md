@@ -1,0 +1,87 @@
+# Accepted library return transitions
+
+Library compiler baselines belong to a particular Program. A real accepted
+return-ABI change is not a producer-only metadata rebind. Keep the old debt
+controls and record the exact transition instead of replacing their hashes or
+resetting the compiler counters.
+
+`tools/st_library_epoch.py` captures a return-only transition **after** the
+guarded applier, accepted game export, source generation, complete compilation
+and verified snapshot publication. It requires the actual rollback-trial and
+persistent-application directories; it cannot propose or apply a new type.
+
+```sh
+python3 tools/st_library_epoch.py --repo <repo> \
+  --scope <repo>/recovery/ST.exe/libraries/OURLIB/SAPP \
+  --stage <actual-return-trial-root> \
+  --applied <actual-persistent-application-root> \
+  --game-compile <warning-inclusive-current-game-audit> \
+  --prior-game-compile <warning-inclusive-predecessor-game-audit>
+```
+
+The writer independently derives the proposals again from the predecessor
+machine facts, checks the whole-Program declaration delta, matches every
+persisted artifact to the passed rollback candidate, and rechecks the complete
+library compiler/source controls. The accepted receipt and published packed
+Program must identify that exact candidate. The game source file inventory and
+both warning-inclusive compiler controls must match their bound manifests;
+errors remain zero and no diagnostic may increase at any address.
+
+The resulting `accepted_return_epoch.json` records the exact predecessor and
+candidate, frozen baseline file hashes, accepted signatures, compiler control
+hashes and current source/receipt/snapshot bindings. It is a record of an
+accepted return-only step, **not** acceptance of the remaining library ABI and
+not a general override of protected declarations.
+
+The publishing driver and consuming guard are separate modules. Projections
+bind `st_library_epoch_guard.py` and the exact accepted data; they do not import
+the trial driver or boundary planner. The capsule keeps the publisher identity
+as historical provenance and separately binds the current validation contract.
+Changing that contract still invalidates the capsule; changing a read-only
+discovery tool does not by itself change accepted return semantics or require
+regenerating the game source.
+
+The source-view and breakpoint writers use that record only to retain the old
+`baseline/` directories byte-for-byte. At the comparison boundary they replay
+the exact accepted declaration change in memory. This does not change a
+baseline file, compiler count, warning, diagnostic family or unrelated
+signature. The accepted signature must also match the fresh library reference.
+The ordinary per-address compiler and readability gates still run. Missing or
+stale bindings and arbitrary extra signature fields are rejected.
+
+Retention is checked against the **complete original baseline file set and
+digests**, not a chain of intermediate view-manifest hashes. A producer replay
+can legitimately change those intermediate hashes while retaining exactly the
+same original controls. A different Program, edited count, signature, diagnostic
+or additional baseline file still fails; the subsequent ordinary projection
+gates are never bypassed.
+
+For a tooling replay on the same accepted Program, run the same capture command
+again after regenerating and compiling the game source. The writer verifies the
+current candidate machine snapshot and reconstructs **only in memory** the exact
+predecessor return declaration from the original whole-Program controls. It then
+rederives the original proposal against those unchanged instructions and current
+recorded callers. Candidate parameters and locals cannot be changed by this
+replay. The original frozen controls and signature transition must match exactly;
+they are never replaced by the current, possibly improved projection.
+
+A different semantic candidate requires an explicit composed-transition
+protocol. The current writer refuses to overwrite a previous accepted epoch
+with an unrelated or second return delta. Do not work around this refusal by
+deleting the capsule or editing its hashes.
+
+After capture, rebuild through the ordinary `link-surface`, `library-scope`,
+`library-reference`, `library-views`, `library-breakpoints`, `library-boundary`
+and `library-output-effects` writers. Do not run an old trial as if it were a
+proposal for the new Program, and do not promote a compiler-improved but
+machine-unproved type change through this return-only path.
+
+## Warning accounting
+
+The default game compile audit historically omitted warning diagnostics. Its
+reported zero warnings was therefore not a warning-free compiler result. The
+explicit predecessor/candidate controls for the first Q-066 return repair each
+contain **1,477 warnings**, with byte-identical complete diagnostic lists and
+zero errors across 328 TUs. This is existing debt, not a new regression and
+not a reason to reopen Q-057–Q-059. Keep warnings visible in subsequent
+comparisons; do not suppress them or replace this observation with a zero total.

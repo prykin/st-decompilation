@@ -1,0 +1,137 @@
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import st_library_epoch as epoch
+import st_library_epoch_guard as guard
+import st_link_surface as link
+from sttool.producers import dependency_files
+from sttool.snapshot import file_digest
+
+
+class EpochTests(unittest.TestCase):
+    def test_replay_changes_only_exact_accepted_return_in_memory(self):
+        before = dict(function="00001000", name="f", prototype="void f(int x)", signature_source="ANALYSIS",
+                      return_type="/void", return_source="ANALYSIS", return_storage="<VOID>")
+        after = dict(before, prototype="uint f(int x)", return_type="/uint", return_storage="EAX:4")
+        f = dict(address="00001000", name="f", prototype=after["prototype"], signature_source="ANALYSIS", other="keep")
+        ret = dict(function="00001000", kind="return", type="/uint", source="ANALYSIS", storage="EAX:4")
+        local = dict(function="00001000", kind="local", type="/int")
+        proposal = dict(function="00001000", expected_name="f", expected_prototype=before["prototype"],
+                        expected_source="ANALYSIS", expected_return_type="/void", expected_return_source="ANALYSIS",
+                        expected_return_storage="<VOID>")
+        functions, slots = epoch.predecessor_declarations([f], [ret, local], [before], [after], [proposal])
+        self.assertEqual(functions[0]["prototype"], before["prototype"])
+        self.assertEqual(slots[0]["type"], "/void")
+        self.assertEqual(slots[1], local)
+        self.assertEqual(f["prototype"], after["prototype"])
+        self.assertEqual(ret["type"], "/uint")
+        for changed in (dict(ret, storage="AX:2"), dict(ret, type="/float")):
+            with self.assertRaises(link.InventoryError):
+                epoch.predecessor_declarations([f], [changed, local], [before], [after], [proposal])
+        with self.assertRaises(link.InventoryError):
+            epoch.predecessor_declarations([dict(f, prototype="uint f(float x)")], [ret, local], [before], [after], [proposal])
+
+    def test_signature_control_never_changes_debt_or_unrelated_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            scope = repo / "recovery/ST.exe/libraries/OURLIB/TEST"
+            old = dict(listing_signature="void f()", decompiler_signature="void f()", signature_source="ANALYSIS")
+            new = dict(old, listing_signature="uint f()", decompiler_signature="uint f()")
+            data = dict(frozen_controls={"source_views": {}}, returns=[dict(function="00001000")],
+                        signature_transitions={"00001000": dict(before=old, after=new)})
+            member = dict(address="00001000", errors="19", warnings="64", **old)
+            with patch.object(guard, "validated_epoch", return_value=data), \
+                    patch.object(epoch.reference, "check_files"), \
+                    patch.object(epoch.link, "read_tsv", return_value=[dict(address="00001000", **new)]):
+                result = epoch.signature_control(scope, "source_views", [member], repo)
+                self.assertEqual(result[0], dict(member, **new))
+                self.assertEqual(member["listing_signature"], old["listing_signature"])
+                data["signature_transitions"]["00001000"]["after"] = dict(new, errors="0")
+                with self.assertRaises(link.InventoryError):
+                    epoch.signature_control(scope, "source_views", [member], repo)
+
+    def test_source_writer_does_not_depend_on_trial_orchestration(self):
+        repo = Path(__file__).resolve().parents[1]
+        files, _ = dependency_files(repo / "tools/st_source_tree.py")
+        names = {p.name for p in files}
+        self.assertIn("st_library_epoch_guard.py", names)
+        self.assertTrue({"st_library_epoch.py", "st_library_return_trial.py", "st_library_boundary.py"}.isdisjoint(names))
+
+    def test_retention_uses_complete_frozen_payload_not_intermediate_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            baseline, raw = root / "baseline", root / "raw"
+            baseline.mkdir()
+            raw.mkdir()
+            (baseline / "members.tsv").write_text("original signatures and all debt counts\n")
+            hashes = {"members.tsv": file_digest(baseline / "members.tsv")}
+            data = dict(candidate_program="candidate", frozen_controls={"source_views": hashes})
+            link.write_json(raw / "reference_manifest.json", dict(binding=dict(program_semantic_sha256="candidate")))
+            with patch.object(guard, "validated_epoch", return_value=data):
+                self.assertTrue(guard.retain_frozen_baseline(root, root, "source_views", "old-producer-report",
+                                                          baseline, raw, "previous-capsule-metadata"))
+                link.write_json(raw / "reference_manifest.json", dict(binding=dict(program_semantic_sha256="different")))
+                with self.assertRaises(link.InventoryError):
+                    guard.retain_frozen_baseline(root, root, "source_views", "old", baseline, raw)
+                link.write_json(raw / "reference_manifest.json", dict(binding=dict(program_semantic_sha256="candidate")))
+                (baseline / "members.tsv").write_text("reduced debt counts\n")
+                with self.assertRaises(link.InventoryError):
+                    guard.retain_frozen_baseline(root, root, "source_views", "old", baseline, raw)
+
+    def test_application_must_match_every_trial_artifact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            before, after = Path(tmp) / "trial", Path(tmp) / "applied"
+            for root in (before, after):
+                (root / "before").mkdir(parents=True)
+                (root / "before/abi.tsv").write_text("unchanged ABI evidence\n")
+            values = dict(schema="st-library-return-trial-v1", rollback_verified="true", persistent_application="false",
+                datatype_definitions_unchanged="true", candidate_semantic_sha256="candidate",
+                **{"before/abi.tsv": file_digest(before / "before/abi.tsv")})
+            def publish(root, rows):
+                link.write_tsv(root / "manifest.tsv", ["key", "value"],
+                               [dict(key=k, value=v) for k, v in sorted(rows.items())])
+            publish(before, values)
+            publish(after, dict(values, rollback_verified="false", persistent_application="true"))
+            self.assertEqual(epoch.application_matches(before, after), "candidate")
+            (after / "before/abi.tsv").write_text("other ABI evidence\n")
+            with self.assertRaises(link.InventoryError):
+                epoch.application_matches(before, after)
+
+    def summary(self, errors=0, warnings=1):
+        return dict(configuration={"warnings_included": True, "error_limit": 0}, compiler="same",
+                    statistics=dict(translation_units=2, errors=errors, warnings=warnings))
+
+    def issue(self, address="00001000", message="existing warning", severity="warning"):
+        return dict(address=address, translation_unit="unit.cpp", severity=severity,
+                    kind="other", message=message, option="[-Wexample]")
+
+    def test_existing_warnings_remain_visible_but_no_growth_is_permitted(self):
+        epoch.compile_nonincrease(self.summary(), self.summary(), [self.issue()], [self.issue()])
+        epoch.compile_nonincrease(self.summary(), self.summary(warnings=0), [self.issue()], [])
+        with self.assertRaises(link.InventoryError):
+            epoch.compile_nonincrease(self.summary(), self.summary(), [self.issue()],
+                                      [self.issue(address="00002000")])
+        with self.assertRaises(link.InventoryError):
+            epoch.compile_nonincrease(self.summary(), self.summary(), [self.issue()],
+                                      [self.issue(message="different warning")])
+
+    def test_diagnostic_totals_and_warning_configuration_are_checked(self):
+        with self.assertRaises(link.InventoryError):
+            epoch.compile_nonincrease(self.summary(), self.summary(warnings=0), [self.issue()], [self.issue()])
+        changed = self.summary()
+        changed["configuration"]["warnings_included"] = False
+        with self.assertRaises(link.InventoryError):
+            epoch.compile_nonincrease(self.summary(), changed, [self.issue()], [self.issue()])
+
+    def test_no_capsule_means_no_baseline_permission(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            self.assertFalse(epoch.retain_frozen_baseline(p, p, "source_views", "old", p, p))
+            rows = [dict(address="00001000", errors="4")]
+            self.assertEqual(epoch.signature_control(p, "source_views", rows), rows)
+
+
+if __name__ == "__main__":
+    unittest.main()

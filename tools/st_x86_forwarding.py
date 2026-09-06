@@ -51,7 +51,9 @@ def linear_wrapper(function, rows):
                 except ValueError:
                     return None
             pushed.append(value)
-        elif op == "CALL" and re.fullmatch(r"[0-9A-F]{8}", row["targets"]):
+        elif (op == "CALL" and "COMPUTED" not in row["flow"] and
+              re.fullmatch(r"[0-9A-F]{8}", row["targets"]) and len(args) == 1 and
+              re.fullmatch(r"0x[0-9a-fA-F]+", args[0]) and int(args[0], 16) == int(row["targets"], 16)):
             call = row
         else:
             return None

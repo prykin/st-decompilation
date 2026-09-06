@@ -1361,8 +1361,13 @@ Warning-inclusive compilation of both the exact predecessor and this tree
 finds 1,477 warnings with byte-identical diagnostic lists. The prior default
 audit omitted warnings, so its zero-warning summary was not evidence of a
 warning-free build. The accepted result is zero errors and no new warnings.
-Predecessor library reports remain historical until a reviewed transition
-rebuilds them through their owning tools; do not replace their hashes by hand.
+The current linker/library projections have been rebuilt through their owning
+writers. `accepted_return_epoch.json` retains the original frozen compiler
+controls byte-for-byte and permits only the exact accepted return transition.
+The current source manifest is
+`09281880f15ff8707ac0f1f600de1567b91fc62772ae1876b54e5953c32f76da`;
+the tooling-only replay changes metadata, not the 339-file game payload.
+See `docs/library-accepted-epochs.md`; never rehash a baseline manually.
 
 The outgoing-effect layer is now implemented as `library-output-effects`.
 It reconstructs incoming-frame provenance, exact indirect stores, all-return
@@ -1371,11 +1376,17 @@ Same-location reloads remain separate from same-value pointer evidence; caller
 consumption and alias/lifetime obligations remain explicit. This audit alone
 does not authorize a pointer-depth change or close Q-066. See
 `docs/library-output-effects.md` for the replay and negative-test contracts.
-The current replay covers 15 targets, five exact stores, eight forwarded
-effects and 85 argument rows; all 19 diagnostics remain review-only. Forwarding
-closure exposes one missing caller outside the prior 323-function inspection;
-it must be inspected before a whole-chain output-type change. The public
-tooling suite passes 332 tests, including publication/replay/tampering controls.
+The current replay covers 17 targets, five exact stores, eight forwarded
+effects and 86 argument rows; all 19 diagnostics remain review-only. The
+fixed-point boundary inspection now includes 324 functions, four transparent
+wrappers and 472 exact direct callsites, with zero missing recorded callers.
+The previously omitted `00581BF0` caller is included without expanding the
+26-member library export/mutation selection. The public tooling suite passes
+348 tests, including publication/replay/tampering, frame-reset and false-direct-
+call controls. This is closed recorded inspection, not completed ABI recovery.
+The fresh return-only confirming analyzer produces zero proposals and
+independently revalidates `006E3A70` as unchanged. This confirms that rule's
+accepted repair; it does not exhaust the other output/layout/lifetime rules.
 
 Continue with the exact output-buffer
 and forwarded-EAX chains from Q-065, including their complete caller coverage.
@@ -1401,6 +1412,25 @@ the recursive-search result needs an all-return machine proof, including its
 recursive edges, and the output chains need the additional caller exposed by
 the effect audit. Neither a generic callee signature nor a caller's nominal
 structure is an independent return/pointee anchor.
+
+Additional machine-proven source obligation: `006E5D90:006E5E32` performs
+`REP STOSD`, ECX=8, from `[EBP-0x28]`, whereas the current High/source local is
+only `undefined4 local_2c[4]`. The 32-byte span also contains the distinct
+`[EBP-0x18]` write at `006E5E34`; treating that as a separate C++ local does
+not reproduce the original object representation. Recover the full neutral
+stack extent and exact contained views, with lifetime/overlap checks, before
+runtime acceptance. This is not evidence for a semantic message type and is
+not excused by eliminating compiler errors.
+
+The callable-slot debt has an exact forwarding lead: the physical App table
+cell `0079E174` points at thunk `00402B44`, resolving to `0056A820`. That body
+is precisely `MOV EAX,[ECX]; JMP [EAX+4]`, forwarding to slot 4 of the same
+receiver's vtable without a receiver adjustment. The STApp table cell
+`0079B0B0` uses the same thunk. Derive this pattern structurally, not from these
+addresses. Before typing slot 8, independently revalidate the physical slot-4
+ABI and all applicable table/consumer coverage: copying its current generic
+return or a manually protected function-pointer declaration is not proof.
+Do not replace the runtime dispatch with a hard-coded direct call.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 
@@ -1428,6 +1458,13 @@ Recorded-edge closure remains an inspection scope, not runtime completeness.
 The current container supplies the ILP32 Linux compiler audit, not a configured
 Windows SDK/COFF build profile. Configuring and independently checking that
 profile is an explicit prerequisite; ELF compilation is not a completed `.lib`.
+A direct toolchain probe confirms that Clang can emit an i386 COFF object for a
+header-free fixture, but an ordinary C++17 fixture fails at `<cstdint>` for the
+`i686-pc-windows-msvc` target. No `llvm-lib`, `llvm-ar`, `lld-link`, `clang-cl`
+or MinGW C++ driver is currently on PATH. Choose an available Windows/MSVC+SDK
+builder or explicitly provision and validate a cross-build profile before
+claiming a Windows library build. The probe objects/logs are ignored; they are
+not game providers or implementations.
 
 ## Definition of done for one queue item
 

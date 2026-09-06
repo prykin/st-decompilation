@@ -1,12 +1,77 @@
 from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import st_library_boundary as boundary
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_discovery_revisits_newly_inspected_sibling_and_its_callers(self):
+        parent = Path("scope")
+        initial, expanded = parent / "machine", Path("iteration/machine")
+        graph = {"wrapper": "leaf", "sibling": "leaf"}
+        functions = [dict(address="wrapper", callers=["caller1"]),
+                     dict(address="leaf", callers=["wrapper", "sibling"]),
+                     dict(address="sibling", callers=["caller2"])]
+        def read(path):
+            if path == parent / "breakpoint_debt/diagnostics.tsv":
+                return [dict(address="owner", line="1", severity="error", kind="type", message="debt")]
+            if path == parent / "inspect_functions.tsv":
+                return [dict(address=a) for a in ("owner", "wrapper", "leaf")]
+            if path.name == "instructions.tsv":
+                return [dict(function=a) for a in (("wrapper", "leaf") if path.parent == initial
+                                                   else ("wrapper", "leaf", "sibling", "caller1"))]
+            raise AssertionError(path)
+        row = dict(id="debt", address="owner", line="1", direct_callees="wrapper")
+        facts = SimpleNamespace(tokens=defaultdict(list), defs={})
+        with patch.object(boundary.bp, "verify_debt"), patch.object(boundary.views, "Facts", return_value=facts), \
+                patch.object(boundary.views, "boundary_review", side_effect=lambda *args: [dict(row)]), \
+                patch.object(boundary.link, "read_tsv", side_effect=read), \
+                patch.object(boundary.link, "read_json", return_value=functions), \
+                patch.object(boundary.forwarding, "linear_wrapper",
+                             side_effect=lambda a, _: dict(target=graph[a]) if a in graph else None):
+            first = boundary.discovery(Path("repo"), parent)[0]
+            final = boundary.discovery(Path("repo"), parent, expanded)[0]
+            self.assertNotIn("caller2", first["recorded_required_callers"].split("|"))
+            self.assertIn("caller2", final["recorded_required_callers"].split("|"))
+            self.assertEqual(final["forwarding_callers"], "sibling|wrapper")
+            self.assertEqual(final, boundary.discovery(Path("repo"), parent, expanded)[0])
+
+    def test_extension_requires_every_plan_payload_to_be_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan, output = Path(tmp) / "plan", Path(tmp) / "next"
+            plan.mkdir()
+            output.mkdir()
+            names = (*boundary.scope.PLAN_FILES, "caller_reasons.tsv", "discovery.tsv")
+            for name in names:
+                (plan / name).write_text("fixed\n")
+                (output / name).write_text("fixed\n")
+            with patch.object(boundary, "validate_iteration") as checked, patch.object(boundary, "expanded_plan"):
+                self.assertTrue(boundary.extend_plan(Path(tmp), Path(tmp), plan, Path(tmp), output))
+                checked.assert_called_once()
+                (output / "discovery.tsv").write_text("new wrapper\n")
+                self.assertFalse(boundary.extend_plan(Path(tmp), Path(tmp), plan, Path(tmp), output))
+
+    def test_forwarding_inspection_includes_sibling_without_diagnostic(self):
+        graph = {"A": "leaf", "B": "leaf", "C": "B", "D": "unrelated"}
+        with patch.object(boundary.forwarding, "linear_wrapper",
+                          side_effect=lambda at, _: {"target": graph[at]} if at in graph else None):
+            machine = {at: [] for at in (*graph, "leaf", "unrelated")}
+            self.assertEqual(boundary.forwarding_closure({"A"}, machine),
+                             (["B", "leaf"], ["A", "B", "C"]))
+            self.assertEqual(boundary.forwarding_closure({"A"}, dict(reversed(list(machine.items())))),
+                             boundary.forwarding_closure({"A"}, machine))
+
+    def test_unrooted_wrapper_cycle_and_ordinary_call_do_not_expand(self):
+        graph = {"A": "leaf", "cycle1": "cycle2", "cycle2": "cycle1"}
+        with patch.object(boundary.forwarding, "linear_wrapper",
+                          side_effect=lambda at, _: {"target": graph[at]} if at in graph else None):
+            self.assertEqual(boundary.forwarding_closure({"A"}, {at: [] for at in (*graph, "ordinary")}),
+                             (["leaf"], ["A"]))
+
     def instruction(self, at, mnemonic, operands, flow="FALL_THROUGH", fallthrough="", targets=""):
         return dict(address=at, mnemonic=mnemonic, instruction=mnemonic + (" " + operands if operands else ""),
                     flow=flow, fallthrough=fallthrough, targets=targets, length="1")
@@ -97,6 +162,10 @@ class BoundaryTests(unittest.TestCase):
         command = wrapper.split("library_boundary() {", 1)[1].split("\n}\n", 1)[0]
         self.assertIn("-noanalysis -readOnly", command)
         self.assertIn('[[ "$before" == "$after" ]]', command)
+        self.assertIn('iteration<8', command)
+        self.assertIn('st_library_boundary.py" extend', command)
+        self.assertIn('(( status == 3 ))', command)
+        self.assertIn('(( settled == 1 ))', command)
 
 
 if __name__ == "__main__":

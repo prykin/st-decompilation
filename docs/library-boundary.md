@@ -105,6 +105,24 @@ only; current nominal types and `USER_DEFINED` are never independent evidence.
 
 ## Next bounded work
 
+Boundary planning is a read-only fixed point, not a single inspection. After
+each machine export, the next plan also examines the newly inspected exact
+forwarding wrappers, including siblings without their own compiler diagnostic.
+Their recorded callers become inspection requirements. All plan payloads must
+be byte-identical on a confirming iteration before publication; the verifier
+independently reconstructs that final plan from the final machine snapshot.
+Eight nonconvergent passes fail without publishing a partial audit. Each pass
+checks that the project files are unchanged. Neither reverse wrapper discovery
+nor caller coverage expands the selected library body/mutation scope.
+
+The current post-return replay inspected 324 functions (119,615 instructions),
+17 relevant targets, four exact wrappers and 472 direct callsites. Both the
+boundary and output-effect audits now have zero missing recorded callers.
+The two-pass machine inspection and confirming unchanged plan resolve the
+missing sibling-wrapper caller; the library remains 18/26 TUs with 19 errors
+and 64 warnings. The accepted game has 328/328 error-free TUs and the same
+1,477 existing warnings in the explicit warning-inclusive comparison.
+
 Q-066 should prove the shared output-buffer/forwarded-return chains first,
 followed by linked-node helper domains and consumer-local payload lifetimes. The
 required shared helpers extend beyond the 26 selected library functions and

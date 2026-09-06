@@ -66,8 +66,8 @@ checkpoint have semantic fingerprint
 `c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14`.
 The game corpus manifest remains
 `f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`;
-the regenerated source manifest is
-`a4c3990e27805101777fa48238d54985606d04449afcabf3aa58536e638a0a2f`.
+the current regenerated source manifest is
+`09281880f15ff8707ac0f1f600de1567b91fc62772ae1876b54e5953c32f76da`.
 The only game-tree declaration delta is the exact return word; all game bodies
 remain unchanged. ABI/export/compile gates and packed snapshot verification
 pass. This does not close the 19 remaining SAPP compiler errors or Q-066.
@@ -76,9 +76,33 @@ both the exact predecessor tree and this candidate have 1,477 warnings, with
 byte-identical diagnostic lists. The default audit had omitted warnings from
 its report. There are zero errors and zero new warnings, not zero total
 warnings. This observation does not reopen accepted recovery or license casts.
-Predecessor-bound linker/library audit artifacts and `return_trial_audit/`
-retain their historical bindings until their owning writers rebuild them;
-never rehash them manually or claim the old trial is a current acceptance receipt.
+The current linker/library audits and all three SAPP projections have been
+rebuilt and verified. `return_trial_audit/` remains the historical predecessor
+test record; `accepted_return_epoch.json` records its actual accepted return
+transition without changing either frozen compiler baseline. The current
+projection remains 18/26 TUs, 19 errors and 64 warnings, not a built library.
+See `docs/library-accepted-epochs.md` for guarded revalidation. The source
+consumer guard is separate from trial/planner orchestration, so changing those
+read-only tools no longer invalidates the game generator identity.
+
+Read-only caller planning now reaches a fixed point: 324 inspected functions,
+17 relevant targets, four exact forwarding wrappers and 472 direct callsites.
+The previously missing `00581BF0` caller is included; output effects now have
+86 argument witnesses and no missing recorded callers. 348 public tests pass.
+The wrapper proof rejects a computed call even if it has one known reference;
+the memory-effect proof rejects later EBP resets and reentered prologues.
+All current source payloads remain byte-equivalent to the pre-tooling game
+tree; compiler error and per-address warning nonincrease controls pass.
+The fresh return-only confirming analyzer independently revalidates the
+accepted `006E3A70` repair and produces zero new return proposals. This does
+not close the remaining Q-066 output/layout/lifetime obligations.
+
+Remaining Q-066 leads are in the queue, including the 32-byte REP-STOS span
+misrepresented by a 16-byte source array in `006E5D90`, and the same-receiver
+slot-4 forwarding body behind App/STApp slot 8. These are proof obligations,
+not an address allow-list or completed repairs. Q-067 is not started: Clang
+can emit a header-free i386 COFF fixture, but the Windows C++ headers/SDK,
+archive and link tools are not configured. No real `.lib` has been produced.
 
 ### Historical tooling checkpoint
 

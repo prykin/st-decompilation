@@ -280,6 +280,7 @@ def equivalent_compiler_baseline(baseline, current_debt, current_source):
 
 
 def analyze(repo, plan):
+    from st_library_epoch_guard import epoch_binding, retain_frozen_baseline
     reference.verify(repo, plan)
     _, roots, binding = reference.context(repo, plan)
     raw = roots["decomp"]
@@ -298,6 +299,9 @@ def analyze(repo, plan):
             old = link.read_json(output / "manifest.json")
             reference.check_files(output / "baseline", {p.removeprefix("baseline/"): h for p, h in old["files"].items() if p.startswith("baseline/")})
             if old["reference_sha256"] == link.sha(raw / "reference_manifest.json"):
+                shutil.copytree(output / "baseline", stage / "baseline")
+            elif retain_frozen_baseline(repo, plan, "source_views", old["reference_sha256"],
+                    output / "baseline", raw, old.get("accepted_return_epoch_sha256", "")):
                 shutil.copytree(output / "baseline", stage / "baseline")
             else:
                 reference.verify_debt(repo, plan)
@@ -335,6 +339,7 @@ def analyze(repo, plan):
                        boundary_diagnostics=len(review), image_declarations=len(declarations))
         link.write_json(stage / "summary.json", summary)
         link.write_json(stage / "manifest.json", dict(schema=SCHEMA, reference_sha256=link.sha(raw / "reference_manifest.json"),
+            accepted_return_epoch_sha256=epoch_binding(plan),
             scope_sha256=link.sha(plan / "manifest.json"), tools={p: link.sha(repo / p) for p in TOOLS},
             files=reference.file_hashes(stage)))
         reference.promote(stage, output, "manifest.json")
@@ -373,13 +378,16 @@ def boundary_review(facts, diagnostics, plan, repo):
 
 @verified
 def verify(repo, plan):
+    from st_library_epoch_guard import epoch_binding, validated_epoch
     reference.verify(repo, plan)
     _, roots, _ = reference.context(repo, plan)
     output = plan / "source_views"
     m = link.read_json(output / "manifest.json")
     if (m.get("schema") != SCHEMA or m.get("reference_sha256") != link.sha(roots["decomp"] / "reference_manifest.json") or
-        m.get("scope_sha256") != link.sha(plan / "manifest.json") or m.get("tools") != {p: link.sha(repo / p) for p in TOOLS}):
+        m.get("scope_sha256") != link.sha(plan / "manifest.json") or m.get("tools") != {p: link.sha(repo / p) for p in TOOLS} or
+        m.get("accepted_return_epoch_sha256", "") != epoch_binding(plan)):
         raise link.InventoryError("stale source-view binding")
+    validated_epoch(repo, plan)
     reference.check_files(output, m["files"], ("manifest.json",))
     data = link.read_json(output / "views.json")
     facts = Facts(plan, roots["decomp"])
@@ -394,7 +402,8 @@ def verify(repo, plan):
 
 
 def regression_gate(plan, members, diagnostics, probe_members=None, probe_diagnostics=None):
-    baseline = link.read_tsv(plan / "source_views/baseline/members.tsv")
+    from st_library_epoch_guard import signature_control
+    baseline = signature_control(plan, "source_views", link.read_tsv(plan / "source_views/baseline/members.tsv"))
     before = {r["address"]: r for r in baseline}
     probe = {r["address"]: r for r in (probe_members or baseline)}
     if set(before) != {r["address"] for r in members}:

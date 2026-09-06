@@ -2,7 +2,7 @@
 "006E3510"	"0"	"4"	"5"	"undefined4 InitApp(AppClassTy * this, undefined4 param_1)"	"undefined4 __thiscall AppClassTy::InitApp(AppClassTy *this,HINSTANCE param_1);"	"USER_DEFINED"
 "006E3810"	"1"	"0"	"6"	"int CreateObject(AppClassTy * this, STObjectTypeId param_1, undefined4 param_2)"	"int __thiscall AppClassTy::CreateObject(AppClassTy *this,STObjectTypeId param_1,undefined4 param_2);"	"USER_DEFINED"
 "006E3970"	"1"	"0"	"2"	"undefined DeleteObject(AppClassTy * this, int param_1)"	"void __thiscall AppClassTy::DeleteObject(AppClassTy *this,int param_1);"	"USER_DEFINED"
-"006E3A70"	"1"	"0"	"0"	"undefined FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)"	"void __thiscall Library::Ourlib::SAPP::FUN_006e3a70(void *this,int param_1,int *param_2,undefined4 *param_3);"	"ANALYSIS"
+"006E3A70"	"1"	"0"	"0"	"uint FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)"	"uint __thiscall Library::Ourlib::SAPP::FUN_006e3a70(void *this,int param_1,int *param_2,undefined4 *param_3);"	"ANALYSIS"
 "006E3B50"	"1"	"0"	"2"	"int PostNextMessage(AppClassTy * this, undefined4 * param_1)"	"int __thiscall AppClassTy::PostNextMessage(AppClassTy *this,undefined4 *param_1);"	"USER_DEFINED"
 "006E3BF0"	"1"	"0"	"4"	"int SendMessageToAllSystemsInArr(AppClassTy * this, int param_1, int param_2)"	"int __thiscall AppClassTy::SendMessageToAllSystemsInArr(AppClassTy *this,int param_1,int param_2);"	"USER_DEFINED"
 "006E3DD0"	"0"	"5"	"4"	"int SendMessage(AppClassTy * this, uint param_1, int param_2, RecoveredRecord_006E3DB0_0F66DDCF * param_3)"	"int __thiscall AppClassTy::SendMessage(AppClassTy *this,uint param_1,int param_2,RecoveredRecord_006E3DB0_0F66DDCF *param_3);"	"USER_DEFINED"

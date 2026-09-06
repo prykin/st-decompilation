@@ -116,7 +116,7 @@ identical toolchain on every rebuild.
 The first implementation checkpoint was replayed locally against the accepted
 snapshot: 305 Python tests, all 123 Java sources, real provider loading (111
 scripts and 12 helpers), exact Prototype/DArray analyzer payloads, 339-file
-source equivalence across 328 TUs, and a fresh 328/328 zero-diagnostic compile
+source equivalence across 328 TUs, and a fresh 328/328 zero-error compile
 audit. Snapshot verification retained semantic fingerprint
 `03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64`.
 The current generated source manifest is
@@ -161,11 +161,18 @@ JSONL, and `recovery/**/machine/pcode.tsv` use LFS. Do not add whole generated
 directories to LFS; ordinary TSV/JSON reports and generated C++ need useful
 text diffs and are not opaque binary assets.
 
-The completed replay confirms 328/328 warning-free translation units, 306
+The completed replay confirms 328/328 zero-error translation units, 306
 Python tests, the full 125-source Java compilation, 111 provider-loaded scripts
 plus 14 helpers, and a matching packed-snapshot semantic fingerprint. The
 four-entry analyzer cache survived a corpus-only export byte-for-byte; the
 export reused all 10,407 function records and all 5,035 quality entries.
+
+Warning-accounting correction: these historical default compiler reports did
+not include warnings. The later Q-066 warning-inclusive control reproduces
+1,477 warnings in the exact predecessor source and the accepted return-only
+candidate, with byte-identical complete diagnostics. Do not call the default
+audit warning-free. See `library-accepted-epochs.md` for the additional
+per-address warning nonincrease control; the existing error gate is retained.
 
 Do not trust the headless process exit code by itself for mutating commands.
 Ghidra 12.1.2 can emit `Error during analysis: File error during save` after a

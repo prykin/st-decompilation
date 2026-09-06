@@ -151,6 +151,7 @@ def analyze(function, rows, budget=100000):
         return dict(function=function, status="review", reason="duplicate instructions or missing entry", effects=[])
     if code[function]["instruction"] != "PUSH EBP" or code.get(code[function]["fallthrough"], {}).get("instruction") != "MOV EBP,ESP":
         return dict(function=function, status="review", reason="no exact incoming EBP frame", effects=[])
+    frame_anchor = code[function]["fallthrough"]
     initial = State(tuple(Value("entry_register", r) if r not in {"ESP", "EBP"} else None for r in REGS))
     states, todo, steps = {function: initial}, deque([function]), 0
     try:
@@ -160,8 +161,12 @@ def analyze(function, rows, budget=100000):
                 raise ValueError("fixed-point budget exhausted")
             at = todo.popleft()
             row = code[at]
+            if row["instruction"] == "MOV EBP,ESP" and at != frame_anchor:
+                raise ValueError("later frame reset is not the incoming argument frame")
             outgoing = _step(row, states[at])
             for target in _successors(row):
+                if target == function or target == frame_anchor and at != function:
+                    raise ValueError("incoming frame prologue is reentered")
                 if target not in code:
                     raise ValueError("reachable edge leaves inspected function: " + target)
                 incoming = join(states[target], outgoing) if target in states else outgoing

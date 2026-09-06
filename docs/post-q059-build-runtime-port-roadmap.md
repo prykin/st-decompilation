@@ -56,8 +56,12 @@ corpus manifest
 `f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`,
 and source manifest
 `61783544f94bb833e902b34ef2b5c96d347db93e1dc34903319993af01ab6bdb`.
-Its 328/328 TUs pass the syntax audit with zero errors/warnings; independent
+Its 328/328 TUs pass the syntax audit with zero errors; independent
 Q-057 and revalidated Q-059 closure audits pass. Steps 1–4 below are complete.
+The historical default audit omitted warning diagnostics. The explicit Q-066
+predecessor control later measured 1,477 existing warnings, unchanged by its
+accepted return-only repair; zero reported warnings was not a warning-free
+compiler result. This accounting correction does not reopen Q-057–Q-059.
 The linker inventory in [linker-surface.md](linker-surface.md) implements
 steps 5–6 without changing that Program or source tree. Its explicit open
 frontiers must not be mistaken for proved unreachable code.

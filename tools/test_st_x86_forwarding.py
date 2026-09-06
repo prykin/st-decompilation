@@ -20,6 +20,18 @@ class ForwardingTests(unittest.TestCase):
         self.assertEqual(result["caller_cleanup"], 8)
         self.assertIn("domain not inferred", result["return_forwarding"])
 
+    def test_one_computed_reference_does_not_prove_a_direct_wrapper(self):
+        rows = self.wrapper()
+        rows[6].update(instruction="CALL dword ptr [EAX]", flow="COMPUTED_CALL")
+        self.assertIsNone(x86.linear_wrapper("00001000", rows))
+        rows[6]["flow"] = "UNCONDITIONAL_CALL"
+        self.assertIsNone(x86.linear_wrapper("00001000", rows))
+
+    def test_call_operand_and_reference_target_must_agree(self):
+        rows = self.wrapper()
+        rows[6]["instruction"] = "CALL 0x3000"
+        self.assertIsNone(x86.linear_wrapper("00001000", rows))
+
     def test_changed_cleanup_or_accumulator_or_non_linear_path_rejected(self):
         for index, text in ((7, "ADD ESP,0x4"), (8, "XOR EAX,EAX"), (2, "ADD EAX,0x8"), (4, "MOV ECX,dword ptr [ECX + EAX]")):
             rows = self.wrapper()

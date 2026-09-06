@@ -66,7 +66,35 @@ def producer_boundaries(facts, function, nodes):
     return sorted(found), sorted(stops)
 
 
-def discovery(repo, parent):
+def forwarding_closure(roots, machine):
+    """Close only exact, already inspected wrapper edges in both directions.
+
+    A sibling wrapper need not itself have a compiler diagnostic. Its recorded
+    callers still consume the same leaf contract and must be inspected before
+    that contract changes. Unrelated ordinary calls and unrooted cycles cannot
+    expand this inspection; no export or mutation membership is conferred.
+    """
+    contracts = {at: value for at in sorted(machine)
+                 if (value := forwarding.linear_wrapper(at, machine[at])) is not None}
+    predecessors = defaultdict(set)
+    for at, value in contracts.items():
+        predecessors[value["target"]].add(at)
+    reached, pending, callees, callers = set(roots), list(sorted(roots)), set(), set()
+    while pending:
+        at = pending.pop()
+        neighbors = set(predecessors[at])
+        callers.update(neighbors)
+        if at in contracts:
+            target = contracts[at]["target"]
+            callees.add(target)
+            neighbors.add(target)
+        for target in sorted(neighbors - reached):
+            reached.add(target)
+            pending.append(target)
+    return sorted(callees), sorted(callers)
+
+
+def discovery(repo, parent, known_machine=None):
     bp.verify_debt(repo, parent)
     projected = parent / "breakpoint_view/machine"
     facts = views.Facts(parent, projected)
@@ -81,7 +109,9 @@ def discovery(repo, parent):
     functions = {f["address"]: f for f in link.read_json(repo / "decomp/ST.exe/functions.json")}
     inspected = {r["address"] for r in link.read_tsv(parent / "inspect_functions.tsv")}
     machine = defaultdict(list)
-    for ins in link.read_tsv(parent / "machine/instructions.tsv"):
+    # The previous iteration is a complete superset, never an unchecked file
+    # overlay. New sibling wrappers often exist only in this expanded scope.
+    for ins in link.read_tsv((known_machine or parent / "machine") / "instructions.tsv"):
         machine[ins["function"]].append(ins)
     for row in rows:
         nodes = {t["node"] for t in facts.tokens[row["address"], int(row["line"])] if t["node"]}
@@ -90,31 +120,24 @@ def discovery(repo, parent):
         row["producer_anchors"] = "|".join(at + ":" + target for at, target in producers)
         row["producer_frontiers"] = "|".join(stops)
         targets = {row["address"], *filter(None, row["direct_callees"].split("|")), *(target for _, target in producers)}
-        forwarded, pending, visited = set(), list(targets), set()
-        while pending:
-            at = pending.pop()
-            if at in visited:
-                continue
-            visited.add(at)
-            contract = forwarding.linear_wrapper(at, machine[at])
-            if contract:
-                forwarded.add(contract["target"])
-                pending.append(contract["target"])
-        row["forwarded_callees"] = "|".join(sorted(forwarded))
+        forwarded, wrappers = forwarding_closure(targets, machine)
+        row["forwarded_callees"] = "|".join(forwarded)
+        row["forwarding_callers"] = "|".join(wrappers)
         targets.update(forwarded)
+        targets.update(wrappers)
         required = {str(c).split(" ", 1)[0] for target in targets for c in functions.get(target, {}).get("callers", [])}
         row["recorded_required_callers"] = "|".join(sorted(required))
         row["missing_machine_callers"] = "|".join(sorted(required - inspected))
     return rows
 
 
-def expanded_plan(repo, parent, output):
+def expanded_plan(repo, parent, output, known_machine=None):
     scope.require_safe_output(repo, output)
-    rows = discovery(repo, parent)
+    rows = discovery(repo, parent, known_machine)
     data = scope.verify_plan(repo, repo / "recovery/ST.exe/link_surface", parent)
     original = set(data["inspected"])
     for row in rows:
-        for address in filter(None, (row["producer_callees"] + "|" + row["forwarded_callees"]).split("|")):
+        for address in filter(None, (row["producer_callees"] + "|" + row["forwarded_callees"] + "|" + row["forwarding_callers"]).split("|")):
             key = "fn:" + address
             if key not in data["nodes"]:
                 raise link.InventoryError("machine producer lacks accepted identity: " + address)
@@ -142,14 +165,35 @@ def expanded_plan(repo, parent, output):
 
 
 @verified
-def verify_plan(repo, parent, plan):
+def verify_plan(repo, parent, plan, machine):
+    validate_iteration(repo, parent, plan, machine)
     with tempfile.TemporaryDirectory(prefix="st-boundary-plan-") as temp:
         expected = Path(temp)
-        rows = expanded_plan(repo, parent, expected)
+        rows = expanded_plan(repo, parent, expected, machine)
         for name in (*scope.PLAN_FILES, "caller_reasons.tsv", "discovery.tsv"):
             if link.sha(expected / name) != link.sha(plan / name):
                 raise link.InventoryError("boundary inspection differs from exact discovery: " + name)
     return rows
+
+
+def validate_iteration(repo, parent, plan, machine):
+    """Bind inspected facts before using them to discover the next scope."""
+    binding = {r["key"]: r["value"] for r in link.read_tsv(plan / "binding.tsv")}
+    parent_binding = {r["key"]: r["value"] for r in link.read_tsv(parent / "binding.tsv")}
+    if (binding.get("program_semantic_sha256") != parent_binding["program_semantic_sha256"] or
+            binding.get("parent_scope_sha256") != link.sha(parent / "manifest.json") or
+            binding.get("diagnostic_manifest_sha256") != link.sha(parent / "breakpoint_debt/manifest.json") or
+            binding.get("boundary_generator_sha256") != link.sha(Path(__file__)) or
+            binding.get("forwarding_analyzer_sha256") != link.sha(repo / "tools/st_x86_forwarding.py")):
+        raise link.InventoryError("stale boundary iteration inputs")
+    scope.verify_machine(repo, plan, machine)
+
+
+def extend_plan(repo, parent, plan, machine, output):
+    validate_iteration(repo, parent, plan, machine)
+    expanded_plan(repo, parent, output, machine)
+    return all(link.sha(plan / name) == link.sha(output / name)
+               for name in (*scope.PLAN_FILES, "caller_reasons.tsv", "discovery.tsv"))
 
 
 def machine_cfg(function, instructions, continuations):
@@ -235,7 +279,7 @@ def evidence(repo, parent, plan, machine, discovery_rows):
     recorded = {r["address"]: {str(c).split(" ", 1)[0] for c in r.get("callers", [])}
                 for r in link.read_json(repo / "decomp/ST.exe/functions.json")}
     calls, coverage, queue, accesses = [], [], [], []
-    relevant = {r["address"] for r in discovery_rows} | {a for r in discovery_rows for key in ("direct_callees", "producer_callees", "forwarded_callees") for a in r[key].split("|") if a}
+    relevant = {r["address"] for r in discovery_rows} | {a for r in discovery_rows for key in ("direct_callees", "producer_callees", "forwarded_callees", "forwarding_callers") for a in r[key].split("|") if a}
     for target in sorted(relevant):
         required = recorded.get(target, set())
         missing = sorted(required - set(by_function))
@@ -265,7 +309,7 @@ def evidence(repo, parent, plan, machine, discovery_rows):
         if len(anchored) != len(set(anchors)) or not anchors:
             raise link.InventoryError("diagnostic lacks exact machine anchors: " + r["id"])
         category, reason = classify(r)
-        boundaries = sorted({a, *filter(None, (r["direct_callees"] + "|" + r["producer_callees"] + "|" + r["forwarded_callees"]).split("|"))})
+        boundaries = sorted({a, *filter(None, (r["direct_callees"] + "|" + r["producer_callees"] + "|" + r["forwarded_callees"] + "|" + r["forwarding_callers"]).split("|"))})
         protected = [b for b in boundaries if by_function.get(b, {}).get("signature_source") in scope.PROTECTED]
         queue.append(dict(id=r["id"], function=a, category=category, machine_anchors="|".join(anchors),
             instructions=" | ".join(i["address"] + ": " + i["instruction"] for i in anchored),
@@ -273,6 +317,7 @@ def evidence(repo, parent, plan, machine, discovery_rows):
             high_storage=r["consumed_storage"], observed_domains=r["observed_domains"],
             direct_callees=r["direct_callees"], producer_callees=r["producer_callees"], producer_anchors=r["producer_anchors"],
             forwarded_callees=r["forwarded_callees"],
+            forwarding_callers=r["forwarding_callers"],
             producer_frontiers=r["producer_frontiers"], recorded_callers=r["recorded_required_callers"], missing_machine_callers="",
             protected_boundaries="|".join(protected), cfg_complete=cfg[a]["complete"],
             unresolved_exits=cfg[a]["unresolved_exits"], status="review", automatic_apply=0,
@@ -333,7 +378,7 @@ def summarize(parent, plan, machine, data):
 
 
 def publish(repo, parent, plan, machine):
-    rows = verify_plan(repo, parent, plan)
+    rows = verify_plan(repo, parent, plan, machine)
     data = evidence(repo, parent, plan, machine, rows)
     output = parent / "boundary_audit"
     with tempfile.TemporaryDirectory(prefix=".boundary-stage-", dir=parent) as tmp:
@@ -367,7 +412,7 @@ def verify(repo, parent):
         manifest.get("tools") != {p: link.sha(repo / p) for p in TOOLS}):
         raise link.InventoryError("stale boundary audit binding")
     reference.check_files(output, manifest["files"], ("manifest.json",))
-    rows = verify_plan(repo, parent, output / "plan")
+    rows = verify_plan(repo, parent, output / "plan", output / "machine")
     data = evidence(repo, parent, output / "plan", output / "machine", rows)
     for name, key, _ in REPORTS:
         if link.read_tsv(output / name) != [{k: str(v) for k, v in r.items()} for r in data[key]]:
@@ -383,17 +428,23 @@ def verify(repo, parent):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("plan", "publish", "verify"))
+    parser.add_argument("mode", choices=("plan", "extend", "publish", "verify"))
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--plan", type=Path)
     parser.add_argument("--machine", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
         if args.mode == "plan":
             if args.plan is None:
                 raise ValueError("plan requires --plan staging")
             expanded_plan(args.repo, args.scope, args.plan)
+        elif args.mode == "extend":
+            if args.plan is None or args.machine is None or args.output is None:
+                raise ValueError("extend requires plan, machine and output staging")
+            if not extend_plan(args.repo, args.scope, args.plan, args.machine, args.output):
+                parser.exit(3)
         elif args.mode == "publish":
             if args.plan is None or args.machine is None:
                 raise ValueError("publish requires plan and machine staging")

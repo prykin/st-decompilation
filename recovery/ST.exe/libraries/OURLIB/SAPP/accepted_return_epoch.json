@@ -1,0 +1,88 @@
+{
+  "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
+  "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
+  "accepted_source_sha256": "09281880f15ff8707ac0f1f600de1567b91fc62772ae1876b54e5953c32f76da",
+  "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
+  "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+  "frozen_controls": {
+    "breakpoint_view": {
+      "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
+      "declaration_probe_diagnostics.tsv": "6526dd30ee2cc877c585f235bc686a7f48b268666bf11575b4d3301fe130e463",
+      "declaration_probe_members.tsv": "f6bf670960e8508dce4cc93cc671fcf1ccfce1c6d44c69802451ea69297944e1",
+      "declaration_probe_source_manifest.json": "4bf5561551ca53b2f7cebfb75bea78dc499145dedbc12763894a46785cce2695",
+      "diagnostics.tsv": "e8a645b46080ce35cfcef2c9af301597439c21b664eafae49d1b8a8a985f0c46",
+      "manifest.json": "be0c89f249ff9a02ad24f7102332639d70cb12adbd686fd3866d36b7bd3dbbbd",
+      "members.tsv": "1993e4d90fee4aaf0c93bee3eda42efbbb30847e39232cd624ea0e4b6a97993c",
+      "source_manifest.json": "f4592987b441ed54a5a025a201476b75209d465244a0e19c4db70cb1d33eac38",
+      "source_view_gate.json": "1cd01fe607191acaac050c6ae24edfa064bcebc3d18d88aa9816dd58b25b59eb",
+      "summary.json": "c311d9d8608a1d99c90c51325d524387867ef5ab6f1036b1e89b4656bd9a0aed"
+    },
+    "source_views": {
+      "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
+      "diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
+      "manifest.json": "36509fed59ad2972e4842d63be71904213b692baec267d1e1428df3278ebf6f1",
+      "members.tsv": "2198bf9aa7b2659a50c08e2d3e61950f5dff131368221929b05a1e416113f244",
+      "source_manifest.json": "352929d5cee10c04b581b9da1c9b750da54c34839a06d08fcd35fdbc15219453",
+      "summary.json": "efdb89a61f38ccaf88649fce05c4f275a9f6f02e180ff19b6f03296a40b6cafe"
+    }
+  },
+  "game_compile_controls": {
+    "after": {
+      "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
+      "summary.json": "e2cb609c1baa25751b19e88dbe6230e7f9a64902cb13a7fcb522dca1b347544a"
+    },
+    "before": {
+      "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
+      "summary.json": "4bc1b7d207f66ff7ba527c2e89231b80a6b7541a889a1cdcf5a00f8e280b15ae"
+    }
+  },
+  "game_warnings": {
+    "after": 1477,
+    "before": 1477
+  },
+  "library_abi_accepted": false,
+  "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
+  "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
+  "producer_sha256": "5397da91e65ef2c4845fd5792a5c827ebfcacb8bafa809281a3ec9ba983fe295",
+  "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
+  "returns": [
+    {
+      "callsite": "006E3A83",
+      "consumers": "006E3DD0:006E3E4E",
+      "expected_name": "Library::Ourlib::SAPP::FUN_006e3a70",
+      "expected_prototype": "undefined FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)",
+      "expected_return_source": "DEFAULT",
+      "expected_return_storage": "<UNASSIGNED>",
+      "expected_return_type": "/undefined",
+      "expected_source": "ANALYSIS",
+      "function": "006E3A70",
+      "proposed_return_storage": "EAX:4",
+      "proposed_return_type": "/uint",
+      "reason": "closed call-free/x87-free EAX constant definitions, exact unchanged wrapper forwarding and complete direct full-width caller tests; machine-word representation only",
+      "return_sites": "006E34AB|006E34B2|006E34BC",
+      "status": "proposed",
+      "target": "006E3450",
+      "values": "00000000|FFFFFFFC"
+    }
+  ],
+  "schema": "st-library-accepted-return-epoch-v1",
+  "signature_transitions": {
+    "006E3A70": {
+      "after": {
+        "decompiler_signature": "uint __thiscall Library::Ourlib::SAPP::FUN_006e3a70(void *this,int param_1,int *param_2,undefined4 *param_3);",
+        "listing_signature": "uint FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)",
+        "signature_source": "ANALYSIS"
+      },
+      "before": {
+        "decompiler_signature": "void __thiscall Library::Ourlib::SAPP::FUN_006e3a70(void *this,int param_1,int *param_2,undefined4 *param_3);",
+        "listing_signature": "undefined FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)",
+        "signature_source": "ANALYSIS"
+      }
+    }
+  },
+  "status": "accepted_return_only",
+  "trial_compiler_gate_sha256": "1c82bcf9c39b3d097e4ee804d1ecbe48a2d268f6ecd9c42534df0935f461da55",
+  "trial_manifest_sha256": "46cad5ac9e34d7fc77a2471daa55afe61f3f9fd1e6ace0e6e4ec00e48a917640",
+  "validation_sha256": "629410a4a9a2466d592f0988c0ea398588e28c3802fb36b70d0da4f6834e0d0e",
+  "warning_inclusive_game_tus": 328
+}

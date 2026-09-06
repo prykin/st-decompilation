@@ -39,8 +39,8 @@ def infer(instructions, queue, recorded=None):
     # Include the diagnostic owners and exact inspected callees/producers only.
     targets = {r["function"] for r in queue}
     for row in queue:
-        for key in ("direct_callees", "producer_callees", "forwarded_callees"):
-            targets.update(filter(None, row[key].split("|")))
+        for key in ("direct_callees", "producer_callees", "forwarded_callees", "forwarding_callers"):
+            targets.update(filter(None, row.get(key, "").split("|")))
     functions, stores, wrappers = [], [], []
     results = {}
     for address in sorted(targets):
@@ -103,8 +103,8 @@ def infer(instructions, queue, recorded=None):
     reviews = []
     for row in queue:
         relevant = {row["function"]}
-        for key in ("direct_callees", "producer_callees", "forwarded_callees"):
-            relevant.update(filter(None, row[key].split("|")))
+        for key in ("direct_callees", "producer_callees", "forwarded_callees", "forwarding_callers"):
+            relevant.update(filter(None, row.get(key, "").split("|")))
         found = [e for e in stores if e["function"] in relevant]
         reviews.append(dict(id=row["id"], function=row["function"], category=row["category"],
             callees="|".join(sorted(relevant - {row["function"]})),

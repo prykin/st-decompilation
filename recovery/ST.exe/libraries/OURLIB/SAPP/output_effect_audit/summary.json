@@ -3,22 +3,21 @@
   "caller_argument_kinds": {
     "constant": 6,
     "null": 2,
-    "stack_address": 8,
+    "stack_address": 9,
     "stack_value": 9,
     "unknown": 60
   },
-  "caller_arguments": 85,
+  "caller_arguments": 86,
   "caller_coverage": {
-    "missing": 1,
-    "recorded_covered": 6
+    "recorded_covered": 7
   },
   "diagnostic_rows": 19,
   "function_results": {
     "analyzed": 3,
-    "review": 12
+    "review": 14
   },
-  "inspected_targets": 15,
-  "missing_callers": 1,
+  "inspected_targets": 17,
+  "missing_callers": 0,
   "mode": "machine_effect_audit",
   "mutation_enabled": false,
   "schema": "st-library-output-effects-v1",

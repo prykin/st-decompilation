@@ -905,29 +905,43 @@ library_return_apply_trial() {
 }
 
 library_boundary() {
-    local family=$1 scope_dir staging diagnostic status before after
+    local family=$1 scope_dir staging diagnostic status before after iteration current next settled=0
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
     family=${family#LIBRARY_}
     scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
     staging=$(mktemp -d "$repo/.st-local/library-boundary.XXXXXX")
-    diagnostic="$staging/headless.log"
-    python3 "$repo/tools/st_library_boundary.py" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan"
+    current="$staging/pass-0"
+    python3 "$repo/tools/st_library_boundary.py" plan --repo "$repo" --scope "$scope_dir" --plan "$current/plan" || return
     before=$(project_tree_sha256)
-    set +e
-    "$headless" "$project_root" "$project_name" \
-        -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
-        -postScript STLibraryEvidenceAnalyzer.java "$staging/plan" "$staging/machine" \
-        >"$diagnostic" 2>&1
-    status=$?
-    set -e
-    after=$(project_tree_sha256)
-    [[ "$before" == "$after" ]] || fail "project changed during read-only boundary audit"
-    if (( status != 0 )) || grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
-        tail -n 80 -- "$diagnostic"
-        return 1
-    fi
-    python3 "$repo/tools/st_library_boundary.py" publish --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --machine "$staging/machine"
+    for ((iteration=0; iteration<8; iteration++)); do
+        diagnostic="$current/headless.log"
+        set +e
+        "$headless" "$project_root" "$project_name" \
+            -process "$program" -noanalysis -readOnly -scriptPath "$repo/scripts" \
+            -postScript STLibraryEvidenceAnalyzer.java "$current/plan" "$current/machine" \
+            >"$diagnostic" 2>&1
+        status=$?
+        set -e
+        after=$(project_tree_sha256)
+        [[ "$before" == "$after" ]] || fail "project changed during read-only boundary audit"
+        if (( status != 0 )) || grep -Eq \
+                'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
+            tail -n 80 -- "$diagnostic"
+            return 1
+        fi
+        next="$staging/pass-$((iteration+1))"
+        if python3 "$repo/tools/st_library_boundary.py" extend --repo "$repo" --scope "$scope_dir" \
+                --plan "$current/plan" --machine "$current/machine" --output "$next/plan"; then
+            settled=1
+            break
+        else
+            status=$?
+            (( status == 3 )) || return "$status"
+        fi
+        current="$next"
+    done
+    (( settled == 1 )) || fail "boundary inspection did not reach a fixed point in eight read-only passes"
+    python3 "$repo/tools/st_library_boundary.py" publish --repo "$repo" --scope "$scope_dir" --plan "$current/plan" --machine "$current/machine"
     python3 "$repo/tools/st_library_boundary.py" verify --repo "$repo" --scope "$scope_dir"
 }
 

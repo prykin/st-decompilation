@@ -14,6 +14,8 @@ image addresses and existing semantic type names are not inference rules.
 - A complete call-free CFG must start with an exact EBP frame. Unknown edges,
   missing branch targets, calls, x87 and unsupported implicit register effects
   produce a refusal. Only converged whole-register origins become evidence.
+  Reentering the prologue or establishing a later EBP frame also refuses the
+  analysis; a shifted frame must not recreate original incoming parameters.
 - A store through an incoming parameter is recorded with its exact stack slot,
   width, instruction and source. Any preceding overlapping write to that
   incoming stack slot removes its entry-parameter identity.
@@ -28,6 +30,8 @@ image addresses and existing semantic type names are not inference rules.
   Inspection follows the closed forwarding chain in both directions, including
   already inspected wrappers without compiler errors. Cycles cannot bootstrap
   an effect without an independently analyzed leaf.
+  A direct wrapper requires an immediate `CALL` operand matching its exact
+  reference. One recorded target of a computed call is not a direct-call proof.
 - Caller argument witnesses require exact right-to-left pushes and a bounded
   contiguous definition chain in a stable machine-proven EBP frame. Calls,
   branches, joins, partial definitions and implicit accumulator clobbers stop
@@ -57,18 +61,19 @@ return ABI and a correct output lifetime must be checked together.
 
 ## Current verified result
 
-The 15 boundary targets yield three complete leaf CFGs and 12 explicit
+The 17 boundary targets yield three complete leaf CFGs and 14 explicit
 refusals. Five stores distinguish one same-value pointer word, one zero word,
-and three opaque words. Eight wrapper effects and 85 caller-argument rows retain
-eight exact stack addresses, nine stack values, six constants, two nulls and
+and three opaque words. Eight wrapper effects and 86 caller-argument rows retain
+nine exact stack addresses, nine stack values, six constants, two nulls and
 60 unresolved slices. All 19 compiler-error rows stay in the review queue;
 none is silently declared repaired.
 
-Six effect-bearing entries have all their recorded direct callers inspected;
-one wrapper still requires an additional caller inspection. That missing edge
-blocks a whole-chain output-type change even though the wrapper itself is proven.
+All seven effect-bearing entries now have their recorded direct callers
+inspected. The confirming boundary plan contains 324 functions and includes
+the previously missing caller `00581BF0`. There are zero missing recorded
+callers; independent output-type and lifetime obligations remain open.
 
-The public tooling suite has 332 tests, including synthetic positive/negative
+The public tooling suite has 348 tests, including synthetic positive/negative
 CFG, alias/reload, partial-register, argument-width and publication cases.
 Publication seals its inputs and completed staging output before the atomic
 move; repeated publication is byte-identical and a modified report is rejected.
