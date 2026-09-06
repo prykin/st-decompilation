@@ -59,6 +59,29 @@ no arbitrary stubs, source casts or manually authored game types are allowed.
 Q-057–Q-059 stay accepted. The outgoing-effect proof layer is documented in
 `docs/library-output-effects.md`; it grants no automatic mutation by itself.
 
+The first persistent Q-066 return repair is accepted: the exact rollback-tested
+`006E3A70` full-EAX return is now `/uint`, without parameter, local, physical
+type or ownership changes. The authoritative Program and published packed
+checkpoint have semantic fingerprint
+`c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14`.
+The game corpus manifest remains
+`f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`;
+the regenerated source manifest is
+`a4c3990e27805101777fa48238d54985606d04449afcabf3aa58536e638a0a2f`.
+The only game-tree declaration delta is the exact return word; all game bodies
+remain unchanged. ABI/export/compile gates and packed snapshot verification
+pass. This does not close the 19 remaining SAPP compiler errors or Q-066.
+An explicit warning-inclusive control corrects earlier misleading reports:
+both the exact predecessor tree and this candidate have 1,477 warnings, with
+byte-identical diagnostic lists. The default audit had omitted warnings from
+its report. There are zero errors and zero new warnings, not zero total
+warnings. This observation does not reopen accepted recovery or license casts.
+Predecessor-bound linker/library audit artifacts and `return_trial_audit/`
+retain their historical bindings until their owning writers rebuild them;
+never rehash them manually or claim the old trial is a current acceptance receipt.
+
+### Historical tooling checkpoint
+
 The completed tooling refactor is in `docs/tooling-refactor-roadmap.md`;
 use `docs/tooling.md` as its short maintenance entry point. The first bounded
 implementation fixes provider/helper discovery and complete process/log status,

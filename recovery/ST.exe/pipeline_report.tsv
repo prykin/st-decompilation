@@ -1,9 +1,9 @@
 sequence	script	status	duration_ms	argument	detail
-1	STEvidenceLedger.java	completed	20210	fingerprint | <repo>/recovery	-
-2	STAbiRegressionGate.java	completed	7673	<repo>/decomp/ST.exe | <repo>/recovery/ST.exe | <repo>/config | startup | 03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64	-
-3	STManualTypeAuditAnalyzer.java	completed	1734	<repo>/recovery	-
-4	STEvidenceLedger.java	completed	17608	record | <repo>/recovery	-
-5	STEvidenceLedger.java	completed	14442	verify | <repo>/recovery	-
-6	STDecompExport.java	completed	560305	<repo>/decomp	-
-7	STExportRegressionGate.java	completed	24008	<repo>/decomp/ST.exe | <repo>/recovery/ST.exe/runs/.current/pre_export | <repo>/recovery/ST.exe	-
-8	STAbiRegressionGate.java	completed	15480	<repo>/decomp/ST.exe | <repo>/recovery/ST.exe | <repo>/config | accepted-refresh | 03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64	-
+1	STEvidenceLedger.java	completed	23731	fingerprint | <repo>/recovery	-
+2	STAbiRegressionGate.java	completed	8402	<repo>/decomp/ST.exe | <repo>/recovery/ST.exe | <repo>/config | startup | c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14	-
+3	STManualTypeAuditAnalyzer.java	completed	1501	<repo>/recovery	-
+4	STEvidenceLedger.java	completed	15073	record | <repo>/recovery	-
+5	STEvidenceLedger.java	completed	13761	verify | <repo>/recovery	-
+6	STDecompExport.java	completed	427354	<repo>/decomp	-
+7	STExportRegressionGate.java	completed	27028	<repo>/decomp/ST.exe | <repo>/recovery/ST.exe/runs/.current/pre_export | <repo>/recovery/ST.exe	-
+8	STAbiRegressionGate.java	completed	17113	<repo>/decomp/ST.exe | <repo>/recovery/ST.exe | <repo>/config | accepted-refresh | c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14	-

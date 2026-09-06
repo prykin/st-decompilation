@@ -1,7 +1,7 @@
 schema_version	1
 program	ST.exe
-semantic_sha256	03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64
-packed_sha256	2d6aa66b08646c9fb581b721efcda59ca6588aa01e4ced057559be965272f1d3
+semantic_sha256	c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14
+packed_sha256	d9af9acb7e08a0dcf5b892361db01d9b9951e4eea0c26507a812e92331f634f8
 packed_size	29424163
 packed_normalization	zip-dos-time-1980-01-01+private-metadata-v5
 packed_file	ST.exe.gzf

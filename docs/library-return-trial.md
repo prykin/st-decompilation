@@ -107,7 +107,7 @@ This layer does not declare Q-066 complete or accept all SAPP ABIs. Persistent
 changes still require the ordinary accepted export, source/compile/readability
 checks, confirming pass and verified packed snapshot before final publication.
 
-## Verified scoped result
+## Verified predecessor trial
 
 `recovery/ST.exe/libraries/OURLIB/SAPP/return_trial_audit/` records one inferred
 return correction, for `006E3A70`, without adding a datatype or trusting a
@@ -115,8 +115,10 @@ manually named helper. The trial checks all **10,407** Program declarations and
 both controls for **26** library TUs. The existing **19 errors / 64 warnings**
 remain exactly the same; this correction removes a machine/source return
 contradiction which was hidden from the compiler, not those separate errors.
-The fresh saved/reopened clone matches the trial candidate fingerprint. The
-accepted Program, corpus, source manifest and packed checkpoint remain unchanged.
+The fresh saved/reopened clone matched the trial candidate fingerprint. At that
+trial checkpoint the accepted Program, corpus, source manifest and packed
+checkpoint remained unchanged. The subsequent persistent acceptance is below;
+the trial report retains its original predecessor binding.
 
 Validation includes 281 Python tests, all 112 Java sources compiled against
 Ghidra 12.1.2, the existing ABI fixtures, rollback/source/compiler/readability
@@ -125,3 +127,26 @@ test also exposed and fixed a shared runner bug: logging disabled shell
 fail-fast for function commands, permitting work after a failed gate. The
 runner now retains fail-fast inside the logged command; the regression test
 deliberately disables it in the parent shell to reproduce that original case.
+
+## First persistent acceptance
+
+The guarded applier has reproduced that exact candidate in the authoritative
+Program and saved it successfully. Only `006E3A70`'s return becomes `/uint` in
+`EAX:4`, with `ANALYSIS` provenance. Whole-Program controls retain all 10,407
+function declarations except this exact return delta, and every physical type.
+The ordinary export/ABI gates pass with zero errors and warnings, all 328 game
+TUs compile, and the packed snapshot has been reimported and verified before
+publication. No game body changed and no compiler-directed cast was introduced.
+The warning-inclusive game controls both report 1,477 warnings, and their
+complete diagnostic lists are byte-identical. Earlier default compile reports
+omitted warnings; their zero-warning total must not be read as a warning-free
+compiler run. The existing error regression gate and the additional exact
+per-address warning comparison both pass.
+
+- Program: `c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14`.
+- Corpus: `f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`.
+- Source: `a4c3990e27805101777fa48238d54985606d04449afcabf3aa58536e638a0a2f`.
+
+Q-066 remains in progress. Library projections and their frozen compiler
+baselines require an explicit accepted-transition replay, not a producer-only
+hash migration, because the Program's return ABI genuinely changed.

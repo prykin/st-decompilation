@@ -1,8 +1,8 @@
 {
   "generator_sha256": "2ec4a6d5cc5bff74c1a632597c786d6b3460693d0520282cffdb022a329cc38f",
   "input_files": {
-    "call_relations.jsonl": "ed42f1afe246561e67520efcebf97e32b497e2f19e2a655e29c7744dcce4bb73",
-    "functions.json": "8b42760ff54dfebf5a75f3da8e74e075e140892757c1a6cc72a569db5fabbb97",
+    "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
+    "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
@@ -18,7 +18,7 @@
     "callable_local_family": 1,
     "cancelled_unary_negation": 2,
     "commuted_byte_subscript": 20,
-    "default_return_transport": 293,
+    "default_return_transport": 292,
     "duplicate_field_name": 3,
     "exact_auto_output_storage": 3,
     "exact_field_name_rewrite": 17,
@@ -61,7 +61,7 @@
     "unresolved_external_prototype_boundary": 338,
     "void_call_phantom_assignment": 1
   },
-  "program_semantic_sha256": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
+  "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-generation-summary",
   "schema_version": 1,
   "statistics": {

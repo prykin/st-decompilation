@@ -48,7 +48,6 @@
 {"address": "006E29D0", "detail": "006E29D0: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}
 {"address": "006E36E0", "detail": "006E36E0: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}
 {"address": "006E3970", "detail": "006E3970: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}
-{"address": "006E3A70", "detail": "006E3A70: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}
 {"address": "006E4BB0", "detail": "006E4BB0: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}
 {"address": "006E6AF0", "detail": "006E6AF0: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}
 {"address": "006E8B00", "detail": "006E8B00: unknown DefaultDataType return retained as full x86 EAX word", "kind": "default_return_transport"}

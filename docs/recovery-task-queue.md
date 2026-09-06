@@ -1339,16 +1339,30 @@ declaration/type checks, existing ABI fixtures and per-address compiler/source
 readability controls. See `docs/library-return-trial.md`. This is not Q-066
 closure, and no manual declaration is trusted merely because it is protected.
 
-The verified first trial derives one full-EAX return (`006E3A70`), checks all
+The verified first trial derived one full-EAX return (`006E3A70`), checked all
 10,407 Program declarations and compiles 26 library TUs in each control. The
 19 errors and 64 warnings are unchanged: the proved return contradiction was
-compiler-hidden. Persistence is verified only in a fresh saved/reopened clone;
-the authoritative Program/source/snapshot remain at the accepted baseline.
+compiler-hidden. Persistence was first verified in a fresh saved/reopened clone.
 `return_trial_audit/` under the SAPP scope records the deterministic result,
 not an acceptance receipt. Validation: 281 Python tests, 112 compiled Java
 sources, existing ABI gate, per-address source/compiler checks and actual
 stale-plan refusal. The common logging wrapper now stops on a failed shell
 function step instead of continuing after a rejected gate.
+
+That exact candidate has now been applied, saved, exported and packed in the
+authoritative project. Program:
+`c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14`;
+source manifest:
+`a4c3990e27805101777fa48238d54985606d04449afcabf3aa58536e638a0a2f`.
+The corpus manifest and all game bodies are unchanged. ABI/export gates have
+zero errors and warnings; all 328 game TUs compile; snapshot verification and
+publication pass. This is an accepted return-only step, not Q-066 closure.
+Warning-inclusive compilation of both the exact predecessor and this tree
+finds 1,477 warnings with byte-identical diagnostic lists. The prior default
+audit omitted warnings, so its zero-warning summary was not evidence of a
+warning-free build. The accepted result is zero errors and no new warnings.
+Predecessor library reports remain historical until a reviewed transition
+rebuilds them through their owning tools; do not replace their hashes by hand.
 
 The outgoing-effect layer is now implemented as `library-output-effects`.
 It reconstructs incoming-frame provenance, exact indirect stores, all-return
@@ -1376,6 +1390,17 @@ needed. Any approved mutation requires the ABI gate, fresh accepted export,
 source generation, full game/library compiler and readability gates, confirming
 no-change pass and verified snapshot. Do not re-open Q-057–Q-059 generally,
 cast a `void *` slot into a callable, or enable mass library recovery.
+
+Remaining SAPP compiler debt is grouped by the proof which must close it, not
+by suggested casts: two lookup-output arguments; five linked-node/head-slot
+arguments or local views; two forwarded recursive-search return assignments;
+five owner-field pointer assignments; two diagnostics at one callable slot;
+two container-payload views; and one incoming message-buffer argument.
+These are 19 diagnostics, not 19 independent prototype edits. In particular,
+the recursive-search result needs an all-return machine proof, including its
+recursive edges, and the output chains need the additional caller exposed by
+the effect audit. Neither a generic callee signature nor a caller's nominal
+structure is an independent return/pointee anchor.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

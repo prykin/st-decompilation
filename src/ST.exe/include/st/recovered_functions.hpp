@@ -18634,7 +18634,7 @@ int __thiscall fn_006E3810(AppClassTy * st_this, STObjectTypeId param_1, undefin
 // 006E3970 AppClassTy::DeleteObject [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E3970(AppClassTy * st_this, int param_1);
 // 006E3A70 Library::Ourlib::SAPP::FUN_006e3a70 [statically linked library; implementation excluded]
-undefined4 __thiscall fn_006E3A70(void * st_this, int param_1, int * param_2, undefined4 * param_3);
+uint __thiscall fn_006E3A70(void * st_this, int param_1, int * param_2, undefined4 * param_3);
 // 006E3A90 FUN_006e3a90
 int __thiscall fn_006E3A90(void *st_this,int param_1,undefined4 *param_2);
 // 006E3AB0 AppClassTy::PostMessage [statically linked library; implementation excluded]
