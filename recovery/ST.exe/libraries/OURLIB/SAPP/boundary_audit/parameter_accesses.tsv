@@ -35,6 +35,8 @@
 "006E3DD0"	"006E3F9A"	"0xFFFFFF60"	"4"	"read"	"MOV EDX,dword ptr [EBP + 0xffffff60]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
 "006E3DD0"	"006E3FAE"	"0xFFFFFF60"	"4"	"read"	"MOV EAX,dword ptr [EBP + 0xffffff60]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
 "006E41D0"	"006E4220"	"0x8"	"4"	"read"	"MOV EAX,dword ptr [EBP + 0x8]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
+"006E4540"	"006E4545"	"0x8"	"4"	"read"	"MOV ESI,dword ptr [EBP + 0x8]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
+"006E4540"	"006E454B"	"0xC"	"4"	"read"	"MOV EDI,dword ptr [EBP + 0xc]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
 "006E45A0"	"006E45A3"	"0x8"	"4"	"read"	"MOV EAX,dword ptr [EBP + 0x8]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
 "006E4650"	"006E4684"	"0xC"	"4"	"read"	"MOV EAX,dword ptr [EBP + 0xc]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"
 "006E4650"	"006E468A"	"0x8"	"4"	"read"	"MOV ESI,dword ptr [EBP + 0x8]"	"0"	"exact operand only; frame origin, pre-write lifetime, address escapes and all-path effects still require proof"

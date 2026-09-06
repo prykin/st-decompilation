@@ -75,7 +75,7 @@ def forwarding_closure(roots, machine):
     expand this inspection; no export or mutation membership is conferred.
     """
     contracts = {at: value for at in sorted(machine)
-                 if (value := forwarding.linear_wrapper(at, machine[at])) is not None}
+                 if (value := forwarding.linear_wrapper(at, machine[at], machine)) is not None}
     predecessors = defaultdict(set)
     for at, value in contracts.items():
         predecessors[value["target"]].add(at)
@@ -325,7 +325,7 @@ def evidence(repo, parent, plan, machine, discovery_rows):
     wrappers, constants, return_review = [], {}, []
     high = {r["address"]: r for r in link.read_tsv(parent / "breakpoint_view/machine/functions.tsv")}
     for a in sorted(relevant):
-        contract = forwarding.linear_wrapper(a, instructions[a])
+        contract = forwarding.linear_wrapper(a, instructions[a], instructions)
         if contract is None:
             continue
         wrappers.append(contract)

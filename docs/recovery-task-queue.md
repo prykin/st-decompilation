@@ -1376,17 +1376,29 @@ Same-location reloads remain separate from same-value pointer evidence; caller
 consumption and alias/lifetime obligations remain explicit. This audit alone
 does not authorize a pointer-depth change or close Q-066. See
 `docs/library-output-effects.md` for the replay and negative-test contracts.
-The current replay covers 17 targets, five exact stores, eight forwarded
+The current replay covers 18 targets, five exact stores, eight forwarded
 effects and 86 argument rows; all 19 diagnostics remain review-only. The
-fixed-point boundary inspection now includes 324 functions, four transparent
-wrappers and 472 exact direct callsites, with zero missing recorded callers.
+fixed-point boundary inspection now includes 324 functions, five transparent
+wrappers and 474 exact direct callsites, with zero missing recorded callers.
 The previously omitted `00581BF0` caller is included without expanding the
 26-member library export/mutation selection. The public tooling suite passes
-348 tests, including publication/replay/tampering, frame-reset and false-direct-
-call controls. This is closed recorded inspection, not completed ABI recovery.
+362 tests, including publication/replay/tampering, frame-reset, false-direct-
+call, callee-cleanup and recursive-return controls. This is closed recorded
+inspection, not completed ABI recovery.
 The fresh return-only confirming analyzer produces zero proposals and
 independently revalidates `006E3A70` as unchanged. This confirms that rule's
 accepted repair; it does not exhaust the other output/layout/lifetime rules.
+
+The independent register-role audit now proves `006E4540` has only a pointer,
+zero or unchanged recursive full-EAX result at every reachable return, with
+an independent memory-base witness. The exact callee-cleaned wrapper
+`006E45A0` forwards that result. This closes the missing machine return-role
+proof, not its concrete pointee/caller/lifetime obligations: both assignment
+diagnostics remain open and no pointer prototype has been applied. The rule
+rejects recursive bootstrapping, mixed/double cleanup, unknown exit domains,
+implicit callee-saved preservation and same-location reload identity.
+Read-only confirming inspection and report replay pass; all 339 accepted game
+source payloads and Program/corpus/snapshot identities remain unchanged.
 
 Continue with the exact output-buffer
 and forwarded-EAX chains from Q-065, including their complete caller coverage.

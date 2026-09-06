@@ -56,6 +56,45 @@ class ForwardingTests(unittest.TestCase):
                 row("00001002", "RET", flow="TERMINATOR")]
         self.assertEqual(x86.constant_eax_returns("00001000", rows)["eax_values"], "00000007")
 
+    def test_callee_cleanup_requires_complete_machine_returns(self):
+        rows = self.wrapper()
+        rows[6]["fallthrough"] = rows[8]["address"]
+        del rows[7]
+        self.assertIsNone(x86.linear_wrapper("00001000", rows))
+        machine = {"00002000": [row("00002000", "RET 0x8", flow="TERMINATOR")]}
+        result = x86.linear_wrapper("00001000", rows, machine)
+        self.assertEqual(result["caller_cleanup"], 0)
+        self.assertEqual(result["callee_cleanup"], 8)
+        self.assertEqual(result["callee_return_sites"], "00002000")
+        machine["00002000"][0]["instruction"] = "RET 0x4"
+        self.assertIsNone(x86.linear_wrapper("00001000", rows, machine))
+
+    def test_ret_cleanup_cannot_ignore_a_branch_or_tail(self):
+        rows = [row("00002000", "JZ 0x2002", "00002001", "00002002", "CONDITIONAL_JUMP"),
+                row("00002001", "RET 0x8", flow="TERMINATOR"),
+                row("00002002", "RET 0x8", flow="TERMINATOR")]
+        self.assertEqual(x86.return_cleanup("00002000", rows)["cleanup"], 8)
+        for text in ("RET 0x4", "RETF 0x8", "JMP EAX"):
+            changed = [dict(r) for r in rows]
+            changed[2].update(instruction=text, mnemonic=text.split()[0])
+            self.assertIsNone(x86.return_cleanup("00002000", changed))
+        self.assertIsNone(x86.return_cleanup("00002000", rows[:-1]))
+        self.assertIsNone(x86.return_cleanup("00002000", rows + [rows[1]]))
+
+    def test_cleanup_does_not_use_callee_call_target_as_cfg_successor(self):
+        rows = [row("00002000", "CALL 0x9000", "00002001", "00009000", "UNCONDITIONAL_CALL"),
+                row("00002001", "RET 0x8", flow="TERMINATOR")]
+        self.assertEqual(x86.return_cleanup("00002000", rows)["cleanup"], 8)
+        rows[0]["fallthrough"] = ""
+        self.assertIsNone(x86.return_cleanup("00002000", rows))
+
+    def test_caller_cleanup_must_not_double_a_callee_cleanup(self):
+        machine = {"00002000": [row("00002000", "RET 0x8", flow="TERMINATOR")]}
+        self.assertIsNone(x86.linear_wrapper("00001000", self.wrapper(), machine))
+        machine["00002000"][0]["instruction"] = "RET"
+        self.assertEqual(x86.linear_wrapper("00001000", self.wrapper(), machine)["callee_cleanup"], 0)
+        self.assertIsNone(x86.linear_wrapper("00001000", self.wrapper(), {}))
+
     def test_missing_conditional_edge_does_not_prove_only_the_fallthrough(self):
         rows = [row("00001000", "MOV EAX,0x7", "00001001"),
                 row("00001001", "JZ 0x2000", "00001002", "", "CONDITIONAL_JUMP"),

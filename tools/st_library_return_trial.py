@@ -47,7 +47,7 @@ def infer(functions, slots, instructions, references, recorded, selected):
     returns = {r["function"]: r for r in slots if r["kind"] == "return"}
     proposals, review = [], []
     for address in sorted(selected):
-        wrapper = forwarding.linear_wrapper(address, ins[address])
+        wrapper = forwarding.linear_wrapper(address, ins[address], ins)
         if wrapper is None:
             continue
         callee = forwarding.constant_eax_returns(wrapper["target"], ins[wrapper["target"]])

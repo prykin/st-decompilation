@@ -1,0 +1,2 @@
+"function"	"callsite"	"target"	"root"	"caller_cleanup"	"callee_cleanup"	"callee_return_sites"	"status"	"reason"
+"006E45A0"	"006E45AB"	"006E4540"	"006E4540"	"0"	"8"	"006E4592"	"proved_forwarding_role"	"unchanged full EAX from independent pointer-role root; exact stack cleanup; caller consumption, pointee and protected ABI transition still required"

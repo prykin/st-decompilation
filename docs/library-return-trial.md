@@ -24,6 +24,12 @@ recorded direct caller of the wrapper must immediately test the full EAX word;
 missing, computed, partial-width or non-call incoming references reject automatic
 application. No current callee prototype is consulted to prove the return.
 
+Stack cleanup is revalidated from machine returns too: caller-side `ADD ESP`
+requires zero callee cleanup; a missing caller adjustment requires unanimous
+callee `RET n` equal to the exact pushed-byte count. This shared wrapper
+extension does not admit recursive pointer-role findings into this existing
+constant-EAX mutation rule.
+
 `uint` is used as a neutral representation of those 32 bits, not a claim that
 the original API returned a nonnegative number. Existing concrete return
 domains, custom storage and variadic ABIs remain outside this rule. Wrapper

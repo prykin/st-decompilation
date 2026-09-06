@@ -7,12 +7,13 @@ from unittest.mock import patch
 import st_library_output_effects as output
 from test_st_x86_memory_effects import code
 from test_st_x86_forwarding import row
+import test_st_x86_return_roles as return_fixtures
 
 
 def wrapper(address, target):
     texts = ["PUSH EBP", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0xc]", "PUSH EAX",
              "MOV EAX,dword ptr [EBP + 0x8]", "PUSH EAX", f"CALL 0x{target:x}",
-             "ADD ESP,0x8", "POP EBP", "RET 0x8"]
+             "POP EBP", "RET 0x8"]
     rows = [dict(function=f"{address:08X}", **row(f"{address+i:08X}", text,
             f"{address+i+1:08X}" if i+1 < len(texts) else "")) for i, text in enumerate(texts)]
     rows[6].update(targets=f"{target:08X}", flow="UNCONDITIONAL_CALL")
@@ -63,6 +64,23 @@ class LibraryOutputTests(unittest.TestCase):
         result = output.infer(rows, queue)
         self.assertEqual(result["forwarding.tsv"], [])
         self.assertTrue(all(r["status"] == "unavailable" for r in result["caller_coverage.tsv"]))
+
+    def test_recursive_pointer_role_and_callee_cleaned_wrapper_are_audit_only(self):
+        leaf = [dict(function="00001000", **r) for r in return_fixtures.ReturnRoleTests().recursive()]
+        texts = ["PUSH EBP", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0x8]", "PUSH EAX",
+                 "CALL 0x1000", "POP EBP", "RET 0x4"]
+        wrapper_rows = [dict(function="00002000", **row(f"{0x2000+i:08X}", text,
+                        f"{0x2001+i:08X}" if i < 6 else "")) for i, text in enumerate(texts)]
+        wrapper_rows[4].update(targets="00001000", flow="UNCONDITIONAL_CALL")
+        queue = [dict(id="debt", function="00002000", category="local_value_domain",
+                      direct_callees="00001000")]
+        result = output.infer(leaf + wrapper_rows, queue)
+        self.assertEqual(result["forwarded_return_roles.tsv"][0]["root"], "00001000")
+        self.assertEqual(result["forwarded_return_roles.tsv"][0]["callee_cleanup"], 4)
+        review = result["review.tsv"][0]
+        self.assertEqual(review["status"], "review")
+        self.assertIn("pointee/caller ABI and local lifetime remain unproved", review["reason"])
+        self.assertEqual(output.infer(list(reversed(leaf + wrapper_rows)), queue), result)
 
     def test_publication_seals_before_move_and_verification_rejects_tampering(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -32,7 +32,7 @@ class BoundaryTests(unittest.TestCase):
                 patch.object(boundary.link, "read_tsv", side_effect=read), \
                 patch.object(boundary.link, "read_json", return_value=functions), \
                 patch.object(boundary.forwarding, "linear_wrapper",
-                             side_effect=lambda a, _: dict(target=graph[a]) if a in graph else None):
+                             side_effect=lambda a, _, machine=None: dict(target=graph[a]) if a in graph else None):
             first = boundary.discovery(Path("repo"), parent)[0]
             final = boundary.discovery(Path("repo"), parent, expanded)[0]
             self.assertNotIn("caller2", first["recorded_required_callers"].split("|"))
@@ -58,7 +58,7 @@ class BoundaryTests(unittest.TestCase):
     def test_forwarding_inspection_includes_sibling_without_diagnostic(self):
         graph = {"A": "leaf", "B": "leaf", "C": "B", "D": "unrelated"}
         with patch.object(boundary.forwarding, "linear_wrapper",
-                          side_effect=lambda at, _: {"target": graph[at]} if at in graph else None):
+                          side_effect=lambda at, _, machine=None: {"target": graph[at]} if at in graph else None):
             machine = {at: [] for at in (*graph, "leaf", "unrelated")}
             self.assertEqual(boundary.forwarding_closure({"A"}, machine),
                              (["B", "leaf"], ["A", "B", "C"]))
@@ -68,7 +68,7 @@ class BoundaryTests(unittest.TestCase):
     def test_unrooted_wrapper_cycle_and_ordinary_call_do_not_expand(self):
         graph = {"A": "leaf", "cycle1": "cycle2", "cycle2": "cycle1"}
         with patch.object(boundary.forwarding, "linear_wrapper",
-                          side_effect=lambda at, _: {"target": graph[at]} if at in graph else None):
+                          side_effect=lambda at, _, machine=None: {"target": graph[at]} if at in graph else None):
             self.assertEqual(boundary.forwarding_closure({"A"}, {at: [] for at in (*graph, "ordinary")}),
                              (["leaf"], ["A"]))
 

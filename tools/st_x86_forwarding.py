@@ -13,7 +13,56 @@ def operands(row):
     return [p.strip() for p in text[1].split(",")] if len(text) == 2 else []
 
 
-def linear_wrapper(function, rows):
+def return_cleanup(function, rows):
+    """Unanimous RET immediate on a closed intraprocedural CFG.
+
+    Calls contribute their normal continuation, not an inferred result. This
+    proves only the cleanup at reachable returns, never termination or a type.
+    Missing/tail/computed control-flow edges fail closed.
+    """
+    by_at = {r["address"]: r for r in rows}
+    if len(by_at) != len(rows) or function not in by_at:
+        return None
+    pending, seen, returns = [function], set(), {}
+    while pending:
+        at = pending.pop()
+        if at in seen:
+            continue
+        seen.add(at)
+        r = by_at.get(at)
+        if r is None:
+            return None
+        op, args = r["mnemonic"], operands(r)
+        targets = list(filter(None, r["targets"].split("|")))
+        if op == "RET":
+            m = re.fullmatch(r"RET(?: (0x[0-9a-fA-F]+|[0-9]+))?", r["instruction"])
+            if not m or r["fallthrough"] or targets:
+                return None
+            returns[at] = int(m[1], 0) if m[1] else 0
+            if not 0 <= returns[at] <= 65535:
+                return None
+            continue
+        if op == "CALL":
+            if "CALL" not in r["flow"] or not r["fallthrough"]:
+                return None
+            successors = [r["fallthrough"]]
+        elif op.startswith("J"):
+            if ("COMPUTED" in r["flow"] or len(targets) != 1 or len(args) != 1 or
+                    not re.fullmatch(r"0x[0-9a-fA-F]+", args[0]) or int(args[0], 16) != int(targets[0], 16) or
+                    (op == "JMP" and r["fallthrough"]) or (op != "JMP" and not r["fallthrough"])):
+                return None
+            successors = targets + ([r["fallthrough"]] if r["fallthrough"] else [])
+        elif r["flow"] == "FALL_THROUGH" and r["fallthrough"] and not targets:
+            successors = [r["fallthrough"]]
+        else:
+            return None
+        pending.extend(successors)
+    if not returns or len(set(returns.values())) != 1:
+        return None
+    return dict(cleanup=next(iter(returns.values())), return_sites="|".join(sorted(returns)))
+
+
+def linear_wrapper(function, rows, machine=None):
     """Exact frame-based stack forwarding, including one receiver-member load.
 
     No labels/branches, saved extra registers, stores, arithmetic or adjusted
@@ -60,17 +109,31 @@ def linear_wrapper(function, rows):
     if call is None or not pushed:
         return None
     tail = rows[rows.index(call) + 1:]
-    if len(tail) != 3 or tail[0]["mnemonic"] != "ADD" or operands(tail[0]) != ["ESP", hex(4 * len(pushed))]:
+    caller_cleanup, callee = 0, None
+    if len(tail) == 3 and tail[0]["mnemonic"] == "ADD" and operands(tail[0]) == ["ESP", hex(4 * len(pushed))]:
+        caller_cleanup = 4 * len(pushed)
+        if machine is not None:
+            callee = return_cleanup(call["targets"], machine.get(call["targets"], []))
+            if not callee or callee["cleanup"] != 0:
+                return None  # Do not accept a double cleanup merely from ADD ESP.
+        tail = tail[1:]
+    elif len(tail) == 2 and machine is not None:
+        callee = return_cleanup(call["targets"], machine.get(call["targets"], []))
+        if not callee or callee["cleanup"] != 4 * len(pushed):
+            return None
+    else:
         return None
-    ret = re.fullmatch(r"RET(?: (0x[0-9a-fA-F]+|[0-9]+))?", tail[2]["instruction"])
-    if tail[1]["instruction"] != "POP EBP" or ret is None:
+    ret = re.fullmatch(r"RET(?: (0x[0-9a-fA-F]+|[0-9]+))?", tail[-1]["instruction"])
+    if tail[0]["instruction"] != "POP EBP" or ret is None or tail[-1]["fallthrough"] or tail[-1]["targets"]:
         return None
     cleanup = int(ret[1], 0) if ret[1] else 0
     slots = {int(p.split(":")[1]) for p in pushed if p.startswith("stack:")}
     if slots and max(slots) > cleanup:
         return None
     return dict(function=function, callsite=call["address"], target=call["targets"],
-                arguments="|".join(reversed(pushed)), caller_cleanup=4 * len(pushed), return_cleanup=cleanup,
+                arguments="|".join(reversed(pushed)), caller_cleanup=caller_cleanup, return_cleanup=cleanup,
+                callee_cleanup=callee["cleanup"] if callee else "",
+                callee_return_sites=callee["return_sites"] if callee else "",
                 return_forwarding="EAX and x87 unchanged after direct call; domain not inferred")
 
 

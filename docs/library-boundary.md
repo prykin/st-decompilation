@@ -16,7 +16,11 @@ content hash before and after. The existing `STLibraryEvidenceAnalyzer` reads
 instructions, raw p-code, references, Listing storage and protection. It does
 not decompile these additional callers or run recovery appliers.
 
-## Actual bound result
+## Historical first inspection
+
+This table records the initial Q-065 checkpoint; the current confirming
+Q-066 result appears below. The source-hidden return described here has since
+been repaired through the accepted return-only transition.
 
 | Measurement | Result |
 | --- | ---: |
@@ -69,7 +73,7 @@ warnings**. This audit changes neither source nor that compiler result.
   a machine word, not signedness, an enum, a pointer or a semantic class.
 
 `006E3A70` illustrates why compiler errors alone are insufficient. Its source
-currently says `void`; the machine wrapper forwards `006E3450`'s unchanged EAX.
+then said `void`; the machine wrapper forwards `006E3450`'s unchanged EAX.
 The callee's three reachable returns produce exactly `0` or `0xFFFFFFFC`, with
 no calls or x87 operations. The wrapper's recorded caller immediately executes
 `TEST EAX,EAX` at `006E3E4E`. A coupled output-buffer and return correction is
@@ -86,7 +90,7 @@ Everything is under
 | Artifact | Meaning |
 | --- | --- |
 | `plan/` | Exact selection, additional inspection, diagnostic/producer/caller reasons and input bindings |
-| `machine/` | Read-only Program facts for all 323 inspected functions |
+| `machine/` | Read-only Program facts for the complete current inspection |
 | `coverage.tsv`, `callsite_coverage.tsv` | Recorded callers versus exact direct sites, other references and open CFG/runtime coverage |
 | `parameter_accesses.tsv`, `machine_facts.tsv` | Exact operand facts and conservative reachable-CFG summary |
 | `review_queue.tsv` | All 19 errors with machine/p-code anchors, observed storage/domains, protection and explicit proof obligations |
@@ -116,12 +120,20 @@ checks that the project files are unchanged. Neither reverse wrapper discovery
 nor caller coverage expands the selected library body/mutation scope.
 
 The current post-return replay inspected 324 functions (119,615 instructions),
-17 relevant targets, four exact wrappers and 472 direct callsites. Both the
+18 relevant targets, five exact wrappers and 474 direct callsites. Both the
 boundary and output-effect audits now have zero missing recorded callers.
 The two-pass machine inspection and confirming unchanged plan resolve the
 missing sibling-wrapper caller; the library remains 18/26 TUs with 19 errors
 and 64 warnings. The accepted game has 328/328 error-free TUs and the same
 1,477 existing warnings in the explicit warning-inclusive comparison.
+
+The callee-cleaned wrapper rule recovers the previously omitted
+`006E45A0 -> 006E4540` edge without growing the 26-member source selection.
+It requires exact pushed bytes and a closed unanimous `RET n` proof from the
+callee. Caller-side `ADD ESP` additionally requires zero callee cleanup, so
+the two mechanisms cannot silently double-clean the stack. The independent
+recursive return-role audit is in `library-output-effects.md`; it proves a
+pointer role, not a nominal return type or permission to mutate a game wrapper.
 
 Q-066 should prove the shared output-buffer/forwarded-return chains first,
 followed by linked-node helper domains and consumer-local payload lifetimes. The

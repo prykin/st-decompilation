@@ -86,9 +86,9 @@ consumer guard is separate from trial/planner orchestration, so changing those
 read-only tools no longer invalidates the game generator identity.
 
 Read-only caller planning now reaches a fixed point: 324 inspected functions,
-17 relevant targets, four exact forwarding wrappers and 472 direct callsites.
+18 relevant targets, five exact forwarding wrappers and 474 direct callsites.
 The previously missing `00581BF0` caller is included; output effects now have
-86 argument witnesses and no missing recorded callers. 348 public tests pass.
+86 argument witnesses and no missing recorded callers. 362 public tests pass.
 The wrapper proof rejects a computed call even if it has one known reference;
 the memory-effect proof rejects later EBP resets and reentered prologues.
 All current source payloads remain byte-equivalent to the pre-tooling game
@@ -96,6 +96,19 @@ tree; compiler error and per-address warning nonincrease controls pass.
 The fresh return-only confirming analyzer independently revalidates the
 accepted `006E3A70` repair and produces zero new return proposals. This does
 not close the remaining Q-066 output/layout/lifetime obligations.
+
+The latest read-only layer recognizes callee-cleaned forwarding only from a
+closed unanimous `RET n` matching the exact pushes, and rejects double cleanup.
+`st_x86_return_roles.py` independently proves the recursive search
+`006E4540` exits with a pointer/zero/unchanged self-call EAX domain; wrapper
+`006E45A0` forwards it. Reports live in `output_effect_audit/return_roles.tsv`,
+`return_paths.tsv` and `forwarded_return_roles.tsv`. Register definitions,
+dereference uses and recursive calls have separate anchors; current nominal
+types are never evidence. This is not a pointer-prototype proposal: concrete
+pointee, complete caller consumption and exact protected/lifetime transitions
+remain to be proved. All 19 SAPP compiler diagnostics therefore remain open.
+The confirming constant-EAX analyzer still proposes no change. No Program,
+game source, accepted receipt or packed-snapshot change was made in this step.
 
 Remaining Q-066 leads are in the queue, including the 32-byte REP-STOS span
 misrepresented by a 16-byte source array in `006E5D90`, and the same-receiver

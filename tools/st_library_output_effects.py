@@ -18,6 +18,7 @@ import st_link_surface as link
 import st_x86_forwarding as forwarding
 import st_x86_memory_effects as memory
 import st_x86_call_arguments as arguments
+import st_x86_return_roles as return_roles
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
 
@@ -28,6 +29,9 @@ TABLES = {
     "forwarding.tsv": ("function", "callsite", "target", "target_stack_offset", "incoming_origin", "store_function", "store", "domain", "reason"),
     "caller_arguments.tsv": ("caller", "callsite", "target", "stack_offset", "kind", "offset", "anchor", "expression", "reason"),
     "caller_coverage.tsv": ("function", "stack_offsets", "recorded_callers", "exact_inspected_callers", "missing_callers", "status", "reason"),
+    "return_roles.tsv": ("function", "status", "return_sites", "domains", "pointer_anchors", "recursive_calls", "cleanup", "reason"),
+    "return_paths.tsv": ("function", "return_site", "domains", "witnesses"),
+    "forwarded_return_roles.tsv": ("function", "callsite", "target", "root", "caller_cleanup", "callee_cleanup", "callee_return_sites", "status", "reason"),
     "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
 }
 
@@ -49,8 +53,9 @@ def infer(instructions, queue, recorded=None):
         functions.append({k: result.get(k, "") for k in TABLES["functions.tsv"]})
         stores.extend(result["effects"])
     effects_by_owner = {a: list(r["effects"]) for a, r in results.items() if r["effects"]}
-    pending = {a: w for a in sorted(by_function)
-               if (w := forwarding.linear_wrapper(a, by_function[a])) is not None}
+    contracts = {a: w for a in sorted(by_function)
+                 if (w := forwarding.linear_wrapper(a, by_function[a], by_function)) is not None}
+    pending = dict(contracts)
     # Inspect forwarding callers too, not only wrappers already named by a
     # compiler error. Each closed wrapper is processed once after its callee;
     # cycles without an independent leaf effect never become evidence.
@@ -100,6 +105,22 @@ def infer(instructions, queue, recorded=None):
             missing_callers="|".join(sorted(missing)),
             status="unavailable" if recorded is None else "missing" if missing else "recorded_covered",
             reason="recorded direct edges only; address-taken/dynamic coverage, alias and post-call consumption remain separate obligations"))
+    roles = [return_roles.analyze(a, by_function[a]) for a in sorted(targets)]
+    paths = [r for role in roles for r in role["returns"]]
+    roots = {r["function"]: r["function"] for r in roles if r["status"] == "proved_pointer_role"}
+    forwarded_roles, pending = [], dict(contracts)
+    while True:
+        ready = [a for a, w in pending.items() if w["target"] in roots]
+        if not ready:
+            break
+        for a in ready:
+            w = pending.pop(a)
+            roots[a] = roots[w["target"]]
+            forwarded_roles.append(dict(function=a, callsite=w["callsite"], target=w["target"], root=roots[a],
+                caller_cleanup=w["caller_cleanup"], callee_cleanup=w["callee_cleanup"],
+                callee_return_sites=w["callee_return_sites"], status="proved_forwarding_role",
+                reason="unchanged full EAX from independent pointer-role root; exact stack cleanup; caller consumption, pointee and protected ABI transition still required"))
+    forwarded_roles.sort(key=lambda r: r["function"])
     reviews = []
     for row in queue:
         relevant = {row["function"]}
@@ -113,8 +134,11 @@ def infer(instructions, queue, recorded=None):
                 "exact callee stores available; require full caller consumption, alias and post-call lifetime proof" if found else
                 "no complete call-free outgoing effect proof in the inspected boundary",
                 "same-location reload is not the same SSA value" if any(e["reload_role_witnesses"] for e in found) else "",
+                "pointer return role proved for " + "|".join(sorted(relevant & roots.keys())) +
+                "; exact pointee/caller ABI and local lifetime remain unproved" if relevant & roots.keys() else "",
                 "protected declarations require reviewed transitions; nominal types are not evidence"]))))
-    return dict(zip(TABLES, (functions, stores, wrappers, caller_arguments, coverage, reviews)))
+    return dict(zip(TABLES, (functions, stores, wrappers, caller_arguments, coverage,
+                            [{k: r[k] for k in TABLES["return_roles.tsv"]} for r in roles], paths, forwarded_roles, reviews)))
 
 
 def derive(repo, parent):
@@ -139,6 +163,8 @@ def render(repo, parent, out):
     summary["caller_arguments"] = len(data["caller_arguments.tsv"])
     summary["caller_coverage"] = dict(sorted(Counter(r["status"] for r in data["caller_coverage.tsv"]).items()))
     summary["missing_callers"] = len({a for r in data["caller_coverage.tsv"] for a in r["missing_callers"].split("|") if a})
+    summary["return_roles"] = dict(sorted(Counter(r["status"] for r in data["return_roles.tsv"]).items()))
+    summary["forwarded_pointer_returns"] = len(data["forwarded_return_roles.tsv"])
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

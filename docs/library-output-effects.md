@@ -32,6 +32,10 @@ image addresses and existing semantic type names are not inference rules.
   an effect without an independently analyzed leaf.
   A direct wrapper requires an immediate `CALL` operand matching its exact
   reference. One recorded target of a computed call is not a direct-call proof.
+  A callee-cleaned wrapper additionally requires the exact pushed-byte count
+  to equal the unanimous immediate of every reachable callee `RET`. A
+  caller-cleaned wrapper requires zero callee cleanup. Missing exits, mixed
+  cleanup and double cleanup are refused independently of convention labels.
 - Caller argument witnesses require exact right-to-left pushes and a bounded
   contiguous definition chain in a stable machine-proven EBP frame. Calls,
   branches, joins, partial definitions and implicit accumulator clobbers stop
@@ -59,9 +63,33 @@ helper initializes its incoming node's link on every return path, while the
 lookup helper writes its optional output only on selected paths. A correct
 return ABI and a correct output lifetime must be checked together.
 
+## Return-role proof boundary
+
+The separate `return_roles.tsv` / `return_paths.tsv` layer examines complete
+GPR-only return CFGs, with exact register-copy equivalence killed by each new
+definition. Same-address reloads and loop iterations cannot preserve a dead
+value identity. Memory operands prove the role of their base, not an arithmetic
+destination defined by that instruction. Witnesses distinguish `def@`, `use@`
+and `call@` anchors.
+
+A direct self-call may contribute an unchanged full-EAX induction term only
+with exact stack-argument and all-return cleanup evidence. Every finite
+return must end in an independently dereferenced word, zero, or another such
+self-call result; an unrooted recursive cycle cannot manufacture a pointer
+proof. x87, non-self calls, unknown/scalar exit values and unresolved control
+flow are explicit refusals. No callee-saved register is implicitly trusted
+across recursion. `forwarded_return_roles.tsv` then carries a proved root
+through exact transparent wrappers.
+
+These are register roles at machine returns, not proof that a source function
+must return a value: an otherwise valid `void` function may leave incidental
+bits in EAX. Caller consumption, exact pointee identity, incoming ABI and local
+lifetimes still need separate proof before a prototype can change. This layer
+does not add automatic pointer-return proposals to `library-return-trial`.
+
 ## Current verified result
 
-The 17 boundary targets yield three complete leaf CFGs and 14 explicit
+The 18 boundary targets yield three complete leaf CFGs and 15 explicit
 refusals. Five stores distinguish one same-value pointer word, one zero word,
 and three opaque words. Eight wrapper effects and 86 caller-argument rows retain
 nine exact stack addresses, nine stack values, six constants, two nulls and
@@ -73,7 +101,15 @@ inspected. The confirming boundary plan contains 324 functions and includes
 the previously missing caller `00581BF0`. There are zero missing recorded
 callers; independent output-type and lifetime obligations remain open.
 
-The public tooling suite has 348 tests, including synthetic positive/negative
+The return-role replay proves one root (`006E4540`) and one transparent wrapper
+(`006E45A0`). The root has a closed `pointer|zero|recursive` EAX domain and
+`RET 8`; its wrapper pushes eight bytes and returns with `RET 4`. No source
+basename, current `int` return or anonymous record name supplies that evidence.
+These generated examples are not embedded address rules. The two corresponding
+assignment diagnostics remain review-only until the concrete consumer/storage
+and protected-transition obligations close.
+
+The public tooling suite has 362 tests, including synthetic positive/negative
 CFG, alias/reload, partial-register, argument-width and publication cases.
 Publication seals its inputs and completed staging output before the atomic
 move; repeated publication is byte-identical and a modified report is rejected.

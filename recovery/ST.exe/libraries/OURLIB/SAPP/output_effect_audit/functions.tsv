@@ -8,6 +8,7 @@
 "006E3A90"	"review"	"unsupported implicit/register effect: CALL"	""	""
 "006E3DD0"	"review"	"unsupported MOV source: [0x00858df8]"	""	""
 "006E41D0"	"review"	"unsupported MOV source: [0x00858df8]"	""	""
+"006E4540"	"review"	"unsupported implicit/register effect: CALL"	""	""
 "006E45A0"	"review"	"unsupported implicit/register effect: CALL"	""	""
 "006E4650"	"review"	"unsupported MOV source: [0x00858df8]"	""	""
 "006E4FC0"	"review"	"unsupported MOV source: [0x00858df8]"	""	""

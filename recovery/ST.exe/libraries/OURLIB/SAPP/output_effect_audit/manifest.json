@@ -1,14 +1,17 @@
 {
-  "boundary_manifest_sha256": "250f17684864d43ba01d151303ca2ecc69efca8a438cb382c0f1bc322f7f0971",
+  "boundary_manifest_sha256": "9df051fe6e2a9ebb898bd44ef4dd0e7e692403c0754c7932899264fd916eb31a",
   "files": {
     "caller_arguments.tsv": "2e849508e4d05437b884acd9a9b3fa748e769434bba7263a539db4b30624a56e",
     "caller_coverage.tsv": "7d7f40f545cee005113387a20506c1b384adc7a5f6e4a9533f823c53e6a49f6c",
+    "forwarded_return_roles.tsv": "4d05636d724cb71fbf4f603016dfeb307a27cec46991ee5a2f6cf925ca57ad33",
     "forwarding.tsv": "c47dfbb830af740024853d4730e391cc02c596f9b082938f23c2eae8087ed85a",
-    "functions.tsv": "0f9f3f9142fe177c17bea262bed728096564b089f6ce05329672b5c50d22808a",
-    "review.tsv": "666be1d5d77fc55778156cde5464fde2bba654eb13c73086618337b355fe4f71",
+    "functions.tsv": "e084e72fd15d56319ad6d4520338e815aaa19f5ba94ff1d058b529ca1672c47c",
+    "return_paths.tsv": "c3df9543f336f4078d62a37c24a1172ce4bbcd0fd130d61dd8f8be02c628cad8",
+    "return_roles.tsv": "acf565ccad9de2a36e154f8de50587af8ac1e85d3fa5258417832afe1d1c26ea",
+    "review.tsv": "2f2dc829dba2b7b2464261f562cd1c4ffe2dea5b04642fd547c60df1aa044064",
     "stores.tsv": "39d06f35dd69d4454f01a7f268d5652f7643f7a4786d95a221c5c6238164abf3",
-    "summary.json": "ac60ef6dcae694ea53bd66bb21092abae651befa558af9700932568be6ab9c24"
+    "summary.json": "3ad536f797fe3f647bacc279d6f7b94fc3c24c96cc29738e38db2e3262bcb3be"
   },
-  "producer_sha256": "7e6b8d3b157d6afdd9455dd03eec66274e2315722cb01d9cf054e466dfeee1cc",
+  "producer_sha256": "794b4ee13d37a08535c07159d4d5cf69e944633ffbbc5684c9c7613bc25946cb",
   "schema": "st-library-output-effects-v1"
 }

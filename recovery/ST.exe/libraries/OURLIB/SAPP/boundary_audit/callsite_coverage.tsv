@@ -424,6 +424,8 @@
 "006E3DD0"	"006E3DB0"	"006E3DBF"	"CALL 0x006e3dd0"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
 "006E3DD0"	"006E4370"	"006E4411"	"CALL 0x006e3dd0"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
 "006E41D0"	"006E4290"	"006E42B2"	"CALL 0x006e41d0"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
+"006E4540"	"006E4540"	"006E4581"	"CALL 0x006e4540"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
+"006E4540"	"006E45A0"	"006E45AB"	"CALL 0x006e4540"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
 "006E45A0"	"006E3DD0"	"006E4004"	"CALL 0x006e45a0"	"False"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
 "006E45A0"	"006E40E0"	"006E411F"	"CALL 0x006e45a0"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"
 "006E45A0"	"006E4620"	"006E462F"	"CALL 0x006e45a0"	"True"	"exact instruction reference"	"review; full reachable EAX/AL/AX/x87 consumer proof not supplied by a call edge"

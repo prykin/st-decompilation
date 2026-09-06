@@ -8,6 +8,7 @@
 "006E3A90"	"1"	"0"	"1"	""	""	""	"True"	""	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
 "006E3DD0"	"5"	"0"	"5"	"listing:DATA:6|pe_highlow_data:6|source_symbol:4"	""	""	"False"	"006E3E37"	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
 "006E41D0"	"1"	"0"	"1"	"source_symbol:1"	""	""	"True"	""	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
+"006E4540"	"2"	"0"	"2"	"source_symbol:1"	""	""	"True"	""	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
 "006E45A0"	"9"	"0"	"10"	"source_symbol:4"	""	""	"True"	""	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
 "006E4650"	"5"	"0"	"7"	"source_symbol:5"	""	""	"True"	""	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
 "006E4FC0"	"1"	"0"	"1"	"listing:DATA:2|pe_highlow_data:2|source_symbol:1"	""	""	"True"	""	"open; recorded caller coverage is not complete dynamic/address-taken target proof"
