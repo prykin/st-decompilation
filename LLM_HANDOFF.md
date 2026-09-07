@@ -51,6 +51,15 @@ have been checked.
 
 ## Current authoritative state
 
+The output-effect audit now independently proves balanced saved-register frames
+for the recursive pointer root, its wrapper and child walker (`006E4540`,
+`006E45A0`, `006E45C0`). Three of seven call-boundary rows have that sub-obligation
+closed, but every original argument/domain frontier remains explicit. No return
+ABI or local type was applied, and SAPP still has 14 errors. Unknown calls,
+private-frame escapes, wrong cleanup and partial saved-word corruption refuse
+the new rule. Full publication/replay and all 572 tests / Java contracts pass;
+the accepted 339-file game source is unchanged. See `docs/library-output-effects.md`.
+
 The read-only `library-virtual-tails` follow-up now binds the physical SAPP
 callable frontier: 14 actual image cells in two tables, 123 inspected functions,
 one exact receiver-preserving bridge and two independently validated alias

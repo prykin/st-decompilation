@@ -116,6 +116,37 @@ producer call, outgoing push/call, incoming storage and callee load together.
 non-call references; the three inspected pointer-result edges do not license
 retyping every incoming value of that callee.
 
+## Independent frame-preservation obligation
+
+`frame_contracts.tsv` and `call_frame_boundaries.tsv` now separate register and
+stack preservation from the existing argument/domain frontier. The machine
+rule tracks exact saved words, full/partial stack writes, ESP/EBP offsets and
+restores across the complete normal-return CFG. It requires an exact entry
+frame and balanced stack plus original EBX/ESI/EDI/EBP on every RET. Escaping
+private frame addresses, unknown memory widths, incoming/return-address writes,
+stack mismatches, unsupported effects and indirect/unproved calls refuse it.
+
+A self-call may use only the simultaneous saved-frame induction hypothesis;
+there must also be a non-recursive CFG return path. Other calls require an
+independently proved callee from the same fresh machine snapshot. Bottom-up
+composition cannot bootstrap mutually recursive unknown contracts. This proves
+preservation on finite normal returns, not termination, memory safety, source
+return type, or a semantic pointee. Conservative `entry_reads` includes saved
+register pushes and possible implicit call inputs; it is not a parameter list.
+Partial register writes cannot hide the prior upper bits as a full-word kill.
+
+The current scope proves the recursive root `006E4540`, its wrapper `006E45A0`
+and child walker `006E45C0`. Their exact stack cleanup is 8, 4 and 4 bytes.
+Three of the seven existing call frontiers now have an independent frame proof;
+the other four retain computed-call, exception/CFG or private-frame-use refusals.
+All seven original domain/effect frontiers remain present. No pointer return,
+caller lifetime, Program declaration or compiler error is declared repaired
+merely because its frame-preservation sub-obligation has been proved.
+Publication and independent full-report replay pass. All 572 public/container
+tests and Java contracts pass, including recursive-bootstrap, cleanup, partial
+saved-word overwrite, frame-escape and returned partial-register controls.
+The accepted 339-file game source is unchanged and passes its exact reuse gate.
+
 ## Current verified result
 
 After the exact pointer-word representation pass, the current diagnostic-rooted

@@ -1,5 +1,9 @@
 {
   "automatic_apply": 0,
+  "call_frame_boundaries": {
+    "proved_frame_contract": 3,
+    "review": 4
+  },
   "caller_argument_kinds": {
     "constant": 6,
     "null": 2,
@@ -18,6 +22,10 @@
   },
   "diagnostic_rows": 14,
   "forwarded_pointer_returns": 1,
+  "frame_contracts": {
+    "proved_frame_contract": 3,
+    "review": 2
+  },
   "function_results": {
     "analyzed": 3,
     "review": 12

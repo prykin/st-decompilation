@@ -206,6 +206,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   Recheck actual image words and every direct alias; adjusted thunks do not
   preserve that contract. Return, incoming-register and receiver/table-family
   obligations stay separate. See `docs/library-virtual-tails.md`.
+- A machine frame contract proves only exact saved-register and stack
+  restoration on finite normal returns. Self recursion needs a separate
+  non-recursive CFG return path; other callees need independent same-snapshot
+  contracts. Unknown calls, escaping private frame addresses and partial saved
+  word corruption refuse it. Never erase an argument/domain/lifetime frontier
+  merely because its frame-preservation sub-obligation passes.
 - A quarantined library source may widen an existing `undefinedN[]` carrier
   to an exact REP-STOS footprint only when machine count/root/width and the
   forward High cursor agree, the footprint ends at a distinct stack object,

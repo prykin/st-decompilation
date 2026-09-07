@@ -1626,6 +1626,13 @@ CFGs retain resumable-INT3 and return-contract obligations. No slot type or
 prototype has been applied, and the current 14-error SAPP debt is unchanged.
 See `library-virtual-tails.md`; this is proof infrastructure, not Q-066 closure.
 
+The saved-frame follow-up independently proves the recursive root, wrapper and
+child walker contracts, including all-return EBX/ESI/EDI/EBP restoration and
+8/4/4-byte cleanup. Three of seven existing call frontiers now have machine
+frame-preservation proof; argument roles, memory effects and post-call lifetime
+remain separate and all seven original review rows remain. SAPP still has 14
+errors, with no Program or source payload mutation. Q-066 remains open.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

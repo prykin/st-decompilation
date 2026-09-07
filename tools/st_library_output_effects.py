@@ -21,6 +21,7 @@ import st_x86_call_arguments as arguments
 import st_x86_return_roles as return_roles
 import st_x86_result_uses as result_uses
 import st_x86_parameter_uses as parameter_uses
+import st_x86_frame_contracts as frame_contracts
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
 
@@ -45,6 +46,8 @@ TABLES = {
     "consumer_parameter_edges.tsv": ("function", "callsite", "target", "anchor", "consumer", "storage", "push", "load", "status", "reason"),
     "consumer_parameter_coverage.tsv": ("function", "storage", "recorded_callers", "inspected_callers", "missing_callers", "noncall_references", "callsites", "status", "reason"),
     "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
+    "frame_contracts.tsv": ("function", "status", "preserved", "cleanup", "returns", "recursive_calls", "entry_reads", "stack_restores", "reason"),
+    "call_frame_boundaries.tsv": ("function", "callsite", "target", "anchor", "consumer", "frame_status", "preserved", "cleanup", "status", "reason"),
 }
 
 
@@ -194,7 +197,7 @@ def infer(instructions, queue, recorded=None, references=None):
                 "pointer return role proved for " + "|".join(sorted(relevant & roots.keys())) +
                 "; exact pointee/caller ABI and local lifetime remain unproved" if relevant & roots.keys() else "",
                 "protected declarations require reviewed transitions; nominal types are not evidence"]))))
-    return dict(zip(TABLES, (functions, stores, wrappers, caller_arguments, coverage,
+    data = dict(zip(TABLES, (functions, stores, wrappers, caller_arguments, coverage,
                             [{k: r[k] for k in TABLES["return_roles.tsv"]} for r in roles], paths, forwarded_roles,
                             [{k: r[k] for k in TABLES["return_consumers.tsv"]} for r in consumers],
                             [a for r in consumers for a in r["accesses"]],
@@ -204,6 +207,27 @@ def infer(instructions, queue, recorded=None, references=None):
                             [a for r in entry_uses.values() for a in r["accesses"]],
                             [a for r in entry_uses.values() for a in r["issues"]], parameter_edges,
                             parameter_coverage, reviews)))
+    # This is a separate obligation layer. A proved saved-register frame does
+    # not silently erase the original callee/argument/effect frontier.
+    contracts = frame_contracts.infer(by_function)
+    frontiers = [r for c in consumers for r in c["issues"] if r["kind"] == "call_boundary"]
+    needed = set(roots) | {a for a, _ in entry_uses}
+    boundaries = []
+    for item in frontiers:
+        ins = next((r for r in by_function[item["function"]] if r["address"] == item["anchor"]), {})
+        target = ins.get("targets", "")
+        exact = ins and result_uses.direct_call(ins, target)
+        proof = contracts.get(target, {}) if exact else {}
+        if exact:
+            needed.add(target)
+        boundaries.append(dict(function=item["function"], callsite=item["callsite"], target=item["target"],
+            anchor=item["anchor"], consumer=target if exact else "", frame_status=proof.get("status", "review"),
+            preserved=proof.get("preserved", ""), cleanup=proof.get("cleanup", ""), status="review",
+            reason=("exact balanced-frame preservation proved; incoming argument domains, memory effects and post-call lifetime remain separate" if proof.get("status") == "proved_frame_contract" else
+                    proof.get("reason", "computed or uninspected callee; no frame-preservation assumption"))))
+    data["frame_contracts.tsv"] = [contracts[a] for a in sorted(needed) if a in contracts]
+    data["call_frame_boundaries.tsv"] = sorted(boundaries, key=lambda r: (r["function"], r["callsite"], r["anchor"]))
+    return data
 
 
 def derive(repo, parent):
@@ -238,6 +262,8 @@ def render(repo, parent, out):
     summary["consumer_parameters"] = dict(sorted(Counter(r["status"] for r in data["consumer_parameters.tsv"]).items()))
     summary["consumer_parameter_edges"] = len(data["consumer_parameter_edges.tsv"])
     summary["consumer_parameter_accesses"] = len(data["consumer_parameter_accesses.tsv"])
+    summary["frame_contracts"] = dict(sorted(Counter(r["status"] for r in data["frame_contracts.tsv"]).items()))
+    summary["call_frame_boundaries"] = dict(sorted(Counter(r["frame_status"] for r in data["call_frame_boundaries.tsv"]).items()))
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

@@ -123,6 +123,12 @@ class LibraryOutputTests(unittest.TestCase):
                          ("00002002", "00002001", "00003002"))
         self.assertEqual(result["consumer_parameter_coverage.tsv"][0]["missing_callers"], "00004000")
         self.assertEqual(result["review.tsv"][0]["status"], "review")
+        frame = next(r for r in result["frame_contracts.tsv"] if r["function"] == "00003000")
+        self.assertEqual(frame["status"], "proved_frame_contract")
+        frontier = next(r for r in result["call_frame_boundaries.tsv"] if r["consumer"] == "00003000")
+        self.assertEqual(frontier["frame_status"], "proved_frame_contract")
+        self.assertEqual(frontier["status"], "review")
+        self.assertTrue(any(r["anchor"] == "00002002" for r in result["return_frontiers.tsv"]))
         self.assertEqual(result, output.infer(list(reversed(root + caller + callee)), queue,
                                              {"00003000": {"00002000", "00004000"}}, []))
 
