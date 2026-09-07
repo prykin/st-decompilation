@@ -13,9 +13,9 @@
     "summary.json": "4094dcd99ccbb533f2de6bcba00f4c3387aebf3fd3dde1660c1aa8cdd134fda7",
     "views.json": "7739c66b4c11fc3173bf82b45df3032c9c5eec5d7a151d63073a371e2258e571"
   },
-  "reference_sha256": "383e0df5ec06a5cd47236b3033e55a1393bc4b278457560a196f9239e3dca143",
+  "reference_sha256": "d6034642be7fb76252433ab9f730ec76e1b6f79bdded6299d46fbe5f86da0b49",
   "schema": "st-library-source-views-v1",
-  "scope_sha256": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886",
+  "scope_sha256": "8a26ab92d957a38917b7265bacaa28e071b220d5efd882e34c76c82e38177e06",
   "tools": {
     "config/library-reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
     "tools/st_library_views.py": "ac658ff0fa2267a30ed89bc84121891fffc399f4e40901b0a8eb19f1ebe899eb",

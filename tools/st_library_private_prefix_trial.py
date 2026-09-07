@@ -6,18 +6,20 @@ A historical failed receipt is diagnostic input, never export/source acceptance.
 """
 from __future__ import annotations
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import tempfile
 import shutil
 
 import st_library_private_prefixes as prefixes
+import st_library_private_transports as transports
 import st_library_private_parameter_trial as private
 import st_library_private_source_trial as source
 import st_library_reference as reference
 import st_library_scope as scope
 import st_library_return_trial as trials
 import st_link_surface as link
+from sttool.snapshot import verified
 
 SCHEMA = "st-library-private-prefix-trial-v1"
 TOOLS = private.TOOLS + ("tools/st_library_private_prefix_trial.py", "tools/st_library_private_prefixes.py",
@@ -70,12 +72,15 @@ def records(proofs, tokens):
         if row["variable"] and row["node"]:
             markup[row["function"]][row["variable"]].append(row)
     result, fields, locals_ = [], [], []
+    owners = Counter(p["function"] for p in proofs)
     for proof in proofs:
         address = proof["function"]
-        if len(proof["seeds"]) != 1:
+        if len(proof["seeds"]) != 1 or owners[address] != 1:
             continue
-        anchor = min(a for a, _ in proof["links"])
-        identity = "PrivatePrefix_" + address + "_" + anchor
+        transport = proof.get("kind") == "image_transport"
+        root_node = proof["root"] if transport else proof["phi"]
+        anchor = proof["seeds"][0][1] if transport else min(a for a, _ in proof["links"])
+        identity = ("PrivateTransport_" if transport else "PrivatePrefix_") + address + "_" + anchor
         path = "/SubmarineTitans/Recovered/LibraryPrivate/" + identity
         candidates, loop_observed = [], False
         for name, uses in sorted(markup[address].items()):
@@ -87,22 +92,24 @@ def records(proofs, tokens):
             # diagnostic attachment. This filter is protection, not evidence.
             if next(iter(types)) not in {"/short *", "/ushort *", "/int *", "/uint *", "/undefined4 *", "/void *"}:
                 continue
-            loop_observed |= proof["phi"] in nodes
+            loop_observed |= root_node in nodes
             # The image load can disappear even from normalized High. Bind
             # the same completely proved lifetime at one of its own physical
             # recursive LOADs, never at a synthetic branch COPY. This is not
             # whole-local typing from a late use: every instance and every
             # origin/use of the complete loop family is checked separately.
-            matches = [(a, n) for a, n in proof["links"] if n in nodes]
+            matches = ([(anchor, root_node)] if root_node in nodes else []) if transport else [
+                (a, n) for a, n in proof["links"] if n in nodes]
             if not matches:
                 continue
             machine_anchor, node = min(matches)
-            kind = "link_word"
+            kind = "image_word" if transport else "link_word"
             candidates.append(dict(function=address, record=path, variable=name,
                 expected_type=next(iter(types)), node=min(nodes), proof_nodes="|".join(proof["nodes"]),
                 binding_anchor=machine_anchor, binding_node=node, kind=kind,
-                role="loop_carried" if proof["phi"] in nodes else "saved_link",
-                new_name="private_prefix_" + machine_anchor.lower(),
+                image=proof["image"],
+                role="image_transport" if transport else "loop_carried" if root_node in nodes else "saved_link",
+                new_name=("private_transport_" if transport else "private_prefix_") + machine_anchor.lower(),
                 proposed_type=path + " *", status="trial_only"))
         # A synthetic loop COPY may have no surviving physical definition.
         # It need not get a fabricated Listing local: an attached recursive
@@ -111,7 +118,8 @@ def records(proofs, tokens):
         if not candidates or not loop_observed:
             continue
         result.append(dict(function=address, path=path, name=identity, extent=proof["extent"],
-                           image=proof["image"], phi=proof["phi"], status="trial_only"))
+                           image=proof["image"], phi=root_node,
+                           kind="image_transport" if transport else "recursive_prefix", status="trial_only"))
         fields.extend(dict(record=path, offset=o, width=w, kind=k,
                            name=f"field_{o:04X}") for o, w, k in proof["fields"])
         locals_.extend(candidates)
@@ -123,6 +131,9 @@ def plan(repo, parent, output, neutral, rejected, full_source=False, *, check_sp
     private.plan(repo, parent, output, neutral)
     proof = prefixes.derive(link.read_tsv(parent / "boundary_audit/machine/instructions.tsv"),
         link.read_tsv(high / "high_ops.tsv"), link.read_json(repo / "decomp/ST.exe/memory_map.json"))
+    proof += transports.derive(link.read_tsv(parent / "boundary_audit/machine/instructions.tsv"),
+        link.read_tsv(high / "high_ops.tsv"), link.read_json(repo / "decomp/ST.exe/memory_map.json"),
+        transports.regressed_functions(rejected))
     recs, fields, locals_ = records(proof, link.read_tsv(high / "tokens.tsv"))
     selected = {r["address"] for r in link.read_tsv(output / "functions.tsv")}
     if not recs or any(r["function"] not in selected for r in recs):
@@ -145,6 +156,7 @@ def plan(repo, parent, output, neutral, rejected, full_source=False, *, check_sp
     return recs, locals_
 
 
+@verified
 def verify_plan(repo, parent, output):
     binding, base = mapping(output / "prefix_binding.tsv"), mapping(output / "binding.tsv")
     full_source = binding["mode"] == "rollback_only_full_source_probe"
@@ -160,10 +172,11 @@ def verify_plan(repo, parent, output):
 
 def canonical(proof):
     return dict(function=proof["function"], image=proof["image"], fields=proof["fields"], extent=proof["extent"],
-                seeds=sorted(s[1:] for s in proof["seeds"]), links=sorted(a for a, _ in proof["links"]),
+                seeds=sorted(s[1:] for s in proof["seeds"]), links=sorted(a for a, _ in proof.get("links", [])),
                 accesses=proof["accesses"], calls=proof["calls"])
 
 
+@verified
 def verify_trial(repo, parent, plan_root, candidate):
     verify_plan(repo, parent, plan_root)
     private.local_stage(repo, candidate)
@@ -186,6 +199,8 @@ def verify_trial(repo, parent, plan_root, candidate):
     expected = sorted((canonical(p) for p in link.read_json(plan_root / "prefix_proofs.json") if p["function"] in selected), key=lambda p: p["function"])
     for phase in ("before-prefix", "after-prefix"):
         proofs = prefixes.derive(instructions, link.read_tsv(candidate / phase / "high_ops.tsv"), blocks)
+        proofs += transports.derive(instructions, link.read_tsv(candidate / phase / "high_ops.tsv"), blocks,
+            {r["function"] for r in records_ if r["kind"] == "image_transport"})
         actual = sorted(map(canonical, proofs), key=lambda p: p["function"])
         # JSON lists and in-memory tuples are representation-equivalent here.
         import json
@@ -267,7 +282,7 @@ def main():
                 return
             print(f"Private prefix attachment verified: {count} records; Program rolled back; no source/ABI/compiler acceptance")
             return
-        print(f"Private recursive-prefix probe: {len(recs)} separate records, {len(locals_)} locals; no public type/ABI/persistence acceptance")
+        print(f"Private prefix/transport probe: {len(recs)} separate records, {len(locals_)} locals; no public type/ABI/persistence acceptance")
     except (link.InventoryError, ValueError, KeyError, OSError, RuntimeError) as failure:
         parser.exit(1, f"Private prefix probe refused: {failure}\n")
 

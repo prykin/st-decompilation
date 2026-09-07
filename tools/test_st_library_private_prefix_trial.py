@@ -8,11 +8,27 @@ import st_library_private_prefix_trial as trial
 import st_library_private_prefixes as prefix
 import st_link_surface as link
 import test_st_library_private_prefixes as fixtures
+import test_st_library_private_transports as transport_fixtures
 from test_st_library_private_lifetimes import op
 from test_st_x86_forwarding import row
 
 
 class PrefixPlanTests(unittest.TestCase):
+    def test_transport_records_are_private_neutral_and_physically_anchored(self):
+        fixture = transport_fixtures.PrivateTransportTests()
+        rows, machine, blocks, node = fixture.fixture()
+        proof = dict(function="00001000", **fixture.prove(rows, machine, blocks))
+        tokens = [dict(function="00001000", variable="cursor", node=node, type="/short *")]
+        recs, fields, locals_ = trial.records([proof], tokens)
+        self.assertEqual(len(recs), 1)
+        self.assertEqual(recs[0]["kind"], "image_transport")
+        self.assertEqual(recs[0]["name"], "PrivateTransport_00001000_00001006")
+        self.assertEqual({f["kind"] for f in fields}, {"neutral_word"})
+        self.assertEqual(locals_[0]["binding_anchor"], "00001006")
+        self.assertEqual(locals_[0]["kind"], "image_word")
+        self.assertEqual(locals_[0]["image"], "00008000")
+        self.assertEqual(trial.records([proof, proof], tokens), ([], [], []))
+
     def fixture(self):
         fixture = fixtures.PrivatePrefixTests()
         rows, machine, blocks, _, cursor, next_ = fixture.fixture()

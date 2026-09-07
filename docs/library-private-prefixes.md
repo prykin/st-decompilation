@@ -43,6 +43,77 @@ class. Identity is derived from the containing function and exact link-load
 anchor. Two functions do not merge their records just because they read the
 same mutable global or have matching geometry.
 
+### Neutral image-rooted transport spans
+
+`st_library_private_transports.py` covers a distinct private view. The diagnostic
+queue contains only addresses whose sealed candidate gained raw offsets or
+undefined uses. The diagnostics do not prove a type: each candidate separately
+requires one exact readable, non-executable image-word load, a complete local
+COPY/CAST family, and at least three independent constant-offset dword accesses.
+Every High offset and access width must match the machine memory operand.
+Partial/overlapping accesses, indexed arithmetic, competing origins, PHIs,
+scalar/return/indirect escapes and stores of the private root refuse the family.
+Exact existing direct calls remain explicit word-transport boundaries; they
+license no change to the callee's public parameter or return.
+
+All recovered members are neutral `undefined4` transport words. No signedness,
+pointer pointee, original member name or complete allocation extent is claimed.
+These records use `PrivateTransport_FUNCTION_LOAD`, remain function-private and
+cannot merge with recursive-prefix records or another same-shaped global view.
+Multiple independent candidate families in one function currently refuse
+attachment rather than selecting a winner by iteration order.
+
+For an initial image COPY hoisted by High to the function entry, the machine
+witness may cross only a bounded straight-line register-preserving prologue:
+register pushes, NOP, and moves into other registers which do not use the root.
+Calls, branches, memory stores, root uses and unmodelled effects refuse it.
+The Java probe must independently find the unique normalized initial image COPY
+and a replayable dynamic hash at that entry or exact physical load. When
+normalization erases that COPY, the full High graph must still contain its
+exact initial image origin and an existing unprotected register HighSymbol
+whose storage matches the physical MOV destination and whose PC is that load
+or the independently proved entry. Ghidra's normal HighSymbol update may then
+attach the complete private view. A synthetic HighSymbol instead needs its
+standard `DynamicEntry` to replay to the exact initial image word; a late hash
+which supplies only a name cannot prove early type attachment.
+
+When both mappings disappear, the alternative probe requires a separate
+closed machine-register lifetime. The physical image load is its only
+definition; every reachable instruction and branch is covered until register
+restoration and return. Partial writes, reuse, missing/computed edges,
+live/restored joins and opaque effects refuse it. Every call must resolve in
+High to an existing non-custom, non-injected calling convention which explicitly
+preserves the complete register. The full High origin/use proof is still
+required independently. Only a new local at that exact load may be tested;
+any overlapping Listing local/parameter is protected. This is not a general
+permission to assign synthetic values arbitrary register anchors.
+
+The complete rendered family must survive fresh reattachment and machine-proof replay.
+Name-only attachment is still a failure. The actual normalized graph is kept
+under local trial diagnostics even when attachment fails.
+
+The current diagnostic candidate is `00672F00`: the exact load at `00672F06`
+from image word `00811958` feeds eleven dword fields at offsets `4..44`.
+The observed prefix is 48 bytes; its first word remains unknown. This is a
+candidate for preventing a neighboring cleanup prototype from imposing short
+indexing, not evidence for changing that cleanup function or naming the global.
+Actual probes rejected the vanished normalized COPY, then the synthetic
+HighSymbol's non-register storage, then its non-replayable early dynamic hash.
+Each refusal restored the exact accepted Program. The closed register-lifetime
+alternative also refuses this candidate: the preceding indirect callback at
+`00672F17` has no independently resolved preserved-register contract. It must
+not be silently treated as a known direct call. No transport record was
+accepted or persisted, and no new full-source run follows this refused probe.
+The generic lifetime helper retains positive/negative contracts for partial
+writes, call clobbers, missing edges, reentry and live/restored joins.
+
+The early/late distinction follows Ghidra's own implementation:
+[HighFunctionDBUtil](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.2_build/Ghidra/Framework/SoftwareModeling/src/main/java/ghidra/program/model/pcode/HighFunctionDBUtil.java)
+builds dynamic storage for unique locals, while
+[attemptDynamicMappingLate](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.2_build/Ghidra/Features/Decompiler/src/decompile/cpp/funcdata_varnode.cc)
+attaches a name but does not retroactively propagate a new type. A successful
+rename alone is therefore insufficient.
+
 ## Attachment and rollback
 
 `st_library_private_prefix_trial.py` derives the records, fields and local

@@ -16,6 +16,10 @@ import st_library_boundary as boundary
 import st_library_scope as scope
 import st_library_private_parameter_trial as private
 import st_link_surface as link
+import st_x86_opaque_forwarders as forwarders
+import st_x86_call_arguments as call_arguments
+from st_x86_result_uses import direct_call
+from sttool.producers import producer_digest
 
 
 FILES = (*scope.PLAN_FILES, "discovery.tsv")
@@ -117,12 +121,65 @@ def plan(repo, parent, rejected, output):
             raise link.InventoryError("inspection member lacks accepted linker identity: " + address)
         data["inspected"].setdefault(key, role)
     data["binding"].update(trial_frontier_generator_sha256=link.sha(Path(__file__)),
+        trial_frontier_generator_producer_sha256=producer_digest(Path(__file__)),
         rejected_manifest_sha256=link.sha(after / "manifest.json"),
         rejected_quality_sha256=link.sha(after / "decomp_quality_issues.jsonl"),
         rejected_receipt_sha256=link.sha(control / "after/recovery/ST.exe/export_receipt.json"),
         parent_boundary_sha256=link.sha(parent / "boundary_audit/manifest.json"))
     scope.write_plan(data, output)
     link.write_tsv(output / "discovery.tsv", ["root", "function", "role", "kind", "delta", "reason"], rows)
+    return rows
+
+
+def forwarder_audit(repo, plan_root, machine_root):
+    """Retain an exact transport proof without promoting it to a pointee ABI."""
+    from collections import defaultdict
+    private.local_stage(repo, machine_root)
+    machine = defaultdict(list)
+    instructions = link.read_tsv(machine_root / "instructions.tsv")
+    for row in instructions:
+        machine[row["function"]].append(row)
+    references = link.read_tsv(machine_root / "references.tsv")
+    records = {r["address"]: r for r in link.read_json(repo / "decomp/ST.exe/functions.json")}
+    targets = {r["function"] for r in link.read_tsv(plan_root / "discovery.tsv") if r["role"] == "adjacent_parameter"}
+    proofs, rows, transports = [], [], []
+    for address in sorted(targets):
+        proof = forwarders.nullable_word_forwarder(address, machine)
+        if not proof:
+            continue
+        proofs.append(proof)
+        incoming = [r for r in references if r["to"] == address]
+        sites = {(r["function"], r["from"]) for r in incoming if "CALL" in r["kind"]}
+        actual = {(r["function"], r["address"]) for r in instructions if direct_call(r, address)}
+        recorded = {str(c).split(" ", 1)[0] for c in records[address].get("callers", ())}
+        complete = bool(sites) and sites == actual and {a for a, _ in actual} == recorded and all("CALL" in r["kind"] for r in incoming)
+        unknown = 0
+        for caller, at in sorted(actual):
+            value = call_arguments.argument(machine[caller], at, address, proof["stack_offset"])
+            unknown += value["kind"] == "unknown"
+            transports.append(dict(function=address, caller=caller, callsite=at, **value))
+        rows.append(dict(function=address, storage="Stack[0x4]:4", target=proof["target"],
+            direct_target=proof["direct_target"], thunk_chain="|".join(proof["thunk_chain"]),
+            call=proof["call"], recorded_sites=len(sites), inspected_sites=len(actual),
+            complete_recorded_coverage=int(complete), unresolved_caller_values=unknown,
+            status="review", apply=0,
+            reason="exact null-guarded unchanged word forwarding; no direct pointee access in wrapper; " +
+                ("recorded callers complete" if complete else "recorded caller/non-call coverage incomplete") +
+                "; downstream word transport and a nominal pointer are not an independent pointee or pointer-domain proof"))
+    output = machine_root.parent / "word-forwarders"
+    if output.exists() and {p.name for p in output.iterdir()} != {"review.tsv", "caller_transports.tsv", "proofs.json", "manifest.json"}:
+        raise link.InventoryError("foreign/incomplete word-forwarder audit directory")
+    output.mkdir(exist_ok=True)
+    link.write_tsv(output / "review.tsv", ["function", "storage", "target", "direct_target", "thunk_chain", "call",
+        "recorded_sites", "inspected_sites", "complete_recorded_coverage", "unresolved_caller_values", "status", "apply", "reason"], rows)
+    link.write_tsv(output / "caller_transports.tsv", ["function", "caller", "callsite", "kind", "offset", "anchor", "expression", "reason"], transports)
+    link.write_json(output / "proofs.json", proofs)
+    link.write_json(output / "manifest.json", dict(schema="st-library-word-forwarders-v1", status="review_only",
+        abi_accepted=False, persistent_application=False,
+        plan_sha256=link.sha(plan_root / "binding.tsv"), machine_sha256=link.sha(machine_root / "manifest.tsv"),
+        functions_sha256=link.sha(repo / "decomp/ST.exe/functions.json"),
+        producer_sha256=producer_digest(Path(__file__)),
+        files={n: link.sha(output / n) for n in ("review.tsv", "caller_transports.tsv", "proofs.json")}))
     return rows
 
 
@@ -150,6 +207,7 @@ def main():
                     if link.sha(output / name) != link.sha(expected / name):
                         raise link.InventoryError("frontier plan no longer replays: " + name)
             scope.verify_machine(repo, output, args.machine.resolve())
+            forwarder_audit(repo, output, args.machine.resolve())
         print(f"Rejected-trial frontier: roots={len({r['root'] for r in rows})}, inspection={len(link.read_tsv(output / 'inspect_functions.tsv'))}; read-only, no mutation or ABI acceptance")
     except (link.InventoryError, OSError, KeyError, ValueError) as error:
         parser.exit(1, f"Trial frontier rejected: {error}\n")

@@ -206,6 +206,16 @@ Original binaries are local under ignored `bin/` and must not be committed.
 
 ## Important technical constraints
 
+- Private library transport/prefix probes are rollback-only. A complete
+  machine-width use family does not by itself provide a stable Ghidra local
+  mapping. A synthetic HighSymbol's late dynamic hash may retain a name but
+  fail to apply its type; require fresh whole-family type reattachment. An
+  alternative physical-register lifetime requires all machine paths, no
+  partial/reused definitions, exact restoration and independently resolved
+  call preservation. Unknown callbacks refuse it. The nullable-word-forwarder
+  audit proves guarded transport/cleanup only, never a public pointee or
+  return ABI. See `docs/library-private-prefixes.md`.
+
 - Respect 32-bit MSVC ABI details: `__thiscall` uses ECX, `RET n` proves callee
   cleanup/argument bytes, `_setjmp3` has two fixed args plus varargs, and narrow
   source values do not prove a narrow EAX ABI return.

@@ -43,15 +43,15 @@
     "machine/functions/006E5F00/decomp.c": "0b90b406d7158f4ebac83cf208911ed5cb073f14be97449b68482574a18f1e81",
     "machine/high_ops.tsv": "66f362cdfe4ad113b3a3f85871148ae05e6cfe56862c04c58b71b496648704b3",
     "machine/image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "machine/manifest.tsv": "b451f0464e35bfcb922b8aadfc25fb193ad490e62ae719179eb651a3a64cbf92",
+    "machine/manifest.tsv": "ae8bbc871360d5b4e3ea0ae807fd43d29332a238c75dc695ce5fc74b4c877a82",
     "machine/tokens.tsv": "88ed67ce89ef02ed76fbf911d73b3355c5aa8441b606b71c517692ee4231fd87",
     "storage_views.tsv": "961ac4ad6ab4edf7bf2a6d71ce913c1158e45a816eca997411d3f78d5498fbf6",
     "summary.json": "54dd5661b91481dd761e8e6a57c28caf7d625cf58c9330dfc8d7bb200b216dfa",
     "views.json": "56c9cb0ab5e6ebf40528bb9a50e8d5c5e451daf1bcc2acddb98e12cd18fe05ad"
   },
-  "reference_sha256": "383e0df5ec06a5cd47236b3033e55a1393bc4b278457560a196f9239e3dca143",
+  "reference_sha256": "d6034642be7fb76252433ab9f730ec76e1b6f79bdded6299d46fbe5f86da0b49",
   "schema": "st-library-breakpoints-v1",
-  "scope_sha256": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886",
+  "scope_sha256": "8a26ab92d957a38917b7265bacaa28e071b220d5efd882e34c76c82e38177e06",
   "tools": {
     "config/library-breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
     "config/library-reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",

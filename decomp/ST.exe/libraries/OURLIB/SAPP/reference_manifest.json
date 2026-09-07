@@ -69,7 +69,7 @@
     "functions/006E5F00/disasm.txt": "1d9bc4d1806cfd1d693ca14e1df66195a311325e021d2e2dc03602ef234c801e",
     "high_ops.tsv": "4ca4d98a9e4c26642a6a968fbb54fb2127a94c0ac1ddea72e6b7d2baba1b4dae",
     "image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "manifest.tsv": "8d387d499ddbccd6a88ccc452c6259a88591df7d80d020dcda232c79e81e8d2c",
+    "manifest.tsv": "0b27fb13a47f9266c55d1bd5d85fcb99b0fb9aa5106bc9b280048c3aca982da0",
     "tokens.tsv": "f049ecaf18d92b9278394d633874737c294cfcd16554ff1452e729fbdc53a7ae"
   },
   "integrity_status": "complete",
@@ -77,7 +77,7 @@
   "mutation_enabled": false,
   "publisher_sha256": "ac658ff0fa2267a30ed89bc84121891fffc399f4e40901b0a8eb19f1ebe899eb",
   "schema": "st-library-reference-v1",
-  "scope_manifest_sha256": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886",
+  "scope_manifest_sha256": "8a26ab92d957a38917b7265bacaa28e071b220d5efd882e34c76c82e38177e06",
   "selected_addresses": [
     "006E3510",
     "006E3810",

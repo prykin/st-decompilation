@@ -148,7 +148,48 @@ separate obligation; a slot currently typed `void *` is not permission to cast
 it into a callable. There is no mass library recovery, provider stub, CRT
 replacement or link target in Q-065.
 
+### Next owner-field proof, after the coupled private-boundary controls
+
+The five owner-field diagnostics share one exact producer, `006AE290`, and
+stores into `AppClassTy` at offsets `0x0C`, `0x10`, `0x14`, `0x28`, and `0x2C`.
+The installed members are four-byte `undefined4` storage. Their current
+`DArrayTy *` producer signature is a discovery lead, not independent permission
+to publish that nominal member type.
+
+The producer's machine body distinguishes caller-provided storage from a
+32-byte allocation, clears eight words on the former path, sets exact words
+at `+8` and `+0x14`, and returns through `RET 0x10`. Its failure path passes the
+address of the reused incoming slot to `006AB060`; success also calls
+`006AE230`. A complete return proof must cover these call effects and the
+allocator, not assume that the incoming slot retains its pre-call value.
+The resize helper's existing source shows runtime stride/capacity arithmetic
+and a callback, so geometry alone cannot establish a complete public layout.
+
+Next inspect those exact producer/helper machine bodies, every store and use
+of the five owner members, and the generated-member protection baselines.
+Prove a neutral pointer role first; a concrete DArray view needs its separate
+complete producer/layout contract. Retain the existing names and unrelated
+class components. These observations are review-only and have not changed
+the Program or reduced the 19-error library baseline.
+
 The next machine-effect layer is documented in
 [library-output-effects.md](library-output-effects.md). Its exact writes and
 caller argument witnesses remain distinct from mutation proposals and full
 post-call lifetime proof.
+## Nullable forwarding wrappers (review only)
+
+`library-trial-frontier` now retains a separate `word-forwarders/` audit after
+verifying the complete machine capture. Its general machine contract is one
+full incoming stack word, an exact null branch, an unchanged pushed word,
+an exact thunk chain, and complete matching caller/callee stack cleanup.
+Partial or adjusted arguments, competing/missing edges, cyclic thunks and
+double cleanup refuse the proof. It never infers a return or semantic pointee.
+
+The historical accepted-state capture identifies `006A5E90`: its propagated
+`short *` has no direct pointee access in this wrapper. There are 140 recorded
+and inspected direct callsites; the conservative argument tracker leaves 119
+values unresolved and identifies 21 incoming-stack transports. This is not
+enough to invent a replacement public type. The fresh audit records the exact
+machine witness, every caller-transport refusal and the remaining downstream
+domain obligation, with `apply=0`. Neither the name of a heap routine nor its
+current nominal pointer is an independent proof.

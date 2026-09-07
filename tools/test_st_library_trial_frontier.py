@@ -1,5 +1,6 @@
 from pathlib import Path
 import unittest
+import tempfile
 
 import st_library_trial_frontier as frontier
 
@@ -47,6 +48,41 @@ class TrialFrontierTests(unittest.TestCase):
         required, rows = frontier.discovery([dict(address="A")], [], [issue("A", 30, "stage_transition")])
         self.assertFalse(required)
         self.assertFalse(rows)
+
+    def test_forwarder_audit_is_deterministic_and_never_an_apply_receipt(self):
+        from test_st_x86_opaque_forwarders import OpaqueForwarderTests
+        from test_st_x86_forwarding import row
+        machine = OpaqueForwarderTests().fixture()
+        machine["00004000"] = [row("00004000", "PUSH 0x0", "00004001", "", "FALL_THROUGH"),
+            row("00004001", "CALL 0x00001000", "00004002", "00001000", "UNCONDITIONAL_CALL"),
+            row("00004002", "RET", "", "", "TERMINATOR")]
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            root = repo / ".st-local/control"
+            facts, plan = root / "machine", root / "plan"
+            facts.mkdir(parents=True); plan.mkdir()
+            (repo / "decomp/ST.exe").mkdir(parents=True)
+            frontier.link.write_json(repo / "decomp/ST.exe/functions.json",
+                [dict(address="00001000", callers=["00004000 caller"])])
+            instructions = [dict(r, function=a) for a, rs in machine.items() for r in rs]
+            frontier.link.write_tsv(facts / "instructions.tsv", list(instructions[0]), instructions)
+            reference = dict(function="00004000", **{"from": "00004001", "to": "00001000", "kind": "CALL"})
+            frontier.link.write_tsv(facts / "references.tsv", list(reference), [reference])
+            frontier.link.write_tsv(plan / "discovery.tsv", ["function", "role"],
+                [dict(function="00001000", role="adjacent_parameter")])
+            (facts / "manifest.tsv").write_text("machine-binding\n")
+            (plan / "binding.tsv").write_text("plan-binding\n")
+            rows = frontier.forwarder_audit(repo, plan, facts)
+            self.assertEqual(rows[0]["complete_recorded_coverage"], 1)
+            self.assertEqual(rows[0]["apply"], 0)
+            self.assertEqual(rows[0]["status"], "review")
+            output = root / "word-forwarders"
+            first = {p.name: p.read_bytes() for p in output.iterdir()}
+            frontier.forwarder_audit(repo, plan, facts)
+            self.assertEqual(first, {p.name: p.read_bytes() for p in output.iterdir()})
+            reference["kind"] = "DATA"
+            frontier.link.write_tsv(facts / "references.tsv", list(reference), [reference])
+            self.assertEqual(frontier.forwarder_audit(repo, plan, facts)[0]["complete_recorded_coverage"], 0)
 
 
 if __name__ == "__main__":

@@ -51,6 +51,35 @@ have been checked.
 
 ## Current authoritative state
 
+The new image-rooted transport proof is still **refused for persistence**, not
+an accepted repair. It derives eleven exact neutral dword fields in the
+48-byte private prefix of `00672F00`, without a public type or semantic names.
+Actual rollback probes reject the vanished normalized image COPY, synthetic
+non-register HighSymbol, non-replayable early dynamic hash and finally an
+unknown indirect callback at `00672F17` on the machine-register lifetime.
+Never bypass these refusals or count a surviving variable name as a typed
+attachment. Every trial restores the accepted `c4cb73b9...` Program; SAPP still
+has 19 errors / 64 warnings and no recovered Windows `.lib` is accepted.
+
+`library-trial-frontier` now also writes `word-forwarders/`: a deterministic
+review-only machine proof plus complete caller transport queue. The fresh
+1,763-function read-only capture finds the nullable unchanged-word wrapper
+`006A5E90 -> 00405D8A -> 006A4950`. All 140 recorded callsites are inspected;
+119 argument origins remain unresolved, 21 are incoming-stack transports.
+The wrapper itself never dereferences its propagated `short *`. This identifies
+the likely over-specific boundary, but the forwarder proof deliberately does
+not claim a pointer domain, replace its parameter or infer its return. Next
+investigate an independent downstream domain proof or a strictly bounded
+per-use view; do not add a type merely to satisfy the compiler.
+
+The current coupled trial covers 54 functions: 23 game bodies, 26 SAPP bodies,
+two DDX bodies and three SND bodies. All affected library bodies, not just SAPP,
+need compiler controls before any shared-helper persistence. Older ignored
+controls were recoverably archived with payload hashes because of low local
+disk space; consult `.st-local/archives/README.md` on this checkout, not paths
+from another machine. No original binary or accepted tree was removed.
+
+
 The combined private-prefix **full export** now passes the ordinary hard
 export/ABI gates, but remains rejected on presentation review. `0054EEE0`
 loses a bulk-copy fold, `00672F00` inherits a neighboring `short *` cleanup

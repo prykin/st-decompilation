@@ -1581,6 +1581,24 @@ Next: independently prove the remaining private image-rooted transport view,
 then rerun the complete coupled game/library controls. Keep the 19-error SAPP
 baseline; Q-066 and the 176-member library build are not complete.
 
+The image-transport follow-up remains refused: eleven exact dword fields
+prove a 48-byte private prefix in `00672F00`, but the actual normalized/High
+attachment is unstable. A complete register-lifetime alternative stops at
+the unresolved indirect callback `00672F17`; do not fabricate a preserved
+register contract. All trials restore the accepted Program, with no accepted
+source or SAPP debt change.
+
+The fresh read-only 1,763-function frontier now includes a separately manifested
+nullable-word-forwarder audit. It proves unchanged guarded transport in
+`006A5E90 -> 00405D8A -> 006A4950` and covers all 140 recorded direct callsites.
+119 caller values remain unresolved and 21 are incoming-stack transports.
+The existing `short *` is not directly dereferenced in the wrapper, but this
+alone proves neither a replacement public pointer domain nor a return ABI.
+The audit remains `review`, `apply=0`, with exact machine and refusal witnesses.
+Before eventual persistence, the complete 54-function coupled control must
+cover 23 game bodies and 31 library bodies (26 SAPP, two DDX, three SND), not
+only the selected SAPP source projection. Q-066 remains open.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker
