@@ -1001,6 +1001,22 @@
       "width": 4
     },
     {
+      "address": "006E5D90",
+      "anchor": "006E5E3D",
+      "end": 2024,
+      "id": "7989a38724b0d9b2986f",
+      "kind": "stack_address_word_argument",
+      "line": 74,
+      "offset": 0,
+      "original": "local_2c",
+      "reason": "machine frame, complete normal-return cleanup and current argument slots disagree",
+      "replacement": "",
+      "start": 2016,
+      "status": "review",
+      "storage": "local_2c",
+      "width": 4
+    },
+    {
       "address": "006E5F00",
       "anchor": "006E5F61",
       "end": 1210,

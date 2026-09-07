@@ -665,6 +665,22 @@
       "width": 4
     },
     {
+      "address": "006E5D90",
+      "anchor": "006E5E3D",
+      "end": 1961,
+      "id": "1744bd6acac96dfa362b",
+      "kind": "stack_address_word_argument",
+      "line": 71,
+      "offset": 4,
+      "original": "local_2c",
+      "reason": "callee=006E5C70 stack=4 reads=006E5CC4 returns=006E5D2F|006E5D88; exact LEA/PUSH/High/markup root=-44 extent=32 span=006E5E32; copy pointer representation into unchanged neutral word; no public pointer/pointee ABI acceptance",
+      "replacement": "STLibraryStackAddressWord<undefined4>(local_2c)",
+      "start": 1953,
+      "status": "apply",
+      "storage": "local_2c",
+      "width": 4
+    },
+    {
       "address": "006E5F00",
       "anchor": "006E5F61",
       "end": 1210,

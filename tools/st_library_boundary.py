@@ -103,16 +103,18 @@ def representation_obligations(facts, proofs):
     """
     rows, seen = [], set()
     for proof in sorted(proofs, key=lambda r: (r["address"], r["anchor"], r["kind"], r["id"])):
-        if proof["status"] != "apply" or proof["kind"] not in {"terminal_word_output", "pointer_word_store"}:
+        if proof["status"] != "apply" or proof["kind"] not in {"terminal_word_output", "pointer_word_store", "stack_address_word_argument"}:
             continue
         address, anchor, line = proof["address"], proof["anchor"], int(proof["line"])
         key = (address, anchor, proof["kind"])
+        if proof["kind"] == "stack_address_word_argument":
+            key += (str(proof["offset"]),)
         if key in seen or int(proof["width"]) != 4:
             raise link.InventoryError("duplicate or non-word transport obligation")
         seen.add(key)
         ins = facts.ins.get((address, anchor), {})
         tokens = facts.tokens[address, line]
-        opcode = "CALL" if proof["kind"] == "terminal_word_output" else "STORE"
+        opcode = "STORE" if proof["kind"] == "pointer_word_store" else "CALL"
         if not ins or not any(t.get("anchor") == anchor and t.get("opcode") == opcode for t in tokens):
             raise link.InventoryError("transport obligation lost its exact machine/markup anchor")
         target = ins.get("targets", "") if opcode == "CALL" else ""
@@ -281,6 +283,8 @@ def parameter_accesses(function, instructions):
 
 
 def classify(row):
+    if row["kind"] == "stack_address_word_argument":
+        return "array_argument_domain", "retain public parameter and downstream computed-call domains; exact pointer bits in a neutral stack word are not pointee/ABI recovery"
     if row["kind"] == "terminal_word_output":
         return "output_buffer_indirection", "retain the exact output extent, alias and full caller/lifetime obligations; a guarded representation adapter does not prove a public pointee"
     if row["kind"] == "pointer_word_store":

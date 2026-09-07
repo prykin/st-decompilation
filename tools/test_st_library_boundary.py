@@ -9,6 +9,17 @@ import st_library_boundary as boundary
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_neutral_argument_obligation_is_per_physical_slot_not_per_line(self):
+        facts = SimpleNamespace(ins={}, tokens=defaultdict(list))
+        facts.ins["00001000", "00001010"] = self.instruction("00001010", "CALL", "0x2000", "UNCONDITIONAL_CALL", targets="00002000")
+        facts.tokens["00001000", 1] = [dict(anchor="00001010", opcode="CALL")]
+        proof = dict(address="00001000", anchor="00001010", line="1", kind="stack_address_word_argument",
+                     id="recipe", width="4", offset="4", status="apply")
+        rows = boundary.representation_obligations(facts, [proof, dict(proof, id="other", offset="8")])
+        self.assertEqual(len({r["id"] for r in rows}), 2)
+        self.assertTrue(all(boundary.classify(r)[0] == "array_argument_domain" for r in rows))
+        self.assertTrue(all(r["status"] == "review" and r["automatic_apply"] == 0 for r in rows))
+
     def test_compiler_free_transport_keeps_address_stable_review_obligation(self):
         facts = SimpleNamespace(ins={}, tokens=defaultdict(list))
         facts.ins["00001000", "00001010"] = self.instruction(

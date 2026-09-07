@@ -51,20 +51,30 @@ have been checked.
 
 ## Current authoritative state
 
+The neutral stack-address argument layer now repairs call `006E5E3D` without
+changing its `undefined4` public parameter. The exact LEA/PUSH/High/markup root
+and independently proved 32-byte carrier agree; callee dword-slot reads and
+all normal-return cleanup paths match the current fixed stack representation.
+`STLibraryStackAddressWord` copies pointer bits, not buffer contents. Concrete,
+protected, adjusted and wider-pointer inputs refuse the adapter. The remaining
+public parameter and downstream callback domains stay explicit review debt.
+
 The terminal output-word adapter is now present in both quarantined library
 projections at calls `006E3E49` and `006E5A06`. Exact leaf/wrapper ordering,
 CALL/High/markup and unprotected stack-cell evidence permit a private word and
 guarded representation copy-back; no public parameter or whole-local type is
 changed. Real ILP32 tests cover success, failure, null, earlier aliases and
 exactly-once evaluation. The index output remains refused because observable
-work follows its store. SAPP is at **12 errors / 64 warnings, 20/26 passing
+work follows its store. SAPP is at **11 errors / 64 warnings, 20/26 passing
 TUs**; plain views retain 34 errors / 64 warnings. Both compiler gates pass.
-The remaining debt is five call-boundary and seven value-domain diagnostics.
+The remaining debt is four call-boundary and seven value-domain diagnostics.
 Complete boundary/virtual/output replay and accepted-epoch revalidation pass.
 The ledger retains five prior store repairs, two exact output repairs and one
-carrier-extent transition without changing a frozen baseline. A discovered
-queue bug is fixed: repaired representation views now retain seven separate
-address-stable ABI/lifetime obligations alongside the 12 compiler diagnostics.
+stack-address argument repair without changing a frozen baseline. The former
+surviving carrier-extent diagnostic is now explained by that exact argument
+proof; its original text and extent remain in the historical control. Repaired
+representation views retain eight separate address-stable ABI/lifetime
+obligations alongside the 11 compiler diagnostics.
 The read-only boundary scope covers 324 functions, 18 relevant targets and no
 missing recorded callers; export membership stays at 26. Both root word-output
 proofs, six forwarded cells, seven guarded reloads and all eleven call/escape
@@ -74,9 +84,10 @@ archive or further Program mutation is accepted.
 The game-source writer has a mapping-validated lexical global-name index and
 an eight-entry exact-text `code_mask` cache. All 339 generated game payloads
 and audit facts remain byte-equivalent; only producer metadata changes. Current
-source manifest: `8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505`.
+source manifest: `c0e143d03e1bc1084aa28a863f1141ae6193f290fdd86a6bd0f5baef20d869af`.
 All 328 game TUs compile with zero errors and the same 1,477 existing warnings;
-the per-address compiler gate passes. All 630 Python tests and Java contracts pass.
+the per-address compiler gate passes. All 638 Python contracts pass, including
+real ILP32 address-representation and negative controls; no Java source changed.
 Program, corpus and packed-snapshot identities are unchanged. Keep the original
 frozen compiler controls; never replace their hashes with the improved output.
 

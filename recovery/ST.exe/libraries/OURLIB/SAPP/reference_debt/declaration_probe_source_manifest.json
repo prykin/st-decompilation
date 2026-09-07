@@ -183,16 +183,16 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "aff82785b45ff999ea9c8aaa7c3fc7def0e836340d2ccece3304c4926f924b2e",
+  "generator_sha256": "29745b3ba32c8dd5b55d5b69043f27a327cc727c0761d5ce7e5f25110952f4a5",
   "input_files": {
     "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
-    "library/reference_manifest.json": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
-    "library/scope_manifest.json": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215",
-    "library/source_views/manifest.json": "22297aa481f6237580504f5cb6560911af5d909acf048b5e561e27456b4b2521",
+    "library/reference_manifest.json": "ab1ab943815eb6699842717ea26decf7d785067af10267851606a2a8b9f5b994",
+    "library/scope_manifest.json": "e37bfc59bf1f0d3fc4e1fa85bc1c25d07e52db6dc6c7155b873233dd997d2a3c",
+    "library/source_views/manifest.json": "0bc71d8879a2a2b2755eb321bd8bc348ef2a4d81dfff015de7cc96f2ce13555a",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -202,11 +202,11 @@
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
   "library_declaration_probe": true,
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
-  "library_views_sha256": "22297aa481f6237580504f5cb6560911af5d909acf048b5e561e27456b4b2521",
+  "library_reference_sha256": "ab1ab943815eb6699842717ea26decf7d785067af10267851606a2a8b9f5b994",
+  "library_views_sha256": "0bc71d8879a2a2b2755eb321bd8bc348ef2a4d81dfff015de7cc96f2ce13555a",
   "mode": "reference_only",
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215"
+  "scope_manifest_sha256": "e37bfc59bf1f0d3fc4e1fa85bc1c25d07e52db6dc6c7155b873233dd997d2a3c"
 }

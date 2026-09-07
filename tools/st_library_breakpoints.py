@@ -128,7 +128,7 @@ def replay(plan, raw):
         raise link.InventoryError("unproved breakpoint helper token")
     proofs = [continuation_proof(s, facts, blocks, tokens) for s in sites]
     bodies = {a: (raw / "functions" / a / "decomp.c").read_text() for a in sorted(selected)}
-    edits, declarations = views.generate(facts, bodies, link.read_tsv(raw / "image_spans.tsv"))
+    edits, declarations = views.generate(facts, bodies, link.read_tsv(raw / "image_spans.tsv"), proofs)
     if any(r["kind"] == "breakpoint" for r in edits):
         raise link.InventoryError("synthetic swi remains in projected source")
     return proofs, dict(edits=edits, declarations=declarations)

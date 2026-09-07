@@ -251,6 +251,70 @@ def resolved_terminal_outputs(before, after, proofs, old_tokens, new_tokens,
     return result
 
 
+def resolved_stack_word_arguments(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies, projected_bodies, machine_calls):
+    """Exact removed carrier error; retain frozen debt and semantic review."""
+    import re
+    from st_library_diagnostic_views import key, ALIASES
+    from st_x86_result_uses import direct_call
+    missing = Counter(map(key, before)) - Counter(map(key, after))
+    result, used = [], set()
+    for diagnostic in before:
+        domain = re.fullmatch(r"cannot initialize a parameter of type 'undefined4' \(aka 'unsigned int'\) with an lvalue of type '(undefined[124])\[(\d+)\]' \(aka '(unsigned char|unsigned short|unsigned int)\[(\d+)\]'\)", diagnostic["message"])
+        if (not missing[key(diagnostic)] or diagnostic["severity"] != "error" or diagnostic["kind"] != "call_argument_type" or
+                not domain or ALIASES[domain[1]] != domain[3] or domain[2] != domain[4]):
+            continue
+        address, line = diagnostic["address"], int(diagnostic["line"])
+        candidates = []
+        for proof in proofs:
+            if (proof["address"] != address or proof["kind"] != "stack_address_word_argument" or proof["status"] != "apply" or
+                    int(proof["width"]) != 4 or proof["id"] in used):
+                continue
+            declaration = rf"(?m)^\s*({re.escape(domain[1])})\s+{re.escape(proof['storage'])}\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*;"
+            old_declarations = re.findall(declaration, old_bodies.get(address, ""))
+            spans = [r for r in proofs if r["address"] == address and r["kind"] == "stack_span_declaration" and
+                     r["status"] == "apply" and r["storage"] == proof["storage"]]
+            if (len(old_declarations) != 1 or int(old_declarations[0][1], 0) != int(domain[2]) or len(spans) != 1 or
+                    re.findall(declaration, spans[0]["original"]) != old_declarations):
+                continue
+            call = machine_calls.get((address, proof["anchor"]), {})
+            target = call.get("targets", "")
+            if not call or not direct_call(call, target):
+                continue
+            lines, valid = [], True
+            for tokens, bodies, expected_line in ((old_tokens, old_bodies, line), (new_tokens, new_bodies, int(proof["line"]))):
+                ts = tokens.get((address, expected_line), ())
+                names = [t for t in ts if t.get("kind") == "ClangFuncNameToken" and t.get("opcode") == "CALL" and t["anchor"] == proof["anchor"]]
+                body_lines = bodies.get(address, "").splitlines()
+                if len(names) != 1 or not 0 < expected_line <= len(body_lines):
+                    valid = False
+                    break
+                text = body_lines[expected_line - 1]
+                name = proof["storage"]
+                if len(re.findall(rf"\b{re.escape(name)}\b", text)) != 1 or not re.search(rf"[,\(]\s*{re.escape(name)}\s*[,\)]", text):
+                    valid = False
+                    break
+                lines.append((text, names[0]["text"]))
+            if not valid or lines[0] != lines[1] or proof["original"] != proof["storage"] or proof["replacement"] != f"STLibraryStackAddressWord<undefined4>({proof['storage']})":
+                continue
+            expected = re.sub(rf"\b(?:\w+::)*{re.escape(lines[1][1])}(?=\s*\()", "st::fn_" + target, lines[1][0])
+            expected = re.sub(rf"\b{re.escape(proof['storage'])}\b", proof["replacement"], expected)
+            compact = lambda text: re.sub(r"\s+", "", text)
+            if compact(projected_bodies.get(address, "")).count(compact(expected)) != 1:
+                continue
+            if any(d["address"] == address and d["severity"] == "error" and int(d.get("line", 0)) == int(proof["line"]) for d in after):
+                continue
+            candidates.append(proof)
+        if len(candidates) == 1:
+            proof = candidates[0]
+            used.add(proof["id"])
+            missing[key(diagnostic)] -= 1
+            result.append(dict(address=address, anchor=proof["anchor"], proof_id=proof["id"], kind="stack_address_word_argument",
+                before_line=line, before_message=diagnostic["message"], replacement=proof["replacement"],
+                status="resolved_in_projection_only", diagnostic_key=list(key(diagnostic)),
+                reason="replayed neutral carrier and exact LEA/PUSH/High call preserve address bits; frozen compiler debt and public parameter-domain obligation retained"))
+    return result
+
+
 def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies, projected_bodies=None, machine_calls=None):
     """Replay only exact carrier changes and independently proved store repairs."""
     from st_library_diagnostic_views import match, key
@@ -259,6 +323,8 @@ def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_
                                     projected_bodies or {})
     resolved += resolved_terminal_outputs(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
                                          projected_bodies or {}, machine_calls or {})
+    resolved += resolved_stack_word_arguments(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
+                                             projected_bodies or {}, machine_calls or {})
     if Counter(map(key, before)) != Counter(map(key, comparable)) + Counter(tuple(r["diagnostic_key"]) for r in resolved):
         raise link.InventoryError("predecessor compiler control differs beyond an exact replayed storage view")
     return admissions + resolved
@@ -501,9 +567,10 @@ def capture(repo, scope, stage, applied, compile_root, before_compile):
         accepted_source_sha256=file_digest(repo / "src/ST.exe/source_manifest.json"),
         accepted_snapshot_sha256=file_digest(repo / "ghidra/ST.exe.snapshot.tsv"),
         warning_inclusive_game_tus=count, returns=proposals, signature_transitions=signatures,
-        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") not in {"pointer_word_store", "terminal_word_output"}],
+        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") not in {"pointer_word_store", "terminal_word_output", "stack_address_word_argument"}],
         compiler_control_storage_transitions=[r for r in extent_transitions if r.get("kind") == "pointer_word_store"],
         compiler_control_output_transitions=[r for r in extent_transitions if r.get("kind") == "terminal_word_output"],
+        compiler_control_argument_transitions=[r for r in extent_transitions if r.get("kind") == "stack_address_word_argument"],
         game_compile_controls={phase: {name: file_digest(root / name) for name in ("summary.json", "issues.jsonl")}
                                for phase, root in (("before", before_compile), ("after", compile_root))},
         game_warnings={phase: link.read_json(root / "summary.json")["statistics"]["warnings"]

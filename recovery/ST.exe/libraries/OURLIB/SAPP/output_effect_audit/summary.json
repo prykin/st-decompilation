@@ -29,7 +29,7 @@
   "consumer_parameters": {
     "pointer_use_with_frontiers": 2
   },
-  "diagnostic_rows": 12,
+  "diagnostic_rows": 11,
   "entry_register_contracts": 12,
   "forwarded_pointer_returns": 1,
   "forwarded_terminal_outputs": 4,
@@ -56,7 +56,7 @@
     "review": 2
   },
   "output_reloads": 7,
-  "representation_obligations": 7,
+  "representation_obligations": 8,
   "return_accesses": 12,
   "return_consumers": {
     "closed_register_slice": 6,

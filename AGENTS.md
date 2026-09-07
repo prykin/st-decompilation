@@ -263,6 +263,17 @@ Original binaries are local under ignored `bin/` and must not be committed.
   review root after its compiler diagnostic disappears. Successful source
   assembly must not erase public ABI, pointee or lifetime obligations.
 
+- A quarantined library call may transport a proved neutral stack carrier's
+  address through an unchanged generic `undefined4` parameter using an exact
+  four-byte representation copy. Require the independent carrier extent, one
+  direct machine CALL, exact LEA/PUSH/High/markup operand agreement, a physical
+  callee dword-slot read and complete normal-return cleanup matching the fixed
+  stack slots. Resumable traps need their separate replayed continuation proof.
+  Concrete/protected parameters, pointer arithmetic and wider pointers refuse
+  this adapter. It preserves address bits, not the buffer's first word, and
+  proves neither a semantic pointee nor the downstream indirect-call ABI.
+  Retain that obligation per function/callsite/stack-slot after compilation.
+
 - Private library transport/prefix probes are rollback-only. A complete
   machine-width use family does not by itself provide a stable Ghidra local
   mapping. A synthetic HighSymbol's late dynamic hash may retain a name but

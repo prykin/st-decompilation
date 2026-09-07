@@ -1723,6 +1723,28 @@ and Java contracts pass. The new producer-only source manifest is
 `8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505`.
 The Program, corpus and packed snapshot are unchanged.
 
+The next accepted representation layer preserves the address of a proved
+neutral stack carrier through an unchanged generic argument word. Exact
+machine LEA/PUSH, High/markup, callee dword-slot and normal-return cleanup
+facts admit call `006E5E3D`; no semantic type, parameter or Program change is
+made. The 32-bit helper copies address bits and rejects incompatible widths
+and input domains. SAPP's resumable projection now has **11 errors / 64
+warnings, 20/26 passing TUs**; the unadapted/plain controls are unchanged.
+Four call-boundary and seven value-domain errors still prevent Q-066 closure.
+
+The historical argument error is retained with its exact original array
+declaration and machine call. The ledger replaces its surviving-extent
+comparison with the independently replayed argument-representation repair,
+not a new compiler baseline. Eight representation obligations survive alongside
+11 real diagnostics; inspection remains at 324 functions / 18 targets, with
+zero missing recorded callers. All eleven output call/escape frontiers remain.
+Full boundary/virtual/output and accepted-epoch replays pass. All 339 game
+source payloads and audit facts are byte-equivalent; 328/328 game TUs retain
+zero errors and the same 1,477 warnings, and the ELF32 discovery probe still
+covers every TU. The 638 Python contracts pass. Current producer-only source
+manifest: `c0e143d03e1bc1084aa28a863f1141ae6193f290fdd86a6bd0f5baef20d869af`.
+The Program, corpus and packed snapshot are unchanged. Q-066/Q-067 remain open.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

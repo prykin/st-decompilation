@@ -63,6 +63,47 @@ helper initializes its incoming node's link on every return path, while the
 lookup helper writes its optional output only on selected paths. A correct
 return ABI and a correct output lifetime must be checked together.
 
+## Exact address transport into a neutral argument word
+
+`st_library_word_arguments.py` addresses a separate boundary from output
+copy-back. A caller may already contain a proved neutral REP-STOS carrier,
+while the callee retains a generic `undefined4` parameter. An exact local
+`LEA` followed by a four-byte `PUSH` transports the carrier's **address bits**;
+it does not pass the first buffer element and does not prove the public
+pointee type.
+
+The quarantined source may express that operation with
+`STLibraryStackAddressWord<undefined4>(carrier)` only after replaying:
+
+- the complete existing carrier-span proof;
+- one direct CALL and every High operand's position in the current fixed
+  signature, with a unique markup anchor for this bare carrier argument;
+- the same unadjusted stack root in High and the physical LEA/PUSH slice;
+- an independent callee dword read of that incoming slot, a stable frame and
+  unanimous reachable RET cleanup matching all current stack slots.
+
+An INT3 on those paths needs the existing exact resumable continuation proof;
+it cannot be replaced with guessed fallthrough. Concrete or protected
+parameters, variadic/custom layouts, adjusted addresses and a disagreement at
+any anchor refuse the view. The helper copies the representation of the
+pointer into a four-byte unsigned word; it performs no numeric conversion,
+reads no buffer contents, changes no parameter or local type, and rejects a
+64-bit pointer representation at compile time.
+
+This is not parameter-domain or callback-ABI acceptance. Its exact
+function/callsite/stack-slot remains a separate boundary-review root even if
+the source now compiles. Historical compiler controls retain the full old
+array-argument diagnostic; an exact replayed helper, unchanged raw call and
+same machine anchors are required to explain its disappearance.
+
+The accepted SAPP projection applies this rule at `006E5E3D`: the machine
+carrier is 32 bytes, the incoming word is at stack offset 4, and the physical
+callee read is `006E5CC4`. Its two normal RET sites agree on four-byte cleanup.
+This removes one compiler diagnostic (12 → 11), not the parameter-domain
+obligation. Eight representation-review roots and all eleven output call/escape
+frontiers remain. All 638 contracts and the complete game/projection controls
+pass; the Program and the raw library C are unchanged.
+
 ## Return-role proof boundary
 
 The separate `return_roles.tsv` / `return_paths.tsv` layer examines complete

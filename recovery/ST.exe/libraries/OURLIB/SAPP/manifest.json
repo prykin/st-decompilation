@@ -3,15 +3,15 @@
     "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
     "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
-    "library_inventory_sha256": "491c752f6bcc7d64bdfea99f611f1d9c2350cdf9864035e4488f50bf48b95253",
+    "library_inventory_sha256": "e2b2f715cc3891037e2fbd534ebd29664ba7552754b4edc8d27c4e3e8c85040d",
     "mode": "audit_only",
     "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
     "schema": "st-library-scope-v1",
     "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
-    "source_manifest_sha256": "8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505"
+    "source_manifest_sha256": "c0e143d03e1bc1084aa28a863f1141ae6193f290fdd86a6bd0f5baef20d869af"
   },
   "files": {
-    "binding.tsv": "d5d007573de1943d778fd9e2c1810963470f05105328870d5a384fc7766b39eb",
+    "binding.tsv": "fcf33bf3a65a4c7ba37c95c6164c89ab1b7df42449f999f5d4266f6a5aac700b",
     "component_audit.tsv": "62b3b16c8d939aaedb003c6e47154da41d3decf23a35a91783fcae75618f58da",
     "dependencies.tsv": "b0814ca2c6a391000e3dd45bbbf693336158078e44f55c521078005c1b8b2006",
     "dynamic_import_review.tsv": "e04e0a1a63851e3fa1192b9ed5d8f6a17100b23e7c85dd2ad2e1f37d71edcec9",
@@ -23,7 +23,7 @@
     "machine/functions.tsv": "1e11fe7155b215fd03bd813f26de4c30bd28c3b4b6dfaac21e1fb0af49cff411",
     "machine/globals.tsv": "70bef25eb08acc03340e432f05a1b65dc60d30a08de46949b0d6b4ed10fa80bb",
     "machine/instructions.tsv": "4003bae89ffa90fbcae50642ab33e821d20817744ac3e8c9b99764e013ad0a32",
-    "machine/manifest.tsv": "50a1bc4063455e5e1932b49ffe38466fb776b6caa5a92390e70ca0f68afa1109",
+    "machine/manifest.tsv": "6f12773a087866d09963ab336ec0a152356b41e84a50f5d08fb65168a26bc156",
     "machine/pcode.tsv": "8793d858e27dadacfb77544844758dbe2b6d7141c9320cd3f49d4d45775f5d56",
     "machine/references.tsv": "03c96b0687de3e84db58d69c622c1bac32d4eaa546e3e99ce8f651dabc0f3b7e",
     "machine/slots.tsv": "6a708fc443c65ce5c4599c6abc557aa03a2ec07e32880c603a75d8e8c914495a",

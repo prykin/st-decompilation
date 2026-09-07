@@ -1,24 +1,29 @@
 {
   "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505",
+  "accepted_source_sha256": "c0e143d03e1bc1084aa28a863f1141ae6193f290fdd86a6bd0f5baef20d869af",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
-  "compiler_control_extent_transitions": [
+  "compiler_control_argument_transitions": [
     {
       "address": "006E5D90",
-      "after_count": 8,
-      "after_line": 71,
-      "after_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[8]' (aka 'unsigned int[8]')",
-      "anchor": "006E5E37",
-      "before_count": 4,
+      "anchor": "006E5E3D",
       "before_line": 71,
       "before_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')",
-      "reason": "same surviving argument error and machine anchor; only the independently proved neutral carrier extent changed",
-      "span_anchor": "006E5E32",
-      "storage": "local_2c"
+      "diagnostic_key": [
+        "006E5D90",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')"
+      ],
+      "kind": "stack_address_word_argument",
+      "proof_id": "1744bd6acac96dfa362b",
+      "reason": "replayed neutral carrier and exact LEA/PUSH/High call preserve address bits; frozen compiler debt and public parameter-domain obligation retained",
+      "replacement": "STLibraryStackAddressWord<undefined4>(local_2c)",
+      "status": "resolved_in_projection_only"
     }
   ],
+  "compiler_control_extent_transitions": [],
   "compiler_control_output_transitions": [
     {
       "address": "006E3DD0",
@@ -167,7 +172,7 @@
   "game_compile_controls": {
     "after": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "fd022bfcd3004449454ab2ff51d34a272e2eacabfdd35d5a5a8ee63b3c4d5c89"
+      "summary.json": "e4ec8c73d1d9293cedf025697b56401afa4b770991363fe7da50306ce832643d"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -181,7 +186,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "b788928ddc20b7bc6d0bdff090bbd15395b46a63e24414874a998d14ea33f654",
+  "producer_sha256": "3762e81c6ee2af928ae8fda41ed2e0551bba65e39c9985419b22caea568fd038",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {

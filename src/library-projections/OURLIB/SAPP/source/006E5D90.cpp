@@ -71,7 +71,7 @@ int __thiscall st::fn_006E5D90(SystemClassTy *this)
     puVar6 = puVar6 + 1;
   }
   STLibraryView<undefined4, 0x10>(local_2c) = 0;
-  iVar4 = st::fn_006E5C70(this_00,local_2c);
+  iVar4 = st::fn_006E5C70(this_00,STLibraryStackAddressWord<undefined4>(local_2c));
   if (iVar4 == 0xffff) {
     st::fn_006A5E40(0xffff,g_overwriteContext_007ED77C,"E:\\Ourlib\\Sapp.cpp",0x48a);
   }

@@ -11,6 +11,33 @@ from sttool.snapshot import file_digest
 
 
 class EpochTests(unittest.TestCase):
+    def test_stack_word_argument_transition_keeps_exact_call_and_frozen_error(self):
+        address, anchor = "00002000", "00002010"
+        body = "undefined4 buffer[4];\nresult = Ns::consume(buffer);"
+        replacement = "STLibraryStackAddressWord<undefined4>(buffer)"
+        proof = dict(address=address, anchor=anchor, id="argument", line=2, kind="stack_address_word_argument",
+                     status="apply", width=4, storage="buffer", original="buffer", replacement=replacement)
+        span = dict(address=address, kind="stack_span_declaration", status="apply", storage="buffer", original="undefined4 buffer[4];")
+        diagnostic = dict(address=address, severity="error", kind="call_argument_type", line="2",
+            message="cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')")
+        token = dict(kind="ClangFuncNameToken", opcode="CALL", text="consume", anchor=anchor)
+        tokens = {(address, 2): [token]}
+        machine = {(address, anchor): dict(mnemonic="CALL", flow="UNCONDITIONAL_CALL", instruction="CALL 0x00003000", targets="00003000")}
+        source = body.replace("buffer[4]", "buffer[8]").replace("Ns::consume", "st::fn_00003000").replace("(buffer)", "(" + replacement + ")")
+        def compare(ps=None, cpp=None, calls=None, ts=None, prior=None, current=None):
+            return epoch.compare_compiler_control(prior if prior is not None else [diagnostic], current or [],
+                ps if ps is not None else [proof, span], ts if ts is not None else tokens, tokens,
+                {address: body}, {address: body}, {address: source if cpp is None else cpp}, machine if calls is None else calls)
+        self.assertEqual(compare()[0]["kind"], "stack_address_word_argument")
+        for kwargs in (dict(ps=[]), dict(ps=[proof]), dict(ps=[proof, proof, span]), dict(ts={}), dict(calls={}), dict(cpp=source+source),
+                       dict(cpp=source.replace("00003000", "00003001")), dict(cpp=source.replace("buffer", "other")),
+                       dict(prior=[diagnostic, diagnostic]), dict(ps=[dict(proof, width=2)]),
+                       dict(ps=[dict(proof, status="review"), span]),
+                       dict(prior=[dict(diagnostic, message=diagnostic["message"].replace("[4]", "[5]"))]),
+                       dict(current=[dict(diagnostic, message="new unrelated error")])):
+            with self.subTest(kwargs=kwargs), self.assertRaises(link.InventoryError):
+                compare(**kwargs)
+
     def test_terminal_output_transition_keeps_exact_target_error_and_helper(self):
         address, anchor = "00003000", "00003010"
         original = "Ns::lookup(&value)"

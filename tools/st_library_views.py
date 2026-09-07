@@ -21,7 +21,7 @@ from sttool.snapshot import verified
 
 SCHEMA = "st-library-source-views-v1"
 TOOLS = ("tools/st_library_views.py", "tools/st_source_tree.py", "config/library-reference-views.hpp",
-         "config/library-word-output.hpp")
+         "config/library-word-output.hpp", "config/library-word-argument.hpp")
 WORD = r"[A-Za-z_][A-Za-z0-9_]*"
 PIECE = re.compile(rf"\b(?P<base>{WORD})\._(?P<offset>\d+)_(?P<width>\d+)_")
 GAP = re.compile(rf"\*\((?P<type>{WORD})\s*\*\)\s*&(?P<base>{WORD})->(?P<field>field_0x(?P<offset>[0-9a-fA-F]+))")
@@ -192,16 +192,19 @@ def storage_candidate(facts, address, body, match, piece):
     return result
 
 
-def generate(facts, bodies, images):
+def generate(facts, bodies, images, continuations=()):
     from st_source_tree import code_mask
     from st_library_stack_views import generate as stack_views
     from st_library_word_stores import generate as word_stores
     from st_library_word_outputs import contracts as output_contracts, generate as word_outputs
+    from st_library_word_arguments import generate as word_arguments
     rows, declarations = [], {}
     outputs = output_contracts(facts)
     for address, body in sorted(bodies.items()):
         mask = code_mask(body)
-        rows.extend(stack_views(facts, address, body, mask))
+        spans = stack_views(facts, address, body, mask)
+        rows.extend(spans)
+        rows.extend(word_arguments(facts, address, body, mask, spans, continuations))
         rows.extend(word_stores(facts, address, body, mask))
         rows.extend(word_outputs(facts, address, body, mask, outputs))
         for pattern, piece in ((PIECE, True), (GAP, False)):
