@@ -107,6 +107,10 @@ treat unknown/unsized varargs declarations as accepted Windows ABIs.
 - Compiler/object-probe children have a 900-second default individual budget.
   A timeout fails the audit and kills the owned child group; it is not a clean
   diagnostic result. The budget is adjustable, not an acceptance threshold.
+- Compiler regression baselines are checked before the first TU is compiled:
+  schema, actual compiler version, error limit and warning policy must match.
+  The final per-address gate repeats that same comparison; early refusal does
+  not replace the diagnostic comparison or authorize a new baseline.
 - Ordinary progress belongs in local logs. Failed logging is command failure;
   interrupted logs are not promoted as completed logs. Heartbeats do not prove
   a successful step and are not a reason for frequent agent polling.

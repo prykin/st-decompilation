@@ -1608,7 +1608,7 @@ The resumable-breakpoint projection now compiles **20/26 TUs**, retaining
 original baseline files are preserved. Owner-layout and producer-ABI debt is
 not discharged by these object-representation copies.
 
-The game source manifest is
+The word-store checkpoint's game source manifest was
 `37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39`:
 all 339 payload files are byte-equivalent to its predecessor, and a fresh
 328-TU warning-inclusive audit retains zero errors / 1,477 existing warnings
@@ -1648,6 +1648,17 @@ entry-prefix proof ends an untransported volatile input before any read. Six
 call frontiers remain; none is erased to improve a metric. Cyclic domain invariance is not
 a termination proof. Public return/pointee, remaining callbacks and shared
 output obligations still prevent Q-066 closure and leave SAPP's 14 errors.
+
+The subsequent compiler-preflight checkpoint rejects incomparable controls
+before TU compilation and still runs the ordinary final diagnostic gate.
+Its source manifest is
+`8cfdc63897bf450ebf8bae10d78e3eb4dbcd0b39808a76df379d9cfbdc1fe9c7`;
+339-file equivalence, 328/328 passing TUs, zero errors and the same 1,477 warnings
+are independently verified. The return-epoch replay separately accounts for
+the five previously proved STORE repairs and one neutral carrier-extent change,
+without editing any historical source or compiler control. All 592 tests and
+Java neutral contracts pass. No Program/corpus/snapshot semantics changed;
+Q-066/Q-067 remain open and SAPP retains its 14-error debt.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

@@ -123,13 +123,71 @@ def predecessor_declarations(functions, slots, before, after, proposals):
     return result, returns
 
 
-def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies):
-    """Keep every old error; only replay an exact already-proved carrier span."""
+def resolved_word_stores(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies, projected_bodies):
+    """Locate an actually repaired old error at one independently replayed store.
+
+    A lower counter is not evidence. Require the complete old assignment, both
+    exact STORE token anchors, the existing four-byte proof and the exact helper
+    statement in the sealed current projection. No diagnostic file is edited.
+    """
+    import re
+    from st_library_diagnostic_views import key
+    missing = Counter(map(key, before)) - Counter(map(key, after))
+    result, used = [], set()
+    for diagnostic in before:
+        if (not missing[key(diagnostic)] or diagnostic["severity"] != "error" or
+                diagnostic["kind"] != "assignment_type" or not re.fullmatch(
+                    r"incompatible pointer to integer conversion assigning to 'undefined4' \(aka 'unsigned int'\) from '[^']+ \*'",
+                    diagnostic["message"])):
+            continue
+        address, line = diagnostic["address"], int(diagnostic.get("line", 0))
+        candidates = []
+        for proof in proofs:
+            if (proof["address"] != address or proof["kind"] != "pointer_word_store" or
+                    proof["status"] != "apply" or int(proof["width"]) != 4 or proof["id"] in used):
+                continue
+            old_lines, new_lines = old_bodies.get(address, "").splitlines(), new_bodies.get(address, "").splitlines()
+            new_line = int(proof["line"])
+            if (not 0 < line <= len(old_lines) or not 0 < new_line <= len(new_lines) or
+                    old_lines[line - 1] != proof["original"] or new_lines[new_line - 1] != proof["original"]):
+                continue
+            if any(d["address"] == address and d["severity"] == "error" and int(d.get("line", 0)) == new_line for d in after):
+                continue
+            assignment = re.fullmatch(r"\s*(\w+)->(\w+) = (\w+);", proof["original"])
+            if not assignment:
+                continue
+            expected = f"STLibraryStoreWord<{hex(int(proof['offset']))}>(*{assignment[1]},{assignment[3]});"
+            statements = [s.strip() for s in projected_bodies.get(address, "").splitlines()]
+            if proof["replacement"].strip() != expected or statements.count(expected) != 1:
+                continue
+            valid = True
+            for tokens, at_line in ((old_tokens, line), (new_tokens, new_line)):
+                matches = [t for t in tokens.get((address, at_line), ()) if t.get("opcode") == "STORE" and t.get("text") == "="]
+                if len(matches) != 1 or matches[0]["anchor"] != proof["anchor"]:
+                    valid = False
+            if valid:
+                candidates.append(proof)
+        if len(candidates) == 1:
+            proof = candidates[0]
+            missing[key(diagnostic)] -= 1
+            used.add(proof["id"])
+            result.append(dict(address=address, anchor=proof["anchor"], proof_id=proof["id"],
+                before_line=line, before_message=diagnostic["message"], kind="pointer_word_store",
+                status="resolved_in_projection_only", replacement=proof["replacement"],
+                reason="independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+                diagnostic_key=list(key(diagnostic))))
+    return result
+
+
+def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies, projected_bodies=None):
+    """Replay only exact carrier changes and independently proved store repairs."""
     from st_library_diagnostic_views import match, key
     comparable, admissions = match(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies)
-    if Counter(map(key, before)) != Counter(map(key, comparable)):
-        raise link.InventoryError("predecessor compiler control differs beyond a proved carrier extent")
-    return admissions
+    resolved = resolved_word_stores(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
+                                    projected_bodies or {})
+    if Counter(map(key, before)) != Counter(map(key, comparable)) + Counter(tuple(r["diagnostic_key"]) for r in resolved):
+        raise link.InventoryError("predecessor compiler control differs beyond an exact replayed storage view")
+    return admissions + resolved
 
 
 def recompile_control_locations(repo, stage, trial, original, compiler_version):
@@ -247,8 +305,9 @@ def revalidate_compiler_control(repo, scope, trial, before, after):
     addresses = {r["address"] for r in before + after}
     bodies = lambda root: {a: code_mask((root / "functions" / a / "decomp.c").read_text()) for a in addresses}
     old_raw = trial / "before"  # already sealed by application_matches()
+    projected_bodies = {a: code_mask((source / "source" / (a + ".cpp")).read_text()) for a in addresses}
     return compare_compiler_control(before, after, adapters["edits"], views.Facts(scope, old_raw).tokens,
-                                    views.Facts(scope, raw).tokens, bodies(old_raw), bodies(raw))
+        views.Facts(scope, raw).tokens, bodies(old_raw), bodies(raw), projected_bodies)
 
 
 def capture(repo, scope, stage, applied, compile_root, before_compile):
@@ -367,7 +426,8 @@ def capture(repo, scope, stage, applied, compile_root, before_compile):
         accepted_source_sha256=file_digest(repo / "src/ST.exe/source_manifest.json"),
         accepted_snapshot_sha256=file_digest(repo / "ghidra/ST.exe.snapshot.tsv"),
         warning_inclusive_game_tus=count, returns=proposals, signature_transitions=signatures,
-        compiler_control_extent_transitions=extent_transitions,
+        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") != "pointer_word_store"],
+        compiler_control_storage_transitions=[r for r in extent_transitions if r.get("kind") == "pointer_word_store"],
         game_compile_controls={phase: {name: file_digest(root / name) for name in ("summary.json", "issues.jsonl")}
                                for phase, root in (("before", before_compile), ("after", compile_root))},
         game_warnings={phase: link.read_json(root / "summary.json")["statistics"]["warnings"]

@@ -104,6 +104,17 @@ messages and the machine anchor are retained in
 count is rewritten. The ordinary projection verifier runs again after capture;
 the publisher does not assume the new source binding while proving it.
 
+A later exact pointer-word STORE projection may resolve an old assignment
+diagnostic without changing the accepted return ABI. Revalidation records this
+separately in `compiler_control_storage_transitions`: the complete historical
+assignment, original/current STORE token anchor, independently replayed four-byte
+view and unique exact helper statement in the sealed current source must agree.
+An error which survives at that statement, a missing/duplicate proof, an unrelated
+removed error or any new diagnostic is refused. The original control is retained;
+this is not counter subtraction or a fresh compiler baseline. The current replay
+accounts for five such resolved assignments and one surviving carrier-extent
+change. SAPP still has 14 errors / 64 warnings; no library ABI is accepted.
+
 After capture, rebuild through the ordinary `link-surface`, `library-scope`,
 `library-reference`, `library-views`, `library-breakpoints`, `library-boundary`
 and `library-output-effects` writers. Do not run an old trial as if it were a

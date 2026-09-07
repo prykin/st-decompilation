@@ -11,6 +11,49 @@ from sttool.snapshot import file_digest
 
 
 class EpochTests(unittest.TestCase):
+    def test_resolved_store_requires_exact_historical_error_and_replayed_projection(self):
+        address, anchor = '00001000', '00001020'
+        body = '  object->field_0010 = value;'
+        replacement = '  STLibraryStoreWord<0x10>(*object,value);'
+        proof = dict(address=address, anchor=anchor, id='exact', line=1, kind='pointer_word_store',
+                     status='apply', width=4, offset=16, original=body, replacement=replacement)
+        old = dict(address=address, severity='error', kind='assignment_type', line='1',
+                   message="incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'Record *'")
+        tokens = {(address, 1): [dict(text='=', opcode='STORE', anchor=anchor)]}
+        bodies, projected = {address: body}, {address: replacement}
+        def compare(prior=[old], current=[], proofs=[proof], before=tokens, after=tokens, source=projected):
+            return epoch.compare_compiler_control(prior, current, proofs, before, after, bodies, bodies, source)
+        result = compare()
+        self.assertEqual(result[0]['status'], 'resolved_in_projection_only')
+        self.assertEqual(result[0]['anchor'], anchor)
+        self.assertEqual(old['message'], result[0]['before_message'])
+        for kwargs in (
+            dict(proofs=[]), dict(proofs=[proof, proof]), dict(source={}),
+            dict(source={address: replacement + '\n' + replacement}),
+            dict(source={address: replacement.replace('0x10', '0x14')}),
+            dict(proofs=[dict(proof, width=2)]), dict(proofs=[dict(proof, line=2)]),
+            dict(proofs=[dict(proof, status='review')]),
+            dict(before={(address, 1): [dict(text='=', opcode='STORE', anchor='00001021')]}),
+            dict(prior=[dict(old, message='unrelated compiler error')]),
+            dict(prior=[old, old]),
+            dict(current=[dict(old, message='new compiler error')]),
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(link.InventoryError):
+                compare(**kwargs)
+
+    def test_same_message_at_surviving_store_is_not_a_resolved_store(self):
+        address = '00001000'
+        body = '  p->field = value;'
+        old = dict(address=address, severity='error', kind='assignment_type', line='1',
+                   message="incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'Record *'")
+        proof = dict(address=address, anchor='00001010', id='x', line=1, kind='pointer_word_store',
+                     status='apply', width=4, offset=0, original=body,
+                     replacement='  STLibraryStoreWord<0x0>(*p,value);')
+        tokens = {(address, 1): [dict(text='=', opcode='STORE', anchor='00001010')]}
+        with self.assertRaises(link.InventoryError):
+            epoch.compare_compiler_control([old, dict(old, line='2')], [old], [proof], tokens, tokens,
+                {address: body}, {address: body}, {address: proof['replacement']})
+
     def test_historical_views_allow_new_unapplied_discovery_not_changed_old_proof(self):
         old = dict(edits=[dict(id="one", anchor="00001000", status="apply", replacement="exact")], declarations={})
         now = dict(edits=[*old["edits"], dict(id="two", anchor="00002000", status="apply", replacement="new")], declarations={})

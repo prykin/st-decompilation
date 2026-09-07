@@ -1,7 +1,7 @@
 {
   "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39",
+  "accepted_source_sha256": "8cfdc63897bf450ebf8bae10d78e3eb4dbcd0b39808a76df379d9cfbdc1fe9c7",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "compiler_control_extent_transitions": [
@@ -17,6 +17,93 @@
       "reason": "same surviving argument error and machine anchor; only the independently proved neutral carrier extent changed",
       "span_anchor": "006E5E32",
       "storage": "local_2c"
+    }
+  ],
+  "compiler_control_storage_transitions": [
+    {
+      "address": "006E3510",
+      "anchor": "006E35F0",
+      "before_line": 67,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "31518f31450fb48af4e0",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0x10>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3510",
+      "anchor": "006E3600",
+      "before_line": 69,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "4d1eb2cf593a22450b90",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0xc>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3510",
+      "anchor": "006E3610",
+      "before_line": 71,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "58f65d47380ec9c5cf12",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0x28>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3510",
+      "anchor": "006E361B",
+      "before_line": 73,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "450f0b26fc56a9a27c78",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0x2c>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E41D0",
+      "anchor": "006E421D",
+      "before_line": 30,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E41D0",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "ed88772ede670478ab03",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "      STLibraryStoreWord<0x14>(*pAVar1,pDVar2);",
+      "status": "resolved_in_projection_only"
     }
   ],
   "frozen_controls": {
@@ -44,7 +131,7 @@
   "game_compile_controls": {
     "after": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "0cf18503939f64154bc7753d277eed3c5d809db8ba0a1fc835d39c0621cc2b4d"
+      "summary.json": "8ec3ed9716517ba1c60315f33019bb072b39ad94e251fdcbc703e6a0bb57e938"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -58,7 +145,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "40381c4b097a04143b4990512fad7354d39a1d424e9b2698fc892ce2896e1661",
+  "producer_sha256": "45a938735719832f70ea1681587a37ff31f6c36993e91c3b45a680b9315ee093",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {

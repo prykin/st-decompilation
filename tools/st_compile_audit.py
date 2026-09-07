@@ -163,9 +163,10 @@ def regression_snapshot(
     }
 
 
-def compare_regression_snapshot(
+def require_comparable_baseline(
     baseline: Mapping[str, Any], current: Mapping[str, Any]
-) -> dict[str, Any]:
+) -> None:
+    """Shared early/final guard; never rewrites either configuration."""
     if (baseline.get("schema") != REGRESSION_SCHEMA or
             int(baseline.get("schema_version", 0)) != REGRESSION_SCHEMA_VERSION):
         raise AuditError("unsupported compile-regression baseline schema")
@@ -180,6 +181,11 @@ def compare_regression_snapshot(
             ", ".join(mismatches)
         )
 
+
+def compare_regression_snapshot(
+    baseline: Mapping[str, Any], current: Mapping[str, Any]
+) -> dict[str, Any]:
+    require_comparable_baseline(baseline, current)
     regressions: list[dict[str, Any]] = []
     previous_units = baseline.get("translation_units", {})
     current_units = current.get("translation_units", {})
@@ -505,11 +511,26 @@ class CompileAudit:
             ))
         return CompileResult(relative, process.returncode, tuple(diagnostics))
 
+    def configuration(self) -> dict[str, Any]:
+        return {
+            "target_data_model": "ilp32",
+            "pointer_width_bits": 32,
+            "language": "c++17",
+            "ms_extensions": True,
+            "error_limit_per_translation_unit": self.error_limit,
+            "warnings_included": self.include_warnings,
+        }
+
     @supervised
     def run(
         self, baseline: Mapping[str, Any] | None = None
     ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         units = self.validate()
+        if baseline is not None:
+            require_comparable_baseline(baseline, {
+                "compiler": self.compiler_version,
+                "configuration": self.configuration(),
+            })
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.jobs) as pool:
             results = list(pool.map(self.compile_one, units))
         diagnostics = sorted(
@@ -539,14 +560,7 @@ class CompileAudit:
                 "program_semantic_sha256", ""
             ),
             "compiler": self.compiler_version,
-            "configuration": {
-                "target_data_model": "ilp32",
-                "pointer_width_bits": 32,
-                "language": "c++17",
-                "ms_extensions": True,
-                "error_limit_per_translation_unit": self.error_limit,
-                "warnings_included": self.include_warnings,
-            },
+            "configuration": self.configuration(),
             "statistics": {
                 "translation_units": len(results),
                 "passing_translation_units": len(results) - failed,

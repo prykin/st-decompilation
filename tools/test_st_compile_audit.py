@@ -1,18 +1,42 @@
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from st_compile_audit import (
     CompileAudit,
     CompileResult,
+    AuditError,
     Diagnostic,
     SCHEMA_VERSION,
     classify_value_domain,
     compare_regression_snapshot,
     regression_snapshot,
+    require_comparable_baseline,
 )
 
 
 class CompileAuditCommandTests(unittest.TestCase):
+    def test_incomparable_baseline_refuses_before_any_tu_compilation(self):
+        audit = CompileAudit(Path("/tmp/source"), Path("/tmp/audit"), "clang++", 1, 64, True)
+        audit.compiler_version = "clang version 18.1.3"
+        current = dict(schema="st-source-compile-regression-baseline", schema_version=1,
+                       compiler=audit.compiler_version, configuration=audit.configuration())
+        variants = [dict(current, compiler="other compiler"), dict(current, schema_version=0),
+                    dict(current, configuration=dict(current["configuration"], warnings_included=False)),
+                    dict(current, configuration=dict(current["configuration"], error_limit_per_translation_unit=0))]
+        for baseline in variants:
+            with self.subTest(baseline=baseline), patch.object(audit, "validate", return_value=[Path("unit.cpp")]), \
+                    patch.object(audit, "compile_one") as compile_one:
+                with self.assertRaises(AuditError):
+                    audit.run(baseline)
+                compile_one.assert_not_called()
+
+    def test_early_and_final_comparability_share_exact_configuration(self):
+        summary = CompileRegressionTests.summary()
+        snapshot = regression_snapshot(summary, [])
+        self.assertIsNone(require_comparable_baseline(snapshot, summary))
+        self.assertEqual(compare_regression_snapshot(snapshot, snapshot)["status"], "passed")
+
     def test_recovered_x86_source_uses_ilp32_data_model(self):
         audit = CompileAudit(
             source_tree=Path("/tmp/source-tree"),

@@ -51,6 +51,25 @@ have been checked.
 
 ## Current authoritative state
 
+Compiler audits now reject incomparable baseline schema/compiler/error-limit/
+warning-policy settings before compiling the first TU, and repeat the same
+guard at the final per-address comparison. The real incompatible invocation
+refused in 00:00:00. The accepted game source has only producer-identity changes
+in its three metadata files: all 339 payloads pass source equivalence, 328/328
+TUs pass with zero errors and the same 1,477 existing warnings. The new source
+manifest is `8cfdc63897bf450ebf8bae10d78e3eb4dbcd0b39808a76df379d9cfbdc1fe9c7`.
+All 592 tests and Java neutral contracts pass.
+
+The return-epoch publisher initially refused replay after the already accepted
+five pointer-word STORE improvements. It now accounts for each exact resolved
+historical diagnostic through the independently replayed STORE proof and unique
+helper statement, retaining every frozen file. The five explicit
+`compiler_control_storage_transitions` are separate from the one surviving
+carrier-extent transition and do not authorize any ABI change. Baselines must
+not be reset to work around an improved projection. Program/corpus/packed
+snapshot semantics are unchanged; ordinary library writers rebind their own
+reports. See `docs/library-accepted-epochs.md`.
+
 The composed call-domain replay now closes **8/12** lookup-result slices (the
 standalone control remains 6/12). One whole child-walker stack-parameter domain
 and six exact call crossings are proved. Six call frontiers remain across four
@@ -119,7 +138,7 @@ proofs cover existing `undefined4` members in `006E3510` and `006E41D0`.
 public pointer field, pointee or allocator ABI. Raw C and Program state remain
 unchanged; owner-layout and producer-ABI review is explicitly retained.
 
-The game source manifest is now
+The preceding word-store checkpoint's game source manifest was
 `37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39`.
 All 339 payload files / 5,035 bodies / 328 TUs are byte-equivalent to the prior
 accepted source; only producer metadata changed. Fresh independent compilation
