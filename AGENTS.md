@@ -121,6 +121,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   a caller or helper readability regression rejects the coupled candidate.
   The command supplies no persistent parameter promotion or compiler/provider
   acceptance. See `docs/library-parameter-trial.md`.
+- `library-private-parameter-trial` adds only machine-proved private lifetimes
+  to that rollback control. A late High hash can retain a name while ignoring
+  its type; normalized LOAD hashes must be unique and every final private
+  variable must reattach at its exact anchor with the expected type. Existing
+  Listing locals, public records and physical types remain untouched. Private
+  attachment is not compiler/ABI acceptance; coupled caller regressions still
+  reject the whole candidate.
 - `windows-toolchain-check --coff-only` is an SDK-free compiler fixture, not a
   recovered-library build. Keep its real i386 COFF/archive/PE checks, missing-
   provider rejection and explicit incomplete-CRT status. Never reuse fixture

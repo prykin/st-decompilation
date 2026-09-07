@@ -1515,6 +1515,19 @@ repeated controls restore the accepted Program/project bytes and leave the
 19 library errors unchanged. No opaque parameter candidate has been accepted
 or persisted. See `docs/library-parameter-trial.md`.
 
+The coupled private-local probe is implemented as
+`library-private-parameter-trial`. It derives candidates from the sealed opaque
+control and exact machine/SSA domains, with no address list or public record.
+Three byte cursors and two private word-cell cursors now survive fresh Ghidra
+decompilation. The word cells require an early normalized LOAD hash; late
+decompiler hashes preserved names while silently rejecting the types.
+An unmatched sixth initial candidate remains unapplied. The complete coupled
+candidate still fails readability at the four address-only stack-cell callers
+listed above. The accepted Program, corpus, source and 19-error SAPP baseline
+are unchanged. Next: exact stack-cell/argument-alias proof, then complete shared
+compiler controls. A successful private attachment alone is not ABI/provider
+acceptance and does not close Q-066.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

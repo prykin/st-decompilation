@@ -51,6 +51,19 @@ have been checked.
 
 ## Current authoritative state
 
+The new coupled `library-private-parameter-trial` derives five machine-bound
+private locals from a sealed opaque control: three byte-copy cursors and two
+word-cell traversal cursors. All five now survive fresh Ghidra decompilation;
+the complete candidate remains **rejected**, with the four address-only stack
+cell callers still worsening. Nothing is persisted; SAPP remains at 19 errors.
+Late dynamic hashes can attach only a name, and raw register definitions can
+be normalized away. The private-word probe instead uses a unique normalized
+LOAD hash before type recovery, then checks the actual final type/anchor.
+Do not count this as compiler/ABI acceptance or repeat a parameter-only pass.
+Next: exact stack-cell extent/content and full call/escape proof, including
+outgoing-stack alias checks for spills between argument PUSHes and CALL.
+See `docs/library-parameter-trial.md` for the runnable command and restrictions.
+
 The calling-convention checkpoint is committed as `ab884edbde`.
 The subsequent opaque `void *` parameter-only trial also fails readability,
 and no Program change was retained. Public `void **` hypotheses are now

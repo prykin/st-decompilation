@@ -834,10 +834,17 @@ library_output_effects() {
 }
 
 library_return_trial() {
-    local family=$1 mode=${2:-return} scope_dir staging diagnostic status before after driver script
+    local family=$1 mode=${2:-return} neutral_control=${3:-} scope_dir staging diagnostic status before after driver script
+    local -a plan_args=()
     case "$mode" in
         return) driver=st_library_return_trial.py; script=STLibraryReturnTrial.java ;;
         parameter) driver=st_library_parameter_trial.py; script=STLibraryParameterTrial.java ;;
+        private-parameter)
+            driver=st_library_private_parameter_trial.py; script=STLibraryPrivateParameterTrial.java
+            [[ -n "$neutral_control" ]] || fail "private trial requires the sealed opaque control"
+            [[ "$neutral_control" = /* ]] || neutral_control="$repo/$neutral_control"
+            plan_args=(--neutral-control "$neutral_control")
+            ;;
         *) fail "unsupported library ABI trial mode" ;;
     esac
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
@@ -845,7 +852,7 @@ library_return_trial() {
     scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
     staging=$(mktemp -d "$repo/.st-local/library-$mode-trial.XXXXXX") || return
     diagnostic="$staging/headless.log"
-    python3 "$repo/tools/$driver" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" || return
+    python3 "$repo/tools/$driver" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" "${plan_args[@]}" || return
     before=$(project_tree_sha256) || return
     set +e
     "$headless" "$project_root" "$project_name" \
@@ -857,7 +864,7 @@ library_return_trial() {
     after=$(project_tree_sha256)
     [[ "$before" == "$after" ]] || fail "project changed during rollback-only $mode trial"
     if (( status != 0 )) || grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter)Trial' "$diagnostic"; then
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|PrivateParameter)Trial' "$diagnostic"; then
         tail -n 80 -- "$diagnostic"
         return 1
     fi
@@ -866,7 +873,7 @@ library_return_trial() {
         python3 "$repo/tools/st_library_trial_compile.py" --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" --jobs "${ST_COMPILE_JOBS:-4}" || return
     fi
     echo "$mode trial staged at $staging; no persistent application"
-    [[ "$mode" != parameter ]] || echo "Parameter trial is NOT compiler/provider/ABI acceptance; full affected game/library source controls are still required"
+    [[ "$mode" == return ]] || echo "Parameter trial is NOT compiler/provider/ABI acceptance; full affected game/library source controls are still required"
 }
 
 library_return_apply_trial() {
@@ -1122,6 +1129,10 @@ case "$command" in
     library-parameter-trial)
         (( $# == 1 )) || fail "library-parameter-trial requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-parameter-trial library_return_trial "$1" parameter
+        ;;
+    library-private-parameter-trial)
+        (( $# == 2 )) || fail "library-private-parameter-trial requires an audited tag and a sealed opaque control"
+        with_project_read_lock run_logged library-private-parameter-trial library_return_trial "$1" private-parameter "$2"
         ;;
     library-return-apply-trial)
         (( $# == 2 )) || fail "library-return-apply-trial requires one LIBRARY_* tag and a passed trial staging directory"

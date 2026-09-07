@@ -117,3 +117,67 @@ cursors, preserve protected local storage, and require fresh-decompile
 reattachment before repeating the unchanged gates. The two opaque-boundary
 controls reproduce the same rejection; the accepted SAPP debt remains
 18/26 TUs, 19 errors and 64 warnings.
+
+## Coupled private-local probe
+
+```sh
+caffeinate -dims docker/run.sh library-private-parameter-trial \
+  LIBRARY_OURLIB_SAPP .st-local/library-parameter-trial.CONTROL
+```
+
+Replace `CONTROL` with the actual sealed, structurally verified and
+readability-rejected opaque control. The planner replays that control and
+derives all private candidates; it accepts no hand-maintained address list.
+Plans bind the control, exact machine files, Program and transitive producer.
+All artifacts stay under ignored `.st-local/`.
+
+The private-word proof requires closed offset-zero four-byte loads/stores,
+independently proved incoming address roles, complete transparent SSA joins,
+and no scalar use, partial transport, external root, or call/return escape.
+An unrooted cycle of loads cannot prove itself. The byte-cursor proof requires
+one homogeneous source/destination role through physical paired `REP MOVSD`
+and `REP MOVSB`, exact advances and complete def-use. It licenses byte storage,
+not a semantic array or containing record.
+
+Candidate names derive from machine anchor/register/kind. Machine definitions
+and Ghidra symbol-mapping points are recorded separately: a branch-associated
+SSA copy is not itself a register definition. Protected or pre-existing Listing
+locals are never replaced. Every attempted local must reappear with the exact
+type at the required anchor in a fresh decompile; merely persisting its name
+does not count. Failure aborts the coupled transaction and compares the
+restored semantic fingerprint, in addition to the runner's project-byte guard.
+
+The first private-symbol control exposed a real mapping limitation: Ghidra
+retained the names of the two traversal cursors but ignored their types and
+reported `Unable to use type for symbol`. Its
+[late dynamic mapping implementation](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.2_build/Ghidra/Features/Decompiler/src/decompile/cpp/funcdata_varnode.cc#L1273)
+explicitly permits that name-only mapping. A physical register local at the
+raw load point can likewise become an unattached declaration after SSA
+normalization. Neither outcome is an applied repair. The probe therefore
+requires fresh attachment rather than trusting a database type assignment.
+
+These controls do not change the accepted Program, game corpus, generated
+source or frozen SAPP debt. The four address-only stack-cell obligations and
+complete shared compiler/provider acceptance are still separate work.
+
+The refined control uses the existing High register mapping for byte cursors
+and a uniquely replayable **normalized, pre-type-recovery LOAD hash** for
+private word cells. It does not bind a type to an arbitrary register lifetime
+or trust a name-only late hash. Five locals now reattach: three byte cursors
+and two word-cell cursors. A sixth initial candidate has no independently
+matched physical definition and is not applied.
+
+The whole coupled candidate is still rejected at `006E3DD0`, `006E53A0`,
+`006E5970`, and `006E5C70`. The complete declaration/physical-type/ABI checks
+pass, but address-only stack cells still become generic arrays. No private
+candidate is persisted and no new compiler acceptance is claimed. The next
+proof must separate exact stack-cell contents/extent from neighboring count
+and payload storage, and resolve every actual call/escape at that root.
+
+Validation for this tooling checkpoint: 467 public tests, compilation of all
+127 Java sources, actual Ghidra execution, exact semantic/project-byte rollback,
+and two byte-identical before/after trial payloads. The final private gate
+also rechecks the fresh SSA domains before reporting the four caller
+regressions. The accepted 339-file game source inventory remains reusable with
+its existing receipt and producer/input digests. No accepted source or packed
+Program was regenerated for this rejected experiment.

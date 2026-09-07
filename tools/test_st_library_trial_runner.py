@@ -15,6 +15,7 @@ class TrialRunnerTests(unittest.TestCase):
 
     def test_failed_proof_stops_before_headless_even_without_errexit(self):
         for name, args in (("library_return_trial", "LIBRARY_TEST"),
+                           ("library_return_trial", "LIBRARY_TEST private-parameter .st-local/control"),
                            ("library_return_apply_trial", "LIBRARY_TEST .st-local/old")):
             with self.subTest(command=name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory).resolve()

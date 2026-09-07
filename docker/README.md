@@ -182,6 +182,14 @@ promotion or compiler/provider acceptance. The current coupled hypothesis is
 rejected by the per-address readability gate; see
 [`library-parameter-trial.md`](../docs/library-parameter-trial.md).
 
+`./docker/run.sh library-private-parameter-trial LIBRARY_OURLIB_SAPP .st-local/library-parameter-trial.CONTROL`
+is a separate rollback-only coupled probe. Supply the actual sealed opaque
+control directory, not the literal `CONTROL` placeholder. It derives private
+byte-copy and pointer-word lifetimes from machine/SSA evidence, preserves every
+existing Listing local, and rejects names/types which fail to reattach after a
+fresh decompile. Failed attachment also verifies semantic rollback. This command
+is not a persistent applier or a compiler/provider receipt.
+
 ```sh
 ./docker/run.sh core
 ./docker/run.sh deep
