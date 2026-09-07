@@ -19,6 +19,7 @@ from pathlib import Path
 import st_library_scope as scope
 import st_link_surface as link
 from sttool.snapshot import artifact_paths, verified
+from sttool import artifact_inventory
 
 SCHEMA = "st-library-reference-v1"
 PROFILE = "default-options;decompile;C+syntax-tree;timeout=120"
@@ -45,20 +46,11 @@ def context(repo, plan):
 
 
 def file_hashes(root, exclude=()):
-    result = {}
-    for path in artifact_paths(root):
-        if path.is_symlink():
-            raise link.InventoryError("symlinks are not reference artifacts")
-        if path.is_file() and path.relative_to(root).as_posix() not in exclude:
-            result[path.relative_to(root).as_posix()] = link.sha(path)
-    return result
+    return artifact_inventory.file_hashes(root, exclude, link.sha)
 
 
 def check_files(root, expected, exclude=()):
-    if any(Path(p).is_absolute() or ".." in Path(p).parts for p in expected):
-        raise link.InventoryError("unsafe manifest path")
-    if file_hashes(root, exclude) != expected:
-        raise link.InventoryError("reference file inventory/hash mismatch")
+    artifact_inventory.check_files(root, expected, exclude, link.sha)
 
 
 def machine_inputs(repo, plan, raw):

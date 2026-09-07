@@ -31,7 +31,7 @@ int __thiscall st::fn_006E41D0(AppClassTy *this,undefined4 *param_1)
   if (iVar3 == 0) {
     if (local_8->field_0014 == 0) {
       pDVar4 = st::fn_006AE290((DArrayTy *)0x0,10,0x10,10);
-      pAVar2->field_0014 = pDVar4;
+      STLibraryStoreWord<0x14>(*pAVar2,pDVar4);
     }
     st::fn_006AE1C0((DArrayTy *)pAVar2->field_0014,param_1);
     g_currentExceptionFrame = local_50.previous;

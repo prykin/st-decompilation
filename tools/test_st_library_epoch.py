@@ -11,6 +11,17 @@ from sttool.snapshot import file_digest
 
 
 class EpochTests(unittest.TestCase):
+    def test_historical_views_allow_new_unapplied_discovery_not_changed_old_proof(self):
+        old = dict(edits=[dict(id="one", anchor="00001000", status="apply", replacement="exact")], declarations={})
+        now = dict(edits=[*old["edits"], dict(id="two", anchor="00002000", status="apply", replacement="new")], declarations={})
+        self.assertEqual(epoch.replay_historical_adapters(old, now), old)
+        self.assertEqual(len(old["edits"]), 1)
+        for bad in (dict(now, edits=now["edits"] * 2), dict(now, declarations={"new": {}}),
+                    dict(now, edits=now["edits"][1:]),
+                    dict(now, edits=[dict(old["edits"][0], replacement="other"), now["edits"][1]])):
+            with self.assertRaises(link.InventoryError):
+                epoch.replay_historical_adapters(old, bad)
+
     def test_historical_view_must_equal_sealed_trial_not_merely_same_program_label(self):
         with tempfile.TemporaryDirectory() as tmp:
             sealed, current = Path(tmp) / 'sealed', Path(tmp) / 'current'
@@ -82,8 +93,8 @@ class EpochTests(unittest.TestCase):
                         signature_transitions={"00001000": dict(before=old, after=new)})
             member = dict(address="00001000", errors="19", warnings="64", **old)
             with patch.object(guard, "validated_epoch", return_value=data), \
-                    patch.object(epoch.reference, "check_files"), \
-                    patch.object(epoch.link, "read_tsv", return_value=[dict(address="00001000", **new)]):
+                    patch.object(guard, "check_files"), \
+                    patch.object(guard, "read_tsv", return_value=[dict(address="00001000", **new)]):
                 result = epoch.signature_control(scope, "source_views", [member], repo)
                 self.assertEqual(result[0], dict(member, **new))
                 self.assertEqual(member["listing_signature"], old["listing_signature"])
@@ -97,6 +108,9 @@ class EpochTests(unittest.TestCase):
         names = {p.name for p in files}
         self.assertIn("st_library_epoch_guard.py", names)
         self.assertTrue({"st_library_epoch.py", "st_library_return_trial.py", "st_library_boundary.py"}.isdisjoint(names))
+        guards, _ = dependency_files(repo / "tools/st_library_epoch_guard.py")
+        self.assertTrue({"st_source_tree.py", "st_library_views.py", "st_library_reference.py", "st_library_epoch.py",
+                         "st_library_word_stores.py", "st_library_scope.py"}.isdisjoint({p.name for p in guards}))
 
     def test_retention_uses_complete_frozen_payload_not_intermediate_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:

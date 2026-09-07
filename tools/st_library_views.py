@@ -44,6 +44,9 @@ class Facts:
         self.ins = {}
         self.raw_ops = defaultdict(list)
         self.types = {r["path"]: r for r in link.read_tsv(plan / "machine/types.tsv")}
+        self.components = defaultdict(list)
+        for r in link.read_tsv(plan / "machine/components.tsv"):
+            self.components[r["path"]].append(r)
         self.slots = defaultdict(list)
         for t in link.read_tsv(raw / "tokens.tsv"):
             self.tokens[t["function"], int(t["line"])].append(t)
@@ -190,10 +193,12 @@ def storage_candidate(facts, address, body, match, piece):
 def generate(facts, bodies, images):
     from st_source_tree import code_mask
     from st_library_stack_views import generate as stack_views
+    from st_library_word_stores import generate as word_stores
     rows, declarations = [], {}
     for address, body in sorted(bodies.items()):
         mask = code_mask(body)
         rows.extend(stack_views(facts, address, body, mask))
+        rows.extend(word_stores(facts, address, body, mask))
         for pattern, piece in ((PIECE, True), (GAP, False)):
             for match in pattern.finditer(mask):
                 rows.append(storage_candidate(facts, address, body, match, piece))

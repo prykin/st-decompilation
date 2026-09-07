@@ -132,6 +132,34 @@ requires a fresh isolated baseline, not a hash update. Regenerating the plain
 `library-reference` tree deliberately removes the source adapters; rerun
 `library-views` to restore the proof-bound view.
 
+### Neutral pointer-word stores
+
+`st_library_word_stores.py` can retain the exact representation of a pointer
+stored into a neutral four-byte member, without pretending that the whole field
+has acquired that pointer's nominal type. Its `pointer_word_store` proof requires
+the exact direct-call High result, a closed full-EAX machine copy chain, one
+dword store, matching source/owner/offset markup, and a non-overlapping installed
+`undefined4` member. Joins, partial-register clobbers, intervening calls,
+computed producers, changed widths, concrete members and ambiguous tokens refuse
+the adapter. Diagnostics do not supply any part of this evidence.
+
+The source writer emits `STLibraryStoreWord<offset>(*owner, value)`. The helper
+copies exactly four representation bytes; it introduces no numeric conversion,
+field type, alignment assumption, allocator identity or return ABI. Its real
+ILP32 execution test round-trips both a live pointer and null while preserving
+neighboring bytes. Negative controls reject scalar inputs, crossed bounds and
+64-bit pointers. This representation layer can remove a compilation obstruction,
+but the proof explicitly retains owner-layout and producer-ABI review debt.
+
+Current Q-066 replay proves five such stores in two selected bodies. The plain
+storage-view reference has 36 errors / 64 warnings; the separate resumable-INT3
+projection has **20/26 passing TUs, 14 errors / 64 warnings**. Both complete
+per-address compiler gates pass. Raw C, signatures, physical fields, original
+frozen baselines and accepted Program state are unchanged. The five eliminated
+diagnostics are representation obstructions, not five accepted pointer fields.
+
+### Original Q-063 candidate set
+
 The 49 assembly/layout candidates comprise:
 
 | Candidate | Applied | Review | Proof / refusal |

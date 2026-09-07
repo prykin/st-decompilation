@@ -49,6 +49,20 @@ signature. The accepted signature must also match the fresh library reference.
 The ordinary per-address compiler and readability gates still run. Missing or
 stale bindings and arbitrary extra signature fields are rejected.
 
+The consuming guard depends only on neutral artifact IO, byte inventories and
+the exact capsule contract. It does not import source/view producers through
+the reference writer; adding a library adapter cannot silently change the
+validation contract of an already accepted return ABI. The guard's own code or
+neutral dependencies still invalidate that contract and require explicit replay.
+
+During that replay, every historical storage proof and image declaration must
+still reproduce exactly. The analyzer may additionally discover new candidates:
+those are excluded from the historical comparison, not retroactively applied to
+its source. A missing, changed or duplicate old proof is a hard failure. Frozen
+source payloads and complete diagnostics remain bound and unchanged. New views
+must subsequently pass their ordinary source/compiler gates; this historical
+subset check is not permission to promote them or reset a baseline.
+
 Retention is checked against the **complete original baseline file set and
 digests**, not a chain of intermediate view-manifest hashes. A producer replay
 can legitimately change those intermediate hashes while retaining exactly the

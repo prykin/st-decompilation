@@ -16,13 +16,13 @@
   "consumer_parameters": {
     "pointer_use_with_frontiers": 2
   },
-  "diagnostic_rows": 19,
+  "diagnostic_rows": 14,
   "forwarded_pointer_returns": 1,
   "function_results": {
     "analyzed": 3,
-    "review": 15
+    "review": 12
   },
-  "inspected_targets": 18,
+  "inspected_targets": 15,
   "missing_callers": 0,
   "mode": "machine_effect_audit",
   "mutation_enabled": false,
@@ -37,7 +37,7 @@
   },
   "return_roles": {
     "proved_pointer_role": 1,
-    "review": 17
+    "review": 14
   },
   "schema": "st-library-output-effects-v1",
   "status": "passed",

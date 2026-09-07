@@ -16,11 +16,11 @@
     "machine/roots.tsv": "76e7953dfce90b4da9afc1a2c1fe37bb0ff1939e111cd06cff11bab61a3084ad",
     "object_diagnostics.tsv": "94aff31513f48a64934b9356a4126bd7ced8dd8793e5f7158a7ab83d7cbcdd1f",
     "object_surface.tsv": "b4d9a226fbd57353983e99cb8a4ab41bd29bb04eee697ea1c4e6e67e3f5c34c8",
-    "objects/manifest.json": "e6df4b7956acd170a2a993be972348eb78ce38691f2b63ccb20f589d844d37a6",
+    "objects/manifest.json": "b8a9e34dff3a3151f222a744af80cad7d79ff9e4c861b81f2217bef638890cae",
     "objects/symbols.tsv": "40ee12c203606b1997a33098baac6bb4b42ab5cd07833acd27d322dc90531896",
     "objects/units.tsv": "1ab7c15ba2a531db312929719014e40f84c38e2dac93cc45318d3319b27c12d0",
     "source_surface.tsv": "41fc82557f61e9ea5d040d104cc6fb041527b5c4780279b4168f9cbfd04d5f2b",
-    "summary.json": "8c6ab3eb4538915e37c5cb965ed114781f45dd9d4554abce8f6e7bb984fa7141",
+    "summary.json": "d0d532e60ce5dd05b25c6d40c84547c1cbbd08a221d96978ceab79a575144708",
     "symbols.tsv": "ddc649e85f4287b8d1220f1d8aa119c5bfc73cbeea366454352d4228b4b84969"
   },
   "generator_sha256": "d1c19122d9b3d9e4183cc1ca0d77d7b347ff8a958578336edc022c4be2a92b9b",
@@ -38,8 +38,8 @@
     "corpus/unclaimed_ranges.jsonl": "ff8490982b75042f01a380ff4faf56f56300fac687667cc40eee100e156b2133",
     "export_receipt.json": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
     "machine/manifest.tsv": "b8ba1d147741c2770aff9446044dcf0a15387cbba017c9a67541822d5a4e8ae2",
-    "objects/manifest.json": "e6df4b7956acd170a2a993be972348eb78ce38691f2b63ccb20f589d844d37a6",
-    "source_manifest.json": "039372cd86cee3692fcf3c0268b242f9aba18b25d7a193b5dae06b492f928a72"
+    "objects/manifest.json": "b8a9e34dff3a3151f222a744af80cad7d79ff9e4c861b81f2217bef638890cae",
+    "source_manifest.json": "37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39"
   },
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-link-surface-v1"

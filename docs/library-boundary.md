@@ -172,6 +172,43 @@ complete producer/layout contract. Retain the existing names and unrelated
 class components. These observations are review-only and have not changed
 the Program or reduced the 19-error library baseline.
 
+A separate representation-only route now passes its scoped compiler gates:
+retain each neutral member and reproduce only its exact four-byte pointer store with
+`STLibraryStoreWord`. This does not discharge the producer/layout proof above.
+Its eligibility is derived from High/markup and the exact CALL-to-MOV register
+slice, not from `DArrayCreate`, `AppClassTy`, or these example addresses.
+Five stores remove five errors; the separate SAPP breakpoint projection has
+20/26 passing TUs, 14 errors and the same 64 warnings. No Program mutation or
+library ABI acceptance follows from this representation result.
+
+Rebuilding the diagnostic-rooted boundary now inspects 143 functions and
+37,060 instructions, with 107 exact sites into 15 relevant targets and no
+missing recorded callers. The drop from 324 inspected functions is the exact
+consequence of removing five diagnostics, not deletion of Program bodies.
+The frozen `source_views/boundary_review.tsv` still retains the original 19
+obligations, including the five unresolved owner/producer type obligations.
+The current 14-row compiler queue and that retained semantic debt serve
+different purposes; neither is a license to skip future caller coverage.
+
+### Bounded callable follow-up
+
+The two remaining callable diagnostics in `006E4FC0` come from physical slot
+`+8`, currently emitted as `void *`, not from `DoneApp` or the sleep slot.
+The recorded tables at `0079B0A8` and `0079E16C` install `00402B44`, an exact
+direct thunk to `0056A820`. That five-byte body is `MOV EAX,[ECX]` followed by
+`JMP [EAX+4]`: it forwards dynamically to the same receiver's slot `+4`.
+It is not a fixed call to one semantic method and its generic Listing signature
+does not independently prove an ABI.
+
+The next useful general rule is exact virtual-tail forwarding, composed with
+the complete independently proved physical slot family. Inspect fresh machine
+facts for the bridge, both physical target families, caller result consumption
+and cleanup before proposing a slot type. Do not copy a weak neighbor signature,
+invent a `void` return from this single discarded result, or replace the bridge
+with a named direct call. The existing full-scope captures do not yet include
+the five-byte bridge, so accepted C/assembly is currently discovery evidence
+only. No callable mutation is authorized by this note itself.
+
 The next machine-effect layer is documented in
 [library-output-effects.md](library-output-effects.md). Its exact writes and
 caller argument witnesses remain distinct from mutation proposals and full

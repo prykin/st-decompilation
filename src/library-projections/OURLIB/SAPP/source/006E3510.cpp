@@ -67,13 +67,13 @@ undefined4 __thiscall st::fn_006E3510(AppClassTy *this,HINSTANCE param_1)
   g_hInstance_00856D70 = param_1;
   st::fn_006E4290(context,0x1c,4,1,DAT_00856d6c);
   pDVar4 = st::fn_006AE290((DArrayTy *)0x0,5,0xc,5);
-  context->field_0010 = pDVar4;
+  STLibraryStoreWord<0x10>(*context,pDVar4);
   pDVar4 = st::fn_006AE290((DArrayTy *)0x0,0x14,8,10);
-  context->field_000C = pDVar4;
+  STLibraryStoreWord<0xc>(*context,pDVar4);
   pDVar4 = st::fn_006AE290((DArrayTy *)0x0,0x14,0x20,10);
-  context->field_0028 = pDVar4;
+  STLibraryStoreWord<0x28>(*context,pDVar4);
   pDVar4 = st::fn_006AE290((DArrayTy *)0x0,0x14,0x20,10);
-  context->field_002C = pDVar4;
+  STLibraryStoreWord<0x2c>(*context,pDVar4);
   g_currentExceptionFrame = local_50.previous;
   return 1;
 }

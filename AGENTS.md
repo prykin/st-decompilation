@@ -191,6 +191,15 @@ Original binaries are local under ignored `bin/` and must not be committed.
   any additional diagnostic introduced by the storage views. `INT3` is resumable: do not
   turn its synthetic Ghidra `swi`/CALLIND/RETURN tail into abort, a stub, or an
   unproved fallthrough. Its continuation/SSA repair is a separate review layer.
+- A quarantined library projection may express an exact pointer-word store as
+  a four-byte object-representation copy only when one bare pointer value comes
+  from an exact direct-call EAX definition, a closed straight-line machine slice
+  carries it unchanged to one dword MOV, and High/markup/raw p-code agree on the
+  same owner, offset and source value. The destination must be one existing
+  non-overlapping `undefined4` member. This is not a recovered pointer field or
+  return ABI: preserve the neutral declaration and its review obligation. The
+  helper rejects wider pointers, scalar inputs and out-of-bounds spans; never
+  generalize it into a compiler-directed pointer/integer cast.
 - A quarantined library source may widen an existing `undefinedN[]` carrier
   to an exact REP-STOS footprint only when machine count/root/width and the
   forward High cursor agree, the footprint ends at a distinct stack object,

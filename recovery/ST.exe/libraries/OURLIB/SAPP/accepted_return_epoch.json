@@ -1,7 +1,7 @@
 {
   "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "039372cd86cee3692fcf3c0268b242f9aba18b25d7a193b5dae06b492f928a72",
+  "accepted_source_sha256": "37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "compiler_control_extent_transitions": [
@@ -44,7 +44,7 @@
   "game_compile_controls": {
     "after": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "4b43cc627ac40bfbac7162595a518f04886fc5a541cf7e4c848f3ee46f586e0f"
+      "summary.json": "0cf18503939f64154bc7753d277eed3c5d809db8ba0a1fc835d39c0621cc2b4d"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -58,7 +58,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "d7700dd0ce195b86a98a54537cc033dd63b9826c8341d7db94def0d6a0984282",
+  "producer_sha256": "40381c4b097a04143b4990512fad7354d39a1d424e9b2698fc892ce2896e1661",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {
@@ -98,6 +98,6 @@
   "status": "accepted_return_only",
   "trial_compiler_gate_sha256": "1c82bcf9c39b3d097e4ee804d1ecbe48a2d268f6ecd9c42534df0935f461da55",
   "trial_manifest_sha256": "46cad5ac9e34d7fc77a2471daa55afe61f3f9fd1e6ace0e6e4ec00e48a917640",
-  "validation_sha256": "ac658ff0fa2267a30ed89bc84121891fffc399f4e40901b0a8eb19f1ebe899eb",
+  "validation_sha256": "7fe7072b8c5805800b12343b116a7e60212fe6acaf10b9ec8c8b561056787a56",
   "warning_inclusive_game_tus": 328
 }

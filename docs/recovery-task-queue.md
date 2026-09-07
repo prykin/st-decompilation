@@ -1599,6 +1599,25 @@ Before eventual persistence, the complete 54-function coupled control must
 cover 23 game bodies and 31 library bodies (26 SAPP, two DDX, three SND), not
 only the selected SAPP source projection. Q-066 remains open.
 
+The exact neutral pointer-word store follow-up is accepted as a quarantined
+representation layer: five independent direct-CALL/EAX/dword-MOV proofs remove
+five errors across two SAPP functions without a field or prototype mutation.
+The resumable-breakpoint projection now compiles **20/26 TUs**, retaining
+**14 errors and 64 warnings**; the plain reference with storage views retains
+36 errors and the same 64 warnings. Per-address diagnostic gates pass and the
+original baseline files are preserved. Owner-layout and producer-ABI debt is
+not discharged by these object-representation copies.
+
+The game source manifest is
+`37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39`:
+all 339 payload files are byte-equivalent to its predecessor, and a fresh
+328-TU warning-inclusive audit retains zero errors / 1,477 existing warnings
+with per-address nonincrease. Program, corpus and packed snapshot are unchanged.
+The accepted return epoch was independently replayed, not manually rebound.
+Its pure inventory guard no longer imports the optional source adapters;
+historical adapter proofs must reproduce exactly before new candidates can be
+checked through their separate ordinary gates. Q-066 and Q-067 remain open.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

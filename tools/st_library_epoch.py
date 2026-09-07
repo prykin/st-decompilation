@@ -181,6 +181,26 @@ def same_candidate_view_machine(sealed, current, families):
             raise link.InventoryError("compiler projection changed sealed candidate C: " + row["address"])
 
 
+def replay_historical_adapters(historical, current):
+    """Reprove every sealed old edit, without applying newly discovered views.
+
+    Current discovery can be a strict extension. That does not rewrite any
+    historical source, baseline or diagnostic. A missing/modified old proof,
+    duplicate identity or changed declaration is still a hard refusal.
+    """
+    if set(historical) != {"edits", "declarations"} or set(current) != set(historical):
+        raise link.InventoryError("invalid historical view inventory")
+    if historical["declarations"] != current["declarations"]:
+        raise link.InventoryError("historical image declarations no longer replay")
+    old = {r["id"]: r for r in historical["edits"]}
+    now = {r["id"]: r for r in current["edits"]}
+    if len(old) != len(historical["edits"]) or len(now) != len(current["edits"]):
+        raise link.InventoryError("duplicate historical/current view proof")
+    if any(now.get(key) != value for key, value in old.items()):
+        raise link.InventoryError("existing compiler-control views no longer independently replay")
+    return historical
+
+
 def revalidate_compiler_control(repo, scope, trial, before, after):
     """Validate machine/view/source inputs without assuming the new epoch.
 
@@ -211,9 +231,9 @@ def revalidate_compiler_control(repo, scope, trial, before, after):
     # Reprove against the immutable passed candidate, avoiding a circular
     # dependency on a linker inventory for the not-yet-recaptured source epoch.
     proofs, adapters = bp.replay(scope, trial / "after")
-    if (link.read_tsv(projected / "continuations.tsv") != [{k: str(v) for k, v in r.items()} for r in proofs] or
-            link.read_json(projected / "views.json") != adapters):
+    if link.read_tsv(projected / "continuations.tsv") != [{k: str(v) for k, v in r.items()} for r in proofs]:
         raise link.InventoryError("existing compiler-control views no longer independently replay")
+    adapters = replay_historical_adapters(link.read_json(projected / "views.json"), adapters)
     debt = scope / "breakpoint_debt"
     dm = link.read_json(debt / "manifest.json")
     reference.check_files(debt, dm["files"], ("manifest.json",))

@@ -1,24 +1,25 @@
 {
   "abi_accepted": false,
-  "applied": 35,
+  "applied": 40,
   "binding": {
     "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
     "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
-    "library_inventory_sha256": "933f91aa790a7fe27d48f302d253c2af446314205f7d67ff5ef7993d4e367e1e",
+    "library_inventory_sha256": "fa5c6efb40d53ccc6fe5a19db9af0e86228f5c251b8eb18362b1329c042cd783",
     "mode": "audit_only",
     "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
     "schema": "st-library-scope-v1",
     "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
-    "source_manifest_sha256": "039372cd86cee3692fcf3c0268b242f9aba18b25d7a193b5dae06b492f928a72"
+    "source_manifest_sha256": "37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39"
   },
   "boundary_diagnostics": 19,
-  "candidates": 57,
+  "candidates": 62,
   "counts": {
     "breakpoint:review": 22,
     "gap_view:apply": 5,
     "image_declaration:apply": 18,
     "piece:apply": 4,
+    "pointer_word_store:apply": 5,
     "stack_span_declaration:apply": 2,
     "stack_subspan_declaration:apply": 3,
     "stack_subspan_store:apply": 3

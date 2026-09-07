@@ -220,3 +220,21 @@ Validation of this tooling checkpoint: 528 public Python/process tests, all
 copy/zero integration tests pass. The early presentation gate reproduces the
 two expected refusals from the sealed experimental corpus. These tests do not
 replace the pending fresh coupled export and complete compiler controls.
+
+### Next bounded callback frontier
+
+Discovery from accepted instruction/reference exports narrows the callback
+which refused the `00672F00` register lifetime. The load at `00672F12` reads
+`0081194C`; its slot `+4` is called at `00672F17`. The two non-restoration
+external inputs of `00672B60` pass table `007D3FA8`, while the recursive input
+passes the current global. That routine stores its second incoming word into
+the global and saves the old word in the private frame's `+8`; `00672F00`
+restores that saved field. The recorded table cell `007D3FAC` targets
+`006C8E20`, a FIO wrapper already present in the larger read-only frontier.
+
+These are discovery witnesses, not an accepted unique callback target. A
+general rule must close all incoming/table-write/restore flows, validate the
+actual image cell and aliases, and prove normal-return register preservation
+through the wrapper's callees. Its current convention/name cannot provide
+that proof. Do not add the example addresses to a preservation allow-list or
+rerun the unchanged refused private-lifetime trial merely from this note.

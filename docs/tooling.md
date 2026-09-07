@@ -12,6 +12,7 @@ a tooling change. The detailed engineering backlog is
 | --- | --- | --- |
 | Source assembly | `tools/st_source_tree.py` | `sttool/source/`: lexical helpers, type emission, boundaries, calls, storage, readability, publication; one writer, no new semantic evidence |
 | Artifact IO | existing library CLIs | `sttool/artifacts.py`: quoted TSV and explicit legacy escape dialect; UTF-8, exact ordering and independent returned rows |
+| Artifact inventories | existing library validators | `sttool/artifact_inventory.py`: exact recursive byte inventories and safe paths, without importing recovery or source writers |
 | Verification | existing `verify` commands | `sttool/snapshot.py`: command-local content cache, completed proof reuse, final content revalidation; never persistent trust |
 | Producer identity | existing manifest fields | `sttool/producers.py`, `STImplementationIdentity`: sorted transitive local source closure; no paths outside the repo, timestamps or mtime identity |
 | Java loading | `STRecoveryPipeline` / `script-load-audit` | `STScriptLoading`: actual Ghidra provider, helpers loaded, runnable scripts instantiated, exact source resolution |

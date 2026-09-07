@@ -31,3 +31,13 @@ template <class T, std::size_t Offset, class Object>
 static inline STLibraryViewProxy<T, Offset, Object> STLibraryView(Object &object) {
     return STLibraryViewProxy<T, Offset, Object>(object);
 }
+
+// One machine-proved x86 dword store, not a conversion of the pointer value
+// to an integer or a semantic retyping of the destination member.
+template <std::size_t Offset, class Object, class Pointer>
+static inline void STLibraryStoreWord(Object &object, Pointer value) {
+    static_assert(std::is_pointer_v<Pointer>);
+    static_assert(sizeof(Pointer) == 4, "exact x86 pointer representation required");
+    static_assert(Offset + 4 <= sizeof(Object));
+    std::memcpy(reinterpret_cast<unsigned char *>(&object) + Offset, &value, 4);
+}

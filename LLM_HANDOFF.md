@@ -51,6 +51,36 @@ have been checked.
 
 ## Current authoritative state
 
+The exact neutral pointer-word store layer now passes the SAPP reference and
+resumable-breakpoint compiler gates: **20/26 TUs compile, 14 errors and 64
+warnings remain**, down from 18/26 and 19 errors. Five independent CALL-to-MOV
+proofs cover existing `undefined4` members in `006E3510` and `006E41D0`.
+`STLibraryStoreWord` preserves four representation bytes without assigning a
+public pointer field, pointee or allocator ABI. Raw C and Program state remain
+unchanged; owner-layout and producer-ABI review is explicitly retained.
+
+The game source manifest is now
+`37700d21e8e3cc3ee635ed715ba378b6ddb5884e075e01f791c1955815696a39`.
+All 339 payload files / 5,035 bodies / 328 TUs are byte-equivalent to the prior
+accepted source; only producer metadata changed. Fresh independent compilation
+has zero errors and the same 1,477 existing warnings, with complete per-address
+diagnostic nonincrease. The return-only epoch was independently recaptured from
+its original trial/application controls; no baseline hashes or counts were
+edited. Its guard now depends on neutral artifact inventories, not source-view
+writers. Every historical adapter must still reproduce exactly; new discoveries
+are excluded from historical controls and pass their own ordinary gates.
+
+Q-066 remains open, and no recovered Windows `.lib` is accepted. The private
+transport experiments below remain rejected; the five storage views do not
+rescue or authorize their coupled Program mutations. Their 19-error figures
+describe the earlier checkpoint, not the current 14-error SAPP projection.
+The current diagnostic-rooted boundary shrinks to 143 functions / 37,060
+instructions with no missing recorded callers. This is generated inspection
+scope reduction, not lost Program bodies; the frozen 19-row semantic review
+queue still retains the owner/producer obligations behind the five views.
+The final Docker tooling replay passes all 552 tests, including actual ILP32
+positive/negative word-copy controls and the Java contract suite.
+
 The new image-rooted transport proof is still **refused for persistence**, not
 an accepted repair. It derives eleven exact neutral dword fields in the
 48-byte private prefix of `00672F00`, without a public type or semantic names.

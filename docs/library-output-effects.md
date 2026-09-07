@@ -118,6 +118,17 @@ retyping every incoming value of that callee.
 
 ## Current verified result
 
+After the exact pointer-word representation pass, the current diagnostic-rooted
+boundary has 143 functions and 14 errors. The effect audit has 15 targets
+(three complete leaf results, 12 refusals), the same five store effects and
+86 caller-argument witnesses. All seven effect-bearing entries have recorded
+caller coverage. The pointer-return root/wrapper, six closed and six open
+consumer slices, and seven call-boundary frontiers below are unchanged. This
+smaller discovery scope does not discharge the separate owner-layout or
+producer-ABI obligations retained with the five new storage proofs.
+
+The following counts describe the preceding 19-error checkpoint:
+
 The 18 boundary targets yield three complete leaf CFGs and 15 explicit
 refusals. Five stores distinguish one same-value pointer word, one zero word,
 and three opaque words. Eight wrapper effects and 86 caller-argument rows retain
