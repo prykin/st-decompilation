@@ -91,3 +91,61 @@ still has its existing `short *` declaration and therefore an explicit boundary
 cast; this probe supplies no evidence for changing that public declaration.
 Full game/library export and compiler controls remain mandatory before this
 coupled candidate can be accepted or persisted.
+
+## Whole-game control
+
+`library-private-prefix-source-trial` takes the same three arguments as the
+attachment probe. It reproduces the coupled candidate and private prefixes
+inside one rollback transaction, exports independent before/after corpora,
+runs the ordinary export and ABI fixture gates, and then invokes the sole
+source writer and warning-inclusive compiler for every game translation unit.
+The before source must reproduce every accepted payload byte; the after source
+retains the ordinary per-address readability and compiler nonincrease gates.
+No phase receipt replaces the repository's accepted receipt.
+
+The shared `STLibraryCorpusControl` owns copies and content guards only. It does
+not own the Program transaction. Both trial facades seal the isolated output
+and recheck the accepted corpus even on refusal. Plans bind the helper and all
+transitive producers; Java compilation alone does not establish provider load
+or successful execution.
+
+The first combined export retains all 10,407 function entries, 5,035 bodies and
+3,192 typed vtable slots, with no hard export or ABI-fixture error. It still
+has two warnings requiring review: ten newly exposed generic field spellings,
+and five additional `undefined` occurrences in total. The latter is not purely
+cosmetic: `0054EEE0` loses its exact bulk-copy normalization and `00672F00`
+inherits the adjacent cleanup helper's `short *` view. Successful attachment
+or compilation alone must not promote this candidate. These remain bounded
+presentation/private-lifetime obligations; the accepted Program and SAPP
+19-error baseline are unchanged.
+
+That full-source run was stopped during before-source rendering once the
+presentation losses were identified. It has no completed compiler result.
+Both Java phase receipts and semantic rollback are complete and sealed. The
+after corpus manifest is
+`fda4f18113ac8d5937c5c49e0869fa835f394d9ce6bd257c74cc7e217cd3e607`;
+it is an experimental corpus, not the accepted game manifest.
+
+`corpus_presentation_gate.json` now rejects these losses **before** source
+generation: total undefined occurrences must not grow, and normalized
+`bulk_byte_copy` occurrences must not disappear at any stable function address.
+An extra fold in another function cannot compensate. These checks supplement
+the ordinary export/readability gates; they infer no types and accept no ABI.
+The saved experimental corpus is a negative control: 14,577 → 14,582 undefined
+occurrences and one lost fold at `0054EEE0`.
+
+The pointer-step spelling parser now distinguishes element increments from
+explicit integer-address byte increments. It accepts the exact
+`p = (T *)((int)p + 4)` word step and verifies a direct `p = p + n` against the
+declared pointee width. Copy and zero loops use the same check; foreign roots,
+changed cast types, unknown widths, overflow and mismatched steps are refused.
+Program-free integration tests run the complete two-loop exporter pass, not
+only the increment matcher. This is an exporter implementation fix, not yet a
+new accepted corpus. The `00672F00` private record view still requires proof and
+attachment; do not repeat or promote the unchanged combined candidate.
+
+Validation of this tooling checkpoint: 528 public Python/process tests, all
+131 Java sources, pure Java contracts, and complete Program-free exporter
+copy/zero integration tests pass. The early presentation gate reproduces the
+two expected refusals from the sealed experimental corpus. These tests do not
+replace the pending fresh coupled export and complete compiler controls.

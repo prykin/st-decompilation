@@ -123,6 +123,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   Do not merge these records by geometry/global address, fabricate anchors for
   erased copies, or treat attachment success as full source/ABI acceptance.
   See `docs/library-private-prefixes.md`.
+- `library-private-prefix-source-trial` adds isolated complete game export and
+  source controls. Its early presentation gate refuses aggregate undefined
+  growth or loss of a normalized bulk-copy at any function address, even when
+  the ordinary export gate labels the former only a warning. No cross-address
+  compensation or compiler-only acceptance; affected-library controls remain
+  separate and all Program changes still roll back.
 - `library-parameter-trial` is rollback-only and includes shared game callers.
   An exact pointer-bearing word is not an unbounded `void **` array contract.
   Keep heterogeneous count/payload tails and private link-slot views separate;
@@ -519,6 +525,10 @@ Original binaries are local under ignored `bin/` and must not be committed.
   ABI registers remain raw. Do not partially convert the left side of a
   compound assignment when another independent raw address domain is present;
   migrate bodies cached by the older broader rule back through the same guard.
+- Copy/zero normalization must compare pointer advances in bytes: direct
+  `T * + n` uses the declared pointee width, while an explicit x86 `(int)`
+  address advance uses bytes. A same-root, same-type cast does not change that
+  step. Never fold an overlapping one-byte step into a four-byte transfer.
 - An exact machine-word field copy may transfer an independently observed
   contained subfield width to the corresponding byte offset at the other end.
   Stage transfers from one snapshot and carry geometry only—never signedness or

@@ -253,12 +253,6 @@ public class STDecompExport extends GhidraScript {
         "[ \\t]*=[ \\t]*(?<count>0x[0-9A-Fa-f]+|[0-9]+);[ \\t]*" +
         "\\k<counter>[ \\t]*!=[ \\t]*0;[ \\t]*\\k<counter>[ \\t]*=[ \\t]*" +
         "\\k<counter>[ \\t]*(?:\\+[ \\t]*-1|-[ \\t]*1)\\)[ \\t]*\\{[ \\t]*$");
-    private static final Pattern POINTER_INCREMENT = Pattern.compile(
-        "^(?<name>[A-Za-z_$][A-Za-z0-9_$]*)[ \\t]*=[ \\t]*\\k<name>" +
-        "[ \\t]*\\+[ \\t]*1;$");
-    private static final Pattern BYTE_POINTER_INCREMENT = Pattern.compile(
-        "^(?<name>[A-Za-z_$][A-Za-z0-9_$]*)[ \\t]*=[ \\t]*" +
-        "\\([^;]+\\)[ \\t]*\\(\\(int\\)[ \\t]*\\k<name>[ \\t]*\\+[ \\t]*1\\);$");
     private static final Pattern BYTE_POINTER_INCREMENT_FOUR = Pattern.compile(
         "^(?<name>[A-Za-z_$][A-Za-z0-9_$]*)[ \\t]*=[ \\t]*\\k<name>" +
         "[ \\t]*\\+[ \\t]*4;$");
@@ -8699,7 +8693,7 @@ public class STDecompExport extends GhidraScript {
         for (int index = start; index < start + 3; index++) {
             String statement = lines[index].trim();
             String increment = incrementedPointer(statement, width,
-                declarations, byteIncrements);
+                declarations);
             if (increment != null) {
                 increments.add(increment);
                 continue;
@@ -8716,10 +8710,13 @@ public class STDecompExport extends GhidraScript {
     }
 
     private String incrementedPointer(String statement, int transferWidth,
-            Map<String, PointerDeclaration> declarations,
-            boolean allowByteCast) {
-        String direct = incrementedPointer(statement, allowByteCast);
-        if (direct != null) return direct;
+            Map<String, PointerDeclaration> declarations) {
+        int assignment = statement.indexOf('=');
+        String name = assignment < 0 ? "" : statement.substring(0, assignment).trim();
+        PointerDeclaration declaration = declarations.get(name);
+        if (declaration != null && STExportText.exactPointerAdvance(statement, name,
+                declaration.type + "*".repeat(declaration.stars),
+                declaration.width, transferWidth)) return name;
         Matcher structural = STRUCTURAL_FIELD_POINTER_INCREMENT.matcher(statement);
         if (structural.matches()) {
             Long base = structural.group("direct") != null ?
@@ -8731,30 +8728,13 @@ public class STDecompExport extends GhidraScript {
                     declarations.containsKey(structural.group("name")))
                 return structural.group("name");
         }
-        if (transferWidth <= 1) return null;
-        Matcher bytes = Pattern.compile(
-            "^(?<name>[A-Za-z_$][A-Za-z0-9_$]*)[ \\t]*=[ \\t]*\\k<name>" +
-            "[ \\t]*\\+[ \\t]*" + transferWidth + ";$").matcher(statement);
-        if (!bytes.matches()) return null;
-        PointerDeclaration declaration = declarations.get(bytes.group("name"));
-        return declaration != null && declaration.width == 1 ?
-            bytes.group("name") : null;
+        return null;
     }
 
     private Long hexDigits(String value) {
         if (value == null || value.isBlank()) return null;
         try { return Long.parseUnsignedLong(value, 16); }
         catch (NumberFormatException ignored) { return null; }
-    }
-
-    private String incrementedPointer(String statement,
-            boolean allowByteCast) {
-        if (allowByteCast) {
-            Matcher cast = BYTE_POINTER_INCREMENT.matcher(statement);
-            if (cast.matches()) return cast.group("name");
-        }
-        Matcher direct = POINTER_INCREMENT.matcher(statement);
-        return direct.matches() ? direct.group("name") : null;
     }
 
     private CopyBody copyStatement(String statement, int width,
@@ -9107,7 +9087,7 @@ public class STDecompExport extends GhidraScript {
         String pointer = zeroStatement(lines[start].trim(), width,
             declarations);
         String increment = incrementedPointer(lines[start + 1].trim(),
-            byteIncrement);
+            width, declarations);
         if (pointer != null && pointer.equals(increment))
             return new ZeroLoopBody(pointer, 2);
         if (width != 4 || start + 4 >= lines.length) return null;

@@ -1565,6 +1565,22 @@ acceptance: the exact combined candidate needs full game/library source,
 compiler and ABI controls. The accepted SAPP baseline remains 19 errors / 64
 warnings. See `docs/library-private-prefixes.md`.
 
+The subsequent whole-game export reproduces that candidate and passes its
+ordinary export/ABI gates, but review still rejects it: `0054EEE0` loses its
+bulk-copy normalization and `00672F00` gains short-scaled transport reads.
+Total undefined occurrences grow from 14,577 to 14,582. The costly before-source
+render was stopped after these findings; no completed compiler or library
+acceptance is claimed. Program semantics/project bytes are restored and all
+accepted artifacts remain unchanged.
+
+The full-source trial now has an early deterministic presentation gate for
+total undefined growth and per-address bulk-copy loss. Exact explicit byte
+increments are supported by the shared copy/zero spelling parser; complete
+loop tests also reject one-byte steps incorrectly presented as word steps.
+Next: independently prove the remaining private image-rooted transport view,
+then rerun the complete coupled game/library controls. Keep the 19-error SAPP
+baseline; Q-066 and the 176-member library build are not complete.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

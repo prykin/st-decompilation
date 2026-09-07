@@ -33,6 +33,38 @@ public final class STExportText {
         "[ \\t]*\\+[ \\t]*0x8000[ \\t]*>>[ \\t]*0x10"
     );
 
+    /** Exact x86 pointer-step spelling, not an inferred pointee or array type.
+     * Direct addition is in declared elements; an explicit (int) address is
+     * in bytes. Unknown widths, changed cast types and compound expressions
+     * are refused. The caller separately proves the copy/zero loop body.
+     */
+    public static boolean exactPointerAdvance(String statement, String name,
+            String pointerType, int pointeeWidth, int transferWidth) {
+        if (statement == null || name == null || pointerType == null ||
+                pointeeWidth <= 0 || transferWidth <= 0 ||
+                !name.matches("[A-Za-z_$][A-Za-z0-9_$]*")) return false;
+        String variable = Pattern.quote(name);
+        String literal = "(?<step>0[xX][0-9A-Fa-f]+|[0-9]+)";
+        Matcher direct = Pattern.compile("^" + variable + "\\s*=\\s*" + variable +
+            "\\s*\\+\\s*" + literal + ";$").matcher(statement.trim());
+        Matcher bytes = Pattern.compile("^" + variable + "\\s*=\\s*\\(" +
+            "(?<cast>[A-Za-z_$][A-Za-z0-9_$: \\t]*\\s*\\*+[ \\t]*)\\)\\s*" +
+            "\\(\\(int\\)\\s*" + variable + "\\s*\\+\\s*" + literal + "\\);$")
+            .matcher(statement.trim());
+        boolean elements = direct.matches();
+        if (!elements && (!bytes.matches() ||
+                !bytes.group("cast").replaceAll("\\s+", "").equals(pointerType.replaceAll("\\s+", ""))))
+            return false;
+        String text = (elements ? direct : bytes).group("step");
+        long step;
+        try { step = text.regionMatches(true, 0, "0x", 0, 2) ?
+            Long.parseLong(text.substring(2), 16) : Long.parseLong(text); }
+        catch (NumberFormatException invalid) { return false; }
+        // The bounded positive test also makes the multiplication overflow-free.
+        return step > 0 && step <= transferWidth &&
+            step * (elements ? pointeeWidth : 1L) == transferWidth;
+    }
+
     public static Result normalizeRedundantSignedNarrowPromotions(String code) {
         if (code == null || code.isEmpty() || !code.contains("(int)"))
             return new Result(code, 0);

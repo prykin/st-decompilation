@@ -25,6 +25,7 @@ library-parameter-trial	1	1	read
 library-private-parameter-trial	2	2	read
 library-private-source-trial	2	2	read
 library-private-prefix-trial	3	3	read
+library-private-prefix-source-trial	3	3	read
 library-trial-frontier	2	2	read
 library-scope	1	*	read
 library-views	1	1	none

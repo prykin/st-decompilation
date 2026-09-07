@@ -10,6 +10,48 @@ import st_library_private_source_trial as trial
 
 
 class SourceControlTests(unittest.TestCase):
+    def corpus(self, stage, phase, count=10, copies=()):
+        root = stage / "full-source" / phase / "decomp/ST.exe"
+        root.mkdir(parents=True, exist_ok=True)
+        trial.link.write_json(root / "manifest.json", dict(phase=phase))
+        trial.link.write_json(root / "decomp_quality_summary.json",
+            dict(categories=[dict(kind="undefined_type", occurrences=count)]))
+        (root / "pseudocode_idioms.jsonl").write_text("".join(json.dumps(dict(
+            kind="bulk_byte_copy", status="normalized", function_address=a, occurrences=n)) + "\n" for a, n in copies))
+
+    def test_early_presentation_control_preserves_per_address_copy_folds(self):
+        for change in ("none", "undefined", "copy_loss", "compensated_loss"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
+                stage = Path(directory)
+                self.corpus(stage, "before", copies=[("00001000", 2)])
+                self.corpus(stage, "after", 11 if change == "undefined" else 10,
+                    [("00001000", 2)] if change in {"none", "undefined"} else
+                    [("00001000", 1), ("00002000", 4)] if change == "compensated_loss" else [])
+                if change == "none":
+                    self.assertEqual(trial.corpus_presentation_control(stage)["status"], "passed")
+                else:
+                    with self.assertRaises(trial.link.InventoryError):
+                        trial.corpus_presentation_control(stage)
+                    report = trial.link.read_json(stage / "corpus_presentation_gate.json")
+                    self.assertEqual(report["status"], "rejected")
+                    self.assertFalse(report["persistent_application"])
+
+    def test_presentation_loss_stops_before_source_or_compiler(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            self.fixture(repo / "src/ST.exe")
+            stage = repo / ".st-local/trial"
+            for phase in ("before", "after"):
+                self.corpus(stage, phase, 10 if phase == "before" else 11)
+                receipt = stage / "full-source" / phase / "recovery/ST.exe/export_receipt.json"
+                receipt.parent.mkdir(parents=True)
+                trial.link.write_json(receipt, dict(status="passed", program_semantic_sha256=phase))
+            with patch.object(trial, "SourceTreeGenerator") as writer, patch.object(trial.compile_trial, "TrialCompiler") as compiler:
+                with self.assertRaisesRegex(trial.link.InventoryError, "undefined occurrences"):
+                    trial.compile_game_controls(repo, stage, dict(before="before", after="after"))
+                writer.assert_not_called()
+                compiler.assert_not_called()
+
     def fixture(self, root):
         root.mkdir(parents=True, exist_ok=True)
         (root / "unit.cpp").write_text("int function() { return 1; }\n")
@@ -122,6 +164,7 @@ class SourceControlTests(unittest.TestCase):
                 self.fixture(accepted)
                 stage = repo / ".st-local/trial"
                 for phase in ("before", "after"):
+                    self.corpus(stage, phase)
                     recovery = stage / "full-source" / phase / "recovery/ST.exe"
                     recovery.mkdir(parents=True)
                     trial.link.write_json(recovery / "export_receipt.json",

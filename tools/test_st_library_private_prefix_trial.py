@@ -2,6 +2,7 @@ from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import st_library_private_prefix_trial as trial
 import st_library_private_prefixes as prefix
@@ -73,6 +74,38 @@ class PrefixPlanTests(unittest.TestCase):
             link.write_tsv(path, ["key", "value"], [dict(key="x", value="a"), dict(key="x", value="b")])
             with self.assertRaises(link.InventoryError):
                 trial.mapping(path)
+
+    def test_failed_full_export_never_reaches_source_writer_or_compiler(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidate = root / "trial"
+            state = candidate / "candidate-state/ST.exe"
+            state.mkdir(parents=True)
+            (state / "program_semantic.sha256").write_text("candidate")
+            def rows(path):
+                if path.name == "files.tsv":
+                    return [dict(path="bound", sha256="digest")]
+                if path.name == "abi_regression_report.tsv":
+                    return [dict(severity="info")]
+                return [dict(key="program_semantic_sha256", value="accepted")]
+            with patch.object(trial.link, "read_tsv", side_effect=rows), \
+                    patch.object(trial.reference, "check_files"), \
+                    patch.object(trial.link, "read_json", return_value=dict(status="failed")), \
+                    patch.object(trial.source, "compile_game_controls") as compile_:
+                with self.assertRaisesRegex(link.InventoryError, "genuine passed"):
+                    trial.verify_source_controls(root, root / "plan", candidate)
+                compile_.assert_not_called()
+
+    def test_existing_abi_error_is_not_hidden_by_an_attachment_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def rows(path):
+                return [dict(severity="error")] if path.name == "abi_regression_report.tsv" else [dict(path="bound", sha256="digest")]
+            with patch.object(trial.link, "read_tsv", side_effect=rows), patch.object(trial.reference, "check_files"), \
+                    patch.object(trial.source, "compile_game_controls") as compile_:
+                with self.assertRaisesRegex(link.InventoryError, "ABI fixture"):
+                    trial.verify_source_controls(root, root / "plan", root / "trial")
+                compile_.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -11,8 +11,12 @@ import ghidra.program.model.pcode.*;
 import ghidra.program.model.address.AddressSpace;
 import ghidra.program.model.symbol.SourceType;
 
-public final class STLibraryPrivatePrefixTrial extends STLibraryPrivateParameterTrial {
-    private Path output;
+public class STLibraryPrivatePrefixTrial extends STLibraryPrivateParameterTrial {
+    protected Path output;
+    protected String probeMode() { return "rollback_only_attachment_probe"; }
+    protected void beforeCandidate(Path plan) throws Exception {}
+    protected void examineCandidate(Path plan) throws Exception {}
+    protected void finishControls() throws Exception {}
 
     private Map<String, String> bindings(Path path) throws Exception {
         Map<String, String> values = new TreeMap<>();
@@ -41,7 +45,7 @@ public final class STLibraryPrivatePrefixTrial extends STLibraryPrivateParameter
         Map<String, String> proof = bindings(plan.resolve("prefix_binding.tsv"));
         if (!schema().equals(base.get("schema")) || !"rollback_only".equals(base.get("mode")) ||
                 !"st-library-private-prefix-trial-v1".equals(proof.get("schema")) ||
-                !"rollback_only_attachment_probe".equals(proof.get("mode")) ||
+                !probeMode().equals(proof.get("mode")) ||
                 !STLibraryScope.sha(plan.resolve("binding.tsv")).equals(proof.get("private_plan_sha256")))
             throw new IllegalStateException("No exact private/prefix probe binding");
         for (var values : List.of(base, proof)) {
@@ -74,6 +78,7 @@ public final class STLibraryPrivatePrefixTrial extends STLibraryPrivateParameter
         if (!accepted.equals(base.get("program_semantic_sha256"))) throw new IllegalStateException("Stale accepted Program");
         int transaction = currentProgram.startTransaction("Probe private recursive prefixes (always rollback)");
         try {
+            beforeCandidate(plan);
             super.applyProposals(proposals);
             if (!semantic("coupled-state").equals(proof.get("coupled_semantic_sha256")))
                 throw new IllegalStateException("Current coupled candidate differs from sealed failure-time proof");
@@ -98,9 +103,12 @@ public final class STLibraryPrivatePrefixTrial extends STLibraryPrivateParameter
             if (!afterTypes.keySet().equals(expectedTypes)) throw new IllegalStateException("Unexpected physical type additions: " + afterTypes.keySet());
             capture("after-prefix", records);
             semantic("candidate-state");
+            examineCandidate(plan);
         } finally {
-            currentProgram.endTransaction(transaction, false);
-            if (!accepted.equals(semantic("restored-state"))) throw new IllegalStateException("Private prefix probe failed to restore Program");
+            try {
+                currentProgram.endTransaction(transaction, false);
+                if (!accepted.equals(semantic("restored-state"))) throw new IllegalStateException("Private prefix probe failed to restore Program");
+            } finally { finishControls(); }
         }
         List<String> inventory = new ArrayList<>();
         inventory.add(STLibraryViewFacts.row("key", "value"));

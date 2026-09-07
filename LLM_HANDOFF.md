@@ -51,6 +51,26 @@ have been checked.
 
 ## Current authoritative state
 
+The combined private-prefix **full export** now passes the ordinary hard
+export/ABI gates, but remains rejected on presentation review. `0054EEE0`
+loses a bulk-copy fold, `00672F00` inherits a neighboring `short *` cleanup
+view, and total undefined occurrences grow 14,577 → 14,582. The run was stopped
+during before-source rendering; no completed game/compiler/library acceptance
+follows. The accepted Program/project bytes and all tracked projections remain
+unchanged. See `docs/library-private-prefixes.md` for the exact candidate and
+experimental corpus identities.
+
+`library-private-prefix-source-trial` is now the complete isolated game-control
+entry. Shared `STLibraryCorpusControl` handles real corpus copies and finally
+guards/seals. An early presentation gate rejects undefined-count growth and
+per-address normalized bulk-copy loss before expensive source generation.
+The exporter pointer-step parser now recognizes exact integer-address byte
+advances and checks direct increments in declared element units, with complete
+copy/zero-loop integration tests. The remaining private image-rooted transport
+view needs independent proof/attachment before another coupled trial. Do not
+repeat the unchanged rejected candidate or treat tooling tests as a library
+build. SAPP remains 19 errors / 64 warnings; no recovered `.lib` is accepted.
+
 The new rollback-only `library-private-prefix-trial` closes the two local-view
 defects in a bounded attachment probe: separate machine-derived recursive
 prefixes for `006C1BA0` and `006C1F90`, three local anchors, no further public/global

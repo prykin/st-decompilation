@@ -24,7 +24,8 @@ from sttool.snapshot import verified
 
 SCHEMA = "st-library-private-source-trial-v1"
 TOOLS = private.TOOLS + ("tools/st_library_private_source_trial.py", "tools/st_source_reuse.py",
-    "scripts/STLibraryPrivateSourceTrial.java", "scripts/STDecompExport.java", "scripts/STExportRegressionGate.java")
+    "scripts/STLibraryPrivateSourceTrial.java", "scripts/STLibraryCorpusControl.java",
+    "scripts/STDecompExport.java", "scripts/STExportRegressionGate.java")
 
 
 def accepted_source(repo):
@@ -104,9 +105,62 @@ def compiler_diagnostics(root):
     return Counter((r.get("address", ""), r["severity"], r["kind"], r["message"]) for r in rows)
 
 
+def corpus_presentation_control(stage):
+    """Reject known presentation losses before the expensive source writer.
+
+    The ordinary export gate treats aggregate undefined occurrences as a
+    warning. That is not sufficient for accepting this coupled boundary trial.
+    Nor may another function's new copy fold compensate for an existing fold
+    which disappeared. These are rejection criteria, never type evidence.
+    Callers must first verify the complete sealed corpus and genuine receipts.
+    """
+    counts, copies, manifests = {}, {}, {}
+    for phase in ("before", "after"):
+        corpus = stage / "full-source" / phase / "decomp/ST.exe"
+        summary = link.read_json(corpus / "decomp_quality_summary.json")
+        categories = summary.get("categories", [])
+        undefined = [r for r in categories if r.get("kind") == "undefined_type"]
+        if len(undefined) != 1 or type(undefined[0].get("occurrences")) is not int or undefined[0]["occurrences"] < 0:
+            raise link.InventoryError("missing/ambiguous exact undefined-occurrence control")
+        counts[phase] = undefined[0]["occurrences"]
+        copies[phase] = Counter()
+        for row in link.read_jsonl(corpus / "pseudocode_idioms.jsonl"):
+            if row.get("kind") != "bulk_byte_copy" or row.get("status") != "normalized":
+                continue
+            address, occurrences = row.get("function_address", ""), row.get("occurrences")
+            if (len(address) != 8 or any(c not in "0123456789ABCDEF" for c in address) or
+                    type(occurrences) is not int or occurrences <= 0):
+                raise link.InventoryError("invalid address-stable bulk-copy control")
+            copies[phase][address] += occurrences
+        manifests[phase] = link.sha(corpus / "manifest.json")
+    losses = [dict(function=a, before=copies["before"][a], after=copies["after"][a])
+              for a in sorted(copies["before"]) if copies["after"][a] < copies["before"][a]]
+    reasons = []
+    if counts["after"] > counts["before"]:
+        reasons.append(f"undefined occurrences increased: {counts['before']} -> {counts['after']}")
+    if losses:
+        reasons.append("normalized bulk-copy loss: " + ", ".join(r["function"] for r in losses))
+    result = dict(schema="st-library-corpus-presentation-control-v1",
+        status="rejected" if reasons else "passed", reasons=reasons,
+        manifests=manifests, undefined_occurrences=counts, bulk_copy_losses=losses,
+        abi_accepted=False, persistent_application=False)
+    link.write_json(stage / "corpus_presentation_gate.json", result)
+    if reasons:
+        raise link.InventoryError("; ".join(reasons))
+    return result
+
+
 def compile_game_controls(repo, stage, semantic):
     results, snapshots, manifests, payloads = {}, {}, {}, {}
     accepted = source_payload(repo / "src/ST.exe")
+    # Validate both phases and cheap presentation controls before spending
+    # minutes rendering the accepted before source of an already bad candidate.
+    for phase in ("before", "after"):
+        receipt = stage / "full-source" / phase / "recovery/ST.exe/export_receipt.json"
+        actual = link.read_json(receipt)
+        if actual.get("status") != "passed" or actual.get("program_semantic_sha256") != semantic[phase]:
+            raise link.InventoryError("full game export lacks the exact trial Program receipt: " + phase)
+    corpus_presentation_control(stage)
     for phase in ("before", "after"):
         control = stage / "full-source" / phase
         corpus = control / "decomp/ST.exe"

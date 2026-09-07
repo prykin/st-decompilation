@@ -9,9 +9,11 @@ import argparse
 from collections import defaultdict
 from pathlib import Path
 import tempfile
+import shutil
 
 import st_library_private_prefixes as prefixes
 import st_library_private_parameter_trial as private
+import st_library_private_source_trial as source
 import st_library_reference as reference
 import st_library_scope as scope
 import st_library_return_trial as trials
@@ -19,8 +21,9 @@ import st_link_surface as link
 
 SCHEMA = "st-library-private-prefix-trial-v1"
 TOOLS = private.TOOLS + ("tools/st_library_private_prefix_trial.py", "tools/st_library_private_prefixes.py",
-                         "scripts/STLibraryPrivatePrefixTrial.java")
+                         "scripts/STLibraryPrivatePrefixTrial.java", "scripts/STLibraryPrivatePrefixSourceTrial.java")
 FILES = ("prefix_records.tsv", "prefix_fields.tsv", "prefix_locals.tsv", "prefix_proofs.json", "prefix_binding.tsv")
+SOURCE_FILES = ("source_files.tsv", "source_binding.tsv")
 
 
 def mapping(path):
@@ -115,7 +118,7 @@ def records(proofs, tokens):
     return result, fields, locals_
 
 
-def plan(repo, parent, output, neutral, rejected):
+def plan(repo, parent, output, neutral, rejected, full_source=False, *, check_space=True):
     high, semantic = rejected_facts(repo, rejected)
     private.plan(repo, parent, output, neutral)
     proof = prefixes.derive(link.read_tsv(parent / "boundary_audit/machine/instructions.tsv"),
@@ -127,22 +130,29 @@ def plan(repo, parent, output, neutral, rejected):
     for name, rows in (("prefix_records.tsv", recs), ("prefix_fields.tsv", fields), ("prefix_locals.tsv", locals_)):
         link.write_tsv(output / name, list(rows[0]), rows)
     link.write_json(output / "prefix_proofs.json", proof)
-    binding = dict(schema=SCHEMA, mode="rollback_only_attachment_probe", private_plan_sha256=link.sha(output / "binding.tsv"),
+    binding = dict(schema=SCHEMA, mode="rollback_only_full_source_probe" if full_source else "rollback_only_attachment_probe",
+        private_plan_sha256=link.sha(output / "binding.tsv"),
         coupled_semantic_sha256=semantic, rejected_control=rejected.relative_to(repo).as_posix(),
         rejected_high_sha256=link.sha(high / "manifest.tsv"), rejected_files_sha256=link.sha(rejected / "full-source/files.tsv"))
     binding.update({name: link.sha(output / name) for name in FILES if name != "prefix_binding.tsv"})
     binding.update(trials.tool_bindings(repo, TOOLS))
     link.write_tsv(output / "prefix_binding.tsv", ["key", "value"], [dict(key=k, value=v) for k, v in sorted(binding.items())])
+    if full_source:
+        source.source_binding(repo, output)
+        corpus_size = sum(p.stat().st_size for p in (repo / "decomp/ST.exe").rglob("*") if p.is_file())
+        if check_space and shutil.disk_usage(repo).free < 3 * corpus_size + 512 * 1024 * 1024:
+            raise link.InventoryError("insufficient space for full private-prefix corpus controls")
     return recs, locals_
 
 
 def verify_plan(repo, parent, output):
     binding, base = mapping(output / "prefix_binding.tsv"), mapping(output / "binding.tsv")
+    full_source = binding["mode"] == "rollback_only_full_source_probe"
     with tempfile.TemporaryDirectory(prefix="st-private-prefix-plan-") as temporary:
         expected = Path(temporary)
         result = plan(repo, parent, expected, private.local_stage(repo, repo / base["neutral_control"]),
-                      private.local_stage(repo, repo / binding["rejected_control"]))
-        for name in (*private.FILES, *FILES):
+                      private.local_stage(repo, repo / binding["rejected_control"]), full_source, check_space=False)
+        for name in (*private.FILES, *FILES, *(SOURCE_FILES if full_source else ())):
             if link.sha(expected / name) != link.sha(output / name):
                 raise link.InventoryError("private prefix plan no longer replays: " + name)
     return result
@@ -197,6 +207,26 @@ def verify_trial(repo, parent, plan_root, candidate):
     return len(records_)
 
 
+def verify_source_controls(repo, plan_root, candidate):
+    root = candidate.parent / "full-source"
+    rows = link.read_tsv(root / "files.tsv")
+    expected = {r["path"]: r["sha256"] for r in rows}
+    if not expected or len(expected) != len(rows):
+        raise link.InventoryError("missing/duplicate full private-prefix corpus inventory")
+    reference.check_files(root, expected, ("files.tsv",))
+    abi = link.read_tsv(candidate / "abi-gate/abi_regression_report.tsv")
+    if not abi or any(r["severity"] == "error" for r in abi):
+        raise link.InventoryError("existing ABI fixture gate rejected private-prefix candidate")
+    semantic = dict(before=mapping(plan_root / "binding.tsv")["program_semantic_sha256"],
+        after=(candidate / "candidate-state/ST.exe/program_semantic.sha256").read_text().strip())
+    for phase in ("before", "after"):
+        receipt = link.read_json(root / phase / "recovery/ST.exe/export_receipt.json")
+        if (receipt.get("status") != "passed" or receipt.get("program_semantic_sha256") != semantic[phase] or
+                receipt.get("current_manifest_sha256") != link.sha(root / phase / "decomp/ST.exe/manifest.json")):
+            raise link.InventoryError("private-prefix export is not a genuine passed phase receipt")
+    return source.compile_game_controls(repo, candidate.parent, semantic)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("plan", "verify-plan", "verify"))
@@ -206,6 +236,7 @@ def main():
     parser.add_argument("--neutral-control", type=Path)
     parser.add_argument("--rejected", type=Path)
     parser.add_argument("--trial", type=Path)
+    parser.add_argument("--full-source", action="store_true")
     args = parser.parse_args()
     try:
         repo, parent, output = args.repo.resolve(), args.scope.resolve(), args.plan.resolve()
@@ -213,17 +244,31 @@ def main():
         if args.mode == "plan":
             if args.neutral_control is None or args.rejected is None:
                 raise ValueError("plan requires both sealed controls")
-            recs, locals_ = plan(repo, parent, output, args.neutral_control.resolve(), args.rejected.resolve())
+            recs, locals_ = plan(repo, parent, output, args.neutral_control.resolve(), args.rejected.resolve(), args.full_source)
         elif args.mode == "verify-plan":
             recs, locals_ = verify_plan(repo, parent, output)
         else:
             if args.trial is None:
                 raise ValueError("verify requires --trial")
             count = verify_trial(repo, parent, output, args.trial.resolve())
+            if mapping(output / "prefix_binding.tsv")["mode"] == "rollback_only_full_source_probe":
+                candidate = args.trial.resolve()
+                try:
+                    compiled = verify_source_controls(repo, output, candidate)
+                except (link.InventoryError, ValueError, OSError, RuntimeError) as failure:
+                    link.write_json(candidate.parent / "game_source_gate.json", dict(schema=SCHEMA,
+                        status="rejected", reason=str(failure), abi_accepted=False, persistent_application=False,
+                        library_compiler_checked=False, trial_sha256=link.sha(candidate / "manifest.tsv")))
+                    raise
+                link.write_json(candidate.parent / "game_source_gate.json", dict(schema=SCHEMA,
+                    status="game_controls_passed", abi_accepted=False, persistent_application=False,
+                    library_compiler_checked=False, trial_sha256=link.sha(candidate / "manifest.tsv"), **compiled))
+                print("Private-prefix full game controls passed; affected-library compiler/provider acceptance still required")
+                return
             print(f"Private prefix attachment verified: {count} records; Program rolled back; no source/ABI/compiler acceptance")
             return
         print(f"Private recursive-prefix probe: {len(recs)} separate records, {len(locals_)} locals; no public type/ABI/persistence acceptance")
-    except (link.InventoryError, ValueError, KeyError, OSError) as failure:
+    except (link.InventoryError, ValueError, KeyError, OSError, RuntimeError) as failure:
         parser.exit(1, f"Private prefix probe refused: {failure}\n")
 
 
