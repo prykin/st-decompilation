@@ -23,13 +23,18 @@
     },
     {
       "path": "include/st/generated.hpp",
-      "sha256": "0a2c6a2f49639d6e65f8011d19071647d634b76c6b43c1935192cc05cf79db91",
-      "size": 220
+      "sha256": "5603d0f99e08b7a9a8d2a250244e037049798d733bd97ec694e5f8450bc4ea9b",
+      "size": 258
     },
     {
       "path": "include/st/library_reference_views.hpp",
       "sha256": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
       "size": 1844
+    },
+    {
+      "path": "include/st/library_word_output.hpp",
+      "sha256": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
+      "size": 926
     },
     {
       "path": "include/st/pseudocode_runtime.hpp",
@@ -83,8 +88,8 @@
     },
     {
       "path": "source/006E3DD0.cpp",
-      "sha256": "e910fcbe7fa471b7cbab44ffc620e8dcf5037dffde0660185c3d1ca87aba37a4",
-      "size": 5243
+      "sha256": "70adc41c3f9716e915a0c8a99fce27b6b30fd59da29bd108cb9e22995d0781d0",
+      "size": 5354
     },
     {
       "path": "source/006E40E0.cpp",
@@ -163,8 +168,8 @@
     },
     {
       "path": "source/006E5970.cpp",
-      "sha256": "05ec633a7ed710301702207565330d6051b786a3ed097bb20efd85a079fad7b3",
-      "size": 5038
+      "sha256": "c4dbe138e90ef0b816517fef675182fe0110e155b3e4ae4e95831e0fe1d9bee5",
+      "size": 5149
     },
     {
       "path": "source/006E5C70.cpp",
@@ -183,16 +188,17 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "00d98fff0dea965b0db1903b3af87c48e3b9f5cbe8f416b0bd788982778a80c0",
+  "generator_sha256": "aff82785b45ff999ea9c8aaa7c3fc7def0e836340d2ccece3304c4926f924b2e",
   "input_files": {
     "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
-    "library/reference_manifest.json": "90c6117482da37945d3440ca5aecca624c69de6ec4bdc2bb9219f4ea865920be",
-    "library/scope_manifest.json": "bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5",
-    "library/source_views/manifest.json": "fda0f45a1423a51229770c778860de306da00626da72e11421ed87075229d3db",
+    "library/reference_manifest.json": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
+    "library/scope_manifest.json": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215",
+    "library/source_views/manifest.json": "22297aa481f6237580504f5cb6560911af5d909acf048b5e561e27456b4b2521",
+    "library/word-output.hpp": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -202,11 +208,11 @@
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
   "library_declaration_probe": false,
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "90c6117482da37945d3440ca5aecca624c69de6ec4bdc2bb9219f4ea865920be",
-  "library_views_sha256": "fda0f45a1423a51229770c778860de306da00626da72e11421ed87075229d3db",
+  "library_reference_sha256": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
+  "library_views_sha256": "22297aa481f6237580504f5cb6560911af5d909acf048b5e561e27456b4b2521",
   "mode": "reference_only",
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5"
+  "scope_manifest_sha256": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215"
 }

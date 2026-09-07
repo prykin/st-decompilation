@@ -108,6 +108,10 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             self.input_hashes["library/reference-views.hpp"] = sha256_file(self.repo / "config/library-reference-views.hpp")
         if self.library_breakpoints:
             self.input_hashes["library/breakpoint.hpp"] = sha256_file(self.repo / "config/library-breakpoint.hpp")
+        word_outputs = self.library_views is not None and not self.library_declaration_probe and any(
+            r["kind"] == "terminal_word_output" and r["status"] == "apply" for r in self.library_views["edits"])
+        if word_outputs:
+            self.input_hashes["library/word-output.hpp"] = sha256_file(self.repo / "config/library-word-output.hpp")
         assert self.type_emitter is not None
         # No wrappers or inferred members in the quarantine. Emit the accepted
         # physical declarations only; missing views stay compiler/audit debt.
@@ -187,6 +191,9 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         if self.library_breakpoints:
             shutil.copyfile(self.repo / "config/library-breakpoint.hpp", include / "library_breakpoint.hpp")
             view_include += '#include "st/library_breakpoint.hpp"\n'
+        if word_outputs:
+            shutil.copyfile(self.repo / "config/library-word-output.hpp", include / "library_word_output.hpp")
+            view_include += '#include "st/library_word_output.hpp"\n'
         (include / "generated.hpp").write_text(
             '#pragma once\n#include "st/recovered_functions.hpp"\n#include "st/recovered_globals.hpp"\n'
             + view_include + '// Explicit Ghidra ABI receiver spelling only; no C++ virtual layout.\n#define this st_this\n', encoding="utf-8")

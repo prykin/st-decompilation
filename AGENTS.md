@@ -249,6 +249,20 @@ Original binaries are local under ignored `bin/` and must not be committed.
   an optional write into an unconditional kill or erase a known-width boundary
   just to reconcile caller pointer depths.
 
+- A quarantined source adapter may substitute a private four-byte output word
+  only when the complete leaf and exact forwarding chain prove a write-only,
+  null-tested output whose sole store is the final observable action. Every
+  matching non-null success path must write it, and every failure must retain
+  the destination. Bind the complete caller expression to the machine CALL,
+  High operand, markup and unprotected stack cell; other arguments must be
+  side-effect-free. Copy the representation back only under the exact proved
+  status guard. Preserve null forwarding, earlier aliases, the public ABI and
+  original local type. A non-terminal store, identity comparison or incomplete
+  argument binding refuses substitution. This is not a semantic pointee proof.
+  Keep the verified transport recipe as a separate address-stable boundary
+  review root after its compiler diagnostic disappears. Successful source
+  assembly must not erase public ABI, pointee or lifetime obligations.
+
 - Private library transport/prefix probes are rollback-only. A complete
   machine-width use family does not by itself provide a stable Ghidra local
   mapping. A synthetic HighSymbol's late dynamic hash may retain a name but

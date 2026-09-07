@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from st_source_tree import (
@@ -31,6 +32,57 @@ from st_source_tree import (
 from st_source_test_fixtures import SourceTypeFixtures, primitive, pointer, component
 
 class SourceStorageTests(SourceTypeFixtures, unittest.TestCase):
+    def test_code_mask_cache_is_exact_text_bounded_and_preserves_geometry(self):
+        code_mask.cache_clear()
+        self.addCleanup(code_mask.cache_clear)
+        original = 'int value; /* text\r\n */ const char *s = "// \\\" x";\n'
+        expected = code_mask.__wrapped__(original)
+        self.assertEqual(code_mask(original), expected)
+        self.assertEqual(code_mask(original), expected)
+        self.assertEqual(code_mask.cache_info().hits, 1)
+        changed = original.replace('int value', 'int changed')
+        self.assertEqual(code_mask(changed), code_mask.__wrapped__(changed))
+        for index in range(32):
+            text = f'word_{index}; // comment\n'
+            self.assertEqual(code_mask(text), code_mask.__wrapped__(text))
+        self.assertEqual(code_mask.cache_info().currsize, 8)
+        self.assertEqual(code_mask(original), expected)
+
+    def test_global_word_search_filters_absent_names_but_preserves_aliases_and_zero_metric(self):
+        generator = SourceTreeGenerator(Path("."), Path("."), Path("out"), Path("receipt"))
+        generator.type_emitter = TypeEmitter([], generator.issues)
+        generator.global_display_types = {f"DAT_DEAD{i:04X}": "undefined4" for i in range(5000)}
+        generator.global_display_types["DAT_00103040"] = "undefined4"
+        body = "void fn() { (*_DAT_00103040)(7); }\n"
+        classify = generator.type_emitter.display_machine_word_scalar
+        with patch.object(generator.type_emitter, "display_machine_word_scalar", wraps=classify) as check:
+            actual = generator._repair_raw_global_pointer_uses("00102030", {}, body)
+        self.assertIn("(*st::storage_bit_cast<code *>(_DAT_00103040))(7)", actual)
+        self.assertEqual(check.call_count, 1)
+        self.assertEqual(generator.stats["global_pointer_storage_views"], 1)
+        generator.stats.clear()
+        empty = "void fn() {}\n"
+        self.assertEqual(generator._repair_raw_global_pointer_uses("00102030", {}, empty), empty)
+        self.assertIn("global_pointer_storage_views", generator.stats)
+        self.assertEqual(generator.stats["global_pointer_storage_views"], 0)
+        generator.stats.clear()
+        generator.global_display_types = {"other": "float"}
+        self.assertEqual(generator._repair_raw_global_pointer_uses("00102030", {}, empty), empty)
+        self.assertNotIn("global_pointer_storage_views", generator.stats)
+
+    def test_global_word_index_rechecks_in_place_mapping_and_nonidentifier_spellings(self):
+        generator = SourceTreeGenerator(Path("."), Path("."), Path("out"), Path("receipt"))
+        generator.type_emitter = TypeEmitter([], generator.issues)
+        generator.global_display_types = {"legacy$name": "undefined4", "unused": "float"}
+        body = "void fn() { (*legacy$name)(); }\n"
+        self.assertIn("storage_bit_cast<code *>", generator._repair_raw_global_pointer_uses("00102030", {}, body))
+        generator.global_display_types["legacy$name"] = "float"
+        self.assertEqual(generator._repair_raw_global_pointer_uses("00102030", {}, body), body)
+        del generator.global_display_types["legacy$name"]
+        generator.global_display_types["new$name"] = "undefined4"
+        changed = body.replace("legacy$name", "new$name")
+        self.assertIn("storage_bit_cast<code *>", generator._repair_raw_global_pointer_uses("00102030", {}, changed))
+
     def test_source_walker_materializes_nested_inline_array_gap_view(self) -> None:
         records = self.records() + [{
             "path": "/Child[2]",

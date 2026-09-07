@@ -151,12 +151,47 @@ neighboring bytes. Negative controls reject scalar inputs, crossed bounds and
 64-bit pointers. This representation layer can remove a compilation obstruction,
 but the proof explicitly retains owner-layout and producer-ABI review debt.
 
-Current Q-066 replay proves five such stores in two selected bodies. The plain
+The preceding Q-066 replay proves five such stores in two selected bodies. The plain
 storage-view reference has 36 errors / 64 warnings; the separate resumable-INT3
 projection has **20/26 passing TUs, 14 errors / 64 warnings**. Both complete
 per-address compiler gates pass. Raw C, signatures, physical fields, original
 frozen baselines and accepted Program state are unchanged. The five eliminated
 diagnostics are representation obstructions, not five accepted pointer fields.
+
+### Terminal output-word transport
+
+`st_library_word_outputs.py` derives a call adapter from the machine proof in
+`st_x86_terminal_outputs.py`, not from compiler diagnostics. The leaf must have
+one exact four-byte, write-only output store, null-only address tests and an
+exact zero-EAX success discriminator. Only a private frame epilogue may follow
+the store. Exact one-to-one wrappers may forward this contract; subsequent
+memory reads, writes, calls or pointer-identity comparisons refuse it.
+
+The caller additionally needs matching machine PUSH/LEA, High CALL/PTRSUB,
+markup and an unprotected four-byte pointer local. The full non-varargs call
+must retain its current word-return representation and complete argument list.
+Only a complete assignment RHS with side-effect-free arguments qualifies.
+
+The sole source writer emits `STLibraryWordOutput<Word>` around the original
+callee. It calls that callee exactly once with a private word, copies exactly
+four bytes back on the proved success discriminator, and leaves the old local
+unchanged on failure. The scratch word is not initialized to a fabricated zero.
+Earlier aliased reads/writes retain their order: the delayed final copy crosses
+only the independently proved private epilogue. No local, public parameter or
+pointee type changes. The runtime fixture compares success/failure, null,
+aliased earlier writes and all-bit patterns against the original operation;
+scalar destinations, narrow words and floating returns are negative controls.
+
+The helper is included and manifest-bound only in projections with an applied
+terminal-output recipe. Historical projections do not acquire it merely from
+new discovery. This representation step is not library ABI acceptance.
+
+Current replay binds two calls (`006E3E49`, `006E5A06`) and resolves their two
+output-depth argument diagnostics. Plain views retain **34 errors / 64
+warnings**; the resumable-INT3 projection retains **12 errors / 64 warnings,
+20/26 passing TUs**. Both per-address gates pass without changing the public
+signatures, local declarations, original C or accepted Program. Five remaining
+call-boundary and seven value-domain diagnostics are still explicit review debt.
 
 ### Original Q-063 candidate set
 

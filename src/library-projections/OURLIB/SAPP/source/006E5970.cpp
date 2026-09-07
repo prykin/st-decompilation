@@ -57,7 +57,7 @@ int __thiscall st::fn_006E5970(SystemClassTy *this,uint param_1,int param_2,int 
     iVar2 = (*local_c->field_0018->vtable->vfunc_18)(local_c->field_0018,(STMessage *)param_3);
     break;
   case 2:
-    iVar2 = st::fn_006E5360(local_c,param_2,(int *)0x0,&local_10);
+    iVar2 = STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E5A06) { return st::fn_006E5360(local_c,param_2,(int *)0x0,st_output_word_006E5A06); });
     if ((iVar2 != 0) ||
        (((*(uint *)(param_3 + 0xc) & 0x80000000) == 0 &&
         (iVar2 = st::fn_006E4D40(pSVar1->field_0018,(RecoveredRecord_006E4D40_7C2E54EF *)pSVar1),

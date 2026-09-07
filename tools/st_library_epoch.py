@@ -179,12 +179,86 @@ def resolved_word_stores(before, after, proofs, old_tokens, new_tokens, old_bodi
     return result
 
 
-def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies, projected_bodies=None):
+def resolved_terminal_outputs(before, after, proofs, old_tokens, new_tokens,
+                              old_bodies, new_bodies, projected_bodies, machine_calls):
+    """Exact disappearing argument diagnostic, not a relaxed counter baseline.
+
+    Proofs have already been regenerated against sealed machine/High inputs.
+    Here the historical diagnostic, both call anchors, exact original call,
+    direct target and emitted helper must additionally agree one-to-one.
+    """
+    import re
+    from st_library_diagnostic_views import key
+    from st_x86_result_uses import direct_call
+    missing = Counter(map(key, before)) - Counter(map(key, after))
+    result, used = [], set()
+    for diagnostic in before:
+        message = re.fullmatch(
+            r"cannot initialize a parameter of type '(undefined4|uint|int) \*'(?: \(aka '[^']+'\))? "
+            r"with an rvalue of type '[^']+ \*\*'(?: \(aka '[^']+'\))?", diagnostic["message"])
+        if (not missing[key(diagnostic)] or diagnostic["severity"] != "error" or
+                diagnostic["kind"] != "call_argument_type" or not message):
+            continue
+        address, line = diagnostic["address"], int(diagnostic.get("line", 0))
+        candidates = []
+        for proof in proofs:
+            if (proof["address"] != address or proof["kind"] != "terminal_word_output" or
+                    proof["status"] != "apply" or int(proof["width"]) != 4 or proof["id"] in used):
+                continue
+            old, new = old_bodies.get(address, ""), new_bodies.get(address, "")
+            original = proof["original"]
+            if not original or old.count(original) != 1 or new.count(original) != 1:
+                continue
+            first = old.count("\n", 0, old.index(original)) + 1
+            last = first + original.count("\n")
+            new_line = new.count("\n", 0, new.index(original)) + 1
+            if not first <= line <= last or new_line != int(proof["line"]):
+                continue
+            if any(d["address"] == address and d["severity"] == "error" and
+                   new_line <= int(d.get("line", 0)) <= new_line + original.count("\n") for d in after):
+                continue
+            call = machine_calls.get((address, proof["anchor"]), {})
+            target = call.get("targets", "")
+            callee = re.match(r"[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*(?=\s*\()", original)
+            if not call or not direct_call(call, target) or not callee:
+                continue
+            replacement = proof["replacement"]
+            prefix = f"STLibraryWordOutput<{message[1]}>(&{proof['storage']}, "
+            if not replacement.startswith(prefix) or replacement.count("return " + callee[0] + "(") != 1:
+                continue
+            expected = replacement.replace("return " + callee[0] + "(", "return st::fn_" + target + "(", 1)
+            compact = lambda text: re.sub(r"\s+", "", text)
+            if compact(projected_bodies.get(address, "")).count(compact(expected)) != 1:
+                continue
+            valid = True
+            for tokens, at_line in ((old_tokens, first), (new_tokens, new_line)):
+                matches = [t for n in range(at_line, at_line + original.count("\n") + 1)
+                           for t in tokens.get((address, n), ()) if t.get("kind") == "ClangFuncNameToken" and
+                           t.get("opcode") == "CALL" and t.get("text") == callee[0].split("::")[-1]]
+                if len(matches) != 1 or matches[0]["anchor"] != proof["anchor"]:
+                    valid = False
+            if valid:
+                candidates.append(proof)
+        if len(candidates) == 1:
+            proof = candidates[0]
+            used.add(proof["id"])
+            missing[key(diagnostic)] -= 1
+            result.append(dict(address=address, anchor=proof["anchor"], proof_id=proof["id"],
+                before_line=line, before_message=diagnostic["message"], kind="terminal_word_output",
+                status="resolved_in_projection_only", replacement=proof["replacement"],
+                reason="replayed terminal-word/caller proof and exact current helper resolve this historical argument error; frozen control and public ABI retained",
+                diagnostic_key=list(key(diagnostic))))
+    return result
+
+
+def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies, projected_bodies=None, machine_calls=None):
     """Replay only exact carrier changes and independently proved store repairs."""
     from st_library_diagnostic_views import match, key
     comparable, admissions = match(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies)
     resolved = resolved_word_stores(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
                                     projected_bodies or {})
+    resolved += resolved_terminal_outputs(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
+                                         projected_bodies or {}, machine_calls or {})
     if Counter(map(key, before)) != Counter(map(key, comparable)) + Counter(tuple(r["diagnostic_key"]) for r in resolved):
         raise link.InventoryError("predecessor compiler control differs beyond an exact replayed storage view")
     return admissions + resolved
@@ -307,7 +381,8 @@ def revalidate_compiler_control(repo, scope, trial, before, after):
     old_raw = trial / "before"  # already sealed by application_matches()
     projected_bodies = {a: code_mask((source / "source" / (a + ".cpp")).read_text()) for a in addresses}
     return compare_compiler_control(before, after, adapters["edits"], views.Facts(scope, old_raw).tokens,
-        views.Facts(scope, raw).tokens, bodies(old_raw), bodies(raw), projected_bodies)
+        views.Facts(scope, raw).tokens, bodies(old_raw), bodies(raw), projected_bodies,
+        {(r["function"], r["address"]): r for r in link.read_tsv(scope / "machine/instructions.tsv")})
 
 
 def capture(repo, scope, stage, applied, compile_root, before_compile):
@@ -426,8 +501,9 @@ def capture(repo, scope, stage, applied, compile_root, before_compile):
         accepted_source_sha256=file_digest(repo / "src/ST.exe/source_manifest.json"),
         accepted_snapshot_sha256=file_digest(repo / "ghidra/ST.exe.snapshot.tsv"),
         warning_inclusive_game_tus=count, returns=proposals, signature_transitions=signatures,
-        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") != "pointer_word_store"],
+        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") not in {"pointer_word_store", "terminal_word_output"}],
         compiler_control_storage_transitions=[r for r in extent_transitions if r.get("kind") == "pointer_word_store"],
+        compiler_control_output_transitions=[r for r in extent_transitions if r.get("kind") == "terminal_word_output"],
         game_compile_controls={phase: {name: file_digest(root / name) for name in ("summary.json", "issues.jsonl")}
                                for phase, root in (("before", before_compile), ("after", compile_root))},
         game_warnings={phase: link.read_json(root / "summary.json")["statistics"]["warnings"]

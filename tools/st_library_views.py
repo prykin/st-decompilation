@@ -20,7 +20,8 @@ import st_link_surface as link
 from sttool.snapshot import verified
 
 SCHEMA = "st-library-source-views-v1"
-TOOLS = ("tools/st_library_views.py", "tools/st_source_tree.py", "config/library-reference-views.hpp")
+TOOLS = ("tools/st_library_views.py", "tools/st_source_tree.py", "config/library-reference-views.hpp",
+         "config/library-word-output.hpp")
 WORD = r"[A-Za-z_][A-Za-z0-9_]*"
 PIECE = re.compile(rf"\b(?P<base>{WORD})\._(?P<offset>\d+)_(?P<width>\d+)_")
 GAP = re.compile(rf"\*\((?P<type>{WORD})\s*\*\)\s*&(?P<base>{WORD})->(?P<field>field_0x(?P<offset>[0-9a-fA-F]+))")
@@ -48,6 +49,7 @@ class Facts:
         for r in link.read_tsv(plan / "machine/components.tsv"):
             self.components[r["path"]].append(r)
         self.slots = defaultdict(list)
+        self.functions = {r["address"]: r for r in link.read_tsv(plan / "machine/functions.tsv")}
         for t in link.read_tsv(raw / "tokens.tsv"):
             self.tokens[t["function"], int(t["line"])].append(t)
         for op in link.read_tsv(raw / "high_ops.tsv"):
@@ -194,11 +196,14 @@ def generate(facts, bodies, images):
     from st_source_tree import code_mask
     from st_library_stack_views import generate as stack_views
     from st_library_word_stores import generate as word_stores
+    from st_library_word_outputs import contracts as output_contracts, generate as word_outputs
     rows, declarations = [], {}
+    outputs = output_contracts(facts)
     for address, body in sorted(bodies.items()):
         mask = code_mask(body)
         rows.extend(stack_views(facts, address, body, mask))
         rows.extend(word_stores(facts, address, body, mask))
+        rows.extend(word_outputs(facts, address, body, mask, outputs))
         for pattern, piece in ((PIECE, True), (GAP, False)):
             for match in pattern.finditer(mask):
                 rows.append(storage_candidate(facts, address, body, match, piece))

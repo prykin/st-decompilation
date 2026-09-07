@@ -29,7 +29,7 @@
   "consumer_parameters": {
     "pointer_use_with_frontiers": 2
   },
-  "diagnostic_rows": 14,
+  "diagnostic_rows": 12,
   "entry_register_contracts": 12,
   "forwarded_pointer_returns": 1,
   "forwarded_terminal_outputs": 4,
@@ -40,9 +40,9 @@
   },
   "function_results": {
     "analyzed": 3,
-    "review": 12
+    "review": 15
   },
-  "inspected_targets": 15,
+  "inspected_targets": 18,
   "missing_callers": 0,
   "mode": "machine_effect_audit",
   "mutation_enabled": false,
@@ -56,6 +56,7 @@
     "review": 2
   },
   "output_reloads": 7,
+  "representation_obligations": 7,
   "return_accesses": 12,
   "return_consumers": {
     "closed_register_slice": 6,
@@ -67,8 +68,9 @@
   },
   "return_roles": {
     "proved_pointer_role": 1,
-    "review": 14
+    "review": 17
   },
+  "review_rows": 19,
   "schema": "st-library-output-effects-v1",
   "status": "passed",
   "store_domains": {

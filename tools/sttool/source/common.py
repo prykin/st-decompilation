@@ -444,8 +444,12 @@ def code_only(text: str) -> str:
     return "".join(piece for is_code, piece in code_segments(text) if is_code)
 
 
+@functools.lru_cache(maxsize=8)
 def code_mask(text: str) -> str:
     """Preserve line/column geometry while blanking comments and literals."""
+    # The complete immutable text is the key. Adjacent spelling passes often
+    # leave it untouched; retain only eight recent masks, never Program/type
+    # decisions or the complete corpus. Any text edit necessarily misses.
     return "".join(
         piece if is_code else re.sub(r"[^\r\n]", " ", piece)
         for is_code, piece in code_segments(text)
@@ -512,5 +516,4 @@ def rewrite_exact_identifiers(
         + r")\b"
     )
     return pattern.subn(lambda match: replacements[match.group(0)], text)
-
 

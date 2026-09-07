@@ -4,12 +4,12 @@
     "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
     "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
-    "library_inventory_sha256": "f28c7c846430df28321edf3f2c67ffe36cd7a40dd75b671b6056175babadeb4a",
+    "library_inventory_sha256": "491c752f6bcc7d64bdfea99f611f1d9c2350cdf9864035e4488f50bf48b95253",
     "mode": "audit_only",
     "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
     "schema": "st-library-scope-v1",
     "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
-    "source_manifest_sha256": "8cfdc63897bf450ebf8bae10d78e3eb4dbcd0b39808a76df379d9cfbdc1fe9c7"
+    "source_manifest_sha256": "8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505"
   },
   "family": "LIBRARY_OURLIB_SAPP",
   "files": {
@@ -69,15 +69,15 @@
     "functions/006E5F00/disasm.txt": "1d9bc4d1806cfd1d693ca14e1df66195a311325e021d2e2dc03602ef234c801e",
     "high_ops.tsv": "4ca4d98a9e4c26642a6a968fbb54fb2127a94c0ac1ddea72e6b7d2baba1b4dae",
     "image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "manifest.tsv": "d268d6190cb0da208cb8b1d028cbfa62c82310a25b29a044cd7c4d2a4f855dc6",
+    "manifest.tsv": "790e8a63c69e1c71b16bf25786bcfba5f7c54de4298af8ebb2ed5bf79847cbbc",
     "tokens.tsv": "f049ecaf18d92b9278394d633874737c294cfcd16554ff1452e729fbdc53a7ae"
   },
   "integrity_status": "complete",
   "mode": "reference_only",
   "mutation_enabled": false,
-  "publisher_sha256": "00d98fff0dea965b0db1903b3af87c48e3b9f5cbe8f416b0bd788982778a80c0",
+  "publisher_sha256": "aff82785b45ff999ea9c8aaa7c3fc7def0e836340d2ccece3304c4926f924b2e",
   "schema": "st-library-reference-v1",
-  "scope_manifest_sha256": "bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5",
+  "scope_manifest_sha256": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215",
   "selected_addresses": [
     "006E3510",
     "006E3810",

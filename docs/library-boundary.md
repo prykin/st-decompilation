@@ -16,6 +16,18 @@ content hash before and after. The existing `STLibraryEvidenceAnalyzer` reads
 instructions, raw p-code, references, Listing storage and protection. It does
 not decompile these additional callers or run recovery appliers.
 
+Verified `terminal_word_output` and `pointer_word_store` recipes remain separate
+inspection roots even when their compiler errors disappear. The breakpoint
+projection must first pass its complete independent replay; the retained root
+then rechecks the exact machine/markup anchor, four-byte width and direct call
+target where applicable. Its identity uses function, anchor and recipe kind,
+not a source line, variable spelling or diagnostic message. Duplicate or missing
+anchors are hard failures. These rows carry `origin=source_representation` and
+the recipe ID; they are review obligations, not fabricated compiler errors or
+accepted pointee types. The same bounded producer/wrapper/caller expansion
+applies, without expanding library export or mutation membership. Both the
+diagnostic and representation manifests bind every discovery iteration.
+
 ## Historical first inspection
 
 This table records the initial Q-065 checkpoint; the current confirming

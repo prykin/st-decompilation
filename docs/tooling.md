@@ -27,6 +27,16 @@ context. A later context/interface extraction must preserve exact pass order
 and the same byte-equivalence gates. Do not extend the mixins with new hidden
 cross-domain state merely because methods can access `self`.
 
+Global-word candidate search indexes exact identifier spellings instead of
+scanning the full image symbol set through every function. Its lexical index
+is invalidated by complete mapping comparison, including same-size in-place
+edits; non-identifier names retain the original literal search. Type decisions
+are still evaluated from the current emitter, not cached as evidence.
+`code_mask` retains at most eight exact immutable input/output strings. A text
+edit misses the cache; this does not cache a Program, type or recovery result.
+Both optimizations retain the complete 339-file source-payload equivalence
+gate, including audit facts. Keep profiling logs and timing probes local.
+
 ## Producer identity and compatible bindings
 
 A facade's implementation identity is the sorted transitive closure of its

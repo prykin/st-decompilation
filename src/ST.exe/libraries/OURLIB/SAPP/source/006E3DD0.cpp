@@ -65,7 +65,7 @@ st::fn_006E3DD0
     iVar3 = (*local_c->vtable->vfunc_18)(local_c,(STMessage *)param_3);
     break;
   case 2:
-    uVar4 = st::fn_006E3A70(local_c,param_2,(int *)0x0,&local_10);
+    uVar4 = STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E3E49) { return st::fn_006E3A70(local_c,param_2,(int *)0x0,st_output_word_006E3E49); });
     if ((uVar4 != 0) ||
        (((param_3->field_000C & 0x80000000) == 0 &&
         (iVar3 = st::fn_006E4D40(pAVar2,(RecoveredRecord_006E4D40_7C2E54EF *)local_10[3]), iVar3 != 1))

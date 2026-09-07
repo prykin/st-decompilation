@@ -97,8 +97,8 @@ class LibraryViewTests(unittest.TestCase):
     def test_breakpoint_remains_review_not_abort_or_provider_stub(self):
         f = self.facts()
         f.tokens["00001000", 1] = [dict(text="swi", anchor="00001010")]
-        f.ins["00001000", "00001010"] = dict(mnemonic="INT3", length="1")
-        f.ins["00001000", "00001011"] = dict(mnemonic="MOV")
+        f.ins["00001000", "00001010"] = dict(address="00001010", mnemonic="INT3", length="1")
+        f.ins["00001000", "00001011"] = dict(address="00001011", mnemonic="MOV")
         rows, _ = views.generate(f, {"00001000": "p = swi(3); r = (*p)(); return r;"}, [])
         self.assertEqual(rows[0]["status"], "review")
         self.assertIn("00001011", rows[0]["reason"])

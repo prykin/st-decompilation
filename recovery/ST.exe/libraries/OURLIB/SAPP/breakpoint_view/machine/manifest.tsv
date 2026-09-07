@@ -37,5 +37,5 @@
 "profile"	"default-options;decompile;C+syntax-tree;INT3-session-callback;timeout=120"
 "program_semantic_sha256"	"c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14"
 "schema"	"st-library-breakpoint-machine-v1"
-"scope_manifest_sha256"	"bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5"
+"scope_manifest_sha256"	"a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215"
 "tokens.tsv"	"88ed67ce89ef02ed76fbf911d73b3355c5aa8441b606b71c517692ee4231fd87"

@@ -1,7 +1,7 @@
 {
   "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "8cfdc63897bf450ebf8bae10d78e3eb4dbcd0b39808a76df379d9cfbdc1fe9c7",
+  "accepted_source_sha256": "8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "compiler_control_extent_transitions": [
@@ -17,6 +17,42 @@
       "reason": "same surviving argument error and machine anchor; only the independently proved neutral carrier extent changed",
       "span_anchor": "006E5E32",
       "storage": "local_2c"
+    }
+  ],
+  "compiler_control_output_transitions": [
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3E49",
+      "before_line": 62,
+      "before_message": "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')"
+      ],
+      "kind": "terminal_word_output",
+      "proof_id": "bb3ecea152d0513ec27b",
+      "reason": "replayed terminal-word/caller proof and exact current helper resolve this historical argument error; frozen control and public ABI retained",
+      "replacement": "STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E3E49) { return Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,st_output_word_006E3E49); })",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E5970",
+      "anchor": "006E5A06",
+      "before_line": 57,
+      "before_message": "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')",
+      "diagnostic_key": [
+        "006E5970",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')"
+      ],
+      "kind": "terminal_word_output",
+      "proof_id": "07a02ea62627fa4a83e2",
+      "reason": "replayed terminal-word/caller proof and exact current helper resolve this historical argument error; frozen control and public ABI retained",
+      "replacement": "STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E5A06) { return StartSystemTy::sub_006E5360(local_c,param_2,(int *)0x0,st_output_word_006E5A06); })",
+      "status": "resolved_in_projection_only"
     }
   ],
   "compiler_control_storage_transitions": [
@@ -131,7 +167,7 @@
   "game_compile_controls": {
     "after": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "8ec3ed9716517ba1c60315f33019bb072b39ad94e251fdcbc703e6a0bb57e938"
+      "summary.json": "fd022bfcd3004449454ab2ff51d34a272e2eacabfdd35d5a5a8ee63b3c4d5c89"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -145,7 +181,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "45a938735719832f70ea1681587a37ff31f6c36993e91c3b45a680b9315ee093",
+  "producer_sha256": "b788928ddc20b7bc6d0bdff090bbd15395b46a63e24414874a998d14ea33f654",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {

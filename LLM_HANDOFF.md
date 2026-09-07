@@ -51,16 +51,34 @@ have been checked.
 
 ## Current authoritative state
 
-The guarded-output follow-up adds seven exact reload witnesses in six of eight
-stack-output contexts, retaining eleven call/escape frontiers. These are not
-whole-local type proofs. One root output (the object word) additionally has a
-proved terminal store with zero-return discriminator and only private epilogue
-afterward; four exact wrappers forward it. The index output is refused because
-memory reads follow its store. No source adapter or Program change has yet
-been applied; SAPP remains at 14 errors. Implement the exact terminal-output
-representation adapter next, with caller binding and executable alias/order
-controls; do not erase output width or retype a mixed local. See
-`docs/library-output-effects.md`.
+The terminal output-word adapter is now present in both quarantined library
+projections at calls `006E3E49` and `006E5A06`. Exact leaf/wrapper ordering,
+CALL/High/markup and unprotected stack-cell evidence permit a private word and
+guarded representation copy-back; no public parameter or whole-local type is
+changed. Real ILP32 tests cover success, failure, null, earlier aliases and
+exactly-once evaluation. The index output remains refused because observable
+work follows its store. SAPP is at **12 errors / 64 warnings, 20/26 passing
+TUs**; plain views retain 34 errors / 64 warnings. Both compiler gates pass.
+The remaining debt is five call-boundary and seven value-domain diagnostics.
+Complete boundary/virtual/output replay and accepted-epoch revalidation pass.
+The ledger retains five prior store repairs, two exact output repairs and one
+carrier-extent transition without changing a frozen baseline. A discovered
+queue bug is fixed: repaired representation views now retain seven separate
+address-stable ABI/lifetime obligations alongside the 12 compiler diagnostics.
+The read-only boundary scope covers 324 functions, 18 relevant targets and no
+missing recorded callers; export membership stays at 26. Both root word-output
+proofs, six forwarded cells, seven guarded reloads and all eleven call/escape
+frontiers survive the confirming replay. Q-066/Q-067 remain open; no Windows
+archive or further Program mutation is accepted.
+
+The game-source writer has a mapping-validated lexical global-name index and
+an eight-entry exact-text `code_mask` cache. All 339 generated game payloads
+and audit facts remain byte-equivalent; only producer metadata changes. Current
+source manifest: `8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505`.
+All 328 game TUs compile with zero errors and the same 1,477 existing warnings;
+the per-address compiler gate passes. All 630 Python tests and Java contracts pass.
+Program, corpus and packed-snapshot identities are unchanged. Keep the original
+frozen compiler controls; never replace their hashes with the improved output.
 
 The output-cell layer now proves two exact four-byte write-only outputs in
 `006E3450`, six one-to-one forwarded cells and 18 caller argument witnesses

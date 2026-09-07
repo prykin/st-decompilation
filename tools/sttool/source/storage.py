@@ -859,9 +859,23 @@ class StoragePasses:
         queue until producer/consumer evidence proves a persistent pointee.
         """
         assert self.type_emitter is not None
+        # This is only a lexical index, not a type-result cache. Recheck the
+        # complete mapping so even an in-place same-size edit invalidates it;
+        # dict equality runs in C instead of scanning 100k+ names through each
+        # function body. Unusual non-identifier spellings retain literal search.
+        cached = getattr(self, "_global_pointer_search_index", None)
+        if cached is None or cached[0] != self.global_display_types:
+            snapshot = dict(self.global_display_types)
+            cached = (snapshot, tuple(name for name in snapshot
+                                      if not IDENTIFIER_RE.fullmatch(name)))
+            self._global_pointer_search_index = cached
+        tokens = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", body))
+        tokens.update(name[1:] for name in tuple(tokens) if name.startswith("_DAT_"))
+        present = self.global_display_types.keys() & tokens
+        present.update(name for name in cached[1] if name in body)
         generic_globals = {
-            name: display for name, display in self.global_display_types.items()
-            if self.type_emitter.display_machine_word_scalar(display)
+            name: self.global_display_types[name] for name in sorted(present)
+            if self.type_emitter.display_machine_word_scalar(self.global_display_types[name])
         }
         # Ghidra prefixes one underscore when a label overlaps another image
         # datum.  It is still the same exported machine-word storage identity.
@@ -869,6 +883,11 @@ class StoragePasses:
             if name.startswith("DAT_"):
                 generic_globals.setdefault("_" + name, display)
         if not generic_globals:
+            # Preserve the old zero-valued metric even when this particular
+            # body contains none of the image's generic global words.
+            if any(self.type_emitter.display_machine_word_scalar(display)
+                   for display in self.global_display_types.values()):
+                self.stats["global_pointer_storage_views"] += 0
             return body
         names = "|".join(sorted(map(re.escape, generic_globals), key=len,
                                   reverse=True))

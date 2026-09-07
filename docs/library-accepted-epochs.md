@@ -113,7 +113,15 @@ An error which survives at that statement, a missing/duplicate proof, an unrelat
 removed error or any new diagnostic is refused. The original control is retained;
 this is not counter subtraction or a fresh compiler baseline. The current replay
 accounts for five such resolved assignments and one surviving carrier-extent
-change. SAPP still has 14 errors / 64 warnings; no library ABI is accepted.
+change. That checkpoint had 14 errors / 64 warnings; no library ABI was accepted.
+
+Terminal-word output repairs use a separate
+`compiler_control_output_transitions` ledger. Each removed argument diagnostic
+must match the independently replayed terminal-output recipe, the exact old and
+new call token, the machine direct target and the unique current helper call.
+Missing/duplicate proofs, another target/local, a surviving error at that call
+or any unrelated diagnostic change refuse the replay. This never updates the
+historical diagnostic file or changes a public output type.
 
 After capture, rebuild through the ordinary `link-surface`, `library-scope`,
 `library-reference`, `library-views`, `library-breakpoints`, `library-boundary`

@@ -1698,6 +1698,31 @@ word/copy-back adapter, with exact caller markup and alias/order controls.
 No public type, Program change or compiler-error reduction follows from these
 audit facts alone.
 
+The terminal-word source adapter now binds two exact caller expressions to
+their CALL/High/markup and unprotected stack cells. It preserves the existing
+local and public ABI, calls once, and copies four representation bytes only
+under the proved success discriminator. ILP32 executable controls retain null,
+failure and earlier-output aliases; non-terminal or identity-sensitive outputs
+refuse substitution. Plain SAPP views drop from 36 to 34 errors, and the
+resumable-INT3 projection from 14 to 12; both retain 64 warnings and pass their
+per-address gates. Twenty of 26 TUs pass; five call-boundary and seven
+value-domain errors still prevent closure. Full machine/epoch replay passes;
+no additional Program type is accepted. Seven transport-view review roots
+now survive removal of their compiler errors, separately from the 12 real
+diagnostics. The exact root/forwarded output proofs and seven guarded reloads
+remain visible; none of the eleven call/escape frontiers is erased. Inspection
+covers 324 functions and 18 targets with no missing recorded callers, while
+selected export membership stays at 26. The accepted-epoch ledger records the
+two output repairs in addition to five prior stores and one carrier extent;
+all original controls are unchanged.
+
+The associated source-generation search/index and bounded lexical-cache
+optimizations pass exact 339-file equivalence, including audit facts. All 328
+game TUs retain zero errors and the same 1,477 warnings; all 630 contract tests
+and Java contracts pass. The new producer-only source manifest is
+`8919dffab1ab5d3ca750ba6f48a8e2e7d48b84f17692bb9201c4e11082380505`.
+The Program, corpus and packed snapshot are unchanged.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

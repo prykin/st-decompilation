@@ -1,5 +1,5 @@
 {
-  "accepted_return_epoch_sha256": "0ce7f13df24afb8727145f7034439ffdce2271483b2c5a35ef3675d58d8703e4",
+  "accepted_return_epoch_sha256": "f8cab0fd85c18d14ae621166b962464f982a16fe120491ec9cd2cb8cd086bce0",
   "files": {
     "baseline/abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
     "baseline/diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
@@ -8,17 +8,18 @@
     "baseline/source_manifest.json": "352929d5cee10c04b581b9da1c9b750da54c34839a06d08fcd35fdbc15219453",
     "baseline/summary.json": "efdb89a61f38ccaf88649fce05c4f275a9f6f02e180ff19b6f03296a40b6cafe",
     "boundary_review.tsv": "f3c9ef9e4a40207ae1a60acee753209388fe312801bab9981c8d3d60cb87a8ac",
-    "diagnostic_coverage.tsv": "f8bf01b987368f0417bab3e639798e99fcedaefb96a3d5c15f472a0355006fc9",
-    "proofs.tsv": "f4ec33f3eb96db6aca35c46f5324c8883898841dd40ab63b8539f412ae0fb091",
-    "summary.json": "ff14e139da979949bf45bcbacf33ca94da7c77e3793b587aaf4aee81016e8b62",
-    "views.json": "276025f5e04a2f73aa580b72946f8bc75b9fe79c19d8a60017d5298102f11504"
+    "diagnostic_coverage.tsv": "ee68c342d47a6bd1dfa79340fe83726e7db058b8c419d921304f64ccec5959b8",
+    "proofs.tsv": "3a481a3ad93edf00bb484f1bdbff7ff46b211a421219c851dc999f320983f82e",
+    "summary.json": "daea6e8b8f422ce721fc6652434a207c6f20f9d4fe914b3a7f860b11a7a9f788",
+    "views.json": "4ad96e76ae7b210c650ccae913c14851c14bfc9cfbcf63062725cb0fe1379892"
   },
-  "reference_sha256": "90c6117482da37945d3440ca5aecca624c69de6ec4bdc2bb9219f4ea865920be",
+  "reference_sha256": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
   "schema": "st-library-source-views-v1",
-  "scope_sha256": "bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5",
+  "scope_sha256": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215",
   "tools": {
     "config/library-reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
-    "tools/st_library_views.py": "00d98fff0dea965b0db1903b3af87c48e3b9f5cbe8f416b0bd788982778a80c0",
-    "tools/st_source_tree.py": "00d98fff0dea965b0db1903b3af87c48e3b9f5cbe8f416b0bd788982778a80c0"
+    "config/library-word-output.hpp": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
+    "tools/st_library_views.py": "aff82785b45ff999ea9c8aaa7c3fc7def0e836340d2ccece3304c4926f924b2e",
+    "tools/st_source_tree.py": "aff82785b45ff999ea9c8aaa7c3fc7def0e836340d2ccece3304c4926f924b2e"
   }
 }

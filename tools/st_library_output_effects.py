@@ -350,7 +350,10 @@ def render(repo, parent, out):
                    inspected_targets=len(data["functions.tsv"]),
                    function_results=dict(sorted(Counter(r["status"] for r in data["functions.tsv"]).items())),
                    stores=len(data["stores.tsv"]), store_domains=dict(sorted(Counter(r["domain"] for r in data["stores.tsv"]).items())),
-                   wrapper_effects=len(data["forwarding.tsv"]), diagnostic_rows=len(data["review.tsv"]), automatic_apply=0)
+                   wrapper_effects=len(data["forwarding.tsv"]),
+                   review_rows=len(data["review.tsv"]),
+                   diagnostic_rows=sum(not r["id"].startswith("view:") for r in data["review.tsv"]),
+                   representation_obligations=sum(r["id"].startswith("view:") for r in data["review.tsv"]), automatic_apply=0)
     summary["caller_argument_kinds"] = dict(sorted(Counter(r["kind"] for r in data["caller_arguments.tsv"]).items()))
     summary["caller_arguments"] = len(data["caller_arguments.tsv"])
     summary["caller_coverage"] = dict(sorted(Counter(r["status"] for r in data["caller_coverage.tsv"]).items()))

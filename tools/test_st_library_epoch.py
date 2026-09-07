@@ -11,6 +11,32 @@ from sttool.snapshot import file_digest
 
 
 class EpochTests(unittest.TestCase):
+    def test_terminal_output_transition_keeps_exact_target_error_and_helper(self):
+        address, anchor = "00003000", "00003010"
+        original = "Ns::lookup(&value)"
+        replacement = "STLibraryWordOutput<undefined4>(&value, [&](undefined4 *word) { return Ns::lookup(word); })"
+        source = replacement.replace("Ns::lookup", "st::fn_00004000")
+        proof = dict(address=address, anchor=anchor, id="output", line=1, kind="terminal_word_output",
+                     status="apply", width=4, storage="value", original=original, replacement=replacement)
+        diagnostic = dict(address=address, severity="error", kind="call_argument_type", line="1",
+            message="cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')")
+        token = dict(kind="ClangFuncNameToken", opcode="CALL", text="lookup", anchor=anchor)
+        tokens = {(address, 1): [token]}
+        bodies = {address: "result = " + original + ";"}
+        machine = {(address, anchor): dict(mnemonic="CALL", flow="UNCONDITIONAL_CALL", instruction="CALL 0x00004000", targets="00004000")}
+        def compare(prior=None, current=None, ps=None, cpp=None, calls=None, old_tokens=None):
+            return epoch.compare_compiler_control(prior if prior is not None else [diagnostic], current or [],
+                ps if ps is not None else [proof], old_tokens if old_tokens is not None else tokens, tokens,
+                bodies, bodies, {address: source if cpp is None else cpp}, machine if calls is None else calls)
+        self.assertEqual(compare()[0]["kind"], "terminal_word_output")
+        for kwargs in (dict(ps=[]), dict(ps=[proof,proof]), dict(cpp=source+source), dict(cpp=source.replace("00004000","00005000")),
+                       dict(calls={}), dict(cpp=source.replace("&value", "&other")), dict(ps=[dict(proof,width=2)]),
+                       dict(old_tokens={}), dict(prior=[diagnostic,diagnostic]),
+                       dict(prior=[dict(diagnostic,message="unrelated removed error")]),
+                       dict(current=[dict(diagnostic,message="new error")])):
+            with self.subTest(kwargs=kwargs), self.assertRaises(link.InventoryError):
+                compare(**kwargs)
+
     def test_resolved_store_requires_exact_historical_error_and_replayed_projection(self):
         address, anchor = '00001000', '00001020'
         body = '  object->field_0010 = value;'

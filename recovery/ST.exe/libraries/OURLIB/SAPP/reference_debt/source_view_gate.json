@@ -60,7 +60,7 @@
       "before_warnings": 3,
       "declaration_probe_errors": 6,
       "declaration_probe_warnings": 4,
-      "errors": 6,
+      "errors": 5,
       "warnings": 4
     },
     {
@@ -204,7 +204,7 @@
       "before_warnings": 4,
       "declaration_probe_errors": 3,
       "declaration_probe_warnings": 5,
-      "errors": 3,
+      "errors": 2,
       "warnings": 5
     },
     {

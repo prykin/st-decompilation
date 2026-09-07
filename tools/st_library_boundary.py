@@ -20,6 +20,7 @@ import st_library_scope as scope
 import st_library_views as views
 import st_link_surface as link
 import st_x86_forwarding as forwarding
+from st_x86_result_uses import direct_call as proved_direct_call
 from sttool.snapshot import verified
 
 SCHEMA = "st-library-boundary-v1"
@@ -94,6 +95,42 @@ def forwarding_closure(roots, machine):
     return sorted(callees), sorted(callers)
 
 
+def representation_obligations(facts, proofs):
+    """Retain verified transport views after their compiler errors disappear.
+
+    The caller first verifies/replays the complete breakpoint projection.
+    These are review roots, not new diagnostics or permission to mutate an ABI.
+    """
+    rows, seen = [], set()
+    for proof in sorted(proofs, key=lambda r: (r["address"], r["anchor"], r["kind"], r["id"])):
+        if proof["status"] != "apply" or proof["kind"] not in {"terminal_word_output", "pointer_word_store"}:
+            continue
+        address, anchor, line = proof["address"], proof["anchor"], int(proof["line"])
+        key = (address, anchor, proof["kind"])
+        if key in seen or int(proof["width"]) != 4:
+            raise link.InventoryError("duplicate or non-word transport obligation")
+        seen.add(key)
+        ins = facts.ins.get((address, anchor), {})
+        tokens = facts.tokens[address, line]
+        opcode = "CALL" if proof["kind"] == "terminal_word_output" else "STORE"
+        if not ins or not any(t.get("anchor") == anchor and t.get("opcode") == opcode for t in tokens):
+            raise link.InventoryError("transport obligation lost its exact machine/markup anchor")
+        target = ins.get("targets", "") if opcode == "CALL" else ""
+        if (target and not proved_direct_call(ins, target)) or (opcode == "CALL" and not target):
+            raise link.InventoryError("transport obligation lost its exact direct target")
+        rows.append(dict(id="view:" + ":".join(key), diagnostic_id="", address=address,
+            line=line, kind=proof["kind"], message="representation repaired; public ABI/pointee and complete lifetime remain review",
+            machine_anchors=anchor, direct_callees=target, machine_covered_callees=target,
+            recorded_required_callers="", missing_machine_callers="",
+            coverage="recorded edges only; representation repair is not semantic/ABI acceptance",
+            consumed_storage="|".join(sorted({t["node"] for t in tokens if t.get("node")})),
+            observed_domains="|".join(sorted({t["type"] for t in tokens if t.get("type")})),
+            cfg_complete="review", status="review", automatic_apply=0,
+            reason="retained independently verified transport recipe; never discard its boundary because compilation now succeeds",
+            origin="source_representation", proof_id=proof["id"]))
+    return rows
+
+
 def discovery(repo, parent, known_machine=None):
     bp.verify_debt(repo, parent)
     projected = parent / "breakpoint_view/machine"
@@ -106,6 +143,9 @@ def discovery(repo, parent, known_machine=None):
     errors = [d for d in diagnostics if d["severity"] == "error"]
     if len(rows) != len(errors):
         raise link.InventoryError("new diagnostic layer needs an explicit boundary discovery rule")
+    for row in rows:
+        row.update(origin="compiler_diagnostic", proof_id="")
+    rows.extend(representation_obligations(facts, link.read_tsv(parent / "breakpoint_view/storage_views.tsv")))
     functions = {f["address"]: f for f in link.read_json(repo / "decomp/ST.exe/functions.json")}
     inspected = {r["address"] for r in link.read_tsv(parent / "inspect_functions.tsv")}
     machine = defaultdict(list)
@@ -150,6 +190,7 @@ def expanded_plan(repo, parent, output, known_machine=None):
         data["inspected"].setdefault(key, "diagnostic_caller_read_only")
     data["binding"].update(parent_scope_sha256=link.sha(parent / "manifest.json"),
                            diagnostic_manifest_sha256=link.sha(parent / "breakpoint_debt/manifest.json"),
+                           representation_manifest_sha256=link.sha(parent / "breakpoint_view/manifest.json"),
                            boundary_generator_sha256=link.sha(Path(__file__)))
     data["binding"]["forwarding_analyzer_sha256"] = link.sha(repo / "tools/st_x86_forwarding.py")
     scope.write_plan(data, output)
@@ -183,6 +224,7 @@ def validate_iteration(repo, parent, plan, machine):
     if (binding.get("program_semantic_sha256") != parent_binding["program_semantic_sha256"] or
             binding.get("parent_scope_sha256") != link.sha(parent / "manifest.json") or
             binding.get("diagnostic_manifest_sha256") != link.sha(parent / "breakpoint_debt/manifest.json") or
+            binding.get("representation_manifest_sha256") != link.sha(parent / "breakpoint_view/manifest.json") or
             binding.get("boundary_generator_sha256") != link.sha(Path(__file__)) or
             binding.get("forwarding_analyzer_sha256") != link.sha(repo / "tools/st_x86_forwarding.py")):
         raise link.InventoryError("stale boundary iteration inputs")
@@ -239,6 +281,10 @@ def parameter_accesses(function, instructions):
 
 
 def classify(row):
+    if row["kind"] == "terminal_word_output":
+        return "output_buffer_indirection", "retain the exact output extent, alias and full caller/lifetime obligations; a guarded representation adapter does not prove a public pointee"
+    if row["kind"] == "pointer_word_store":
+        return "owner_field_pointer_role", "retain producer return and exact owner-field consumer obligations; the representation store is not a semantic pointer field"
     message = row["message"]
     if row["kind"] == "non_callable_value" or "void *" in message and "indirection" in message:
         return "callable_member", "prove every stored target/slot ABI and receiver/argument consumption; current void declaration is not a callable ABI"
@@ -321,7 +367,8 @@ def evidence(repo, parent, plan, machine, discovery_rows):
             producer_frontiers=r["producer_frontiers"], recorded_callers=r["recorded_required_callers"], missing_machine_callers="",
             protected_boundaries="|".join(protected), cfg_complete=cfg[a]["complete"],
             unresolved_exits=cfg[a]["unresolved_exits"], status="review", automatic_apply=0,
-            reason=reason, diagnostic=r["message"]))
+            reason=reason, diagnostic=r["message"] if r["origin"] == "compiler_diagnostic" else "",
+            origin=r["origin"], proof_id=r["proof_id"]))
     wrappers, constants, return_review = [], {}, []
     high = {r["address"]: r for r in link.read_tsv(parent / "breakpoint_view/machine/functions.tsv")}
     for a in sorted(relevant):
@@ -367,7 +414,9 @@ def summarize(parent, plan, machine, data):
         selected_functions=len(link.read_tsv(plan / "selection.tsv")),
         inspected_functions=len(data["functions"]),
         added_callers=sum(f["address"] not in prior and f["role"] == "diagnostic_caller_read_only" for f in data["functions"]),
-        instructions=len(link.read_tsv(machine / "instructions.tsv")), diagnostic_rows=len(data["queue"]),
+        instructions=len(link.read_tsv(machine / "instructions.tsv")),
+        diagnostic_rows=sum(r["origin"] == "compiler_diagnostic" for r in data["queue"]),
+        representation_obligations=sum(r["origin"] == "source_representation" for r in data["queue"]),
         missing_recorded_callers=0, automatic_apply=0,
         categories=dict(sorted(Counter(r["category"] for r in data["queue"]).items())),
         relevant_targets=len(data["coverage"]), exact_direct_callsites=len(data["calls"]),

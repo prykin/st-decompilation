@@ -9,6 +9,43 @@ import st_library_boundary as boundary
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_compiler_free_transport_keeps_address_stable_review_obligation(self):
+        facts = SimpleNamespace(ins={}, tokens=defaultdict(list))
+        facts.ins["00001000", "00001010"] = self.instruction(
+            "00001010", "CALL", "0x2000", "UNCONDITIONAL_CALL", targets="00002000")
+        token = dict(anchor="00001010", opcode="CALL", node="register:0:4", type="/int")
+        facts.tokens["00001000", 1] = [token]
+        proof = dict(address="00001000", anchor="00001010", line="1", kind="terminal_word_output",
+                     id="recipe", width="4", status="apply")
+        row, = boundary.representation_obligations(facts, [proof])
+        self.assertEqual(row["direct_callees"], "00002000")
+        self.assertEqual(row["origin"], "source_representation")
+        self.assertEqual(row["diagnostic_id"], "")
+        self.assertEqual((row["status"], row["automatic_apply"]), ("review", 0))
+        facts.tokens["00001000", 2] = [token]
+        moved, = boundary.representation_obligations(facts, [dict(proof, id="new-recipe", line="2")])
+        self.assertEqual(moved["id"], row["id"])
+        for change in (dict(width="2"), dict(anchor="00001011"), dict(line="3")):
+            with self.assertRaises(boundary.link.InventoryError):
+                boundary.representation_obligations(facts, [dict(proof, **change)])
+        with self.assertRaises(boundary.link.InventoryError):
+            boundary.representation_obligations(facts, [proof, proof])
+        facts.ins["00001000", "00001010"]["instruction"] = "CALL EAX"
+        with self.assertRaises(boundary.link.InventoryError):
+            boundary.representation_obligations(facts, [proof])
+        self.assertEqual(boundary.representation_obligations(facts, [dict(proof, status="review")]), [])
+
+    def test_pointer_word_store_review_survives_without_inventing_a_callee(self):
+        facts = SimpleNamespace(ins={}, tokens=defaultdict(list))
+        facts.ins["00001000", "00001010"] = self.instruction("00001010", "MOV", "dword ptr [ECX],EAX")
+        facts.tokens["00001000", 1] = [dict(anchor="00001010", opcode="STORE", node="register:0:4")]
+        proof = dict(address="00001000", anchor="00001010", line="1", kind="pointer_word_store",
+                     id="recipe", width="4", status="apply")
+        row, = boundary.representation_obligations(facts, [proof])
+        self.assertEqual(row["direct_callees"], "")
+        self.assertEqual(boundary.classify(row)[0], "owner_field_pointer_role")
+        self.assertEqual(row["observed_domains"], "")
+
     def test_discovery_revisits_newly_inspected_sibling_and_its_callers(self):
         parent = Path("scope")
         initial, expanded = parent / "machine", Path("iteration/machine")
@@ -21,6 +58,8 @@ class BoundaryTests(unittest.TestCase):
                 return [dict(address="owner", line="1", severity="error", kind="type", message="debt")]
             if path == parent / "inspect_functions.tsv":
                 return [dict(address=a) for a in ("owner", "wrapper", "leaf")]
+            if path == parent / "breakpoint_view/storage_views.tsv":
+                return []
             if path.name == "instructions.tsv":
                 return [dict(function=a) for a in (("wrapper", "leaf") if path.parent == initial
                                                    else ("wrapper", "leaf", "sibling", "caller1"))]

@@ -23,8 +23,8 @@
     },
     {
       "path": "include/st/generated.hpp",
-      "sha256": "d835395ca13925d044bed96e8d37b3953d6af4e4f615f37962f818a2b1bf1f9e",
-      "size": 257
+      "sha256": "092de13b66fd272e3897d8c7f24d02a2434e665005e365cac7e24b99d51ddf42",
+      "size": 295
     },
     {
       "path": "include/st/library_breakpoint.hpp",
@@ -35,6 +35,11 @@
       "path": "include/st/library_reference_views.hpp",
       "sha256": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
       "size": 1844
+    },
+    {
+      "path": "include/st/library_word_output.hpp",
+      "sha256": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
+      "size": 926
     },
     {
       "path": "include/st/pseudocode_runtime.hpp",
@@ -88,8 +93,8 @@
     },
     {
       "path": "source/006E3DD0.cpp",
-      "sha256": "4ee426c1641c97d9a4d10a93349e2feb37ca1f152f39d92c14e8d8fe4dd45f9c",
-      "size": 5204
+      "sha256": "2869a3ad1acc973e024c811463be6612df50527ba94c198e7558aba96379373e",
+      "size": 5315
     },
     {
       "path": "source/006E40E0.cpp",
@@ -168,8 +173,8 @@
     },
     {
       "path": "source/006E5970.cpp",
-      "sha256": "3e0e7e343462c8f312204b00b56008b7fd4e52f4dd9250ee2f10c09ca3b46333",
-      "size": 4999
+      "sha256": "8b74fb6254465b6858dc37878df0d39ef8f5835caa672b983bac582542036a45",
+      "size": 5110
     },
     {
       "path": "source/006E5C70.cpp",
@@ -188,17 +193,18 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "00d98fff0dea965b0db1903b3af87c48e3b9f5cbe8f416b0bd788982778a80c0",
+  "generator_sha256": "aff82785b45ff999ea9c8aaa7c3fc7def0e836340d2ccece3304c4926f924b2e",
   "input_files": {
     "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
-    "library/breakpoint_view/manifest.json": "15f935adf50bd3b736acb33da07c1903737739aea1fbdad7d40210daf2cf5374",
+    "library/breakpoint_view/manifest.json": "d8e6068287716c72bd6da1a97efca93ecea1bfb935241a51946695ec7bd54cc3",
     "library/reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
-    "library/reference_manifest.json": "90c6117482da37945d3440ca5aecca624c69de6ec4bdc2bb9219f4ea865920be",
-    "library/scope_manifest.json": "bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5",
+    "library/reference_manifest.json": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
+    "library/scope_manifest.json": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215",
+    "library/word-output.hpp": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -206,12 +212,12 @@
     "types.jsonl": "39281b57a2962a85bac8f5f4d45069d11f39e9f18e56451cdeed578fea4118f1"
   },
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
-  "library_breakpoints_sha256": "15f935adf50bd3b736acb33da07c1903737739aea1fbdad7d40210daf2cf5374",
+  "library_breakpoints_sha256": "d8e6068287716c72bd6da1a97efca93ecea1bfb935241a51946695ec7bd54cc3",
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "90c6117482da37945d3440ca5aecca624c69de6ec4bdc2bb9219f4ea865920be",
+  "library_reference_sha256": "0f9b5b61c89038d716d431f1b2b7a3d32d24dcca828585759ee34d5fb080e233",
   "mode": "reference_only",
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "bb43744defa98ba7b22435b62c64cb574e4aca3d72ee4dcc8f61bce155e88bc5"
+  "scope_manifest_sha256": "a5c9ff8e7be1a03aafad011eb478d334a0b4a800abf107050c2373df53796215"
 }

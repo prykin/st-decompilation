@@ -313,6 +313,22 @@
       "width": 0
     },
     {
+      "address": "006E3DD0",
+      "anchor": "006E3E49",
+      "end": 1988,
+      "id": "bb3ecea152d0513ec27b",
+      "kind": "terminal_word_output",
+      "line": 65,
+      "offset": 12,
+      "original": "Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,&local_10)",
+      "reason": "root=006E3450 stack=16 store=006E34A3 wrappers=006E3A83; exact terminal four-byte write and zero-status discriminator; call/stack/markup agree; private word then guarded representation copy, unchanged ABI/local type; no semantic pointee acceptance",
+      "replacement": "STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E3E49) { return Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,st_output_word_006E3E49); })",
+      "start": 1915,
+      "status": "apply",
+      "storage": "local_10",
+      "width": 4
+    },
+    {
       "address": "006E40E0",
       "anchor": "006E4188",
       "end": 863,
@@ -855,6 +871,22 @@
       "status": "review",
       "storage": "",
       "width": 0
+    },
+    {
+      "address": "006E5970",
+      "anchor": "006E5A06",
+      "end": 1827,
+      "id": "07a02ea62627fa4a83e2",
+      "kind": "terminal_word_output",
+      "line": 60,
+      "offset": 12,
+      "original": "StartSystemTy::sub_006E5360(local_c,param_2,(int *)0x0,&local_10)",
+      "reason": "root=006E3450 stack=16 store=006E34A3 wrappers=006E5373; exact terminal four-byte write and zero-status discriminator; call/stack/markup agree; private word then guarded representation copy, unchanged ABI/local type; no semantic pointee acceptance",
+      "replacement": "STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E5A06) { return StartSystemTy::sub_006E5360(local_c,param_2,(int *)0x0,st_output_word_006E5A06); })",
+      "start": 1762,
+      "status": "apply",
+      "storage": "local_10",
+      "width": 4
     },
     {
       "address": "006E5C70",
