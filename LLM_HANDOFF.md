@@ -51,6 +51,20 @@ have been checked.
 
 ## Current authoritative state
 
+The new rollback-only `library-private-prefix-trial` closes the two local-view
+defects in a bounded attachment probe: separate machine-derived recursive
+prefixes for `006C1BA0` and `006C1F90`, three local anchors, no further public/global
+type changes. Both exact fresh High families now render their offset-zero link
+and signed dwords at `0x34`/`0x38` as fields. The whole-family offline proof,
+existing declaration/type protection, semantic rollback and unchanged project
+bytes pass. The trial candidate is
+`d08204509a9a017b4fc649609d1b4b46b30a08ae87d23a1707a88d60374af756`,
+not the accepted Program. Next: repeat the full shared source/compiler controls
+with the coupled private candidate plus these prefix views. No accepted game,
+SAPP compiler baseline, snapshot or library archive changes yet. Read
+`docs/library-private-prefixes.md`; neither this probe nor the historical full
+export refusal below is a persistence receipt.
+
 The latest **full export** test rejects the coupled private candidate which
 passed the narrower raw-source structural test below. Use
 `library-private-source-trial` for the complete game control. Before retains

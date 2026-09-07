@@ -834,20 +834,27 @@ library_output_effects() {
 }
 
 library_return_trial() {
-    local family=$1 mode=${2:-return} neutral_control=${3:-} scope_dir staging diagnostic status before after driver script
+    local family=$1 mode=${2:-return} neutral_control=${3:-} rejected=${4:-} scope_dir staging diagnostic status before after driver script
     local -a plan_args=()
     case "$mode" in
         return) driver=st_library_return_trial.py; script=STLibraryReturnTrial.java ;;
         parameter) driver=st_library_parameter_trial.py; script=STLibraryParameterTrial.java ;;
-        private-parameter|private-source)
+        private-parameter|private-source|private-prefix)
             if [[ "$mode" == private-source ]]; then
                 driver=st_library_private_source_trial.py; script=STLibraryPrivateSourceTrial.java
+            elif [[ "$mode" == private-prefix ]]; then
+                driver=st_library_private_prefix_trial.py; script=STLibraryPrivatePrefixTrial.java
             else
                 driver=st_library_private_parameter_trial.py; script=STLibraryPrivateParameterTrial.java
             fi
             [[ -n "$neutral_control" ]] || fail "private trial requires the sealed opaque control"
             [[ "$neutral_control" = /* ]] || neutral_control="$repo/$neutral_control"
             plan_args=(--neutral-control "$neutral_control")
+            if [[ "$mode" == private-prefix ]]; then
+                [[ -n "$rejected" ]] || fail "prefix probe requires the sealed failed full-source control"
+                [[ "$rejected" = /* ]] || rejected="$repo/$rejected"
+                plan_args+=(--rejected "$rejected")
+            fi
             ;;
         *) fail "unsupported library ABI trial mode" ;;
     esac
@@ -868,7 +875,7 @@ library_return_trial() {
     after=$(project_tree_sha256)
     [[ "$before" == "$after" ]] || fail "project changed during rollback-only $mode trial"
     if (( status != 0 )) || grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|PrivateParameter|PrivateSource)Trial' "$diagnostic"; then
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|PrivateParameter|PrivateSource|PrivatePrefix)Trial' "$diagnostic"; then
         tail -n 80 -- "$diagnostic"
         return 1
     fi
@@ -1169,6 +1176,10 @@ case "$command" in
     library-private-source-trial)
         (( $# == 2 )) || fail "library-private-source-trial requires an audited tag and a sealed opaque control"
         with_project_read_lock run_logged library-private-source-trial library_return_trial "$1" private-source "$2"
+        ;;
+    library-private-prefix-trial)
+        (( $# == 3 )) || fail "library-private-prefix-trial requires an audited tag, a sealed opaque control and a sealed failed full-source control"
+        with_project_read_lock run_logged library-private-prefix-trial library_return_trial "$1" private-prefix "$2" "$3"
         ;;
     library-trial-frontier)
         (( $# == 2 )) || fail "library-trial-frontier requires an audited tag and a rejected full-source trial"

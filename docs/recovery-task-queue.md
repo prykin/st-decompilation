@@ -1553,6 +1553,18 @@ recorded callers using `library-trial-frontier`, then requires an independently
 proved private/neutral view before repeating all shared controls. Details and
 commands are in `docs/library-parameter-trial.md`.
 
+The function-private recursive-prefix attachment control now passes for both
+regressed loops. Two separately owned 60-byte prefixes and three exact LOAD
+anchors restore typed link/field spelling at `006C1BA0` and `006C1F90`; all
+rendered instances pass fresh whole-family machine/High reproof. Relative to
+the coupled control, existing declarations/types are unchanged apart from the exact new private records,
+their pointers and new locals. The experimental fingerprint is
+`d08204509a9a017b4fc649609d1b4b46b30a08ae87d23a1707a88d60374af756`.
+Everything rolls back, including project bytes. This is still not Q-066
+acceptance: the exact combined candidate needs full game/library source,
+compiler and ABI controls. The accepted SAPP baseline remains 19 errors / 64
+warnings. See `docs/library-private-prefixes.md`.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

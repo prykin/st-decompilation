@@ -34,15 +34,15 @@ public class STLibraryPrivateParameterTrial extends STLibraryParameterTrial {
     @Override protected List<String> planFiles() {
         return List.of("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv", "private_locals.tsv", "stack_cells.tsv", "stack_switches.tsv");
     }
-    private static String key(Varnode node) {
+    protected static String key(Varnode node) {
         PcodeOp def = node.getDef();
         return node.getAddress().getAddressSpace().getName() + ":" + Long.toHexString(node.getOffset()) + ":" + node.getSize() +
             (def == null ? "" : "@" + def.getSeqnum().getTarget().toString().toUpperCase(Locale.ROOT) + ":" + def.getSeqnum().getTime());
     }
-    private DecompileResults fresh(Function function) throws Exception {
+    protected DecompileResults fresh(Function function) throws Exception {
         return fresh(function, "decompile");
     }
-    private DecompileResults fresh(Function function, String style) throws Exception {
+    protected DecompileResults fresh(Function function, String style) throws Exception {
         STLibraryControlFlowView decompiler = new STLibraryControlFlowView(currentProgram, List.of(function));
         decompiler.setOptions(new DecompileOptions()); decompiler.toggleCCode(style.equals("decompile")); decompiler.toggleSyntaxTree(true);
         decompiler.setSimplificationStyle(style);
@@ -54,7 +54,7 @@ public class STLibraryPrivateParameterTrial extends STLibraryParameterTrial {
             return result;
         } finally { decompiler.dispose(); }
     }
-    private HighVariable locate(HighFunction high, Map<String, String> row) throws Exception {
+    protected HighVariable locate(HighFunction high, Map<String, String> row) throws Exception {
         HighVariable found = null;
         Set<Varnode> nodes = new HashSet<>();
         Iterator<PcodeOpAST> operations = high.getPcodeOps();

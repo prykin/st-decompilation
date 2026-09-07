@@ -78,6 +78,13 @@ chain; the wrapper itself performs no short-width access. This is a lead for
 an independent opaque/prefix proof, not automatic acceptance of `void *` or
 any inferred node structure.
 
+The full-source failure path now retains the exact rejected candidate's High
+graph before rollback and seals all isolated export files even when the gate
+throws. This supports the narrower function-private recursive-prefix probe
+described in [library-private-prefixes.md](library-private-prefixes.md). It
+does not permit accepting the failed receipt or changing the neighboring
+cleanup function's public type without independent proof.
+
 Validation for this control layer: 506 public tests, compilation of all 128
 Java sources and actual provider loading of 114 scripts / 14 helpers. The
 full rollback experiment exercises the real export refusal; the subsequent

@@ -115,6 +115,14 @@ Original binaries are local under ignored `bin/` and must not be committed.
   persistent return application must reproduce that exact passed candidate.
   Protected declarations require reviewed transitions, not permanent trust or
   bulk removal. See `docs/library-return-trial.md`.
+- `library-private-prefix-trial` is rollback-only. A function-private recursive
+  prefix requires one exact image-word root, complete offset-zero recursive
+  flow, raw field widths and independently traced signed-comparison consumers.
+  A surviving normalized LOAD may anchor the fully proved lifetime, but every
+  rendered sibling must reattach to the same view after fresh decompilation.
+  Do not merge these records by geometry/global address, fabricate anchors for
+  erased copies, or treat attachment success as full source/ABI acceptance.
+  See `docs/library-private-prefixes.md`.
 - `library-parameter-trial` is rollback-only and includes shared game callers.
   An exact pointer-bearing word is not an unbounded `void **` array contract.
   Keep heterogeneous count/payload tails and private link-slot views separate;
