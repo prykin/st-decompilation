@@ -51,6 +51,23 @@ have been checked.
 
 ## Current authoritative state
 
+The current bounded virtual-tail follow-up inspects 11 exact terminal table
+targets and independently proves eight resumable INT3 continuations. Both
+delegated functions (`0056C750`, `006E36E0`) now have machine-proved zero-byte
+RET cleanup on both reachable return sites. Keep the old raw-CFG refusal in
+`raw_cleanup`; it was not a zero-argument proof. This adds no Program/type/source
+mutation, no `void` return claim and no library body selection. The real
+Ghidra provider runs `STLibraryContinuationAudit`, and independent verification
+replays the exact raw-pcode/High-CFG/token proofs. All 596 tests / 134 Java
+sources pass. Game source/receipt bindings still match all 339 accepted files.
+SAPP remains at 14 errors; Q-066 and Q-067 are not complete.
+
+Next: use these cleanup facts as only one prerequisite for the exact physical
+dispatch input/receiver and full return-consumption proof. The two diagnostics
+in `006E4FC0` refer to the same slot-8 expression, not two separate calls; its
+later slot-16 call is already callable. Do not infer `void` from a discarded
+result or turn this read-only target inspection into library mutation scope.
+
 Compiler audits now reject incomparable baseline schema/compiler/error-limit/
 warning-policy settings before compiling the first TU, and repeat the same
 guard at the final per-address comparison. The real incompatible invocation

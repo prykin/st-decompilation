@@ -1660,6 +1660,15 @@ without editing any historical source or compiler control. All 592 tests and
 Java neutral contracts pass. No Program/corpus/snapshot semantics changed;
 Q-066/Q-067 remain open and SAPP retains its 14-error debt.
 
+The table-target continuation layer independently captures 11 terminal targets
+and proves eight exact resumable INT3 edges. Both delegated cleanup CFGs now
+have unanimous zero-byte RET cleanup on two return sites each, while their raw
+CFG refusal remains visible. This is neither `void` return proof nor callback
+ABI acceptance: receiver origin, incoming domains and return-use obligations
+remain open. All 596 tests, 134-source Java compilation and the real read-only
+provider capture pass; the accepted game source is unchanged and reusable.
+SAPP still has 14 errors, and Q-066/Q-067 remain open.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

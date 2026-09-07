@@ -1,0 +1,12 @@
+function	signature_source	listing_signature	decompiler_signature	message
+"0056A820"	"DEFAULT"	"undefined FUN_0056a820()"	"void FUN_0056a820(void);"	""
+"0056ADC0"	"USER_DEFINED"	"undefined4 InitApp(STAppC * this, HINSTANCE hInstance, undefined4 param_2, undefined4 param_3, int param_4)"	"undefined4 __thiscall STAppC::InitApp(STAppC *this,HINSTANCE hInstance,undefined4 param_2,undefined4 param_3,int param_4);"	""
+"0056C750"	"USER_DEFINED"	"undefined DoneApp(STAppC * this)"	"void __thiscall STAppC::DoneApp(STAppC *this);"	""
+"0056D1F0"	"ANALYSIS"	"undefined4 CommonFunction(STAppC * this)"	"undefined4 __thiscall STAppC::CommonFunction(STAppC *this);"	""
+"0056FA60"	"ANALYSIS"	"int GetMessage(STAppC * this, STMessage * message)"	"int __thiscall STAppC::GetMessage(STAppC *this,STMessage *message);"	""
+"006E3510"	"USER_DEFINED"	"undefined4 InitApp(AppClassTy * this, undefined4 param_1)"	"undefined4 __thiscall AppClassTy::InitApp(AppClassTy *this,HINSTANCE param_1);"	""
+"006E36E0"	"USER_DEFINED"	"undefined DoneApp(AppClassTy * this)"	"void __thiscall AppClassTy::DoneApp(AppClassTy *this);"	""
+"006E4FA0"	"ANALYSIS"	"undefined FUN_006e4fa0(DWORD dwMilliseconds)"	"void FUN_006e4fa0(DWORD dwMilliseconds);"	""
+"006E4FC0"	"USER_DEFINED"	"WPARAM RunApp(AppClassTy * this)"	"WPARAM __thiscall AppClassTy::RunApp(AppClassTy *this);"	""
+"006E5150"	"ANALYSIS"	"undefined4 vfunc_18(AppClassTy * this, STMessage * param_1)"	"undefined4 __thiscall AppClassTy::vfunc_18(AppClassTy *this,STMessage *param_1);"	""
+"00734210"	"ANALYSIS"	"undefined FUN_00734210(void)"	"void Library::MSVCRT::FUN_00734210(void);"	""

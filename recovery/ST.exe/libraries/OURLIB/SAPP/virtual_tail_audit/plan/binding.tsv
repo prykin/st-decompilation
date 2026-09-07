@@ -1,4 +1,6 @@
 "key"	"value"
+"continuation_collector_sha256"	"49addd9f9a056ef2dbb0b57e4041ec4d5de87be643180c5732166e2ca0e11e9f"
+"continuation_functions.tsv"	"4a3def21e6a63769ec8c38448289cbca768345c39b4e6be56cc83934034f1060"
 "corpus_manifest_sha256"	"f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512"
 "dependencies.tsv"	"b0814ca2c6a391000e3dd45bbbf693336158078e44f55c521078005c1b8b2006"
 "diagnostic_manifest_sha256"	"628b2d209ead75eae5cd6b4149118d0e0a7fd25ae88acd4c542ec23365bffe2f"
@@ -20,4 +22,4 @@
 "source_manifest_sha256"	"8cfdc63897bf450ebf8bae10d78e3eb4dbcd0b39808a76df379d9cfbdc1fe9c7"
 "table_cells.tsv"	"4d73e83f73418e27319998e2c1245a22f78bf0958cc9a448211cee9cffb64c67"
 "table_collector_sha256"	"bbf1491c05f4e82d1db7e114ec2ce57ecf3e798e8894376de40bc7e1c6037c3b"
-"virtual_tail_producer_sha256"	"21248caea1f887dcf3ef3b76a20cbedb36219bc8e1127f0945abf1de83e73d2f"
+"virtual_tail_producer_sha256"	"7196b2b1f3d5b9bc70f49bfcfa6ea364ca514c08f9cf03faf38e192c04dc4ed3"

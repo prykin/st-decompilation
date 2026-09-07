@@ -55,6 +55,9 @@ Outputs live under the selected scope's `virtual_tail_audit/`:
 
 - `plan/`: complete deterministic discovery, exact cells and read-only scope;
 - `machine/`: fresh scoped facts and independently read image cells;
+- `machine/continuations/`: independently bound session-only High CFG/token
+  facts for terminal table targets, without exported C bodies;
+- `continuations.tsv`: exact one-byte INT3 continuation proofs;
 - `tails.tsv`: exact complete tail-transfer proofs;
 - `delegations.tsv`: per-table destination/alias/cleanup facts and ABI refusals;
 - `summary.json`, `manifest.json`: bound inputs, producer and full file inventory.
@@ -74,11 +77,23 @@ function cells across two physical tables. One exact two-instruction bridge,
 chains reproduce their raw direct-JMP aliases independently, including the
 alias whose Listing flow is annotated `CALL_TERMINATOR`.
 
-The destination chains end at `0056C750` and `006E36E0`. The complete cleanup
-rule refuses both CFGs at their resumable INT3 paths; blank cleanup columns are
-not evidence of zero argument bytes. Nor does the current `void`/generic
-Listing return pair prove one shared source return ABI. Receiver-table origin,
-incoming domains and complete return-consumption obligations remain review-only.
+The destination chains end at `0056C750` and `006E36E0`. The original raw CFG
+cleanup control refuses their resumable INT3 paths. The separate continuation
+capture now proves **8 exact traps across 11 terminal table targets**, including
+both delegated functions. It validates the same output-free session callback
+and exact High successor as the quarantined breakpoint projection; the target
+list derives from actual table-cell chains, not source names or an address list.
+Missing/duplicate traps, modified source signatures, foreign targets, invented
+accumulator outputs and changed/missing High successors are hard failures.
+
+Only after this independent proof does the normal-return audit traverse those
+exact edges in a private copy of the instruction table. Both delegated targets
+then have unanimous **RET 0** cleanup across their two reachable return sites.
+The original `raw_cleanup` refusal remains alongside the new evidence. This is
+not proof of termination, exception behaviour, source `void` or a shared return
+ABI. Receiver-table origin, incoming domains and complete return-consumption
+obligations remain review-only. No instruction, flow override, prototype, field
+or selected-library membership is changed.
 There are zero mutation proposals: SAPP remains at 14 errors / 64 warnings,
 20/26 passing TUs, and no recovered Windows archive is accepted by this audit.
 
@@ -87,3 +102,13 @@ manifests. All 562 public/container tests and Java neutral contracts pass;
 the real Ghidra provider also executes the new collector. The accepted game
 source remains eligible for exact 339-file reuse. These checks validate this
 inspection layer, not the deferred callable ABI repair.
+
+The continuation follow-up passes all 596 tests and compiles all 134 Java
+sources. The real provider executes the new collector read-only, and an
+independent verifier reproduces the eight High-CFG proofs and both cleanup
+facts. The accepted 339-file game source remains reusable with the same
+receipt/producer/input/payload bindings; no recompile or source rebind is
+justified by this separate inspection-only producer.
+
+Two fresh headless captures have the same complete audit manifest,
+`db42e48fafd1a670982c476457620dcc8b79c88e6354eecca14ce7d04aab11de`.

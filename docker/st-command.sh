@@ -847,12 +847,13 @@ library_virtual_tails() {
         -scriptPath "$repo/scripts" \
         -postScript STLibraryEvidenceAnalyzer.java "$staging/plan" "$staging/machine" \
         -postScript STLibraryTableCells.java "$staging/plan" "$staging/machine" \
+        -postScript STLibraryContinuationAudit.java "$staging/plan" "$staging/machine/continuations" \
         >"$diagnostic" 2>&1
     status=$?
     set -e
     after=$(project_tree_sha256)
     [[ "$before" == "$after" ]] || fail "project changed during virtual-tail inspection"
-    if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(TableCells|EvidenceAnalyzer)' "$diagnostic"; then
+    if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(TableCells|EvidenceAnalyzer|ContinuationAudit)' "$diagnostic"; then
         tail -n 80 -- "$diagnostic"
         return 1
     fi
