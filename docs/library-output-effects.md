@@ -147,6 +147,27 @@ tests and Java contracts pass, including recursive-bootstrap, cleanup, partial
 saved-word overwrite, frame-escape and returned partial-register controls.
 The accepted 339-file game source is unchanged and passes its exact reuse gate.
 
+`entry_register_contracts.tsv` adds a separate no-use-before-definition proof,
+not an interpretation of the conservative `entry_reads` column. Starting at
+the actual function entry, every incoming register path is followed through
+independent full definitions and independently checked callee kills to a return.
+A matching POP revives the saved incoming value, so a later semantic read
+cannot hide behind an earlier full definition. Partial reads/writes and untouched EAX returns
+refuse it. Saved incoming words may only be consumed by their matching POP:
+even a contained byte/word load, a rewrite, or use as an outgoing argument
+rejects the frame prerequisite. This prevents a saved-register slot from hiding
+a custom input ABI. Unknown/mutually recursive no-use contracts do not
+bootstrap themselves.
+
+The current three frame-proved functions provide 12 such register witnesses:
+EAX/EBX/ESI/EDI for each. The same three call-boundary rows record these facts
+in `no_implicit_inputs`; the four other boundaries remain unproved. The next
+composition step must combine preservation, no-implicit-input and exact
+forwarded stack-argument domains before continuing a returned-pointer slice.
+Neither witness by itself clears the seven original argument/effect frontiers.
+Full report replay, all 578 public/container tests and Java contracts pass;
+the game remains at its exact accepted 339-file payload.
+
 ## Current verified result
 
 After the exact pointer-word representation pass, the current diagnostic-rooted

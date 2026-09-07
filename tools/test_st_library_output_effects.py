@@ -128,6 +128,9 @@ class LibraryOutputTests(unittest.TestCase):
         frontier = next(r for r in result["call_frame_boundaries.tsv"] if r["consumer"] == "00003000")
         self.assertEqual(frontier["frame_status"], "proved_frame_contract")
         self.assertEqual(frontier["status"], "review")
+        self.assertEqual(frontier["no_implicit_inputs"], "EAX|EBX|EDI|ESI")
+        self.assertEqual({r["register"] for r in result["entry_register_contracts.tsv"]
+                          if r["function"] == "00003000"}, {"EAX", "EBX", "ESI", "EDI"})
         self.assertTrue(any(r["anchor"] == "00002002" for r in result["return_frontiers.tsv"]))
         self.assertEqual(result, output.infer(list(reversed(root + caller + callee)), queue,
                                              {"00003000": {"00002000", "00004000"}}, []))

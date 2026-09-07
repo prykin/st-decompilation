@@ -21,6 +21,7 @@
     "pointer_use_with_frontiers": 2
   },
   "diagnostic_rows": 14,
+  "entry_register_contracts": 12,
   "forwarded_pointer_returns": 1,
   "frame_contracts": {
     "proved_frame_contract": 3,

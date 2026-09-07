@@ -212,6 +212,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   contracts. Unknown calls, escaping private frame addresses and partial saved
   word corruption refuse it. Never erase an argument/domain/lifetime frontier
   merely because its frame-preservation sub-obligation passes.
+- No-use-before-definition proofs must distinguish actual semantic register
+  reads from exact saved-state PUSH/POP transport. Such a saved word cannot be
+  read through a smaller stack subspan, overwritten, or consumed as an outgoing
+  argument. Partial register writes do not kill unknown upper bits; untouched
+  EAX at RET remains input forwarding. Frame preservation alone proves no
+  absence of implicit ABI inputs.
 - A quarantined library source may widen an existing `undefinedN[]` carrier
   to an exact REP-STOS footprint only when machine count/root/width and the
   forward High cursor agree, the footprint ends at a distinct stack object,

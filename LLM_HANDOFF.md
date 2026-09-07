@@ -51,6 +51,17 @@ have been checked.
 
 ## Current authoritative state
 
+The new `entry_register_contracts.tsv` independently proves 12 no-use-before-
+definition facts: EAX/EBX/ESI/EDI for each of the three frame-proved functions.
+It rejects semantic reads through saved stack words, including byte/word
+subspans, outgoing saved-word arguments and partial EAX lifetime kills.
+Matching POP restoration revives the original input; a post-restore read cannot
+be hidden behind an earlier full-register overwrite.
+The next bounded step is to compose these proofs with exact forwarded stack
+argument domains in the returned-pointer slice. Do not simply clear a call
+frontier from its saved-register proof. No Program/source or SAPP debt change
+has been accepted by this inspection layer.
+
 The output-effect audit now independently proves balanced saved-register frames
 for the recursive pointer root, its wrapper and child walker (`006E4540`,
 `006E45A0`, `006E45C0`). Three of seven call-boundary rows have that sub-obligation

@@ -107,6 +107,8 @@ def prove(function, rows, callees=None):
             n = cleanup["cleanup"] if is_self else contract["cleanup"]
             if bp is None or sp + n > bp or any(i not in stack for i in range(sp, sp + n, 4)):
                 return refused("recursive arguments have no complete stack footprint at " + at)
+            if any(stack[i] in {"entry:" + r for r in SAVED} for i in range(sp, sp + n, 4)):
+                return refused("saved incoming register consumed as a stack argument at " + at)
             # Preserve only the simultaneous induction hypothesis checked at
             # every actual RET below. Volatile values never survive by default.
             for r in set(REGS) - {"ESP", "EBP"}:
@@ -132,7 +134,10 @@ def prove(function, rows, callees=None):
         elif op == "POP":
             if len(args) != 1 or args[0] not in REGS or args[0] == "ESP" or sp not in stack:
                 return refused("unknown pop at " + at)
-            regs[args[0]] = stack.pop(sp)
+            saved = stack.pop(sp)
+            if saved in {"entry:" + r for r in SAVED} and saved != "entry:" + args[0]:
+                return refused("saved incoming register loaded into a different register at " + at)
+            regs[args[0]] = saved
             if args[0] in SAVED and regs[args[0]] == "entry:" + args[0]:
                 restores.add((at, args[0]))
             sp += 4
@@ -155,6 +160,11 @@ def prove(function, rows, callees=None):
                     mem = memory(source, register_width(dest))
                     if not mem:
                         return refused("unknown memory operand at " + at)
+                    if isinstance(mem[0], int) and any(
+                            saved in {"entry:" + r for r in SAVED} and
+                            offset < mem[0] + mem[1] and mem[0] < offset + 4
+                            for offset, saved in stack.items()):
+                        return refused("saved incoming register read outside matching POP at " + at)
                     regs[reg] = stack.get(mem[0], "unknown") if mem[1] == 4 else "unknown"
                 else:
                     copied = value(source)
@@ -170,6 +180,8 @@ def prove(function, rows, callees=None):
                     # A partial overlap kills the entire saved word.
                     for offset in list(stack):
                         if offset < mem[0] + mem[1] and mem[0] < offset + 4:
+                            if stack[offset] in {"entry:" + r for r in SAVED}:
+                                return refused("saved incoming register overwritten at " + at)
                             stack[offset] = "unknown"
                     if mem[1] == 4:
                         stack[mem[0]] = transported

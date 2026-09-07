@@ -22,6 +22,7 @@ import st_x86_return_roles as return_roles
 import st_x86_result_uses as result_uses
 import st_x86_parameter_uses as parameter_uses
 import st_x86_frame_contracts as frame_contracts
+import st_x86_entry_registers as entry_registers
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
 
@@ -47,7 +48,8 @@ TABLES = {
     "consumer_parameter_coverage.tsv": ("function", "storage", "recorded_callers", "inspected_callers", "missing_callers", "noncall_references", "callsites", "status", "reason"),
     "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
     "frame_contracts.tsv": ("function", "status", "preserved", "cleanup", "returns", "recursive_calls", "entry_reads", "stack_restores", "reason"),
-    "call_frame_boundaries.tsv": ("function", "callsite", "target", "anchor", "consumer", "frame_status", "preserved", "cleanup", "status", "reason"),
+    "call_frame_boundaries.tsv": ("function", "callsite", "target", "anchor", "consumer", "frame_status", "preserved", "cleanup", "no_implicit_inputs", "status", "reason"),
+    "entry_register_contracts.tsv": ("function", "register", "status", "checked", "terminals", "saved_pushes", "calls", "reason"),
 }
 
 
@@ -210,6 +212,7 @@ def infer(instructions, queue, recorded=None, references=None):
     # This is a separate obligation layer. A proved saved-register frame does
     # not silently erase the original callee/argument/effect frontier.
     contracts = frame_contracts.infer(by_function)
+    no_use = entry_registers.infer(by_function, contracts)
     frontiers = [r for c in consumers for r in c["issues"] if r["kind"] == "call_boundary"]
     needed = set(roots) | {a for a, _ in entry_uses}
     boundaries = []
@@ -223,10 +226,12 @@ def infer(instructions, queue, recorded=None, references=None):
         boundaries.append(dict(function=item["function"], callsite=item["callsite"], target=item["target"],
             anchor=item["anchor"], consumer=target if exact else "", frame_status=proof.get("status", "review"),
             preserved=proof.get("preserved", ""), cleanup=proof.get("cleanup", ""), status="review",
+            no_implicit_inputs="|".join(sorted(r["register"] for r in no_use if exact and r["function"] == target)),
             reason=("exact balanced-frame preservation proved; incoming argument domains, memory effects and post-call lifetime remain separate" if proof.get("status") == "proved_frame_contract" else
                     proof.get("reason", "computed or uninspected callee; no frame-preservation assumption"))))
     data["frame_contracts.tsv"] = [contracts[a] for a in sorted(needed) if a in contracts]
     data["call_frame_boundaries.tsv"] = sorted(boundaries, key=lambda r: (r["function"], r["callsite"], r["anchor"]))
+    data["entry_register_contracts.tsv"] = [r for r in no_use if r["function"] in needed]
     return data
 
 
@@ -264,6 +269,7 @@ def render(repo, parent, out):
     summary["consumer_parameter_accesses"] = len(data["consumer_parameter_accesses.tsv"])
     summary["frame_contracts"] = dict(sorted(Counter(r["status"] for r in data["frame_contracts.tsv"]).items()))
     summary["call_frame_boundaries"] = dict(sorted(Counter(r["frame_status"] for r in data["call_frame_boundaries.tsv"]).items()))
+    summary["entry_register_contracts"] = len(data["entry_register_contracts.tsv"])
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

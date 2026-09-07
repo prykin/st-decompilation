@@ -1633,6 +1633,13 @@ frame-preservation proof; argument roles, memory effects and post-call lifetime
 remain separate and all seven original review rows remain. SAPP still has 14
 errors, with no Program or source payload mutation. Q-066 remains open.
 
+The independent entry-register layer adds 12 no-use-before-definition proofs
+for EAX/EBX/ESI/EDI in those three functions. Saved-state-only PUSH/POP is not a
+semantic input, but any smaller saved-word read, overwrite or argument use
+refuses the frame prerequisite. Compose this with caller argument domains
+before continuing return-value lifetimes. Compiler debt and all seven original
+call frontiers remain unchanged; these facts do not close Q-066 by themselves.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

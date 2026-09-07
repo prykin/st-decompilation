@@ -49,10 +49,9 @@ class FrameContractTests(unittest.TestCase):
             changed = LEAF[:]
             changed[4] = text
             result = prove("00001000", program(changed))
-            # Partial register retype can still be restored by the exact POP;
-            # a partial stack overwrite cannot.
-            expected = "proved_frame_contract" if text.startswith("MOV BX") else "review"
-            self.assertEqual(result["status"], expected, result)
+            self.assertEqual(result["status"], "review", result)
+        changed = LEAF[:]; changed[4] = "MOV BX,0x0"
+        self.assertEqual(prove("00001000", program(changed))["status"], "proved_frame_contract")
         changed = LEAF[:]; changed[5] = "POP EAX"
         self.assertEqual(prove("00001000", program(changed))["status"], "review")
 
