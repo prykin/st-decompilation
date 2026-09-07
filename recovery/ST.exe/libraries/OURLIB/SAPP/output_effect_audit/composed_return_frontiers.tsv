@@ -1,0 +1,7 @@
+"function"	"callsite"	"target"	"anchor"	"kind"	"reason"
+"006E3DD0"	"006E4004"	"006E45A0"	"006E4020"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4960"	"006E49DD"	"006E45A0"	"006E4A6A"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4960"	"006E49DD"	"006E45A0"	"006E4AAE"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4960"	"006E49DD"	"006E45A0"	"006E4AD2"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4B80"	"006E4B8F"	"006E45A0"	"006E4B9B"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"
+"006E4C30"	"006E4C41"	"006E45A0"	"006E4C7D"	"call_boundary"	"live result reaches a call; argument role, register preservation and memory effects require independent callee proof"

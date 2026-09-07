@@ -170,6 +170,47 @@ the game remains at its exact accepted 339-file payload.
 
 ## Current verified result
 
+The composed consumer layer retains the standalone controls and emits
+`composed_parameters.tsv`, `composed_return_consumers.tsv`,
+`composed_return_frontiers.tsv` and `composed_call_crossings.tsv`. A crossing
+requires independent exact frame cleanup/preservation, absence of hidden
+incoming-register consumption and a whole incoming-stack value domain for
+each forwarded root. Saved registers are not trusted from a convention label.
+The engine cannot invent an alias or a continuation; no caller/return type is
+changed. A callee parameter may close through a cyclic finite state graph
+only with independent dereferences, no scalar/escape/return-forwarding uses,
+no additional incoming-slot reads and no unproved call edges. This establishes
+a value-domain invariant, never termination or an original semantic record.
+
+The bounded replay proves the child-walker's `stack:4` address domain and
+crosses its recursive edge. Two lookup-result caller slices close across that
+argument boundary. Continuing a third slice past its second lookup and child
+walk reveals three later boundaries instead of hiding them. Standalone counts
+remain six closed/six review; the composed result is eight closed/four review,
+with six remaining call frontiers. Six exact crossings include the callee
+parameter slice and an independently killed unused volatile input. No Program mutation, return promotion or compiler-error
+reduction follows merely from these proofs.
+
+`volatile_entry_kills.tsv` is the narrow complementary rule for a returned word
+which was not passed, copied to preserved state or stored. Every remaining
+volatile copy must be completely overwritten before any read/save/call in the
+exact callee entry prefix. This ends only that value's lifetime; it does not
+prove callee cleanup, return behavior or exception semantics. Partial reads,
+saves, branches, unknown effects and any forwarded root refuse the rule. The
+current instance ends unused incoming EAX at `006A5E43`; later exception paths
+cannot consume bits which the entry never transported. It is not an ABI
+acceptance of the exception helper.
+
+Publication and complete independent replay pass, together with all 588
+public/container tests and Java contracts. A fresh whole-game source generation
+matches the accepted 339-file inventory and source manifest exactly. The
+shared slice extension is opt-in; its current producer closure is outside the
+game writer, so no source/receipt/epoch hash is manually rebound.
+Fresh compilation matches the retained warning-inclusive unlimited-error
+control: 328/328 passing TUs, zero errors, 1,477 existing warnings and complete
+per-address diagnostic nonincrease. A mismatched default-baseline invocation
+was refused; no baseline/configuration was rewritten to accept it.
+
 After the exact pointer-word representation pass, the current diagnostic-rooted
 boundary has 143 functions and 14 errors. The effect audit has 15 targets
 (three complete leaf results, 12 refusals), the same five store effects and

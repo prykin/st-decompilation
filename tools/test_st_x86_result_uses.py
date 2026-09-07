@@ -89,6 +89,20 @@ class ResultUseTests(unittest.TestCase):
         rows[1].update(flow="CONDITIONAL_JUMP", targets="00001002")
         self.assertEqual(analyze(rows)["status"], "review")
 
+    def test_invalid_origin_never_invokes_call_contract_or_loses_report_shape(self):
+        def forbidden(*args):
+            self.fail("invalid root must not consult an extension")
+        result = uses.analyze("00001000", [], "00001000", "00002000", call_boundary=forbidden)
+        self.assertEqual(result["call_crossings"], [])
+        self.assertEqual(result["status"], "review")
+
+    def test_call_extension_cannot_invent_register_identity(self):
+        rows = fixture(["CALL 0x3000", "RET"])
+        rows[1].update(flow="UNCONDITIONAL_CALL", targets="00003000")
+        with self.assertRaisesRegex(ValueError, "invalid independent call-boundary"):
+            uses.analyze("00001000", rows, "00001000", "00002000",
+                         call_boundary=lambda *args: ({"ESI"}, 0, "invalid"))
+
     def test_narrow_arithmetic_escape_and_indexed_views_are_not_laundered(self):
         for text in ("CMP AL,0x1", "SHR EAX,0x2", "ADD EAX,0x4", "MOV dword ptr [EBP + -0x4],EAX",
                      "MOV ECX,dword ptr [EAX + EDI*0x4]", "LEA ECX,[EAX + 0x4]"):

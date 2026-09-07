@@ -15,6 +15,15 @@
   "caller_coverage": {
     "recorded_covered": 7
   },
+  "composed_call_crossings": 6,
+  "composed_pointer_parameters": 1,
+  "composed_return_consumers": {
+    "closed_register_slice": 8,
+    "review": 4
+  },
+  "composed_return_frontiers": {
+    "call_boundary": 6
+  },
   "consumer_parameter_accesses": 6,
   "consumer_parameter_edges": 3,
   "consumer_parameters": {
@@ -56,5 +65,6 @@
     "zero_word": 1
   },
   "stores": 5,
+  "volatile_entry_kills": 1,
   "wrapper_effects": 8
 }

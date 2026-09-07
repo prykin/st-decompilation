@@ -1640,6 +1640,15 @@ refuses the frame prerequisite. Compose this with caller argument domains
 before continuing return-value lifetimes. Compiler debt and all seven original
 call frontiers remain unchanged; these facts do not close Q-066 by themselves.
 
+The composed machine-consumer layer proves one whole incoming pointer domain
+and six exact call crossings, retaining the standalone audit as a control.
+Lookup result slices improve from six closed/six review to eight closed/four
+review. Three newly reached downstream calls remain explicit, while a separate
+entry-prefix proof ends an untransported volatile input before any read. Six
+call frontiers remain; none is erased to improve a metric. Cyclic domain invariance is not
+a termination proof. Public return/pointee, remaining callbacks and shared
+output obligations still prevent Q-066 closure and leave SAPP's 14 errors.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

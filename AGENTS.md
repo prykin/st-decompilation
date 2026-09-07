@@ -233,6 +233,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
 
 ## Important technical constraints
 
+- A library call may preserve an exact pointer-value slice only by composing
+  fresh machine frame/cleanup, incoming-register no-use and every forwarded
+  stack-word domain proof. A convention label does not preserve registers.
+  Closed cyclic value-domain graphs do not prove termination. Retain both
+  the standalone frontier audit and newly reached downstream boundaries;
+  composition alone does not accept a return ABI or semantic pointee.
+
 - Private library transport/prefix probes are rollback-only. A complete
   machine-width use family does not by itself provide a stable Ghidra local
   mapping. A synthetic HighSymbol's late dynamic hash may retain a name but

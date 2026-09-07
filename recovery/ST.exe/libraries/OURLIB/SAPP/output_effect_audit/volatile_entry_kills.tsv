@@ -1,0 +1,2 @@
+"function"	"register"	"kill"	"checked"	"status"	"reason"
+"006A5E40"	"EAX"	"006A5E43"	"006A5E40|006A5E41|006A5E43"	"proved_untransported_entry_kill"	"exact linear entry prefix overwrites every input bit before any read/save/call; no return, cleanup or semantic ABI inferred"

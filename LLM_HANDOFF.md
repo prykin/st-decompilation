@@ -51,6 +51,36 @@ have been checked.
 
 ## Current authoritative state
 
+The composed call-domain replay now closes **8/12** lookup-result slices (the
+standalone control remains 6/12). One whole child-walker stack-parameter domain
+and six exact call crossings are proved. Six call frontiers remain across four
+callers, including three newly reached downstream calls in `006E4960`.
+The unused volatile EAX entering the exception helper is independently killed
+at its exact pre-use definition; that does not prove the helper's return or
+exception semantics. No return/pointee/Program mutation is authorized by these
+reports, and SAPP remains at 14 errors. Do not delete the standalone frontiers.
+
+The reusable `st_x86_pointer_calls.py` composes fresh frame, register-input and
+whole stack-word contracts. Its shared slice callback is opt-in; the existing
+default result/parameter slices are unchanged. Eight new negative/positive
+tests plus the extension-refusal controls bring the Docker suite to 588, with all Java contracts passed. A complete
+fresh game source generation is byte-identical in all 339 files **including
+the source manifest**: the current source producer does not import these
+analysis modules. No producer/epoch rebind or packed snapshot change is needed.
+Use actual transitive dependency inspection, not a guess that every shared
+x86 helper belongs to the source writer.
+Fresh warning-inclusive compilation uses the same unlimited-error configuration
+as its retained predecessor: 328/328 pass, zero errors, the same 1,477 warnings,
+and complete per-address diagnostic nonincrease. The earlier mismatched audit
+invocation was rejected, not accepted by replacing its baseline.
+
+The next bounded step is the six composed frontiers, not the retired early
+stops: exact slot `0x20` in `006E3DD0`; slot `0x18` plus DArray helper calls in
+`006E4960`; and the two calls of `006E4BB0`, whose private output buffer reaches
+a computed callback. None may borrow ABI proof from a generic or protected
+Listing declaration. Ordinary library return promotion still needs complete
+caller-use coverage and an explicit composed accepted-transition protocol.
+
 The new `entry_register_contracts.tsv` independently proves 12 no-use-before-
 definition facts: EAX/EBX/ESI/EDI for each of the three frame-proved functions.
 It rejects semantic reads through saved stack words, including byte/word

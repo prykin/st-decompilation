@@ -1,0 +1,2 @@
+"function"	"storage"	"status"	"load"	"register"	"dereferences"	"scalar_uses"	"frontiers"	"cycles"	"reason"
+"006E45C0"	"stack:4"	"proved_pointer_parameter_domain"	"006E45C5"	"ESI"	"2"	"0"	"0"	"25"	"one exact entry load; complete frame and register-state graph; only address/equality uses with independently proved call crossings; loops do not assert termination; no source pointee or ABI inferred"

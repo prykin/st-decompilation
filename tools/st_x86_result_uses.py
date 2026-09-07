@@ -39,7 +39,7 @@ def access_width(args, index, explicit):
     return None
 
 
-def analyze(function, rows, callsite, target):
+def analyze(function, rows, callsite, target, *, call_boundary=None):
     """Inspect every path while an exact returned word is still in a GPR.
 
     Root sets are path-sensitive; joining them by union would let a load on one
@@ -50,8 +50,11 @@ def analyze(function, rows, callsite, target):
     by_at = {r["address"]: r for r in rows}
     call = by_at.get(callsite)
     if len(by_at) != len(rows) or call is None or not direct_call(call, target) or not call["fallthrough"]:
-        return _empty(function, callsite, target, "missing/duplicate instructions or no exact direct call continuation")
-    return register_slice(function, rows, callsite, target, call["fallthrough"], "EAX")
+        result = _empty(function, callsite, target, "missing/duplicate instructions or no exact direct call continuation")
+        if call_boundary is not None:
+            result["call_crossings"] = []
+        return result
+    return register_slice(function, rows, callsite, target, call["fallthrough"], "EAX", call_boundary=call_boundary)
 
 
 def _empty(function, callsite, target, reason=""):
@@ -61,7 +64,7 @@ def _empty(function, callsite, target, reason=""):
                   reason=reason, accesses=[], flows=[], issues=[])
 
 
-def register_slice(function, rows, anchor, target, continuation, register):
+def register_slice(function, rows, anchor, target, continuation, register, *, call_boundary=None):
     """Shared exact-register engine; callers must independently prove the root.
 
     This primitive grants no entry/return ABI by itself. Public call-result and
@@ -69,6 +72,8 @@ def register_slice(function, rows, anchor, target, continuation, register):
     """
     callsite = anchor
     result = _empty(function, callsite, target)
+    if call_boundary is not None:
+        result["call_crossings"] = []
     by_at = {r["address"]: r for r in rows}
     if len(by_at) != len(rows) or continuation not in by_at or register not in GPRS:
         result["reason"] = "missing/duplicate instructions or invalid exact register root"
@@ -77,6 +82,7 @@ def register_slice(function, rows, anchor, target, continuation, register):
     # is not an ABI argument until that CALL is reached without stack surgery.
     pending = deque([(continuation, frozenset({register}), (), False)])
     seen, graph, accesses, flows, issues, tests, terminals = set(), {}, set(), set(), set(), set(), set()
+    crossings = {}
 
     def issue(at, kind, detail):
         issues.add((at, kind, detail))
@@ -123,9 +129,24 @@ def register_slice(function, rows, anchor, target, continuation, register):
                 issue(at, "callable_role", "the returned word itself participates in a computed callee")
             # Do not assume nonvolatile preservation from a convention label.
             # Even volatile copies might be implicit/custom ABI arguments.
-            issue(at, "call_boundary", "live result reaches a call; argument role, register preservation and memory effects require independent callee proof")
-            continue
-        if op.startswith("J"):
+            crossed = call_boundary(row, frozenset(roots), pushes) if exact and call_boundary is not None else None
+            if crossed is None:
+                issue(at, "call_boundary", "live result reaches a call; argument role, register preservation and memory effects require independent callee proof")
+                continue
+            # The extension can retain/kill exact register identities, never
+            # invent one, add a pushed root, or choose a new CFG continuation.
+            retained, count, proof = crossed
+            if (not set(retained) <= roots or not isinstance(count, int) or
+                    not 0 <= count <= len(pushes) or not row["fallthrough"]):
+                raise ValueError("invalid independent call-boundary contract")
+            roots = set(retained)
+            pushes = pushes[:-count] if count else pushes
+            crossings[at, tuple(sorted(retained)), count, proof] = dict(
+                function=function, callsite=callsite, target=target, anchor=at,
+                consumer=destinations[0], retained="|".join(sorted(retained)),
+                consumed_words=count, evidence=proof)
+            successors = [row["fallthrough"]]
+        elif op.startswith("J"):
             targets = list(filter(None, row["targets"].split("|")))
             if ("COMPUTED" in row["flow"] or len(targets) != 1 or len(args) != 1 or
                 not re.fullmatch(r"0x[0-9a-fA-F]+", args[0]) or int(args[0], 16) != int(targets[0], 16) or
@@ -238,6 +259,8 @@ def register_slice(function, rows, anchor, target, continuation, register):
     result["accesses"] = [dict(common, anchor=a, offset=o, width=w, access=k, register=r) for a, o, w, k, r in sorted(accesses)]
     result["flows"] = [dict(common, anchor=a, kind=k, consumer=t, storage=s, push=p) for a, k, t, s, p in sorted(flows)]
     result["issues"] = [dict(common, anchor=a, kind=k, reason=d) for a, k, d in sorted(issues)]
+    if call_boundary is not None:
+        result["call_crossings"] = [crossings[k] for k in sorted(crossings)]
     result.update(dereferences=len(accesses), null_tests=sum(k == "null" for _, k in tests),
                   equality_tests=sum(k == "equality" for _, k in tests),
                   forwarded_calls=sum(k == "argument" for _, k, _, _, _ in flows),

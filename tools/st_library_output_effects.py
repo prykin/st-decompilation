@@ -23,6 +23,7 @@ import st_x86_result_uses as result_uses
 import st_x86_parameter_uses as parameter_uses
 import st_x86_frame_contracts as frame_contracts
 import st_x86_entry_registers as entry_registers
+from st_x86_pointer_calls import PointerCalls
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
 
@@ -50,6 +51,11 @@ TABLES = {
     "frame_contracts.tsv": ("function", "status", "preserved", "cleanup", "returns", "recursive_calls", "entry_reads", "stack_restores", "reason"),
     "call_frame_boundaries.tsv": ("function", "callsite", "target", "anchor", "consumer", "frame_status", "preserved", "cleanup", "no_implicit_inputs", "status", "reason"),
     "entry_register_contracts.tsv": ("function", "register", "status", "checked", "terminals", "saved_pushes", "calls", "reason"),
+    "composed_parameters.tsv": ("function", "storage", "status", "load", "register", "dereferences", "scalar_uses", "frontiers", "cycles", "reason"),
+    "composed_return_consumers.tsv": ("function", "callsite", "target", "status", "dereferences", "null_tests", "equality_tests", "forwarded_calls", "scalar_uses", "frontiers", "return_forwards", "cycles", "reason"),
+    "composed_return_frontiers.tsv": ("function", "callsite", "target", "anchor", "kind", "reason"),
+    "composed_call_crossings.tsv": ("function", "callsite", "target", "anchor", "consumer", "retained", "consumed_words", "evidence"),
+    "volatile_entry_kills.tsv": ("function", "register", "kill", "checked", "status", "reason"),
 }
 
 
@@ -232,6 +238,20 @@ def infer(instructions, queue, recorded=None, references=None):
     data["frame_contracts.tsv"] = [contracts[a] for a in sorted(needed) if a in contracts]
     data["call_frame_boundaries.tsv"] = sorted(boundaries, key=lambda r: (r["function"], r["callsite"], r["anchor"]))
     data["entry_register_contracts.tsv"] = [r for r in no_use if r["function"] in needed]
+    # Retain the standalone reports as controls; composition is independently
+    # replayed from this machine snapshot, not from their status strings.
+    calls = PointerCalls(by_function)
+    parameters = calls.infer_parameters({(a, int(s.split(":")[1])) for a, s in entry_uses})
+    composed = [result_uses.analyze(r["function"], by_function[r["function"]], r["callsite"], r["target"],
+                                  call_boundary=calls.cross) for r in consumers]
+    data["composed_parameters.tsv"] = [{k: r[k] for k in TABLES["composed_parameters.tsv"]}
+                                       for _, r in sorted(parameters.items())]
+    data["composed_return_consumers.tsv"] = [{k: r[k] for k in TABLES["composed_return_consumers.tsv"]} for r in composed]
+    data["composed_return_frontiers.tsv"] = [a for r in composed for a in r["issues"]]
+    data["composed_call_crossings.tsv"] = sorted(
+        [a for r in list(parameters.values()) + composed for a in r["call_crossings"]],
+        key=lambda r: (r["function"], r["callsite"], r["anchor"], r["retained"], r["evidence"]))
+    data["volatile_entry_kills.tsv"] = [r for _, r in sorted(calls.entry_kills.items())]
     return data
 
 
@@ -270,6 +290,11 @@ def render(repo, parent, out):
     summary["frame_contracts"] = dict(sorted(Counter(r["status"] for r in data["frame_contracts.tsv"]).items()))
     summary["call_frame_boundaries"] = dict(sorted(Counter(r["frame_status"] for r in data["call_frame_boundaries.tsv"]).items()))
     summary["entry_register_contracts"] = len(data["entry_register_contracts.tsv"])
+    summary["composed_pointer_parameters"] = len(data["composed_parameters.tsv"])
+    summary["composed_return_consumers"] = dict(sorted(Counter(r["status"] for r in data["composed_return_consumers.tsv"]).items()))
+    summary["composed_call_crossings"] = len(data["composed_call_crossings.tsv"])
+    summary["composed_return_frontiers"] = dict(sorted(Counter(r["kind"] for r in data["composed_return_frontiers.tsv"]).items()))
+    summary["volatile_entry_kills"] = len(data["volatile_entry_kills.tsv"])
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

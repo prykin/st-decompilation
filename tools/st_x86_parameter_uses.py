@@ -14,7 +14,7 @@ NUMBER = r"-?(?:0x[0-9a-fA-F]+|[0-9]+)"
 SLOT = re.compile(r"(?:(byte|word|dword) ptr )?\[EBP(?: \+ (" + NUMBER + r"))?\]")
 
 
-def analyze(function, rows, stack_offset, budget=64):
+def analyze(function, rows, stack_offset, budget=64, *, call_boundary=None):
     """A machine parameter's first exact full-word value, not all entry uses.
 
     stack_offset is relative to entry ESP, excluding the return address (the
@@ -65,12 +65,14 @@ def analyze(function, rows, stack_offset, budget=64):
                 if match and int(match[2] or "0", 0) == stack_offset + 4:
                     if match[1] != "dword":
                         return refuse("incoming load is not explicitly the complete machine word")
-                    sliced = register_slice(function, rows, at, function, row["fallthrough"], args[0])
+                    sliced = register_slice(function, rows, at, function, row["fallthrough"], args[0], call_boundary=call_boundary)
                     result.update(load=at, register=args[0], dereferences=sliced["dereferences"],
                                   scalar_uses=sliced["scalar_uses"], frontiers=sliced["frontiers"],
                                   cycles=sliced["cycles"])
                     for key in ("accesses", "flows", "issues"):
                         result[key] = [dict(r, incoming_storage=result["storage"], load=at) for r in sliced[key]]
+                    if call_boundary is not None:
+                        result["call_crossings"] = sliced["call_crossings"]
                     result["status"] = ("pointer_and_scalar_review" if sliced["scalar_uses"] and sliced["dereferences"] else
                                         "pointer_use_with_frontiers" if sliced["dereferences"] and (sliced["issues"] or sliced["cycles"]) else
                                         "pointer_use_in_closed_slice" if sliced["dereferences"] else "review")

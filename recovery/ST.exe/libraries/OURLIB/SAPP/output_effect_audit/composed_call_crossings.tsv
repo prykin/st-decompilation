@@ -1,0 +1,7 @@
+"function"	"callsite"	"target"	"anchor"	"consumer"	"retained"	"consumed_words"	"evidence"
+"006E3DD0"	"006E4004"	"006E45A0"	"006E404E"	"006A5E40"	""	"0"	"entry-kill:006A5E40:EAX@006A5E43"
+"006E45C0"	"006E45C5"	"006E45C0"	"006E460A"	"006E45C0"	"ESI"	"1"	"frame:006E45C0;no-input:ESI"
+"006E4620"	"006E462F"	"006E45A0"	"006E4637"	"006E45C0"	""	"1"	"frame:006E45C0;no-input:EAX;stack:4@006E4634->load:006E45C5"
+"006E4650"	"006E46CA"	"006E45A0"	"006E46EC"	"006E45C0"	""	"1"	"frame:006E45C0;no-input:EAX;stack:4@006E46E9->load:006E45C5"
+"006E4960"	"006E49DD"	"006E45A0"	"006E49F3"	"006E45A0"	"EDI"	"1"	"frame:006E45A0;no-input:EDI"
+"006E4960"	"006E49DD"	"006E45A0"	"006E4A4D"	"006E45C0"	"EDI"	"1"	"frame:006E45C0;no-input:EDI"
