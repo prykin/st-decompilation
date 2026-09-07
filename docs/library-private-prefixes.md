@@ -238,3 +238,12 @@ actual image cell and aliases, and prove normal-return register preservation
 through the wrapper's callees. Its current convention/name cannot provide
 that proof. Do not add the example addresses to a preservation allow-list or
 rerun the unchanged refused private-lifetime trial merely from this note.
+
+The current accepted-snapshot frame engine still refuses `006C8E20` at its
+direct call to `0072EA90`. That CRT body has an INT3 assertion path plus calls
+to other CRT helpers; its raw CFG has no complete normal-return contract.
+The wrapper's error path also calls `006A5E40`, whose longjmp boundary remains
+unclosed. Resolving the recorded table cell alone therefore cannot authorize
+the private EBX lifetime. This discovery uses the existing broader read-only
+frontier; it neither enlarges the 26-member library selection nor accepts a
+unique dynamic callback target.

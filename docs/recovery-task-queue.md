@@ -1766,11 +1766,21 @@ Program, corpus and packed snapshot are unchanged. Q-066/Q-067 remain open.
 
 Next, close the shared link-cell memory contract and its exact consumers as a
 coupled candidate. Do not extend the signed-word view to `Node **`/`void **`.
-The tooling also has a measurable producer-dependency bottleneck: library-only
-helpers invalidate the game facade despite identical game payloads. Mode-bound
-producer identities require genuine module separation, tests for both shared
-invalidation and mode isolation, and full equivalence before acceptance; a
-hash exclusion or stale compiler baseline is not an optimization.
+The tooling producer-dependency bottleneck is now addressed by deferred
+library imports and mode-bound identities. The game binds its 16-file active
+closure; libraries retain the full 42-file closure. Shared transitive imports
+are never excluded. A real isolated library-leaf edit preserves accepted game
+reuse and invalidates the library identity; a shared edit refuses game reuse.
+All 652 contracts pass, including fresh-interpreter facade compatibility and
+negative invalidation fixtures. Every one of the 339 game payloads/audit facts
+is byte-equivalent, and all 328 TUs retain zero errors / 1,477 warnings under
+the complete per-address compiler control. Current producer-only source
+manifest: `35b0ea5fa1d7aec0d9c73b0bb39122a46a862bc33ef1f8b2895ecc5632eacdf6`.
+Complete accepted-epoch, linker inventory and SAPP reference/view/breakpoint/
+boundary/virtual-tail/output replays pass with unchanged semantic payloads,
+eight compiler errors and eleven representation obligations. The packed
+checkpoint and live Program fingerprint are unchanged.
+This is not a library-body or ABI acceptance and does not close Q-066/Q-067.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

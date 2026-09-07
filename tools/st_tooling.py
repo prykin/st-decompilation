@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from sttool.equivalence import compare_source
 from sttool.producers import producer_digest
+from sttool.source_identity import source_producer_digest
 from sttool.process import run, supervised
 
 
@@ -25,7 +26,7 @@ def main():
         if not args.baseline or not args.candidate:
             parser.error('source-equivalence requires --baseline and --candidate')
         result = compare_source(args.baseline, args.candidate,
-                                producer_digest(args.repo/'tools/st_source_tree.py'))
+                                source_producer_digest(args.repo/'tools/st_source_tree.py'))
         print(json.dumps(result, sort_keys=True, indent=2))
 
 

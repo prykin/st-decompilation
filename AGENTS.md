@@ -19,6 +19,11 @@ Original binaries are local under ignored `bin/` and must not be committed.
   producer identities, not semantic function fingerprints. Use the tooling
   equivalence gate before accepting a structural source-generator refactor.
   Java compilation and actual Ghidra provider loading are independent checks.
+  Game source uses a mode-bound producer identity: only the facade's exact
+  guarded lazy library imports are deferred. Every shared/transitive import is
+  still sealed; a shared helper importing library code restores that dependency.
+  Library projections retain the full-facade identity. Never replace this with
+  directory exclusions or stale compiler-cache acceptance.
 
 - Use an ordinary Git/LFS checkout on a local filesystem. Synchronize through
   `origin`; do not inspect, edit, or run the project through a network mirror.

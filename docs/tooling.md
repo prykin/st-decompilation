@@ -44,6 +44,25 @@ repository-local Python imports or Java helper dependencies. Editing a helper
 therefore invalidates every artifact whose producer actually depends on it.
 This identity is separate from semantic Program and function fingerprints.
 
+The generated **game** tree is the one mode-specific exception to the default
+full-facade import closure. `sttool/source_identity.py` includes the facade
+bytes, its own profile algorithm and the complete closure of every reachable
+local import, except the two exact lazy library imports in the CLI library
+branch and the named compatibility lookup. An eager or differently guarded
+explicit library import refuses that profile. Imports found inside a shared
+implementation are never filtered, even when they lead back to library code.
+Library projections keep the historical full-facade producer identity and
+their separate input/header bindings.
+
+The facade no longer imports the library adapter during a game invocation.
+Explicit imports, star imports and `dir()` retain the compatibility surface.
+Tests require library-leaf changes to invalidate library projections without
+invalidating the game; shared implementation, facade and newly resolved shared
+imports must invalidate the appropriate full closure. Real imports run in a
+fresh interpreter to check that the game path does not load the library module.
+This is dependency separation, not a path allow-list or permission to hide a
+changed body, declaration, source input or compiler result.
+
 Some cross-language manifests predate transitive identities and their Java
 consumers compare a path-keyed value with the raw bytes of one Python file. For
 those bindings, preserve that historical path key as the raw file SHA-256 and

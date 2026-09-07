@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path, PureWindowsPath
 from typing import Any, Mapping
 from sttool.producers import producer_digest
+from sttool.source_identity import source_producer_digest
 
 from .common import *
 
@@ -21,6 +22,7 @@ from .publication import PublicationPasses
 from .conventions import restore_convention
 
 class SourceTreeGenerator(ReadabilityPasses, BoundariesPasses, CallsPasses, StoragePasses, PublicationPasses):
+    PRODUCER_MODE = "game"
     def __init__(self, repo: Path, corpus: Path, output: Path, receipt: Path):
         self.repo = repo
         self.corpus = corpus
@@ -66,7 +68,7 @@ class SourceTreeGenerator(ReadabilityPasses, BoundariesPasses, CallsPasses, Stor
         self.receipt: dict[str, Any] = {}
         self.type_emitter: TypeEmitter | None = None
         self.input_hashes: dict[str, str] = {}
-        self.generator_sha256 = producer_digest(Path(__file__).resolve().parents[2] / "st_source_tree.py")
+        self.generator_sha256 = source_producer_digest(Path(__file__).resolve().parents[2] / "st_source_tree.py", self.PRODUCER_MODE)
 
 
     def load(self) -> None:

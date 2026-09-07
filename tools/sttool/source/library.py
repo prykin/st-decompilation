@@ -19,6 +19,8 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
     retyping, thunk signature propagation, arity guesses, or fallback stubs.
     """
 
+    PRODUCER_MODE = "library"
+
     def __init__(self, repo: Path, scope_path: Path, storage_views: bool = False, declaration_probe: bool = False,
                  breakpoints: bool = False):
         import st_library_reference as reference

@@ -51,6 +51,27 @@ have been checked.
 
 ## Current authoritative state
 
+Game/library source-producer separation is implemented. The game facade now
+loads its library adapter only in the explicit library mode or compatibility
+lookup. The game producer binds 16 files; library projections retain their
+complete 42-file facade closure. Shared imports are never filtered. The real
+accepted tree remains reusable after an isolated library-leaf edit, while an
+isolated shared-helper edit correctly refuses reuse. This prevents unrelated
+library work from invalidating game generation and the existing object probe.
+
+The one-time migration reproduces all 339 game payloads/audit facts exactly;
+only producer identities change. Source manifest is now
+`35b0ea5fa1d7aec0d9c73b0bb39122a46a862bc33ef1f8b2895ecc5632eacdf6`.
+All 328 TUs compile with zero errors and the same 1,477 warnings; the complete
+per-address compiler gate and all 652 Python contracts pass. Program/corpus
+state is unchanged. The mode-isolation tests do not license skipping a control
+when its actual source, shared implementation or input binding changes.
+The complete accepted-epoch, linker inventory and SAPP scope/reference/views/
+breakpoints/boundary/virtual-tail/output replay also passes. Library debt is
+unchanged at eight errors and eleven separate representation obligations;
+the Program and packed checkpoint retain their accepted hashes. This is an
+accepted tooling checkpoint, not Q-066 or Windows-provider completion.
+
 The corresponding signed/unsigned scalar-cell layer now closes three SAPP
 diagnostics in `006E3DD0`: member-address assignment at `006E3EBF` and exact
 call operands at `006E3EC6` / `006E3FC1`. It retains all public types and the
@@ -94,7 +115,8 @@ archive or further Program mutation is accepted.
 The game-source writer has a mapping-validated lexical global-name index and
 an eight-entry exact-text `code_mask` cache. All 339 generated game payloads
 and audit facts remain byte-equivalent; only producer metadata changes. Current
-source manifest: `bac426ae1b7447152a6bdb685a0e7885aca5f447763d6abae2fc5638e1e3f38c`.
+source manifest at that checkpoint:
+`bac426ae1b7447152a6bdb685a0e7885aca5f447763d6abae2fc5638e1e3f38c`.
 All 328 game TUs compile with zero errors and the same 1,477 existing warnings;
 the per-address compiler gate passes. All 646 Python contracts pass, including
 optimized real ILP32 corresponding-type alias tests, address-representation
@@ -104,12 +126,12 @@ frozen compiler controls; never replace their hashes with the improved output.
 
 Next bounded work: the shared link-cell helper contracts and their remaining
 pointer-cell consumers must be handled together, not by widening the signed
-word adapter. Before repeating expensive producer-only game controls, consider
-separating actual game/library producer dependencies: the stable CLI currently
-imports both generators, and library tools import compatibility helpers back
-through that facade. Preserve all transitive shared dependencies and prove
-mode isolation with negative invalidation fixtures and full payload equivalence;
-do not merely exclude library paths from hashing or reuse stale compiler proof.
+word adapter. The producer-dependency bottleneck is addressed above. The private
+register-lifetime callback lead still crosses static CRT code: the recorded
+`006C8E20` target calls `0072EA90`, whose complete normal-return frame proof is
+currently refused at its INT3/CFG boundary and subsequent callees. The error
+branch also crosses `006A5E40`/longjmp. Recorded callback-table witnesses or a
+calling-convention label cannot discharge these preservation obligations.
 
 The output-cell layer now proves two exact four-byte write-only outputs in
 `006E3450`, six one-to-one forwarded cells and 18 caller argument witnesses

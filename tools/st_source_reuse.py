@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Mapping
 
-from sttool.producers import producer_digest
+from sttool.source_identity import source_producer_digest
 
 
 SCHEMA = "st-source-tree"
@@ -84,7 +84,7 @@ def expected_binding(repo: Path, corpus: Path, receipt_path: Path) -> tuple[dict
         "schema_version": SCHEMA_VERSION,
         "input_manifest_sha256": current_manifest,
         "program_semantic_sha256": str(receipt.get("program_semantic_sha256") or ""),
-        "generator_sha256": producer_digest(repo / "tools/st_source_tree.py"),
+        "generator_sha256": source_producer_digest(repo / "tools/st_source_tree.py"),
         "input_files": dict(sorted(input_files.items())),
         "function_identity": "entry_address",
     }

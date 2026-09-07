@@ -66,7 +66,7 @@ class SourceReuseTests(unittest.TestCase):
             self.assertFalse(reuse.verify(*fixture[1:]).reusable)
         fixture = self.fixture()
         with fixture[0]:
-            with patch("st_source_reuse.producer_digest", return_value="new-producer"):
+            with patch("st_source_reuse.source_producer_digest", return_value="new-producer"):
                 decision = reuse.verify(*fixture[1:])
             self.assertFalse(decision.reusable)
             self.assertEqual(decision.reason, "binding mismatch: generator_sha256")

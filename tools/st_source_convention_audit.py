@@ -135,7 +135,8 @@ def audit(source, corpus, receipt_path, baseline=None):
                   producer_sha256=producer_digest(Path(__file__)), counts=dict(sorted(Counter(r['status'] for r in rows).items())),
                   rows=sorted(rows, key=lambda r: (r['address'], r['role'])))
     if baseline:
-        report['delta'] = compare_delta(baseline, source, functions, producer_digest(Path(__file__).with_name('st_source_tree.py')))
+        from sttool.source_identity import source_producer_digest
+        report['delta'] = compare_delta(baseline, source, functions, source_producer_digest(Path(__file__).with_name('st_source_tree.py')))
     return report
 
 

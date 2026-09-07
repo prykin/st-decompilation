@@ -18,7 +18,18 @@ from sttool.producers import producer_digest
 from sttool.source.common import *
 from sttool.source.types import TypeEmitter
 from sttool.source.generator import SourceTreeGenerator
-from sttool.source.library import LibraryReferenceGenerator
+
+def __getattr__(name):
+    # Preserve explicit compatibility imports without loading the quarantined
+    # library adapter during an ordinary game-source invocation.
+    if name == "LibraryReferenceGenerator":
+        from sttool.source.library import LibraryReferenceGenerator
+        return LibraryReferenceGenerator
+    raise AttributeError(name)
+
+
+def __dir__():
+    return sorted(set(globals()) | {"LibraryReferenceGenerator"})
 
 
 def discover_repo(explicit: str | None) -> Path:
@@ -51,6 +62,7 @@ def main(argv: Sequence[str] = ()) -> int:
         receipt = Path(arguments.receipt).resolve() if arguments.receipt else repo / "recovery" / "ST.exe" / "export_receipt.json"
         output = Path(arguments.output).resolve() if arguments.output else repo / "src" / "ST.exe"
         if arguments.library_reference:
+            from sttool.source.library import LibraryReferenceGenerator
             if arguments.corpus or arguments.receipt or arguments.output:
                 raise GenerationError("library-reference derives its exact bound input/output roots")
             if arguments.library_declaration_probe and not arguments.library_views:
@@ -75,6 +87,9 @@ def main(argv: Sequence[str] = ()) -> int:
     except GenerationError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
+
+
+__all__ = [name for name in globals() if not name.startswith("_")] + ["LibraryReferenceGenerator"]
 
 
 if __name__ == "__main__":
