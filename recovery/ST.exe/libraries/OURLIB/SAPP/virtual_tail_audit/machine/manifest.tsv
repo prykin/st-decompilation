@@ -8,7 +8,7 @@
 "program_semantic_sha256"	"c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14"
 "references.tsv"	"7b8b96fed79db186add3dc409f4e2ac957a2226d524d7e5aed40af892360d9c1"
 "schema"	"st-library-machine-v1"
-"scope_binding_sha256"	"c7cefc8ac622d29cb7e8be12efdb0eb8e1172ba2277e53ebd243dc2aaab40996"
+"scope_binding_sha256"	"a3935e050096586d464535bc473cf25b77d659bb5722d553ee0fdaa5b813b53f"
 "scope_helper_sha256"	"523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a"
 "slots.tsv"	"3cde34877a386d2cc33a7446bf4eca35a78782174b78bb886bfee5c706b2dba1"
 "strings.tsv"	"e6e0277016e145861c4857370f88190c2434ec6d8b5de691f9dd54b6918fde78"

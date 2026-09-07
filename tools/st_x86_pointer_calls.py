@@ -43,7 +43,15 @@ def volatile_entry_kill(function, rows, register):
             return dict(function=function, register=register, kill=at,
                         checked="|".join(checked), status="proved_untransported_entry_kill",
                         reason="exact linear entry prefix overwrites every input bit before any read/save/call; no return, cleanup or semantic ABI inferred")
-        if op not in {"PUSH", "MOV", "MOVSX", "MOVZX", "LEA", "NOP"}:
+        # A fixed stack adjustment does not transport any volatile input.
+        # Keep register-dependent sizes, partial ESP writes and unknown
+        # arithmetic out of this deliberately prefix-only proof.
+        fixed_stack = (op in {"ADD", "SUB"} and len(args) == 2 and args[0] == "ESP" and
+                       re.fullmatch(r"0x[0-9a-fA-F]+", args[1]) is not None and
+                       0 < int(args[1], 16) <= 0x7fffffff)
+        other_zero = (op in {"XOR", "SUB"} and len(args) == 2 and args[0] == args[1] and
+                      args[0] in {"EAX", "ECX", "EDX", "EBX", "ESI", "EDI"})
+        if op not in {"PUSH", "MOV", "MOVSX", "MOVZX", "LEA", "NOP"} and not fixed_stack and not other_zero:
             return None
         at = row["fallthrough"]
     return None

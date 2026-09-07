@@ -58,6 +58,7 @@ Outputs live under the selected scope's `virtual_tail_audit/`:
 - `machine/continuations/`: independently bound session-only High CFG/token
   facts for terminal table targets, without exported C bodies;
 - `continuations.tsv`: exact one-byte INT3 continuation proofs;
+- `entry_register_kills.tsv`: exact pre-use volatile-register definitions;
 - `tails.tsv`: exact complete tail-transfer proofs;
 - `delegations.tsv`: per-table destination/alias/cleanup facts and ABI refusals;
 - `summary.json`, `manifest.json`: bound inputs, producer and full file inventory.
@@ -110,5 +111,16 @@ facts. The accepted 339-file game source remains reusable with the same
 receipt/producer/input/payload bindings; no recompile or source rebind is
 justified by this separate inspection-only producer.
 
-Two fresh headless captures have the same complete audit manifest,
+The preceding continuation-only checkpoint had two fresh headless captures
+with the same complete audit manifest,
 `db42e48fafd1a670982c476457620dcc8b79c88e6354eecca14ce7d04aab11de`.
+
+The entry-prefix follow-up adds 17 independent EAX/ECX/EDX input-kill facts.
+Ordinary fixed `ADD/SUB ESP, imm` and another register's self-zero no longer
+hide a later exact volatile definition. Dynamic/partial stack changes, saved
+or forwarded input bits, branches, calls and unknown instructions still refuse
+that proof. Both delegated targets kill incoming EAX and EDX before any read;
+ECX is genuinely transported into their receiver spill. This is not a complete
+argument list: nonvolatile state, stack aliases, receiver provenance and return
+domains remain separate obligations. All 597 tests pass; the ordinary output
+audit still retains its six composed call frontiers and 14 compiler errors.

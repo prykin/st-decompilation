@@ -11,9 +11,19 @@ import st_library_breakpoints as breakpoint
 import st_link_surface as link
 from sttool.producers import producer_digest
 from st_x86_forwarding import return_cleanup
+from st_x86_pointer_calls import volatile_entry_kill
 
 SCHEMA = "st-library-continuation-machine-v1"
 FILES = ("functions.tsv", "tokens.tsv", "high_ops.tsv", "blocks.tsv", "breakpoints.tsv")
+
+
+def entry_kills(machine, functions):
+    """Independent discarded incoming-bit proofs, never an argument list."""
+    instructions = defaultdict(list)
+    for row in link.read_tsv(machine / "instructions.tsv"):
+        instructions[row["function"]].append(row)
+    return [proof for function in sorted(functions) for register in ("EAX", "ECX", "EDX")
+            if (proof := volatile_entry_kill(function, instructions[function], register))]
 
 
 def targets(cells):

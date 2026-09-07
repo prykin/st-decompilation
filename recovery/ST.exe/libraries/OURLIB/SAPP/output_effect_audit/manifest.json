@@ -30,6 +30,6 @@
     "summary.json": "bca11aee9d3ff34e2184660983ee7fa2d79783238a55320f395e4dcdd858856b",
     "volatile_entry_kills.tsv": "6372d312b39afa74d62827f6010ffa189c83dab1fecaa2e98edf45343b02e033"
   },
-  "producer_sha256": "fa39ae612b236e8e99266951d0838b0ef5d2fb70b0a74640f87e32cc49d9b006",
+  "producer_sha256": "8e03d726ef5eed391c9a0bb879598d209ab6d25054e867564a7ba911306b93f7",
   "schema": "st-library-output-effects-v1"
 }

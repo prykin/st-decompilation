@@ -12,5 +12,6 @@
   "schema": "st-library-virtual-tails-v1",
   "status": "passed",
   "table_cells": 14,
-  "virtual_tails": 1
+  "virtual_tails": 1,
+  "volatile_entry_kills": 17
 }

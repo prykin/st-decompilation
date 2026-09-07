@@ -51,6 +51,15 @@ have been checked.
 
 ## Current authoritative state
 
+The current virtual-tail audit also records 17 independently proved volatile
+entry kills. The reusable prefix rule now crosses only fixed stack adjustments
+and another full register's self-zero; saved/forwarded values and unknown flow
+still refuse. Both delegated targets kill EAX/EDX before use, while ECX enters
+the receiver spill. These facts do not establish a complete prototype or
+discharge nonvolatile-state/return obligations. All 597 tests pass, ordinary
+output-effect replay is unchanged (8/12 closed slices, six call frontiers),
+and SAPP still has 14 errors. No Program or accepted source change occurred.
+
 The current bounded virtual-tail follow-up inspects 11 exact terminal table
 targets and independently proves eight resumable INT3 continuations. Both
 delegated functions (`0056C750`, `006E36E0`) now have machine-proved zero-byte

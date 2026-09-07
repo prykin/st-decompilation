@@ -1669,6 +1669,13 @@ remain open. All 596 tests, 134-source Java compilation and the real read-only
 provider capture pass; the accepted game source is unchanged and reusable.
 SAPP still has 14 errors, and Q-066/Q-067 remain open.
 
+The generic volatile-prefix rule now crosses fixed stack allocation and another
+register's self-zero without treating either as an implicit EAX/EDX input.
+Seventeen independently replayed input-kill facts include both delegated
+targets' EAX and EDX. Calls, saved/forwarded bits, dynamic/partial stack changes
+and unknown instructions remain refusals. All 597 tests pass; this is not a
+complete callback prototype and does not reduce or reset the 14-error debt.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

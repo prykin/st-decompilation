@@ -20,6 +20,19 @@ def callee_at(lines, start=0x3000):
 
 
 class PointerCallTests(unittest.TestCase):
+    def test_fixed_frame_allocation_does_not_hide_a_volatile_definition(self):
+        rows = program(["PUSH EBP", "MOV EBP,ESP", "SUB ESP,0x50",
+                        "MOV EAX,dword ptr [EBP + 0x8]", "RET"])
+        proof = volatile_entry_kill('00001000', rows, 'EAX')
+        self.assertEqual(proof['kill'], rows[3]['address'])
+        sibling = program(['SUB ESP,0x50', 'XOR EDI,EDI', 'LEA EDX,[EBP + -0x4c]', 'RET'])
+        self.assertEqual(volatile_entry_kill('00001000', sibling, 'EDX')['kill'], sibling[2]['address'])
+        for adjustment in ('SUB ESP,EAX', 'SUB SP,0x50', 'SUB ESP,0x80000000',
+                           'AND ESP,0xfffffff0', 'PUSH EAX'):
+            changed = [dict(r) for r in rows]
+            changed[2].update(instruction=adjustment, mnemonic=adjustment.split()[0])
+            self.assertIsNone(volatile_entry_kill('00001000', changed, 'EAX'))
+
     def test_stack_argument_requires_whole_independent_domain(self):
         proofs = PointerCalls({"00003000": callee_at(LEAF)})
         rows = fixture(["PUSH EAX", "CALL 0x00003000", "XOR EAX,EAX", "RET"])

@@ -184,7 +184,7 @@ def validate(repo, parent, plan, machine):
     return actual, proofs
 
 
-def results(machine, cells, continuations=()):
+def results(machine, cells, continuations=(), entry_kills=()):
     instructions = defaultdict(list)
     raw_ops = defaultdict(list)
     for row in link.read_tsv(machine / "instructions.tsv"):
@@ -229,25 +229,28 @@ def results(machine, cells, continuations=()):
             exact_unadjusted_aliases=aliases_proved,
             raw_cleanup=raw_cleanup["cleanup"] if raw_cleanup else "",
             resumable_traps="|".join(p["address"] for p in continuations if p["function"] == destination_root),
+            incoming_volatile_kills="|".join(p["register"] + "@" + p["kill"] for p in entry_kills if p["function"] == destination_root),
             cleanup=cleanup["cleanup"] if cleanup else "", returns=cleanup["return_sites"] if cleanup else "",
             status="review", reason=("exact transfer only; receiver/table origin, delegated incoming registers, full return consumption and independently proved target ABI still required" if aliases_proved else
                                      "recorded alias chain is adjusted, ambiguous, incomplete or lacks a captured destination cell; no same-receiver delegation proved")))
     return list(tails.values()), delegations
 
 
-def summary(plan, cells, tails, delegations, continuations):
+def summary(plan, cells, tails, delegations, continuations, entry_kills):
     return dict(schema=SCHEMA, status="passed", mode="audit_only", abi_accepted=False, mutation_enabled=False,
                 dispatch_sites=len(link.read_tsv(plan / "dispatch_sites.tsv")), table_cells=len(cells),
                 physical_tables=len({r["table"] for r in cells}), virtual_tails=len(tails),
                 continuation_functions=len(link.read_tsv(plan / "continuation_functions.tsv")),
                 resumable_traps=len(continuations),
+                volatile_entry_kills=len(entry_kills),
                 normal_return_cleanup_families=sum(d["cleanup"] != "" for d in delegations),
                 delegated_families=len(delegations), automatically_applicable=0)
 
 
 def publish(repo, parent, plan, machine):
     cells, continuations = validate(repo, parent, plan, machine)
-    tails, delegations = results(machine, cells, continuations)
+    kills = continuation.entry_kills(machine, {r["function"] for r in continuation.targets(cells)})
+    tails, delegations = results(machine, cells, continuations, kills)
     output = parent / "virtual_tail_audit"
     if output.exists() and not (output / "manifest.json").is_file():
         raise link.InventoryError("refusing to replace a non-owned virtual-tail audit")
@@ -259,7 +262,8 @@ def publish(repo, parent, plan, machine):
         link.write_tsv(staging / "tails.tsv", list(tails[0]) if tails else ["function", "status", "reason"], tails)
         link.write_tsv(staging / "delegations.tsv", list(delegations[0]) if delegations else ["table", "tail", "status", "reason"], delegations)
         link.write_tsv(staging / "continuations.tsv", list(continuations[0]) if continuations else ["function", "address", "status", "reason"], continuations)
-        stats = summary(plan, cells, tails, delegations, continuations)
+        link.write_tsv(staging / "entry_register_kills.tsv", list(kills[0]) if kills else ["function", "register", "status", "reason"], kills)
+        stats = summary(plan, cells, tails, delegations, continuations, kills)
         link.write_json(staging / "summary.json", stats)
         manifest = dict(schema=SCHEMA, producer=link.sha(Path(__file__)), parent_scope=link.sha(parent / "manifest.json"),
                         diagnostics=link.sha(parent / "breakpoint_debt/manifest.json"), files=reference.file_hashes(staging))
@@ -280,11 +284,12 @@ def verify(repo, parent):
         raise link.InventoryError("stale virtual-tail audit")
     reference.check_files(output, manifest["files"], ("manifest.json",))
     cells, continuations = validate(repo, parent, output / "plan", output / "machine")
-    tails, delegations = results(output / "machine", cells, continuations)
-    for name, rows in (("tails.tsv", tails), ("delegations.tsv", delegations), ("continuations.tsv", continuations)):
+    kills = continuation.entry_kills(output / "machine", {r["function"] for r in continuation.targets(cells)})
+    tails, delegations = results(output / "machine", cells, continuations, kills)
+    for name, rows in (("tails.tsv", tails), ("delegations.tsv", delegations), ("continuations.tsv", continuations), ("entry_register_kills.tsv", kills)):
         if link.read_tsv(output / name) != [{k: str(v) for k, v in r.items()} for r in rows]:
             raise link.InventoryError("virtual-tail proof changed: " + name)
-    stats = summary(output / "plan", cells, tails, delegations, continuations)
+    stats = summary(output / "plan", cells, tails, delegations, continuations, kills)
     if link.read_json(output / "summary.json") != stats:
         raise link.InventoryError("virtual-tail summary changed or claims ABI acceptance")
     return stats
