@@ -23,13 +23,18 @@
     },
     {
       "path": "include/st/generated.hpp",
-      "sha256": "5603d0f99e08b7a9a8d2a250244e037049798d733bd97ec694e5f8450bc4ea9b",
-      "size": 258
+      "sha256": "57c79c24f8a7fa8c3055c8482c59c831c7234a3e1cf4f92271f9c557b8bae6eb",
+      "size": 295
     },
     {
       "path": "include/st/library_reference_views.hpp",
       "sha256": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
       "size": 1844
+    },
+    {
+      "path": "include/st/library_word_alias.hpp",
+      "sha256": "6119686814e3221f4e4147a53fe7cf79686d6d8b8f122d33046cbb3ea3756e56",
+      "size": 840
     },
     {
       "path": "include/st/library_word_output.hpp",
@@ -88,8 +93,8 @@
     },
     {
       "path": "source/006E3DD0.cpp",
-      "sha256": "70adc41c3f9716e915a0c8a99fce27b6b30fd59da29bd108cb9e22995d0781d0",
-      "size": 5354
+      "sha256": "fc1a4acc3f1a2a88232b007df6dec895cfb7f56057e9983ded4026d78e669bb2",
+      "size": 5436
     },
     {
       "path": "source/006E40E0.cpp",
@@ -188,16 +193,17 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "29745b3ba32c8dd5b55d5b69043f27a327cc727c0761d5ce7e5f25110952f4a5",
+  "generator_sha256": "33cee6a288a77ecb9982c4825f0a620e2c54c6390a09c9782926d973a3034568",
   "input_files": {
     "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
-    "library/reference_manifest.json": "ab1ab943815eb6699842717ea26decf7d785067af10267851606a2a8b9f5b994",
-    "library/scope_manifest.json": "e37bfc59bf1f0d3fc4e1fa85bc1c25d07e52db6dc6c7155b873233dd997d2a3c",
-    "library/source_views/manifest.json": "0bc71d8879a2a2b2755eb321bd8bc348ef2a4d81dfff015de7cc96f2ce13555a",
+    "library/reference_manifest.json": "b6f088dfa3f262bc09e96fa799779a6d975e223542d0261ef86f8f4b4ed626a5",
+    "library/scope_manifest.json": "982931001a68c026c030e271b85b24bd6f56b606be7442d8b33155e772bbacf1",
+    "library/source_views/manifest.json": "5cf14cc72b26d1c1ef18c585828e150f6cff8925df1479ebb7f971dd982c50ed",
+    "library/word-alias.hpp": "6119686814e3221f4e4147a53fe7cf79686d6d8b8f122d33046cbb3ea3756e56",
     "library/word-output.hpp": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
@@ -208,11 +214,11 @@
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
   "library_declaration_probe": false,
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "ab1ab943815eb6699842717ea26decf7d785067af10267851606a2a8b9f5b994",
-  "library_views_sha256": "0bc71d8879a2a2b2755eb321bd8bc348ef2a4d81dfff015de7cc96f2ce13555a",
+  "library_reference_sha256": "b6f088dfa3f262bc09e96fa799779a6d975e223542d0261ef86f8f4b4ed626a5",
+  "library_views_sha256": "5cf14cc72b26d1c1ef18c585828e150f6cff8925df1479ebb7f971dd982c50ed",
   "mode": "reference_only",
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "e37bfc59bf1f0d3fc4e1fa85bc1c25d07e52db6dc6c7155b873233dd997d2a3c"
+  "scope_manifest_sha256": "982931001a68c026c030e271b85b24bd6f56b606be7442d8b33155e772bbacf1"
 }

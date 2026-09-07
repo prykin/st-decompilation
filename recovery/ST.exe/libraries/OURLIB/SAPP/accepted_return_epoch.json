@@ -1,7 +1,7 @@
 {
   "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "c0e143d03e1bc1084aa28a863f1141ae6193f290fdd86a6bd0f5baef20d869af",
+  "accepted_source_sha256": "bac426ae1b7447152a6bdb685a0e7885aca5f447763d6abae2fc5638e1e3f38c",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "compiler_control_argument_transitions": [
@@ -147,6 +147,59 @@
       "status": "resolved_in_projection_only"
     }
   ],
+  "compiler_control_word_alias_transitions": [
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3EBF",
+      "before_line": 76,
+      "before_message": "assigning to 'int *' from 'undefined4 *' (aka 'unsigned int *') converts between pointers to integer types with different sign",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "assignment_type",
+        "assigning to 'int *' from 'undefined4 *' (aka 'unsigned int *') converts between pointers to integer types with different sign"
+      ],
+      "kind": "word_alias_assignment",
+      "proof_id": "68c58a8d25481731fbe5",
+      "reason": "replayed exact corresponding signed/unsigned cell view; frozen diagnostic and public boundary obligations retained",
+      "replacement": "STLibraryWordAlias<int>(&local_c->field_0030)",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3EC6",
+      "before_line": 77,
+      "before_message": "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an lvalue of type 'int *'",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an lvalue of type 'int *'"
+      ],
+      "kind": "word_alias_argument",
+      "proof_id": "ff5fa82ca7edeec03c79",
+      "reason": "replayed exact corresponding signed/unsigned cell view; frozen diagnostic and public boundary obligations retained",
+      "replacement": "STLibraryWordAlias<undefined4>(local_1c)",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3FC1",
+      "before_line": 133,
+      "before_message": "cannot initialize a parameter of type 'int *' with an rvalue of type 'undefined4 *' (aka 'unsigned int *')",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'int *' with an rvalue of type 'undefined4 *' (aka 'unsigned int *')"
+      ],
+      "kind": "word_alias_argument",
+      "proof_id": "97dd167a4767de6518c0",
+      "reason": "replayed exact corresponding signed/unsigned cell view; frozen diagnostic and public boundary obligations retained",
+      "replacement": "STLibraryWordAlias<int>(&local_c->field_0030)",
+      "status": "resolved_in_projection_only"
+    }
+  ],
   "frozen_controls": {
     "breakpoint_view": {
       "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
@@ -172,7 +225,7 @@
   "game_compile_controls": {
     "after": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "e4ec8c73d1d9293cedf025697b56401afa4b770991363fe7da50306ce832643d"
+      "summary.json": "293e06365ac46bf8d4c87f97d1d82024381bb69eb350be1059376ba8de5ce99d"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -186,7 +239,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "3762e81c6ee2af928ae8fda41ed2e0551bba65e39c9985419b22caea568fd038",
+  "producer_sha256": "68945c4176b94ad25489d1cb5e400faa33417f0f96f880a7dc36f2e60433c6d6",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {

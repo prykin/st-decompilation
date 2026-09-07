@@ -230,6 +230,14 @@ Original binaries are local under ignored `bin/` and must not be committed.
   and identical machine argument anchor, retaining both full diagnostics in
   the gate. Never erase array lengths generally, suppress the error, change
   its parameter/element domain, or ratchet the frozen compiler baseline.
+- A quarantined corresponding signed/unsigned word view requires one existing
+  scalar cell and complete call-free machine consumers of that cell at offset
+  zero, width four. C++17 corresponding-type aliasing does not authorize array
+  walking, pointer-depth changes, floating views or semantic type recovery.
+  A local address family must contain only its exact member-address assignment
+  and independently proved call operands; no whole-local retyping. Preserve
+  the original public declarations and address-stable boundary review roots.
+  See `docs/library-output-effects.md` for the language and regression controls.
 
 ## Important technical constraints
 

@@ -325,6 +325,9 @@ def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_
                                          projected_bodies or {}, machine_calls or {})
     resolved += resolved_stack_word_arguments(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
                                              projected_bodies or {}, machine_calls or {})
+    from st_library_word_alias_control import resolved as resolved_aliases
+    resolved += resolved_aliases(before, comparable, proofs, old_tokens, new_tokens, old_bodies, new_bodies,
+                                projected_bodies or {}, machine_calls or {})
     if Counter(map(key, before)) != Counter(map(key, comparable)) + Counter(tuple(r["diagnostic_key"]) for r in resolved):
         raise link.InventoryError("predecessor compiler control differs beyond an exact replayed storage view")
     return admissions + resolved
@@ -567,10 +570,11 @@ def capture(repo, scope, stage, applied, compile_root, before_compile):
         accepted_source_sha256=file_digest(repo / "src/ST.exe/source_manifest.json"),
         accepted_snapshot_sha256=file_digest(repo / "ghidra/ST.exe.snapshot.tsv"),
         warning_inclusive_game_tus=count, returns=proposals, signature_transitions=signatures,
-        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") not in {"pointer_word_store", "terminal_word_output", "stack_address_word_argument"}],
+        compiler_control_extent_transitions=[r for r in extent_transitions if r.get("kind") not in {"pointer_word_store", "terminal_word_output", "stack_address_word_argument", "word_alias_argument", "word_alias_assignment"}],
         compiler_control_storage_transitions=[r for r in extent_transitions if r.get("kind") == "pointer_word_store"],
         compiler_control_output_transitions=[r for r in extent_transitions if r.get("kind") == "terminal_word_output"],
         compiler_control_argument_transitions=[r for r in extent_transitions if r.get("kind") == "stack_address_word_argument"],
+        compiler_control_word_alias_transitions=[r for r in extent_transitions if r.get("kind") in {"word_alias_argument", "word_alias_assignment"}],
         game_compile_controls={phase: {name: file_digest(root / name) for name in ("summary.json", "issues.jsonl")}
                                for phase, root in (("before", before_compile), ("after", compile_root))},
         game_warnings={phase: link.read_json(root / "summary.json")["statistics"]["warnings"]

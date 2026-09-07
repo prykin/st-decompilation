@@ -21,7 +21,7 @@ from sttool.snapshot import verified
 
 SCHEMA = "st-library-source-views-v1"
 TOOLS = ("tools/st_library_views.py", "tools/st_source_tree.py", "config/library-reference-views.hpp",
-         "config/library-word-output.hpp", "config/library-word-argument.hpp")
+         "config/library-word-output.hpp", "config/library-word-argument.hpp", "config/library-word-alias.hpp")
 WORD = r"[A-Za-z_][A-Za-z0-9_]*"
 PIECE = re.compile(rf"\b(?P<base>{WORD})\._(?P<offset>\d+)_(?P<width>\d+)_")
 GAP = re.compile(rf"\*\((?P<type>{WORD})\s*\*\)\s*&(?P<base>{WORD})->(?P<field>field_0x(?P<offset>[0-9a-fA-F]+))")
@@ -198,6 +198,7 @@ def generate(facts, bodies, images, continuations=()):
     from st_library_word_stores import generate as word_stores
     from st_library_word_outputs import contracts as output_contracts, generate as word_outputs
     from st_library_word_arguments import generate as word_arguments
+    from st_library_word_aliases import generate as word_aliases
     rows, declarations = [], {}
     outputs = output_contracts(facts)
     for address, body in sorted(bodies.items()):
@@ -207,6 +208,7 @@ def generate(facts, bodies, images, continuations=()):
         rows.extend(word_arguments(facts, address, body, mask, spans, continuations))
         rows.extend(word_stores(facts, address, body, mask))
         rows.extend(word_outputs(facts, address, body, mask, outputs))
+        rows.extend(word_aliases(facts, address, body, mask))
         for pattern, piece in ((PIECE, True), (GAP, False)):
             for match in pattern.finditer(mask):
                 rows.append(storage_candidate(facts, address, body, match, piece))

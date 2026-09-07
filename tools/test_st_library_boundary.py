@@ -9,6 +9,18 @@ import st_library_boundary as boundary
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_signed_word_views_keep_separate_assignment_and_callee_review_roots(self):
+        facts = SimpleNamespace(ins={}, tokens=defaultdict(list))
+        facts.ins["00001000", "00001010"] = self.instruction("00001010", "LEA", "EAX,[EDI + 0x30]", "FALL_THROUGH")
+        facts.tokens["00001000", 1] = [dict(anchor="00001010", opcode="PTRSUB")]
+        proof = dict(address="00001000", anchor="00001010", line="1", kind="word_alias_assignment",
+                     id="recipe", width="4", offset="48", storage="/Owner::cell", status="apply")
+        row, = boundary.representation_obligations(facts, [proof])
+        self.assertEqual((row["direct_callees"], row["status"], row["automatic_apply"]), ("", "review", 0))
+        self.assertEqual(boundary.classify(row)[0], "corresponding_word_view")
+        with self.assertRaises(boundary.link.InventoryError):
+            boundary.representation_obligations(facts, [proof, proof])
+
     def test_neutral_argument_obligation_is_per_physical_slot_not_per_line(self):
         facts = SimpleNamespace(ins={}, tokens=defaultdict(list))
         facts.ins["00001000", "00001010"] = self.instruction("00001010", "CALL", "0x2000", "UNCONDITIONAL_CALL", targets="00002000")

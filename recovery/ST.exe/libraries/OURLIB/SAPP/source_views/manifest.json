@@ -1,5 +1,5 @@
 {
-  "accepted_return_epoch_sha256": "4916a10750d6ae9346d062c46daec1fff886fae1c9e4d207ae6fa4062db634ac",
+  "accepted_return_epoch_sha256": "df704a0231a382cf862458f17b57cbb3cbc3ba49ab0d9f724794f350d9fff9e1",
   "files": {
     "baseline/abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
     "baseline/diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
@@ -8,19 +8,20 @@
     "baseline/source_manifest.json": "352929d5cee10c04b581b9da1c9b750da54c34839a06d08fcd35fdbc15219453",
     "baseline/summary.json": "efdb89a61f38ccaf88649fce05c4f275a9f6f02e180ff19b6f03296a40b6cafe",
     "boundary_review.tsv": "f3c9ef9e4a40207ae1a60acee753209388fe312801bab9981c8d3d60cb87a8ac",
-    "diagnostic_coverage.tsv": "64ae0e1fbcd3e5308ff30b9f4e695762be25f86a25b0e78470541a8fc25b8a82",
-    "proofs.tsv": "3cb7cf78e3f1b5a757be1ac9d35e1f1c2d75f90d2fe245f9f00e9d89029acb31",
-    "summary.json": "655ff3149c477c709c66d16c8f7fa6b6acde0a3ee1cdaaec14c536c6c9f14daa",
-    "views.json": "48d56f1fafc3b0edc382e2939466e8fce3e40763de9e601b2b5badda6927bb1c"
+    "diagnostic_coverage.tsv": "a840a8810c5ff1a143dfa8824ec4dd9dfa76e77840d32c2f5df60176601a08ea",
+    "proofs.tsv": "bb26c120c2a26dce24098dae7efa01a07f18302b202fcff821f07d61135f7a37",
+    "summary.json": "9000199896a5d1955a44b2f5ff6c2ce20ac7e5b22a47ea8f03b20f4f3fa3d674",
+    "views.json": "0f01057a44d37dcdc7e2f1336845e050626858e8e7b26b36fd5006f6b76f2722"
   },
-  "reference_sha256": "ab1ab943815eb6699842717ea26decf7d785067af10267851606a2a8b9f5b994",
+  "reference_sha256": "b6f088dfa3f262bc09e96fa799779a6d975e223542d0261ef86f8f4b4ed626a5",
   "schema": "st-library-source-views-v1",
-  "scope_sha256": "e37bfc59bf1f0d3fc4e1fa85bc1c25d07e52db6dc6c7155b873233dd997d2a3c",
+  "scope_sha256": "982931001a68c026c030e271b85b24bd6f56b606be7442d8b33155e772bbacf1",
   "tools": {
     "config/library-reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
+    "config/library-word-alias.hpp": "6119686814e3221f4e4147a53fe7cf79686d6d8b8f122d33046cbb3ea3756e56",
     "config/library-word-argument.hpp": "1ef6fae5f68f6be209f75d4a89730fc529d9f03ad2ff78e7509806fbc95df621",
     "config/library-word-output.hpp": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
-    "tools/st_library_views.py": "29745b3ba32c8dd5b55d5b69043f27a327cc727c0761d5ce7e5f25110952f4a5",
-    "tools/st_source_tree.py": "29745b3ba32c8dd5b55d5b69043f27a327cc727c0761d5ce7e5f25110952f4a5"
+    "tools/st_library_views.py": "33cee6a288a77ecb9982c4825f0a620e2c54c6390a09c9782926d973a3034568",
+    "tools/st_source_tree.py": "33cee6a288a77ecb9982c4825f0a620e2c54c6390a09c9782926d973a3034568"
   }
 }

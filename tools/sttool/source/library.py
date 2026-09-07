@@ -116,6 +116,10 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             r["kind"] == "stack_address_word_argument" and r["status"] == "apply" for r in self.library_views["edits"])
         if word_arguments:
             self.input_hashes["library/word-argument.hpp"] = sha256_file(self.repo / "config/library-word-argument.hpp")
+        word_aliases = self.library_views is not None and not self.library_declaration_probe and any(
+            r["kind"] in {"word_alias_argument", "word_alias_assignment"} and r["status"] == "apply" for r in self.library_views["edits"])
+        if word_aliases:
+            self.input_hashes["library/word-alias.hpp"] = sha256_file(self.repo / "config/library-word-alias.hpp")
         assert self.type_emitter is not None
         # No wrappers or inferred members in the quarantine. Emit the accepted
         # physical declarations only; missing views stay compiler/audit debt.
@@ -201,6 +205,9 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         if word_arguments:
             shutil.copyfile(self.repo / "config/library-word-argument.hpp", include / "library_word_argument.hpp")
             view_include += '#include "st/library_word_argument.hpp"\n'
+        if word_aliases:
+            shutil.copyfile(self.repo / "config/library-word-alias.hpp", include / "library_word_alias.hpp")
+            view_include += '#include "st/library_word_alias.hpp"\n'
         (include / "generated.hpp").write_text(
             '#pragma once\n#include "st/recovered_functions.hpp"\n#include "st/recovered_globals.hpp"\n'
             + view_include + '// Explicit Ghidra ABI receiver spelling only; no C++ virtual layout.\n#define this st_this\n', encoding="utf-8")

@@ -1745,6 +1745,33 @@ covers every TU. The 638 Python contracts pass. Current producer-only source
 manifest: `c0e143d03e1bc1084aa28a863f1141ae6193f290fdd86a6bd0f5baef20d869af`.
 The Program, corpus and packed snapshot are unchanged. Q-066/Q-067 remain open.
 
+The corresponding signed/unsigned word-cell checkpoint closes three further
+SAPP diagnostics. Exact member-address/High/machine coordinates and complete
+call-free offset-zero dword consumers admit only corresponding integer views;
+the original local and public signatures remain unchanged. It neither recovers
+a node type nor permits pointer-cell, float, array-walk or arbitrary casts.
+The frozen ledger retains all three original diagnostics at `006E3EBF`,
+`006E3EC6` and `006E3FC1`; each repaired site remains a boundary-review root.
+
+The resumable projection now has **8 errors / 64 warnings, 20/26 passing TUs**;
+plain views have 31 errors / 64 warnings. The raw reference remains unchanged.
+The remaining errors comprise two call-boundary and six value-domain cases;
+eleven representation obligations are not mistaken for accepted ABI contracts.
+The complete 339-file game payload and audit facts remain byte-equivalent,
+328/328 game TUs retain zero errors / 1,477 warnings, and the ELF32 discovery
+probe retains full TU coverage. All 646 Python contracts pass, including real
+optimized ILP32 signed/unsigned alias and rejection fixtures. Current source
+manifest: `bac426ae1b7447152a6bdb685a0e7885aca5f447763d6abae2fc5638e1e3f38c`.
+Program, corpus and packed snapshot are unchanged. Q-066/Q-067 remain open.
+
+Next, close the shared link-cell memory contract and its exact consumers as a
+coupled candidate. Do not extend the signed-word view to `Node **`/`void **`.
+The tooling also has a measurable producer-dependency bottleneck: library-only
+helpers invalidate the game facade despite identical game payloads. Mode-bound
+producer identities require genuine module separation, tests for both shared
+invalidation and mode isolation, and full equivalence before acceptance; a
+hash exclusion or stale compiler baseline is not an optimization.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

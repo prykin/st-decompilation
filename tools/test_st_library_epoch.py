@@ -11,6 +11,53 @@ from sttool.snapshot import file_digest
 
 
 class EpochTests(unittest.TestCase):
+    def test_corresponding_word_view_retains_exact_diagnostic_and_source_context(self):
+        address, anchor = "00002000", "00002010"
+        body = "Ns::consume(&owner->cell);"
+        replacement = "STLibraryWordAlias<int>(&owner->cell)"
+        proof = dict(address=address, anchor=anchor, id="alias", line=1, kind="word_alias_argument",
+                     status="apply", width=4, original="&owner->cell", replacement=replacement,
+                     reason="from=/undefined4 to=/int;")
+        diagnostic = dict(address=address, severity="error", kind="call_argument_type", line="1",
+            message="cannot initialize a parameter of type 'int *' with an rvalue of type 'undefined4 *' (aka 'unsigned int *')")
+        tokens = {(address, 1): [dict(kind="ClangFuncNameToken", opcode="CALL", text="consume", anchor=anchor)]}
+        machine = {(address, anchor): dict(mnemonic="CALL", instruction="CALL 0x00003000", targets="00003000")}
+        source = body.replace("Ns::consume", "st::fn_00003000").replace("&owner->cell", replacement)
+        def compare(ps=None, cpp=None, calls=None, ts=None, prior=None, current=None):
+            return epoch.compare_compiler_control(prior if prior is not None else [diagnostic], current or [],
+                ps if ps is not None else [proof], ts if ts is not None else tokens, tokens,
+                {address: body}, {address: body}, {address: source if cpp is None else cpp}, machine if calls is None else calls)
+        self.assertEqual(compare()[0]["kind"], "word_alias_argument")
+        for kwargs in (dict(ps=[]), dict(ps=[proof, proof]), dict(ts={}), dict(calls={}), dict(cpp=source+source),
+                       dict(cpp=source.replace("00003000", "00003001")), dict(cpp=source.replace("cell", "other")),
+                       dict(cpp=source.replace("STLibraryWordAlias<int>", "reinterpret_cast<int *>")),
+                       dict(prior=[diagnostic, diagnostic]), dict(ps=[dict(proof, width=2)]),
+                       dict(ps=[dict(proof, status="review")]), dict(ps=[dict(proof, reason="from=/float to=/int;")]),
+                       dict(prior=[dict(diagnostic, message=diagnostic["message"].replace("int *'", "int **'"))]),
+                       dict(current=[dict(diagnostic, message="new unrelated error")])):
+            with self.subTest(kwargs=kwargs), self.assertRaises(link.InventoryError):
+                compare(**kwargs)
+
+    def test_corresponding_word_assignment_cannot_hide_an_unrelated_local_error(self):
+        address, anchor = "00002000", "00002010"
+        body = "local = &owner->cell;"
+        replacement = "STLibraryWordAlias<int>(&owner->cell)"
+        proof = dict(address=address, anchor=anchor, id="alias", line=1, kind="word_alias_assignment",
+                     status="apply", width=4, original="&owner->cell", replacement=replacement,
+                     reason="from=/undefined4 to=/int;")
+        diagnostic = dict(address=address, severity="error", kind="assignment_type", line="1",
+            message="assigning to 'int *' from 'undefined4 *' (aka 'unsigned int *') converts between pointers to integer types with different sign")
+        tokens = {(address, 1): [dict(opcode="PTRSUB", anchor=anchor)]}
+        machine = {(address, anchor): dict(mnemonic="LEA")}
+        source = body.replace("&owner->cell", replacement)
+        def compare(cpp, ms=machine):
+            return epoch.compare_compiler_control([diagnostic], [], [proof], tokens, tokens,
+                {address: body}, {address: body}, {address: cpp}, ms)
+        self.assertEqual(compare(source)[0]["kind"], "word_alias_assignment")
+        for cpp, ms in ((source.replace("local =", "other ="), machine), (source, {}), (source, {(address, anchor): dict(mnemonic="MOV")})):
+            with self.assertRaises(link.InventoryError):
+                compare(cpp, ms)
+
     def test_stack_word_argument_transition_keeps_exact_call_and_frozen_error(self):
         address, anchor = "00002000", "00002010"
         body = "undefined4 buffer[4];\nresult = Ns::consume(buffer);"

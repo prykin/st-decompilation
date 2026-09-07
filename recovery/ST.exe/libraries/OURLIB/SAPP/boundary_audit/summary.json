@@ -4,15 +4,15 @@
   "automatic_apply": 0,
   "categories": {
     "array_argument_domain": 1,
-    "call_boundary_domain": 2,
     "callable_member": 2,
+    "corresponding_word_view": 3,
     "heterogeneous_payload_view": 2,
-    "local_value_domain": 3,
+    "local_value_domain": 2,
     "output_buffer_indirection": 4,
     "owner_field_pointer_role": 5
   },
   "constant_return_callees": 1,
-  "diagnostic_rows": 11,
+  "diagnostic_rows": 8,
   "exact_direct_callsites": 474,
   "hidden_return_conflicts": 0,
   "inspected_functions": 324,
@@ -23,7 +23,7 @@
   "parameter_operand_facts": 57,
   "reason": "inspection coverage closed, not dynamic ABI/type/lifetime proof; all unresolved obligations remain explicit",
   "relevant_targets": 18,
-  "representation_obligations": 8,
+  "representation_obligations": 11,
   "schema": "st-library-boundary-v1",
   "selected_functions": 26,
   "transparent_wrappers": 5

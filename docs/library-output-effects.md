@@ -104,6 +104,45 @@ obligation. Eight representation-review roots and all eleven output call/escape
 frontiers remain. All 638 contracts and the complete game/projection controls
 pass; the Program and the raw library C are unchanged.
 
+## Corresponding signed/unsigned scalar-cell views
+
+`st_library_word_aliases.py` handles a narrower mismatch than a pointer/scalar
+lifetime conflict: an existing four-byte `int` cell and its corresponding
+unsigned representation. C++17 explicitly permits access through the
+corresponding signed/unsigned type; this is not general type punning or
+permission to perform array arithmetic through an unrelated pointer.
+See [N4659, §6.10/8](https://www.open-std.org/JTC1/SC22/WG21/docs/papers/2017/n4659.pdf).
+
+The quarantined projection requires an exact non-overlapping scalar member,
+matching markup/High address and full-register machine address operation.
+Every affected call must match its direct target and complete High operand
+list. The independently inspected call-free callee must have a closed frame,
+matching argument cleanup, and only offset-zero dword accesses to the input
+cell. Adjusted roots, partial accesses, unknown calls and escaping words refuse
+the proof. Loaded child values are distinct from the input-cell address.
+
+A local may retain a corresponding-word address view only when its entire
+rendered family is one exact member-address assignment and those proved call
+operands. The original local declaration remains unchanged. No diagnostics,
+function names, addresses or protected type labels establish the proof.
+
+`STLibraryWordAlias<Word>` preserves the same address and rejects floating,
+pointer, qualified, wider, same-sign and non-corresponding domains. Optimized
+real ILP32 fixtures test alias identity, negative bit patterns, write-through
+and null transport under strict aliasing. Each repaired assignment/call remains
+an address-stable review obligation. The frozen compiler control accepts only
+the exact disappearing signedness diagnostic, unchanged raw line and anchors,
+and unique replayed helper in the generated context; no blanket cast allowance
+or compiler-baseline replacement is introduced.
+
+The accepted SAPP checkpoint has three such views in `006E3DD0`: the member
+address at `006E3EBF`, its insertion call at `006E3EC6` and the separate removal
+call at `006E3FC1`. The resumable projection moves from 11 to 8 errors, retaining
+64 warnings and 20/26 passing TUs. Plain views move from 34 to 31 errors; raw C,
+Program types and the packed snapshot remain unchanged. All three exact old
+diagnostics survive in `compiler_control_word_alias_transitions`; their sites
+remain review roots rather than silently accepted pointer/ABI contracts.
+
 ## Return-role proof boundary
 
 The separate `return_roles.tsv` / `return_paths.tsv` layer examines complete
