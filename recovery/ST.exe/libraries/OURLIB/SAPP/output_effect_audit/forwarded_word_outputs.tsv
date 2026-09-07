@@ -1,0 +1,7 @@
+"function"	"stack_offset"	"root"	"root_stack_offset"	"callsite"	"target"	"width"	"write_guarantee"	"nonnull_write_returns"	"reason"
+"006E3A70"	"8"	"006E3450"	"12"	"006E3A83"	"006E3450"	"4"	"conditional_or_path_dependent"	"0x00000000"	"exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"
+"006E3A70"	"12"	"006E3450"	"16"	"006E3A83"	"006E3450"	"4"	"conditional_or_path_dependent"	"0x00000000"	"exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"
+"006E3A90"	"8"	"006E3450"	"16"	"006E3AA1"	"006E3450"	"4"	"conditional_or_path_dependent"	"0x00000000"	"exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"
+"006E5360"	"8"	"006E3450"	"12"	"006E5373"	"006E3450"	"4"	"conditional_or_path_dependent"	"0x00000000"	"exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"
+"006E5360"	"12"	"006E3450"	"16"	"006E5373"	"006E3450"	"4"	"conditional_or_path_dependent"	"0x00000000"	"exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"
+"006E5380"	"8"	"006E3450"	"16"	"006E5391"	"006E3450"	"4"	"conditional_or_path_dependent"	"0x00000000"	"exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"

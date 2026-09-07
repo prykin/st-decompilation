@@ -65,6 +65,28 @@ class LibraryOutputTests(unittest.TestCase):
         self.assertEqual(result["forwarding.tsv"], [])
         self.assertTrue(all(r["status"] == "unavailable" for r in result["caller_coverage.tsv"]))
 
+    def test_output_extent_forwarding_retains_value_and_lifetime_obligations(self):
+        _, queue = self.fixture()
+        rows = [dict(function="00001000", **r) for r in code([
+            "PUSH EBP", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0x8]",
+            "MOV ECX,dword ptr [EBP + 0xc]", "MOV dword ptr [ECX],0x0",
+            "MOV dword ptr [EAX],ECX", "XOR EAX,EAX", "POP EBP", "RET 0x8"])]
+        rows += wrapper(0x2000, 0x1000) + wrapper(0x3000, 0x2000)
+        result = output.infer(rows, queue)
+        leaf = [r for r in result["word_outputs.tsv"] if r["status"] == "proved_word_output_extent"]
+        self.assertEqual([(r["function"], r["stack_offset"], r["width"]) for r in leaf],
+                         [("00001000", 4, 4)])
+        self.assertEqual([(r["function"], r["root"], r["root_stack_offset"]) for r in
+                          result["forwarded_word_outputs.tsv"]],
+                         [("00002000", "00001000", 4), ("00003000", "00001000", 4)])
+        self.assertTrue(all(r["status"] == "review" for r in result["review.tsv"]))
+        self.assertEqual(result, output.infer(list(reversed(rows)), queue))
+        # An output pointer reused as two callee arguments has coupled/aliasing
+        # effects, even though the original wrapper transport itself is exact.
+        changed = [dict(r) for r in rows]
+        next(r for r in changed if r["address"] == "00002004")["instruction"] = "MOV EAX,dword ptr [EBP + 0xc]"
+        self.assertEqual(output.infer(changed, queue)["forwarded_word_outputs.tsv"], [])
+
     def test_recursive_pointer_role_and_callee_cleaned_wrapper_are_audit_only(self):
         leaf = [dict(function="00001000", **r) for r in return_fixtures.ReturnRoleTests().recursive()]
         texts = ["PUSH EBP", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0x8]", "PUSH EAX",

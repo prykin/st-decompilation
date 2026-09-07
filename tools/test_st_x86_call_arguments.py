@@ -60,6 +60,27 @@ class CallArgumentsTests(unittest.TestCase):
         rows[4].update(targets="00002000", flow="UNCONDITIONAL_CALL")
         self.assertEqual(calls.argument(rows, "00001004", "00002000", 4)["kind"], "unknown")
 
+    def test_fixed_frame_write_may_cross_only_independently_disjoint_outgoing_word(self):
+        rows = code(["PUSH EBP", "MOV EBP,ESP", "SUB ESP,0x20", "LEA EAX,[EBP + -0x4]",
+                     "PUSH EAX", "MOV dword ptr [EBP + -0x4],0x0", "CALL 0x2000",
+                     "ADD ESP,0x4", "MOV ESP,EBP", "POP EBP", "RET"])
+        rows[6].update(targets="00002000", flow="UNCONDITIONAL_CALL")
+        self.assertEqual(calls.argument(rows, "00001006", "00002000", 4)["kind"], "unknown")
+        checked = calls.argument(rows, "00001006", "00002000", 4, disjoint_frame_writes=True)
+        self.assertEqual((checked["kind"], checked["offset"]), ("stack_address", "-4"))
+        self.assertIn("00001005:-8/4:argument=-40/4", checked["reason"])
+        for instruction in ("MOV dword ptr [ESP],0x0", "MOV byte ptr [ESP + 0x3],0x0",
+                            "MOV dword ptr [EBP + -0x24],0x0", "MOV dword ptr [EBP + 0xffffffdc],0x0",
+                            "MOV dword ptr [ECX],0x0"):
+            changed = [dict(r) for r in rows]
+            changed[5]["instruction"] = instruction
+            self.assertEqual(calls.argument(changed, "00001006", "00002000", 4,
+                                           disjoint_frame_writes=True)["kind"], "unknown", instruction)
+        changed = [dict(r) for r in rows]
+        changed[2]["instruction"] = "SUB ESP,ECX"
+        self.assertEqual(calls.argument(changed, "00001006", "00002000", 4,
+                                       disjoint_frame_writes=True)["kind"], "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,10 +13,20 @@ from st_x86_memory_effects import MEMORY, _successors
 from st_x86_result_uses import GPRS, NUMBER, access_width, mentioned
 
 
-def analyze(function, rows, stack_offset, budget=20000):
+def analyze(function, rows, stack_offset, budget=20000, *, isolated_frame=False):
     result = dict(function=function, storage=f"stack:{stack_offset}", status="review",
                   loads=[], accesses=[], transfers=[], conflicts=[], returns=[], forwarded_returns=[], states=0,
                   domain="unknown", reason="")
+    # Opt-in only: the independent saved-frame proof excludes private frame
+    # escape and explicit incoming-slot writes. It does not equate two heap
+    # reloads across a store, or prove any pointee / output value domain.
+    if isolated_frame:
+        from st_x86_frame_contracts import prove
+        frame_contract = prove(function, rows)
+        if frame_contract["status"] != "proved_frame_contract":
+            result["reason"] = "incoming frame isolation unproved: " + frame_contract["reason"]
+            return result
+        result["frame_contract"] = frame_contract
     code = {r["address"]: r for r in rows}
     entry = code.get(function, {})
     frame = entry.get("fallthrough", "")
@@ -62,8 +72,11 @@ def analyze(function, rows, stack_offset, budget=20000):
                     raise ValueError("branch operand and recorded edge disagree")
             else:
                 if op not in {"MOV", "MOVSX", "MOVZX", "LEA", "CMP", "TEST", "PUSH", "POP", "NOP",
-                              "XOR", "SUB", "ADD", "AND", "OR", "INC", "DEC"}:
+                              "XOR", "SUB", "ADD", "AND", "OR", "INC", "DEC", "IMUL"}:
                     raise ValueError("unsupported implicit/register effect: " + op)
+                if op == "IMUL" and (len(args) not in {2, 3} or args[0] not in GPRS or
+                        len(args) == 3 and not re.fullmatch(NUMBER, args[2])):
+                    raise ValueError("implicit/partial/unknown multiply effect")
                 if op == "NOP":
                     if args:
                         raise ValueError("unsupported NOP operands")
@@ -104,7 +117,8 @@ def analyze(function, rows, stack_offset, budget=20000):
                     if not read:
                         # Do not assume arbitrary heap writes cannot alias an
                         # escaped incoming stack word. Later reloads refuse.
-                        incoming_valid = False
+                        if not isolated_frame:
+                            incoming_valid = False
                 # A loaded pointer cell must not hide a competing scalar use.
                 # These are still distinct SSA values; a full overwrite kills
                 # the old value, while a partial write does not.

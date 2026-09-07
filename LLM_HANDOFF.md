@@ -51,6 +51,24 @@ have been checked.
 
 ## Current authoritative state
 
+The output-cell layer now proves two exact four-byte write-only outputs in
+`006E3450`, six one-to-one forwarded cells and 18 caller argument witnesses
+(eight stack addresses, six forwarded stack words, two nulls, two unresolved).
+Both root outputs are fully written on exact EAX bits `0x00000000` **only when
+their respective argument is non-null**; both `0xfffffffc` paths retain the
+old caller value. The proof independently isolates the callee frame and never
+equates the two heap reloads across the other output store. Fixed disjoint
+EBP/ESP initialization no longer blocks the two first-call stack witnesses in
+`006E56B0`; arbitrary/overlapping/unknown writes still refuse. No parameter,
+output pointee or Program mutation is accepted and SAPP still has 14 errors.
+Next close guarded caller consumption and output lifetime/alias obligations,
+not a blanket `undefined4 *` -> `void *` promotion. Existing known-width
+boundaries, compiler debt and rejected private-parameter trials stay protected.
+All 607 tests and Java neutral contracts pass; publication and independent
+replay agree. All prior output-effect tables remain byte-identical. The accepted
+339-file game tree passes its receipt/producer/input/content reuse check;
+Program, corpus, source manifest and packed snapshot remain unchanged.
+
 The current virtual-tail audit also records 17 independently proved volatile
 entry kills. The reusable prefix rule now crosses only fixed stack adjustments
 and another full register's self-zero; saved/forwarded values and unknown flow

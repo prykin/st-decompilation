@@ -15,6 +15,7 @@
     "consumer_parameters.tsv": "2ff2d727e653d0d8cc4cdbc126c84a312923d8afd2ab0460de011e809853536c",
     "entry_register_contracts.tsv": "c56ebab1e89b2e024879d3795a12be3b0a3eb03a2801759a4677d075b2c8cab6",
     "forwarded_return_roles.tsv": "4d05636d724cb71fbf4f603016dfeb307a27cec46991ee5a2f6cf925ca57ad33",
+    "forwarded_word_outputs.tsv": "14583f6faa8092c71b60f5cee395db70b41cf39299426ce781e0734b6870f7dc",
     "forwarding.tsv": "c47dfbb830af740024853d4730e391cc02c596f9b082938f23c2eae8087ed85a",
     "frame_contracts.tsv": "20f67133ce61951125612ceb65bd3e3ae5253df5b27b050da77aa2ff09d01800",
     "functions.tsv": "d619c0939827eaaa76e134e18e70c6e0729e409093493b43805bf093dd7c1e4e",
@@ -27,9 +28,11 @@
     "return_roles.tsv": "31ad9cebc556a6fe91b7e0f3a009631e0f61fd3c6bee061b940e23ea1a7e3338",
     "review.tsv": "23b2b06e1784715e6df5cdcc8882368f8600326ee4501c7729a534cd1958fcf1",
     "stores.tsv": "39d06f35dd69d4454f01a7f268d5652f7643f7a4786d95a221c5c6238164abf3",
-    "summary.json": "bca11aee9d3ff34e2184660983ee7fa2d79783238a55320f395e4dcdd858856b",
-    "volatile_entry_kills.tsv": "6372d312b39afa74d62827f6010ffa189c83dab1fecaa2e98edf45343b02e033"
+    "summary.json": "634e398446f23ef1383618a0109f28064e6c7f76ffad792f7193583e6ce78068",
+    "volatile_entry_kills.tsv": "6372d312b39afa74d62827f6010ffa189c83dab1fecaa2e98edf45343b02e033",
+    "word_output_arguments.tsv": "8ec0da1e6c2e54c2544a30adedd0bc6c1ebebd5e156736f32612cb39212fc34b",
+    "word_outputs.tsv": "463133bb378d66b591cfccc5aa69adac5697500141cc87b4a7c8ce0baa5f2835"
   },
-  "producer_sha256": "8e03d726ef5eed391c9a0bb879598d209ab6d25054e867564a7ba911306b93f7",
+  "producer_sha256": "59076d2a6539c50ba396ad1d9151a58a2236a06dcd2abd08cdac6af4cc77bc36",
   "schema": "st-library-output-effects-v1"
 }

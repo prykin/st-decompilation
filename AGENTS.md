@@ -240,6 +240,15 @@ Original binaries are local under ignored `bin/` and must not be committed.
   the standalone frontier audit and newly reached downstream boundaries;
   composition alone does not accept a return ABI or semantic pointee.
 
+- A fixed-word output extent proves storage, not a pointee type. Repeated
+  incoming-slot loads after unrelated stores require an independently proved
+  unescaped callee frame; heap reloads remain distinct values. A conditional
+  output lifetime may start only from a proved non-null caller address and
+  exact return-status guard for which every matching callee path writes the
+  whole word. Unknown unwritten return paths cancel that guarantee. Never turn
+  an optional write into an unconditional kill or erase a known-width boundary
+  just to reconcile caller pointer depths.
+
 - Private library transport/prefix probes are rollback-only. A complete
   machine-width use family does not by itself provide a stable Ghidra local
   mapping. A synthetic HighSymbol's late dynamic hash may retain a name but

@@ -23,6 +23,7 @@ import st_x86_result_uses as result_uses
 import st_x86_parameter_uses as parameter_uses
 import st_x86_frame_contracts as frame_contracts
 import st_x86_entry_registers as entry_registers
+import st_x86_output_buffers as output_buffers
 from st_x86_pointer_calls import PointerCalls
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
@@ -56,6 +57,9 @@ TABLES = {
     "composed_return_frontiers.tsv": ("function", "callsite", "target", "anchor", "kind", "reason"),
     "composed_call_crossings.tsv": ("function", "callsite", "target", "anchor", "consumer", "retained", "consumed_words", "evidence"),
     "volatile_entry_kills.tsv": ("function", "register", "kill", "checked", "status", "reason"),
+    "word_outputs.tsv": ("function", "stack_offset", "status", "offset", "width", "loads", "stores", "returns", "write_guarantee", "stored_domains", "nonnull_write_returns", "return_write_cases", "conditional_reason", "reason"),
+    "forwarded_word_outputs.tsv": ("function", "stack_offset", "root", "root_stack_offset", "callsite", "target", "width", "write_guarantee", "nonnull_write_returns", "reason"),
+    "word_output_arguments.tsv": ("caller", "callsite", "target", "stack_offset", "kind", "offset", "anchor", "expression", "reason"),
 }
 
 
@@ -252,6 +256,55 @@ def infer(instructions, queue, recorded=None, references=None):
         [a for r in list(parameters.values()) + composed for a in r["call_crossings"]],
         key=lambda r: (r["function"], r["callsite"], r["anchor"], r["retained"], r["evidence"]))
     data["volatile_entry_kills.tsv"] = [r for _, r in sorted(calls.entry_kills.items())]
+    # Exact output storage is a separate obligation from the output's value
+    # domain. Preserve the prior generic effect/caller reports unchanged.
+    cells = [output_buffers.prove(a, by_function[a], s) for a, s in
+             sorted({(e["function"], e["stack_offset"]) for e in stores})]
+    data["word_outputs.tsv"] = cells
+    proved = {(r["function"], r["stack_offset"]): dict(r, root=r["function"], root_stack_offset=r["stack_offset"])
+              for r in cells if r["status"] == "proved_word_output_extent"}
+    forwarded = []
+    wrapper_contracts = {a: w for a in sorted(by_function)
+                         if (w := forwarding.linear_wrapper(a, by_function[a], by_function)) is not None}
+    while True:
+        additions = {}
+        for a, w in wrapper_contracts.items():
+            origins = w["arguments"].split("|")
+            for (target, s), cell in sorted(proved.items()):
+                if target != w["target"] or s // 4 > len(origins):
+                    continue
+                incoming = origins[s // 4 - 1]
+                if not incoming.startswith("stack:"):
+                    continue
+                key = a, int(incoming.split(":")[1])
+                # Reusing one input for several outgoing parameters would
+                # couple their effects and is not a single-cell wrapper proof.
+                if origins.count(incoming) != 1 or key in proved:
+                    continue
+                candidate = dict(cell, function=a, stack_offset=key[1])
+                if key in additions and additions[key] != candidate:
+                    raise link.InventoryError("ambiguous output-cell forwarding")
+                additions[key] = candidate
+                forwarded.append(dict(function=a, stack_offset=key[1], root=cell["root"],
+                    root_stack_offset=cell["root_stack_offset"], callsite=w["callsite"], target=target,
+                    width=4, write_guarantee=cell["write_guarantee"],
+                    nonnull_write_returns=cell["nonnull_write_returns"],
+                    reason="exact one-to-one wrapper argument and cleanup; inherits only the fixed output extent, not its pointee or an unconditional write"))
+        if not additions:
+            break
+        proved.update(additions)
+    data["forwarded_word_outputs.tsv"] = sorted(forwarded, key=lambda r: (r["function"], r["stack_offset"]))
+    data["word_output_arguments.tsv"] = []
+    for ins in sorted(instructions, key=lambda r: (r["function"], r["address"])):
+        target = ins["targets"]
+        if not result_uses.direct_call(ins, target):
+            continue
+        for a, s in sorted(proved):
+            if a == target:
+                fact = arguments.argument(by_function[ins["function"]], ins["address"], target, s,
+                                          disjoint_frame_writes=True)
+                data["word_output_arguments.tsv"].append(dict(caller=ins["function"], callsite=ins["address"],
+                    target=target, stack_offset=s, **fact))
     return data
 
 
@@ -295,6 +348,9 @@ def render(repo, parent, out):
     summary["composed_call_crossings"] = len(data["composed_call_crossings.tsv"])
     summary["composed_return_frontiers"] = dict(sorted(Counter(r["kind"] for r in data["composed_return_frontiers.tsv"]).items()))
     summary["volatile_entry_kills"] = len(data["volatile_entry_kills.tsv"])
+    summary["word_outputs"] = dict(sorted(Counter(r["status"] for r in data["word_outputs.tsv"]).items()))
+    summary["forwarded_word_outputs"] = len(data["forwarded_word_outputs.tsv"])
+    summary["word_output_argument_kinds"] = dict(sorted(Counter(r["kind"] for r in data["word_output_arguments.tsv"]).items()))
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

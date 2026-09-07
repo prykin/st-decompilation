@@ -87,6 +87,53 @@ bits in EAX. Caller consumption, exact pointee identity, incoming ABI and local
 lifetimes still need separate proof before a prototype can change. This layer
 does not add automatic pointer-return proposals to `library-return-trial`.
 
+### Fixed-word output cells and guarded writes
+
+`word_outputs.tsv` separately proves a complete four-byte write-only parameter
+lifetime. It replays an independent unescaped callee-frame contract before
+retaining an incoming-slot identity across unrelated heap writes. Explicit
+incoming-slot writes, frame escapes, pointer transfers, adjusted/partial
+accesses and output reads refuse this narrower contract. The ordinary parameter
+domain analyzer keeps its original conservative mode; the frame rule is opt-in.
+Explicit two-/three-operand full-register IMUL is modeled, but one-operand,
+partial and pointer-domain multiplies remain refusals.
+
+`nonnull_write_returns` is an additional conditional obligation, not an
+unconditional must-write claim. The path-sensitive proof constrains only exact
+null tests of this incoming output pointer and records the exact full-EAX bits
+at every return. A return value qualifies only when every matching path writes
+the complete cell; an unknown unwritten return cancels it. The present lookup
+leaf writes either output on return bits `0x00000000` when that output argument
+is non-null. Its two `0xfffffffc` return paths retain the old caller value.
+This proves neither signedness nor an output pointee, and a caller must still
+prove its non-null storage, return guard and post-call lifetime before using it.
+
+`forwarded_word_outputs.tsv` carries that extent/guard only through exact
+one-to-one argument wrappers with proved cleanup. Reusing one incoming pointer
+in several outgoing slots refuses the transfer. `word_output_arguments.tsv`
+retains every relevant caller witness. A new optional argument witness crosses
+an EBP/ESP write only after independently recomputing entry-relative stack
+coordinates and proving no overlap with the requested outgoing word. It refuses
+partial overlaps, arbitrary memory bases and unknown/dynamic stack coordinates;
+no calling-convention label supplies a missing stack delta.
+
+The accepted snapshot has two proved root cells, six forwarded cells and 18
+caller witnesses: eight stack addresses, six wrapper stack-word transports,
+two nulls and two unresolved origins. In particular, a local initialization
+after PUSH in `006E56B0` no longer incorrectly blocks its two disjoint argument
+witnesses. These facts do **not** resolve the 14 SAPP compiler errors: the second
+heap reload still carries `opaque_word`, not a fabricated pointer type. The
+next obligation is complete guarded caller consumption and lifetime/alias
+separation for each output, retaining equality-only or escaped consumers as
+review. Do not replace the existing known-width parameter with `void *` merely
+to make different pointer depths compile.
+
+All 607 public/container tests and Java neutral contracts pass. Publication
+and independent whole-report replay pass; the prior effect, caller and return
+tables are byte-identical. The game source cache independently verifies the
+same receipt/producer/inputs and all 339 files, so no source generation,
+Program/snapshot mutation or redundant whole-game compilation is claimed.
+
 `return_consumers.tsv` slices each exact direct call result through full GPR
 copies. `return_accesses.tsv` records first-level byte offsets/widths;
 `return_flows.tsv` records exact outgoing PUSH slots and unchanged return

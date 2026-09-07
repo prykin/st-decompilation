@@ -1676,6 +1676,19 @@ targets' EAX and EDX. Calls, saved/forwarded bits, dynamic/partial stack changes
 and unknown instructions remain refusals. All 597 tests pass; this is not a
 complete callback prototype and does not reduce or reset the 14-error debt.
 
+The fixed-output follow-up distinguishes exact storage from inferred values:
+two root four-byte output cells, six transparent wrapper cells and 18 caller
+witnesses. Both outputs are written on exact zero EAX only under a non-null
+output argument; error paths leave the old value intact. The independently
+proved stack-coordinate option recovers two disjoint caller argument witnesses
+previously blocked by local initialization. Heap reload aliasing, complete
+guarded caller consumption and output value types remain open; no parameter
+or Program changes are accepted and the 14 compiler errors are not hidden by
+casts or erased known-width boundaries. See `library-output-effects.md`.
+All 607 tests / Java neutral contracts, independent report replay and the exact
+339-file game-source reuse check pass; existing effect/return tables and all
+accepted Program/corpus/source/snapshot identities remain unchanged.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

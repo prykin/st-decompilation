@@ -57,6 +57,31 @@ class ParameterDomainTests(unittest.TestCase):
             r = self.analyze(["MOV EAX,dword ptr [EBP + 0x8]", "MOV ECX,dword ptr [EAX]", tail])
             self.assertEqual(r["status"], "review", tail)
 
+    def test_explicit_multiply_kills_only_its_full_destination(self):
+        for op in ("IMUL ECX,EDX", "IMUL ECX,EDX,0x10"):
+            r = self.analyze([op, "MOV EAX,dword ptr [EBP + 0x8]",
+                              "MOV dword ptr [EAX],0x0", "MOV EAX,0x0", "POP EBP", "RET"])
+            self.assertEqual(r["status"], "proved_opaque_pointer_domain", op)
+        for op in ("IMUL EAX", "IMUL AX,CX", "IMUL EDX,EAX", "IMUL ECX,EAX,0x10",
+                   "IMUL ECX,EDX,EAX"):
+            r = self.analyze(["MOV EAX,dword ptr [EBP + 0x8]", op,
+                              "MOV dword ptr [EAX],0x0", "MOV EAX,0x0", "POP EBP", "RET"])
+            self.assertEqual(r["status"], "review", op)
+
+    def test_isolated_frame_is_reproved_and_does_not_erase_slot_reuse(self):
+        rows = code(["PUSH EBP", "MOV EBP,ESP", "MOV dword ptr [EDX],0x0",
+                     "MOV EAX,dword ptr [EBP + 0x8]", "MOV dword ptr [EAX],0x0",
+                     "MOV EAX,0x0", "POP EBP", "RET"])
+        self.assertEqual(domains.analyze("00001000", rows, 4)["status"], "review")
+        checked = domains.analyze("00001000", rows, 4, isolated_frame=True)
+        self.assertEqual(checked["status"], "proved_opaque_pointer_domain")
+        self.assertEqual(checked["frame_contract"]["status"], "proved_frame_contract")
+        for instruction in ("MOV dword ptr [EBP + 0x8],0x0", "LEA ECX,[EBP + -0x4]",
+                            "MOV EDX,EBP"):
+            changed = [dict(r) for r in rows]
+            changed[2].update(instruction=instruction, mnemonic=instruction.split()[0])
+            self.assertEqual(domains.analyze("00001000", changed, 4, isolated_frame=True)["status"], "review")
+
     def test_pointer_and_scalar_distinct_redefinitions_are_not_whole_local_typing(self):
         r = self.analyze(["MOV EAX,dword ptr [EBP + 0x8]", "MOV ECX,dword ptr [EAX]",
                           "MOV EAX,0x2", "ADD EAX,0x1", "RET 0x4"])
