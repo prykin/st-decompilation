@@ -1504,6 +1504,17 @@ stdcall negative control by symbol decoration and `RET` cleanup. See
 `docs/source-abi-transport.md`; the frozen library debt remains unchanged and
 the private link-slot and other Q-066 compiler blockers are still open.
 
+The follow-up opaque-parameter control is also rejected. The trial now refuses
+public `void **` proposals, even when one pointer-bearing cell is proved, and
+tests only `void *`. This still exposes private cursor/stack-storage debt at
+six addresses: `006B9910`, `0054EB20`, `006E3DD0`, `006E53A0`, `006E5970`,
+`006E5C70`. The first is a private word-cell traversal; the second is a paired
+REP byte-copy lifetime; the last four contain address-only four-byte stack
+cells. Keep these three proofs separate in the next coupled trial. Both
+repeated controls restore the accepted Program/project bytes and leave the
+19 library errors unchanged. No opaque parameter candidate has been accepted
+or persisted. See `docs/library-parameter-trial.md`.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

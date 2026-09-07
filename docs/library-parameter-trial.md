@@ -29,10 +29,13 @@ Competing scalar/partial/unknown stores cancel the coupled family. Geometry,
 names, current nominal types and `USER_DEFINED` do not establish this role.
 
 These facts license a rollback hypothesis, not an unbounded C array type.
-The probe uses existing neutral `void *` / `void **` representations and creates
-no datatype. One pointer-bearing word does not prove that every following word
-in its containing object also holds a pointer. The trial must expose unwanted
-propagation in callers.
+The probe uses only an existing neutral `void *` boundary and creates no
+datatype. Earlier `void **` hypotheses are now explicitly refused, including
+stale proposals supplied directly to the Java trial. One pointer-bearing word
+does not prove that every following word in its containing object also holds
+a pointer. Its evidence is retained as a private-cell obligation, not published
+as a pointer-array parameter. The trial must expose unwanted propagation in
+callers.
 
 All recorded direct callsites and containing machine bodies are inspected.
 Non-call references, missing callers, custom/variadic/thunk signatures and
@@ -87,3 +90,30 @@ link-slot/prefix view** inside the helper, without propagating a pointer-array
 interpretation into caller count/copy lifetimes. A safe candidate then needs
 complete shared game/source compiler controls as well as the 26 library TUs,
 before persistent application or a composed acceptance epoch.
+
+## Opaque-boundary control
+
+The subsequent four-parameter `void *` control also **fails** the existing
+per-address readability gate. It is not accepted merely because it avoids the
+pointer-array error. All 54 functions and 10,407 declarations were inspected;
+the ABI fixture gate passed and both the semantic Program and project-file
+bytes were restored. No compiler or persistence acceptance follows.
+
+The six affected addresses separate three additional obligations:
+
+- `006B9910`: the two private traversal cursors become `undefined4 *`; their
+  exact offset-zero word-cell accesses need a private view, not a stronger
+  public parameter type.
+- `006E3DD0`, `006E53A0`, `006E5970`, `006E5C70`: address-only stack words become
+  `undefined1[4]`. Recover only the exact local cell footprint and its complete
+  call/escape use; keep the following count/payload words separate.
+- `0054EB20`: the payload-copy cursors lose an inherited `int *` and become
+  `undefined4 *`. The machine uses paired `REP MOVSD` / `REP MOVSB`; this is a
+  byte-copy lifetime, not another linked-node or pointer-array type.
+
+Do not suppress those findings or persist the parameter-only candidate.
+The next coupled trial must independently prove the private cells and byte
+cursors, preserve protected local storage, and require fresh-decompile
+reattachment before repeating the unchanged gates. The two opaque-boundary
+controls reproduce the same rejection; the accepted SAPP debt remains
+18/26 TUs, 19 errors and 64 warnings.

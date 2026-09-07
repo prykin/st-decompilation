@@ -51,6 +51,17 @@ have been checked.
 
 ## Current authoritative state
 
+The calling-convention checkpoint is committed as `ab884edbde`.
+The subsequent opaque `void *` parameter-only trial also fails readability,
+and no Program change was retained. Public `void **` hypotheses are now
+explicitly refused by both trial sides. The rejected neutral control separates
+three next obligations: helper-private word-cell cursors (`006B9910`), exact
+four-byte address-only stack cells (`006E3DD0`, `006E53A0`, `006E5970`,
+`006E5C70`), and byte-copy cursors from paired REP instructions (`0054EB20`).
+Do not repeat parameter-only promotion or relax the gate; a coupled private-
+local proof and fresh Ghidra attachment are required. Full details are in
+`docs/library-parameter-trial.md`; SAPP still has 19 errors.
+
 The active request is to complete Q-066 and then build the internal libraries
 required by the recorded startup closure (Q-067), committing each meaningful
 accepted step with ordinary timestamps. That closure currently selects 176

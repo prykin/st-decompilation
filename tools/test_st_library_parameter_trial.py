@@ -106,6 +106,26 @@ class ParameterTrialTests(unittest.TestCase):
                      "MOV dword ptr [ECX],EAX", "MOV EAX,0x0", "RET 0x8"])
         self.assertEqual(trial.pointer_cells("00001000", rows), {})
 
+    def test_pointer_cell_evidence_does_not_publish_pointer_array_type(self):
+        f = self.fixture()
+        f[1][0]["type"] = "/uint *"
+        f[2][:] = [r for r in f[2] if r["function"] != "00001000"]
+        f[2].extend(dict(function="00001000", **r) for r in code([
+            "PUSH EBP", "MOV EBP,ESP", "MOV ECX,dword ptr [EBP + 0x8]",
+            "MOV EDX,dword ptr [ECX]", "MOV EAX,dword ptr [EDX]",
+            "POP EBP", "RET 0x4"]))
+        proposals = trial.infer(*f)[0]
+        self.assertEqual(len(proposals), 1)
+        self.assertTrue(proposals[0]["pointer_cell_evidence"])
+        self.assertEqual(proposals[0]["proposed_parameter_type"], "/void *")
+
+    def test_stale_pointer_depth_proposal_refused(self):
+        old, new, proposals = self.abi()
+        proposals[0]["proposed_parameter_type"] = "/void * *"
+        new[0]["parameters"] = variables([["param_1", "/void * *", "Stack[0x4]:4", "DEFAULT", "0"]])
+        with self.assertRaises(link.InventoryError):
+            trial.gate(old, new, proposals)
+
     def test_conflicting_store_cancels_the_pointer_cell_family(self):
         for store in ("MOV dword ptr [ECX],0x1", "MOV word ptr [ECX],0x0", "MOV dword ptr [ECX],EDI"):
             rows = code(["PUSH EBP", "MOV EBP,ESP", "MOV ECX,dword ptr [EBP + 0x8]",

@@ -7,7 +7,7 @@ import ghidra.program.model.listing.*;
 import ghidra.program.model.data.*;
 import ghidra.program.model.symbol.SourceType;
 
-public final class STLibraryParameterTrial extends STLibraryReturnTrial {
+public class STLibraryParameterTrial extends STLibraryReturnTrial {
     @Override protected String schema() { return "st-library-parameter-trial-v1"; }
     @Override protected List<String> planFiles() {
         return List.of("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv");
@@ -23,7 +23,7 @@ public final class STLibraryParameterTrial extends STLibraryReturnTrial {
             !p.getSource().toString().equals(row.get("expected_parameter_source")) ||
             !p.getVariableStorage().toString().equals(row.get("expected_parameter_storage")) ||
             !p.isStackVariable() || p.getLength() != 4 || p.getStackOffset() != Integer.parseInt(row.get("stack_offset")) ||
-            !Set.of("/void *", "/void * *").contains(row.get("proposed_parameter_type")))
+            !"/void *".equals(row.get("proposed_parameter_type")))
             throw new IllegalStateException("Stale/protected/unproved parameter: " + proposalKey(row));
     }
     @Override protected void applyProposals(List<Map<String, String>> proposals) throws Exception {
@@ -34,7 +34,7 @@ public final class STLibraryParameterTrial extends STLibraryReturnTrial {
             while (inner instanceof Pointer && inner.getLength() == 4 && depth < 3) {
                 depth++; inner = ((Pointer)inner).getDataType();
             }
-            if (!(inner instanceof VoidDataType) || depth != ("/void * *".equals(row.get("proposed_parameter_type")) ? 2 : 1) ||
+            if (!(inner instanceof VoidDataType) || depth != 1 ||
                     currentProgram.getDefaultPointerSize() != 4)
                 throw new IllegalStateException("No installed exact neutral pointer-storage type");
             Parameter p = getFunctionAt(toAddr(row.get("function"))).getParameter(Integer.parseInt(row.get("ordinal")));

@@ -141,7 +141,11 @@ def infer(functions, slots, instructions, references, recorded, targets, image_b
             expected_name=f["name"], expected_prototype=f["prototype"], expected_source=f["signature_source"],
             expected_parameter_name=s["name"], expected_parameter_type=s["type"],
             expected_parameter_source=s["source"], expected_parameter_storage=s["storage"],
-            proposed_parameter_type="/void * *" if proof["pointer_cell_evidence"] else "/void *",
+            # A pointer-bearing first word is a private access contract, not
+            # an array-of-pointers contract for the incoming object. Keeping
+            # the public boundary opaque avoids propagating this one cell
+            # over heterogeneous count/payload words in callers.
+            proposed_parameter_type="/void *",
             pointer_cell_evidence=proof["pointer_cell_evidence"],
             consumers="|".join(c + ":" + at for c, at in sorted(actual)),
             reason="; ".join(failures) if failures else
@@ -234,7 +238,7 @@ def gate(before, after, proposals):
                 if (len(p) != 5 or p[:4] != [proposal["expected_parameter_name"], proposal["expected_parameter_type"],
                         proposal["expected_parameter_storage"], proposal["expected_parameter_source"]] or p[3] in scope.PROTECTED):
                     raise link.InventoryError("stale/protected parameter baseline: " + a)
-                if proposal["proposed_parameter_type"] not in {"/void *", "/void * *"}:
+                if proposal["proposed_parameter_type"] != "/void *":
                     raise link.InventoryError("unproved parameter domain: " + a)
                 # Parameter.getSource() is the symbol/name source; datatype
                 # application updates the function signature source instead.
