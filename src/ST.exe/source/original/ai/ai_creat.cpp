@@ -189,7 +189,7 @@ int __cdecl st::fn_00648E70(int param_1,char *param_2)
    Diagnostic line evidence: 157 | 266 | 268 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00648FE0(void)
+void __stdcall st::fn_00648FE0(void)
 
 {
   char cVar1;
@@ -388,7 +388,7 @@ LAB_00649255:
    Diagnostic line evidence: 307 | 313 | 314 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-undefined4 * st::fn_006494C0(void)
+undefined4 * __stdcall st::fn_006494C0(void)
 
 {
   byte stack_bytes_neg_494[0x318]; /* exact EBP-relative stack object */
@@ -568,7 +568,7 @@ undefined4 * st::fn_006494C0(void)
    Diagnostic line evidence: 353 | 359 | 360 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-undefined4 * st::fn_00649790(void)
+undefined4 * __stdcall st::fn_00649790(void)
 
 {
   byte stack_bytes_neg_494[0x318]; /* exact EBP-relative stack object */
@@ -796,7 +796,7 @@ undefined4 * __cdecl st::fn_00649A60(int param_1)
    Diagnostic line evidence: 417 | 423 | 424 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-undefined4 * st::fn_00649B90(void)
+undefined4 * __stdcall st::fn_00649B90(void)
 
 {
   byte stack_bytes_neg_494[0x318]; /* exact EBP-relative stack object */
@@ -992,7 +992,7 @@ undefined4 * st::fn_00649B90(void)
    Diagnostic line evidence: 449 | 450 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-undefined4 * st::fn_00649EB0(void)
+undefined4 * __stdcall st::fn_00649EB0(void)
 
 {
   int errorCode;

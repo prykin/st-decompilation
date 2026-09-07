@@ -4,7 +4,7 @@
 // 00680040 FUN_00680040
 #line 1 "decomp/ST.exe/functions/00680040/decomp.c"
 
-void st::fn_00680040(void)
+void __stdcall st::fn_00680040(void)
 
 {
   st::fn_004032B0();
@@ -17,7 +17,7 @@ void st::fn_00680040(void)
 // 00680070 FUN_00680070
 #line 1 "decomp/ST.exe/functions/00680070/decomp.c"
 
-void st::fn_00680070(void)
+void __stdcall st::fn_00680070(void)
 
 {
   st::fn_00404D4A();
@@ -151,7 +151,7 @@ LAB_006801d2:
 // 00680270 FUN_00680270
 #line 1 "decomp/ST.exe/functions/00680270/decomp.c"
 
-void st::fn_00680270(LPCSTR param_1)
+void __stdcall st::fn_00680270(LPCSTR param_1)
 
 {
   st::fn_0072EA70(param_1,reinterpret_cast<char *>(&DAT_007d1d98));
@@ -161,7 +161,7 @@ void st::fn_00680270(LPCSTR param_1)
 // 00680310 FUN_00680310
 #line 1 "decomp/ST.exe/functions/00680310/decomp.c"
 
-void st::fn_00680310(void)
+void __stdcall st::fn_00680310(void)
 
 {
   DAT_007d3fa0 = 1;
@@ -286,7 +286,7 @@ code_r0x006804ae:
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_00680530(void)
+void __stdcall st::fn_00680530(void)
 
 {
   DAT_00848a08 = 0;
@@ -308,7 +308,7 @@ void __cdecl st::fn_00680550(undefined1 param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 00680570 returns used as parameter 6 of cMf32::RecPut @ 006808EB */
 
-char st::fn_00680570(void)
+char __stdcall st::fn_00680570(void)
 
 {
   return DAT_00848a08;
@@ -445,7 +445,7 @@ void __cdecl st::fn_006809B0(byte *param_1,uint param_2)
 
 // 00680B00 FUN_00680b00
 #line 4 "decomp/ST.exe/functions/00680B00/decomp.c"
-undefined4 st::fn_00680B00(void)
+undefined4 __stdcall st::fn_00680B00(void)
 
 {
   if ((*(int *)(&DAT_00811c7c + DAT_008488b0 * 0x2b14) == 1) &&
@@ -457,7 +457,7 @@ undefined4 st::fn_00680B00(void)
 
 // 00680B50 FUN_00680b50
 #line 4 "decomp/ST.exe/functions/00680B50/decomp.c"
-undefined4 st::fn_00680B50(void)
+undefined4 __stdcall st::fn_00680B50(void)
 
 {
   if (((&DAT_00813bc8)[DAT_008488b0 * 0x2b14] != '\x02') &&
@@ -475,7 +475,7 @@ undefined4 st::fn_00680B50(void)
 
 // 00680BD0 FUN_00680bd0
 #line 4 "decomp/ST.exe/functions/00680BD0/decomp.c"
-undefined4 st::fn_00680BD0(void)
+undefined4 __stdcall st::fn_00680BD0(void)
 
 {
   if (((&DAT_00813bc8)[DAT_008488b0 * 0x2b14] != '\x02') &&
@@ -487,7 +487,7 @@ undefined4 st::fn_00680BD0(void)
 
 // 00680C20 FUN_00680c20
 #line 4 "decomp/ST.exe/functions/00680C20/decomp.c"
-undefined4 st::fn_00680C20(void)
+undefined4 __stdcall st::fn_00680C20(void)
 
 {
   if (*(int *)(&DAT_00811ae8 + DAT_008488b0 * 0x2b14) != 1) {
@@ -501,7 +501,7 @@ undefined4 st::fn_00680C20(void)
 
 // 00680C70 FUN_00680c70
 #line 4 "decomp/ST.exe/functions/00680C70/decomp.c"
-undefined4 st::fn_00680C70(void)
+undefined4 __stdcall st::fn_00680C70(void)
 
 {
   int iVar1;
@@ -531,7 +531,7 @@ undefined4 st::fn_00680C70(void)
    full EAX (1), none consume AL/AX, and every RET path defines full EAX; sites=00683C70 @ 0068559A
    -> TEST TEST EAX,EAX */
 
-int st::fn_00680D00(void)
+int __stdcall st::fn_00680D00(void)
 
 {
   return st::storage_bit_cast<uint>(static_cast<uint32_t>(*(int *)(&DAT_00811c7c + DAT_008488b0 * 0x2b14) == 1));
@@ -539,7 +539,7 @@ int st::fn_00680D00(void)
 
 // 00680D40 FUN_00680d40
 #line 4 "decomp/ST.exe/functions/00680D40/decomp.c"
-undefined4 st::fn_00680D40(void)
+undefined4 __stdcall st::fn_00680D40(void)
 
 {
   int iVar1;
@@ -564,7 +564,7 @@ undefined4 st::fn_00680D40(void)
 
 // 00680E00 FUN_00680e00
 #line 4 "decomp/ST.exe/functions/00680E00/decomp.c"
-undefined4 st::fn_00680E00(void)
+undefined4 __stdcall st::fn_00680E00(void)
 
 {
   if (((0 < *(int *)(&DAT_00811c7c + DAT_008488b0 * 0x2b14)) &&
@@ -582,7 +582,7 @@ undefined4 st::fn_00680E00(void)
    full EAX (1), none consume AL/AX, and every RET path defines full EAX; sites=00683C70 @ 006858E2
    -> TEST TEST EAX,EAX */
 
-int st::fn_00680E50(void)
+int __stdcall st::fn_00680E50(void)
 
 {
   int iVar1;
@@ -605,7 +605,7 @@ int st::fn_00680E50(void)
 
 // 00680EE0 FUN_00680ee0
 #line 4 "decomp/ST.exe/functions/00680EE0/decomp.c"
-undefined4 st::fn_00680EE0(void)
+undefined4 __stdcall st::fn_00680EE0(void)
 
 {
   int iVar1;
@@ -631,7 +631,7 @@ undefined4 st::fn_00680EE0(void)
 
 // 00680FA0 FUN_00680fa0
 #line 4 "decomp/ST.exe/functions/00680FA0/decomp.c"
-undefined4 st::fn_00680FA0(void)
+undefined4 __stdcall st::fn_00680FA0(void)
 
 {
   if (*(int *)(&DAT_00811ae8 + DAT_008488b0 * 0x2b14) != 1) {
@@ -645,7 +645,7 @@ undefined4 st::fn_00680FA0(void)
 
 // 00680FF0 FUN_00680ff0
 #line 4 "decomp/ST.exe/functions/00680FF0/decomp.c"
-undefined4 st::fn_00680FF0(void)
+undefined4 __stdcall st::fn_00680FF0(void)
 
 {
   char *pcVar1;
@@ -659,7 +659,7 @@ undefined4 st::fn_00680FF0(void)
 
 // 00681070 FUN_00681070
 #line 4 "decomp/ST.exe/functions/00681070/decomp.c"
-undefined4 st::fn_00681070(void)
+undefined4 __stdcall st::fn_00681070(void)
 
 {
   int iVar1;
@@ -689,7 +689,7 @@ undefined4 st::fn_00681070(void)
 
 // 00681140 FUN_00681140
 #line 4 "decomp/ST.exe/functions/00681140/decomp.c"
-undefined4 st::fn_00681140(void)
+undefined4 __stdcall st::fn_00681140(void)
 
 {
   int iVar1;
@@ -737,7 +737,7 @@ undefined4 st::fn_00681140(void)
 
 // 00681280 FUN_00681280
 #line 4 "decomp/ST.exe/functions/00681280/decomp.c"
-undefined4 st::fn_00681280(void)
+undefined4 __stdcall st::fn_00681280(void)
 
 {
   if (((0 < *(int *)(&DAT_00811c7c + DAT_008488b0 * 0x2b14)) &&
@@ -750,7 +750,7 @@ undefined4 st::fn_00681280(void)
 
 // 006812D0 FUN_006812d0
 #line 4 "decomp/ST.exe/functions/006812D0/decomp.c"
-undefined4 st::fn_006812D0(void)
+undefined4 __stdcall st::fn_006812D0(void)
 
 {
   int iVar1;
@@ -796,7 +796,7 @@ undefined4 st::fn_006812D0(void)
 
 // 00681400 FUN_00681400
 #line 4 "decomp/ST.exe/functions/00681400/decomp.c"
-undefined4 st::fn_00681400(void)
+undefined4 __stdcall st::fn_00681400(void)
 
 {
   int iVar1;
@@ -824,7 +824,7 @@ undefined4 st::fn_00681400(void)
 
 // 006814A0 FUN_006814a0
 #line 4 "decomp/ST.exe/functions/006814A0/decomp.c"
-undefined4 st::fn_006814A0(void)
+undefined4 __stdcall st::fn_006814A0(void)
 
 {
   int iVar1;
@@ -852,7 +852,7 @@ undefined4 st::fn_006814A0(void)
 
 // 00681540 FUN_00681540
 #line 4 "decomp/ST.exe/functions/00681540/decomp.c"
-undefined4 st::fn_00681540(void)
+undefined4 __stdcall st::fn_00681540(void)
 
 {
   int iVar1;
@@ -904,7 +904,7 @@ undefined4 st::fn_00681540(void)
 
 // 00681670 FUN_00681670
 #line 4 "decomp/ST.exe/functions/00681670/decomp.c"
-undefined4 st::fn_00681670(void)
+undefined4 __stdcall st::fn_00681670(void)
 
 {
   int iVar1;
@@ -961,7 +961,7 @@ undefined4 st::fn_00681670(void)
 
 // 006817A0 FUN_006817a0
 #line 4 "decomp/ST.exe/functions/006817A0/decomp.c"
-undefined4 st::fn_006817A0(void)
+undefined4 __stdcall st::fn_006817A0(void)
 
 {
   int iVar1;
@@ -1012,7 +1012,7 @@ undefined4 st::fn_006817A0(void)
 
 // 006818B0 FUN_006818b0
 #line 4 "decomp/ST.exe/functions/006818B0/decomp.c"
-undefined4 st::fn_006818B0(void)
+undefined4 __stdcall st::fn_006818B0(void)
 
 {
   int iVar1;
@@ -1057,7 +1057,7 @@ undefined4 st::fn_006818B0(void)
 
 // 006819A0 FUN_006819a0
 #line 4 "decomp/ST.exe/functions/006819A0/decomp.c"
-undefined4 st::fn_006819A0(void)
+undefined4 __stdcall st::fn_006819A0(void)
 
 {
   int iVar1;
@@ -1106,7 +1106,7 @@ undefined4 st::fn_006819A0(void)
 
 // 00681AD0 FUN_00681ad0
 #line 4 "decomp/ST.exe/functions/00681AD0/decomp.c"
-undefined4 st::fn_00681AD0(void)
+undefined4 __stdcall st::fn_00681AD0(void)
 
 {
   int iVar1;
@@ -1143,7 +1143,7 @@ undefined4 st::fn_00681AD0(void)
 
 // 00681BB0 FUN_00681bb0
 #line 4 "decomp/ST.exe/functions/00681BB0/decomp.c"
-undefined4 st::fn_00681BB0(void)
+undefined4 __stdcall st::fn_00681BB0(void)
 
 {
   int iVar1;
@@ -1188,7 +1188,7 @@ undefined4 st::fn_00681BB0(void)
 
 // 00681CA0 FUN_00681ca0
 #line 4 "decomp/ST.exe/functions/00681CA0/decomp.c"
-undefined4 st::fn_00681CA0(void)
+undefined4 __stdcall st::fn_00681CA0(void)
 
 {
   int iVar1;
@@ -1214,7 +1214,7 @@ undefined4 st::fn_00681CA0(void)
    full EAX (1), none consume AL/AX, and every RET path defines full EAX; sites=00683C70 @ 00687348
    -> TEST TEST EAX,EAX */
 
-int st::fn_00681D20(void)
+int __stdcall st::fn_00681D20(void)
 
 {
   int iVar1;
@@ -1260,7 +1260,7 @@ int st::fn_00681D20(void)
 
 // 00681E60 FUN_00681e60
 #line 4 "decomp/ST.exe/functions/00681E60/decomp.c"
-undefined4 st::fn_00681E60(void)
+undefined4 __stdcall st::fn_00681E60(void)
 
 {
   if (((((1 < *(int *)(&DAT_00811ae8 + DAT_008488b0 * 0x2b14)) &&
@@ -1278,7 +1278,7 @@ undefined4 st::fn_00681E60(void)
 
 // 00681EF0 FUN_00681ef0
 #line 4 "decomp/ST.exe/functions/00681EF0/decomp.c"
-undefined4 st::fn_00681EF0(void)
+undefined4 __stdcall st::fn_00681EF0(void)
 
 {
   return 1;
@@ -1291,7 +1291,7 @@ undefined4 st::fn_00681EF0(void)
    full EAX (1), none consume AL/AX, and every RET path defines full EAX; sites=00683C70 @ 00685000
    -> TEST TEST EAX,EAX */
 
-int st::fn_00681F10(void)
+int __stdcall st::fn_00681F10(void)
 
 {
   return (uint)(0 < *(int *)(&DAT_00811ae8 + DAT_008488b0 * 0x2b14));
@@ -1305,7 +1305,7 @@ int st::fn_00681F10(void)
    void/unsized transport requires at least two callers; sites=00683C70 @ 006876C1 -> read as EAX on
    every CFG path | 00683C70 @ 00687714 -> read as EAX on every CFG path */
 
-int st::fn_00681F50(void)
+int __stdcall st::fn_00681F50(void)
 
 {
   return 1;
@@ -1485,7 +1485,7 @@ void st::fn_00682290(void)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006822C0 returns return of FUN_0067f4b0 @ 006822E0 */
 
-int st::fn_006822C0(char *param_1)
+int __stdcall st::fn_006822C0(char *param_1)
 
 {
   int iVar1;
@@ -1500,7 +1500,7 @@ int st::fn_006822C0(char *param_1)
 
 // 00682300 FUN_00682300
 #line 4 "decomp/ST.exe/functions/00682300/decomp.c"
-float10 st::fn_00682300(char *param_1)
+float10 __stdcall st::fn_00682300(char *param_1)
 
 {
   float10 fVar1;
@@ -1518,7 +1518,7 @@ float10 st::fn_00682300(char *param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 00682340 returns return of FUN_0067ee40 @ 00682354 */
 
-int st::fn_00682340(RecoveredRecord_00682340_3ED6F00B *param_1)
+int __stdcall st::fn_00682340(RecoveredRecord_00682340_3ED6F00B *param_1)
 
 {
   int iVar1;
@@ -1633,7 +1633,7 @@ void __cdecl st::fn_00682810(int param_1)
 
 // 006829B0 FUN_006829b0
 #line 4 "decomp/ST.exe/functions/006829B0/decomp.c"
-void st::fn_006829B0(void)
+void __stdcall st::fn_006829B0(void)
 
 {
   int iVar1;
@@ -1743,7 +1743,7 @@ void st::fn_006829B0(void)
 
 // 00682CF0 FUN_00682cf0
 #line 4 "decomp/ST.exe/functions/00682CF0/decomp.c"
-void st::fn_00682CF0(void)
+void __stdcall st::fn_00682CF0(void)
 
 {
   byte local_c;
@@ -1760,7 +1760,7 @@ void st::fn_00682CF0(void)
 #line 4 "decomp/ST.exe/functions/00682D30/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_00682D30(void)
+void __stdcall st::fn_00682D30(void)
 
 {
   byte local_c;
@@ -1785,7 +1785,7 @@ void st::fn_00682D30(void)
    post-CALL EAX reads alone do not prove a source-level return value; machine CFG audit: used=0,
    ignored=3, unknown=1 */
 
-void st::fn_00682DF0(void)
+void __stdcall st::fn_00682DF0(void)
 
 {
   int iVar1;
@@ -1822,7 +1822,7 @@ void st::fn_00682DF0(void)
 // 00682EC0 FUN_00682ec0
 #line 1 "decomp/ST.exe/functions/00682EC0/decomp.c"
 
-void st::fn_00682EC0(void)
+void __stdcall st::fn_00682EC0(void)
 
 {
   bool bVar1;
@@ -1881,7 +1881,7 @@ int __cdecl st::fn_00682FB0(int param_1)
 // 00682FE0 FUN_00682fe0
 #line 1 "decomp/ST.exe/functions/00682FE0/decomp.c"
 
-void st::fn_00682FE0(void)
+void __stdcall st::fn_00682FE0(void)
 
 {
   st::fn_004052BD(0x30);
@@ -1893,7 +1893,7 @@ void st::fn_00682FE0(void)
 // 00683010 FUN_00683010
 #line 1 "decomp/ST.exe/functions/00683010/decomp.c"
 
-void st::fn_00683010(void)
+void __stdcall st::fn_00683010(void)
 
 {
   st::fn_004052BD(0x16);
@@ -1905,7 +1905,7 @@ void st::fn_00683010(void)
 // 00683040 FUN_00683040
 #line 1 "decomp/ST.exe/functions/00683040/decomp.c"
 
-void st::fn_00683040(void)
+void __stdcall st::fn_00683040(void)
 
 {
   st::fn_004052BD(0x2c);
@@ -1921,7 +1921,7 @@ void st::fn_00683040(void)
    Evidence: all observed direct callers ignore the return register (ignored=3, used=0), and
    decompilation contains no value return */
 
-void st::fn_00683070(void)
+void __stdcall st::fn_00683070(void)
 
 {
   int iVar1;
@@ -1962,7 +1962,7 @@ int __cdecl st::fn_006830F0(int param_1)
 // 00683120 FUN_00683120
 #line 1 "decomp/ST.exe/functions/00683120/decomp.c"
 
-void st::fn_00683120(void)
+void __stdcall st::fn_00683120(void)
 
 {
   st::fn_004052BD(1);
@@ -1974,7 +1974,7 @@ void st::fn_00683120(void)
 // 00683150 FUN_00683150
 #line 1 "decomp/ST.exe/functions/00683150/decomp.c"
 
-void st::fn_00683150(void)
+void __stdcall st::fn_00683150(void)
 
 {
   st::fn_004052BD(0x3d);
@@ -1990,7 +1990,7 @@ void st::fn_00683150(void)
    Evidence: all observed direct callers ignore the return register (ignored=7, used=0), and
    decompilation contains no value return */
 
-void st::fn_00683180(void)
+void __stdcall st::fn_00683180(void)
 
 {
   int iVar1;
@@ -2012,7 +2012,7 @@ void st::fn_00683180(void)
 // 006831F0 FUN_006831f0
 #line 1 "decomp/ST.exe/functions/006831F0/decomp.c"
 
-void st::fn_006831F0(void)
+void __stdcall st::fn_006831F0(void)
 
 {
   st::fn_004052BD(0x1e);
@@ -2024,7 +2024,7 @@ void st::fn_006831F0(void)
 // 00683220 FUN_00683220
 #line 1 "decomp/ST.exe/functions/00683220/decomp.c"
 
-void st::fn_00683220(void)
+void __stdcall st::fn_00683220(void)
 
 {
   st::fn_004052BD(0x2e);
@@ -2036,7 +2036,7 @@ void st::fn_00683220(void)
 // 00683250 FUN_00683250
 #line 1 "decomp/ST.exe/functions/00683250/decomp.c"
 
-void st::fn_00683250(void)
+void __stdcall st::fn_00683250(void)
 
 {
   st::fn_004052BD(0x2f);
@@ -2048,7 +2048,7 @@ void st::fn_00683250(void)
 // 00683280 FUN_00683280
 #line 1 "decomp/ST.exe/functions/00683280/decomp.c"
 
-void st::fn_00683280(void)
+void __stdcall st::fn_00683280(void)
 
 {
   st::fn_004052BD(0x27);
@@ -2060,7 +2060,7 @@ void st::fn_00683280(void)
 // 006832B0 FUN_006832b0
 #line 1 "decomp/ST.exe/functions/006832B0/decomp.c"
 
-void st::fn_006832B0(void)
+void __stdcall st::fn_006832B0(void)
 
 {
   st::fn_004052BD(0x28);
@@ -2072,7 +2072,7 @@ void st::fn_006832B0(void)
 // 006832E0 FUN_006832e0
 #line 1 "decomp/ST.exe/functions/006832E0/decomp.c"
 
-void st::fn_006832E0(void)
+void __stdcall st::fn_006832E0(void)
 
 {
   st::fn_004052BD(0x33);
@@ -2088,7 +2088,7 @@ void st::fn_006832E0(void)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_00683310(void)
+void __stdcall st::fn_00683310(void)
 
 {
   st::fn_00401366();
@@ -2123,7 +2123,7 @@ void st::fn_00683310(void)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006833B0(void)
+void __stdcall st::fn_006833B0(void)
 
 {
   st::fn_004036BB();
@@ -2142,7 +2142,7 @@ void st::fn_006833B0(void)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_00683400(void)
+void __stdcall st::fn_00683400(void)
 
 {
   st::fn_004032FB();
@@ -2161,7 +2161,7 @@ void st::fn_00683400(void)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_00683450(void)
+void __stdcall st::fn_00683450(void)
 
 {
   st::fn_00401564();
@@ -2180,7 +2180,7 @@ void st::fn_00683450(void)
    Evidence: all observed direct callers ignore the return register (ignored=3, used=0), and
    decompilation contains no value return */
 
-void st::fn_006834A0(void)
+void __stdcall st::fn_006834A0(void)
 
 {
   st::fn_00401500();
@@ -2212,7 +2212,7 @@ int __cdecl st::fn_006834F0(int param_1)
 // 00683520 FUN_00683520
 #line 1 "decomp/ST.exe/functions/00683520/decomp.c"
 
-void st::fn_00683520(void)
+void __stdcall st::fn_00683520(void)
 
 {
   st::fn_004052BD(0x34);
@@ -2225,7 +2225,7 @@ void st::fn_00683520(void)
 // 00683560 FUN_00683560
 #line 1 "decomp/ST.exe/functions/00683560/decomp.c"
 
-void st::fn_00683560(void)
+void __stdcall st::fn_00683560(void)
 
 {
   st::fn_004052BD(0x43);
@@ -2237,7 +2237,7 @@ void st::fn_00683560(void)
 // 00683590 FUN_00683590
 #line 1 "decomp/ST.exe/functions/00683590/decomp.c"
 
-void st::fn_00683590(void)
+void __stdcall st::fn_00683590(void)
 
 {
   int iVar1;
@@ -2263,7 +2263,7 @@ void st::fn_00683590(void)
    Evidence: all observed direct callers ignore the return register (ignored=5, used=0), and
    decompilation contains no value return */
 
-void st::fn_00683600(void)
+void __stdcall st::fn_00683600(void)
 
 {
   if (DAT_007d2d18 == 0x1d) {
@@ -2283,7 +2283,7 @@ void st::fn_00683600(void)
 // 00683670 FUN_00683670
 #line 1 "decomp/ST.exe/functions/00683670/decomp.c"
 
-int st::fn_00683670(void)
+int __stdcall st::fn_00683670(void)
 
 {
   AllocationRecord_0065CD10 *pAVar1;

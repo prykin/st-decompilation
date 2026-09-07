@@ -642,7 +642,7 @@ HDC __cdecl st::fn_005DA310(int param_1,undefined *param_2,BYTE param_3)
 
 // 005DA7A0 FUN_005da7a0
 #line 4 "decomp/ST.exe/functions/005DA7A0/decomp.c"
-undefined4 st::fn_005DA7A0(void)
+undefined4 __stdcall st::fn_005DA7A0(void)
 
 {
   uint *puVar1;
@@ -711,7 +711,7 @@ undefined4 st::fn_005DA7A0(void)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=2, ignored=0, unknown=0 */
 
-int st::fn_005DA980(int param_1)
+int __stdcall st::fn_005DA980(int param_1)
 
 {
   int iVar1;
@@ -743,7 +743,7 @@ int st::fn_005DA980(int param_1)
    Evidence: all observed direct callers ignore the return register (ignored=5, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_005DAA60(void)
+void __stdcall st::fn_005DAA60(void)
 
 {
   if (g_int_00811764 != nullptr) {
@@ -765,7 +765,7 @@ void st::fn_005DAA60(void)
    receiver_calls=1; exact RET purge=8 matches declared stack bytes=8; sites=005DABFF ->
    StartSystemTy::GetIP receiver=/StartSystemTy */
 
-int st::fn_005DAB70(StartSystemTy *context,int param_2,undefined4 param_3)
+int __stdcall st::fn_005DAB70(StartSystemTy *context,int param_2,undefined4 param_3)
 
 {
   StartSystemTy *this;
@@ -811,7 +811,7 @@ int st::fn_005DAB70(StartSystemTy *context,int param_2,undefined4 param_3)
    Evidence: all observed direct callers ignore the return register (ignored=6, used=0), and
    decompilation contains no value return */
 
-void st::fn_005DAC60(void)
+void __stdcall st::fn_005DAC60(void)
 
 {
   if (g_int_00811764 != nullptr) {
@@ -826,7 +826,7 @@ void st::fn_005DAC60(void)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_005DB010(void)
+void __stdcall st::fn_005DB010(void)
 
 {
   return;
@@ -1383,7 +1383,7 @@ HDC __cdecl st::fn_005DF290(int param_1,undefined *param_2,BYTE param_3)
 
 // 005DF930 FUN_005df930
 #line 4 "decomp/ST.exe/functions/005DF930/decomp.c"
-void st::fn_005DF930(int param_1,uint param_2,int param_3)
+void __stdcall st::fn_005DF930(int param_1,uint param_2,int param_3)
 
 {
   int iVar1;
@@ -1414,7 +1414,7 @@ void st::fn_005DF930(int param_1,uint param_2,int param_3)
 
 // 005DF9B0 FUN_005df9b0
 #line 4 "decomp/ST.exe/functions/005DF9B0/decomp.c"
-void st::fn_005DF9B0(int param_1,uint param_2,int param_3)
+void __stdcall st::fn_005DF9B0(int param_1,uint param_2,int param_3)
 
 {
   int iVar1;

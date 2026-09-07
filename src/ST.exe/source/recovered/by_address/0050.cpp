@@ -4,7 +4,7 @@
 // 00502330 FUN_00502330
 #line 1 "decomp/ST.exe/functions/00502330/decomp.c"
 
-void st::fn_00502330(void)
+void __stdcall st::fn_00502330(void)
 
 {
   /* ST_PSEUDO[unresolved_register_input]: candidate live-in register: verify boundary, SEH/setjmp ABI, or convention */
@@ -41,7 +41,7 @@ uint __thiscall st::fn_00505070(void *this,CPanelTy_sub_005050B0_param_1Enum par
 // 005097B0 FUN_005097b0
 #line 1 "decomp/ST.exe/functions/005097B0/decomp.c"
 
-void st::fn_005097B0(void)
+void __stdcall st::fn_005097B0(void)
 
 {
   /* ST_PSEUDO[unresolved_register_input]: candidate live-in register: verify boundary, SEH/setjmp ABI, or convention */

@@ -112,7 +112,7 @@ void __fastcall st::fn_005713B0(int param_1)
 // 005717E0 FUN_005717e0
 #line 1 "decomp/ST.exe/functions/005717E0/decomp.c"
 
-bool st::fn_005717E0(char *param_1)
+bool __stdcall st::fn_005717E0(char *param_1)
 
 {
   if (param_1 == nullptr) {
@@ -123,7 +123,7 @@ bool st::fn_005717E0(char *param_1)
 
 // 00571810 FUN_00571810
 #line 4 "decomp/ST.exe/functions/00571810/decomp.c"
-bool st::fn_00571810(char *param_1)
+bool __stdcall st::fn_00571810(char *param_1)
 
 {
   byte bVar1;
@@ -305,7 +305,7 @@ st::fn_00571A30(RecoveredRecordView_00571A30_BA76E758 *param_1,
    purge=4 matches declared stack bytes=4; sites=00571C98 -> STSprGameObjC::GetMessage
    receiver=/STSprGameObjC */
 
-uint st::fn_00571C90(STSprGameObjC *context,int param_2)
+uint __stdcall st::fn_00571C90(STSprGameObjC *context,int param_2)
 
 {
   int iVar1;
@@ -370,7 +370,7 @@ st::fn_00571CD0(RecoveredRecordView_00571CD0_140859AA *param_1)
 
 // 00571DC0 FUN_00571dc0
 #line 4 "decomp/ST.exe/functions/00571DC0/decomp.c"
-uint st::fn_00571DC0(void)
+uint __stdcall st::fn_00571DC0(void)
 
 {
   UINT UVar1;
@@ -1200,7 +1200,7 @@ undefined4 __thiscall st::fn_00572D30(void *this,BYTE *param_1,BYTE *param_2)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_00573240(void)
+void __stdcall st::fn_00573240(void)
 
 {
   return;
@@ -2529,7 +2529,7 @@ void st::fn_005759F0(void)
 
 // 00575A10 FUN_00575a10
 #line 4 "decomp/ST.exe/functions/00575A10/decomp.c"
-undefined4 st::fn_00575A10(HINSTANCE param_1,undefined4 param_2,undefined4 param_3,int param_4)
+undefined4 __stdcall st::fn_00575A10(HINSTANCE param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   alignas(4) byte st_stack_frame[128];
@@ -2752,7 +2752,7 @@ void __fastcall st::fn_00577440(void *param_1)
 
 // 005782D0 FUN_005782d0
 #line 4 "decomp/ST.exe/functions/005782D0/decomp.c"
-void st::fn_005782D0(void)
+void __stdcall st::fn_005782D0(void)
 
 {
   DebugSystemC *this;
@@ -2788,7 +2788,7 @@ void st::fn_005782D0(void)
 // 00578370 FUN_00578370
 #line 1 "decomp/ST.exe/functions/00578370/decomp.c"
 
-void st::fn_00578370(void)
+void __stdcall st::fn_00578370(void)
 
 {
   if (g_debugSystem_00811644 != nullptr) {
@@ -3725,7 +3725,7 @@ int __thiscall st::fn_0057CB80(void *this,undefined4 param_1,int param_2)
    /SubmarineTitans/Recovered/Enums/Global_sub_0057CBF0_param_1Enum. Cases:
    CASE_0=0;CASE_1=1;CASE_2=2;CASE_3=3 */
 
-int st::fn_0057CBF0(Global_sub_0057CBF0_param_1Enum param_1,int param_2)
+int __stdcall st::fn_0057CBF0(Global_sub_0057CBF0_param_1Enum param_1,int param_2)
 
 {
   switch(param_1) {
@@ -3947,7 +3947,7 @@ STDcResourcC * __cdecl st::fn_0057F1A0(void)
    every CFG path | 0057F470 @ 0057F487 -> read as EAX on every CFG path | 0057F530 @ 0057F53F ->
    read as EAX; remaining paths kill EAX */
 
-int st::fn_0057F240(int param_1,int param_2)
+int __stdcall st::fn_0057F240(int param_1,int param_2)
 
 {
   uint uVar1;

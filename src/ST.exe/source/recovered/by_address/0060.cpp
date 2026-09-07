@@ -153,7 +153,7 @@ LAB_0060033c:
    EAX,0x1f | 0060068C scalar operation: ADD EDX,EAX */
 
 undefined4
-st::fn_00600580(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
+__stdcall st::fn_00600580(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
             undefined4 *param_8,undefined4 *param_9)
 
 {
@@ -720,7 +720,7 @@ undefined4 * __thiscall st::fn_006012D0(void *this,int *param_1)
    Evidence: 00601500 -> 00601D10 @ 00601B22;
    SubmarineTitans::Recovered::HiddenThis::AnonReceiver_00601500::FUN_00601500 parameter param_11 */
 
-void st::fn_00601D10(int param_1,int param_2,RecoveredRecord_00601D10_11B39116 *param_3,short param_4,
+void __stdcall st::fn_00601D10(int param_1,int param_2,RecoveredRecord_00601D10_11B39116 *param_3,short param_4,
                  ushort param_5,int param_6,undefined4 param_7)
 
 {
@@ -762,7 +762,7 @@ void st::fn_00601D10(int param_1,int param_2,RecoveredRecord_00601D10_11B39116 *
    void/unsized transport requires at least two callers; sites=005FF430 @ 005FF47B -> read as EAX on
    every CFG path | 0061C5F0 @ 0061C629 -> read as EAX on every CFG path */
 
-int st::fn_00601DB0(Global_sub_00601DB0_param_1Enum param_1)
+int __stdcall st::fn_00601DB0(Global_sub_00601DB0_param_1Enum param_1)
 
 {
   switch(param_1) {
@@ -930,7 +930,7 @@ int __thiscall st::fn_006028A0(void *this,int param_1,int param_2,int param_3)
    void/unsized transport requires at least two callers; sites=00601F80 @ 00602072 -> read as EAX on
    every CFG path | 00602BE0 @ 00602BF5 -> read as EAX on every CFG path */
 
-int st::fn_006029C0(void)
+int __stdcall st::fn_006029C0(void)
 
 {
   byte *this;
@@ -1788,7 +1788,7 @@ int __thiscall st::fn_00605B60(void *this,uint param_1,uint param_2,int *param_3
    CASE_1E=30;CASE_2D=45;CASE_3C=60;CASE_4B=75;CASE_5A=90;CASE_69=105;CASE_78=120;CASE_87=135;CASE_96=150;CASE_A5=165;CASE_C3=195;CASE_D2=210;CASE_E1=225;CASE_F0=240;CASE_FF=255;CASE_10E=270;CASE_11D=285;CASE_12C=300;CASE_13B=315;CASE_14A=330
     */
 
-undefined4 st::fn_00606A50(Global_sub_00606A50_param_1Enum param_1)
+undefined4 __stdcall st::fn_00606A50(Global_sub_00606A50_param_1Enum param_1)
 
 {
   if (0xb4 < (int)param_1) {
@@ -1844,7 +1844,7 @@ switchD_00606a6e_caseD_a5:
     */
 
 undefined4
-st::fn_00606CD0(Global_sub_00606CD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+__stdcall st::fn_00606CD0(Global_sub_00606CD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
             undefined4 *param_4,undefined4 *param_5)
 
 {
@@ -1975,7 +1975,7 @@ st::fn_00606CD0(Global_sub_00606CD0_param_1Enum param_1,undefined4 *param_2,unde
     */
 
 undefined4
-st::fn_00606FD0(Global_sub_00606FD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+__stdcall st::fn_00606FD0(Global_sub_00606FD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
             undefined4 *param_4,undefined4 *param_5)
 
 {
@@ -2566,7 +2566,7 @@ int __thiscall st::fn_00607A60(void *this,int param_1,int param_2,int param_3)
    00608715 MOV dword ptr [ECX],0x7cf208 */
 
 undefined4
-st::fn_00607EE0(Global_sub_00607EE0_param_1Enum param_1,void **param_2,undefined4 *param_3,
+__stdcall st::fn_00607EE0(Global_sub_00607EE0_param_1Enum param_1,void **param_2,undefined4 *param_3,
             undefined4 *param_4,undefined4 *param_5,undefined4 *param_6)
 
 {
@@ -5185,7 +5185,7 @@ int __thiscall st::fn_0060CB60(void *this,int param_1)
 
 // 0060CBE0 FUN_0060cbe0
 #line 4 "decomp/ST.exe/functions/0060CBE0/decomp.c"
-undefined2 * st::fn_0060CBE0(undefined2 *param_1,int *param_2)
+undefined2 * __stdcall st::fn_0060CBE0(undefined2 *param_1,int *param_2)
 
 {
   int iVar1;
@@ -6022,7 +6022,7 @@ int __fastcall st::fn_0060DD70(RecoveredRecordView_0060DD70_6BD00D59 *param_1)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=4, ignored=0, unknown=0 */
 
-int st::fn_0060E210(void *param_1,undefined4 param_2,int param_3,int param_4,int param_5)
+int __stdcall st::fn_0060E210(void *param_1,undefined4 param_2,int param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -6413,7 +6413,7 @@ undefined4 * __fastcall st::fn_0060EC70(undefined4 *param_1)
 
 // 0060ECC0 FUN_0060ecc0
 #line 4 "decomp/ST.exe/functions/0060ECC0/decomp.c"
-undefined4 st::fn_0060ECC0(void)
+undefined4 __stdcall st::fn_0060ECC0(void)
 
 {
   return 1;
@@ -6487,7 +6487,7 @@ st::fn_0060ECE0(void *this,int param_1,int param_2,int param_3,int param_4,int p
    every CFG path | 0060EF40 @ 0060F604 -> read as EAX on every CFG path | 00614C80 @ 00614D06 ->
    read as EAX on every CFG path */
 
-int st::fn_0060F940(int param_1,int param_2,RecoveredRecordView_0060F940_8057A92D *param_3,int param_4,
+int __stdcall st::fn_0060F940(int param_1,int param_2,RecoveredRecordView_0060F940_8057A92D *param_3,int param_4,
                 int param_5,int param_6,int param_7,int param_8,int param_9,int param_10,
                 int param_11,int param_12,int param_13,int *param_14,int *param_15)
 

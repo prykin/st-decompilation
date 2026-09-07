@@ -494,7 +494,7 @@ LAB_00522294:
 #line 4 "decomp/ST.exe/functions/00522810/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_00522810(char *param_1)
+void __stdcall st::fn_00522810(char *param_1)
 
 {
   char *_Str1;

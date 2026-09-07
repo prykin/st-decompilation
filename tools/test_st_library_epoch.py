@@ -11,6 +11,45 @@ from sttool.snapshot import file_digest
 
 
 class EpochTests(unittest.TestCase):
+    def test_historical_view_must_equal_sealed_trial_not_merely_same_program_label(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sealed, current = Path(tmp) / 'sealed', Path(tmp) / 'current'
+            row = dict(address='00001000', name='f', listing_signature='int f()', signature_source='ANALYSIS')
+            facts = [dict(function='00001000', anchor='00001001', value='exact'),
+                     dict(function='00001000', anchor='00001002', value='also exact')]
+            for root in (sealed, current):
+                (root / 'functions/00001000').mkdir(parents=True)
+                (root / 'functions/00001000/decomp.c').write_text('int f() { return 1; }')
+                for name in ('tokens.tsv', 'high_ops.tsv', 'blocks.tsv', 'breakpoints.tsv', 'image_spans.tsv'):
+                    link.write_tsv(root / name, list(facts[0]), facts if root == sealed else list(reversed(facts)))
+                f = row if root == sealed else dict(row, family='LIBRARY_TEST', trust='reference_only')
+                link.write_tsv(root / 'functions.tsv', list(f), [f])
+            families = {'00001000': 'LIBRARY_TEST'}
+            epoch.same_candidate_view_machine(sealed, current, families)
+            with self.assertRaises(link.InventoryError):
+                epoch.same_candidate_view_machine(sealed, current, {'00001000': 'LIBRARY_OTHER'})
+            path = current / 'functions/00001000/decomp.c'
+            path.write_text('int f() { return 2; }')
+            with self.assertRaises(link.InventoryError):
+                epoch.same_candidate_view_machine(sealed, current, families)
+            path.write_text('int f() { return 1; }')
+            link.write_tsv(current / 'tokens.tsv', list(facts[0]), facts + [facts[0]])
+            with self.assertRaises(link.InventoryError):
+                epoch.same_candidate_view_machine(sealed, current, families)
+
+    def test_compiler_control_extent_requires_exact_proof_and_keeps_all_debt(self):
+        from test_st_library_diagnostic_views import CarrierDiagnosticTests
+        old, new, proofs, tokens, bodies = CarrierDiagnosticTests().fixture()
+        result = epoch.compare_compiler_control([old], [new], proofs, tokens, tokens, bodies, bodies)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]['before_count'], 4)
+        self.assertEqual(result[0]['after_count'], 8)
+        for prior, current, evidence in (([old], [new], []), ([old], [], proofs),
+                                         ([old], [new, new], proofs),
+                                         ([old], [dict(new, message='new unrelated error')], proofs)):
+            with self.assertRaises(link.InventoryError):
+                epoch.compare_compiler_control(prior, current, evidence, tokens, tokens, bodies, bodies)
+
     def test_replay_changes_only_exact_accepted_return_in_memory(self):
         before = dict(function="00001000", name="f", prototype="void f(int x)", signature_source="ANALYSIS",
                       return_type="/void", return_source="ANALYSIS", return_storage="<VOID>")

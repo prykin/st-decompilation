@@ -48,7 +48,7 @@ undefined4 __thiscall st::fn_00576AD0(BaseSystemC *this)
    Diagnostic line evidence: 56 | 64 | 65 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00576BB0(void)
+void __stdcall st::fn_00576BB0(void)
 
 {
   int errorCode;
@@ -100,7 +100,7 @@ void st::fn_00576BB0(void)
    Diagnostic line evidence: 79 | 80 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00576CE0(void)
+void __stdcall st::fn_00576CE0(void)
 
 {
   int errorCode;
@@ -327,7 +327,7 @@ void __thiscall st::fn_005770D0(GameSystemC *this)
    Diagnostic line evidence: 177 | 187 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00577280(void)
+void __stdcall st::fn_00577280(void)
 
 {
   int iVar1;

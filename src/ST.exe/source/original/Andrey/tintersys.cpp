@@ -334,7 +334,7 @@ undefined4 __thiscall st::fn_005424A0(InterSystemC *this)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_00542D80(void)
+void __stdcall st::fn_00542D80(void)
 
 {
   int errorCode;

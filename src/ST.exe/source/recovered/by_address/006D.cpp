@@ -10,7 +10,7 @@
    [STPrototypeApplier] Propagated parameter 3.
    Evidence: 006D0020 -> EXTERNAL:0000009F @ 006D00AA */
 
-void st::fn_006D0020(HDC hdc,undefined4 param_2,undefined4 param_3,LPRECT lprc,int param_5,int param_6,
+void __stdcall st::fn_006D0020(HDC hdc,undefined4 param_2,undefined4 param_3,LPRECT lprc,int param_5,int param_6,
                  int param_7,RecoveredRecord_006D0020_8F58320F *param_8)
 
 {
@@ -64,7 +64,7 @@ void st::fn_006D0020(HDC hdc,undefined4 param_2,undefined4 param_3,LPRECT lprc,i
 // 006D00D0 FUN_006d00d0
 #line 1 "decomp/ST.exe/functions/006D00D0/decomp.c"
 
-void st::fn_006D00D0(int *param_1,uint param_2)
+void __stdcall st::fn_006D00D0(int *param_1,uint param_2)
 
 {
   uint *puVar1;
@@ -91,7 +91,7 @@ void st::fn_006D00D0(int *param_1,uint param_2)
 /* [STPrototypeApplier] Propagated parameter 2.
    Evidence: 006D0150 -> 0072E340 @ 006D01CC */
 
-void st::fn_006D0150(int *param_1,uint param_2,char *source)
+void __stdcall st::fn_006D0150(int *param_1,uint param_2,char *source)
 
 {
   char cVar1;
@@ -185,7 +185,7 @@ void __cdecl st::fn_006D0200(int *param_1,uint param_2,byte *param_3)
 // 006D02E0 FUN_006d02e0
 #line 1 "decomp/ST.exe/functions/006D02E0/decomp.c"
 
-void st::fn_006D02E0(int *param_1,uint param_2,uint param_3,uint param_4)
+void __stdcall st::fn_006D02E0(int *param_1,uint param_2,uint param_3,uint param_4)
 
 {
   uint *puVar1;
@@ -203,7 +203,7 @@ void st::fn_006D02E0(int *param_1,uint param_2,uint param_3,uint param_4)
 // 006D0330 FUN_006d0330
 #line 1 "decomp/ST.exe/functions/006D0330/decomp.c"
 
-void st::fn_006D0330(int *param_1,uint param_2,uint param_3,uint param_4)
+void __stdcall st::fn_006D0330(int *param_1,uint param_2,uint param_3,uint param_4)
 
 {
   uint *puVar1;
@@ -229,7 +229,7 @@ void st::fn_006D0330(int *param_1,uint param_2,uint param_3,uint param_4)
    [STPrototypeApplier] Propagated parameter 2.
    Evidence: 006D0390 -> EXTERNAL:000000B7 @ 006D03CA */
 
-void st::fn_006D0390(HDC hdc,int xDest,int yDest,BITMAPINFO *param_4,void *param_5)
+void __stdcall st::fn_006D0390(HDC hdc,int xDest,int yDest,BITMAPINFO *param_4,void *param_5)
 
 {
   uint uVar1;
@@ -251,7 +251,7 @@ void st::fn_006D0390(HDC hdc,int xDest,int yDest,BITMAPINFO *param_4,void *param
 // 006D03E0 FUN_006d03e0
 #line 1 "decomp/ST.exe/functions/006D03E0/decomp.c"
 
-void st::fn_006D03E0(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
+void __stdcall st::fn_006D03E0(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
                  int param_7,DWORD param_8,DWORD param_9)
 
 {
@@ -277,7 +277,7 @@ void st::fn_006D03E0(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,voi
 // 006D0460 FUN_006d0460
 #line 1 "decomp/ST.exe/functions/006D0460/decomp.c"
 
-void st::fn_006D0460(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
+void __stdcall st::fn_006D0460(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
                  int param_7,DWORD param_8,DWORD param_9)
 
 {
@@ -341,7 +341,7 @@ LAB_006d050e:
 // 006D0570 FUN_006d0570
 #line 1 "decomp/ST.exe/functions/006D0570/decomp.c"
 
-void st::fn_006D0570(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5)
+void __stdcall st::fn_006D0570(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5)
 
 {
   uint uVar1;
@@ -365,7 +365,7 @@ void st::fn_006D0570(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,voi
    dereference: MOV AX,word ptr [EBP + EDX*0x2] | 006D064A dereference: MOV AX,word ptr [EBP +
    EDX*0x2] */
 
-void st::fn_006D05B0(undefined4 *param_1,int param_2,uint *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006D05B0(undefined4 *param_1,int param_2,uint *param_3,int param_4,int param_5,int param_6,
                  void *param_7)
 
 {
@@ -434,7 +434,7 @@ LAB_006d05f0:
    and at least two resolved callers consume the machine word; machine CFG audit: used=4, ignored=0,
    unknown=0 */
 
-int st::fn_006D0680(RecoveredSourceFamily_dibcopy *param_1,int *param_2,uint *param_3,
+int __stdcall st::fn_006D0680(RecoveredSourceFamily_dibcopy *param_1,int *param_2,uint *param_3,
                 RecoveredSourceFamily_dibcopy *param_4,int *param_5,uint *param_6)
 
 {
@@ -513,7 +513,7 @@ int st::fn_006D0680(RecoveredSourceFamily_dibcopy *param_1,int *param_2,uint *pa
    width on every path; sites=006D0820 @ 006D0951 -> read as AL on every CFG path | 006D0820 @
    006D09E2 -> read as AL on every CFG path */
 
-byte st::fn_006D07D0(int param_1,HPALETTE h,int param_3)
+byte __stdcall st::fn_006D07D0(int param_1,HPALETTE h,int param_3)
 
 {
   UINT UVar1;
@@ -533,7 +533,7 @@ byte st::fn_006D07D0(int param_1,HPALETTE h,int param_3)
    Evidence: incoming stack slot is read as a uint before its address is passed as a distinct output
    lifetime */
 
-void st::fn_006D0820(int param_1,int param_2,int param_3,int param_4,
+void __stdcall st::fn_006D0820(int param_1,int param_2,int param_3,int param_4,
                  AnonShape_006D0820_E08F8169 *param_5,int param_6,uint param_7,int param_8,
                  int param_9,int param_10,int param_11,HPALETTE param_12)
 
@@ -656,7 +656,7 @@ LAB_006d09e1:
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006D0CC0 returns return of Library::DKW::DDX::FUN_006d0a20 @ 006D0CE9 */
 
-int st::fn_006D0CC0(uint param_1,int *param_2,BITMAPINFO *param_3,uint *param_4)
+int __stdcall st::fn_006D0CC0(uint param_1,int *param_2,BITMAPINFO *param_3,uint *param_4)
 
 {
   int iVar1;
@@ -680,7 +680,7 @@ int st::fn_006D0CC0(uint param_1,int *param_2,BITMAPINFO *param_3,uint *param_4)
    semantic function names, and exact first-argument call flow */
 
 undefined4
-st::fn_006D0CF0(AnonShape_006D0CF0_F5F86399 *param_1,int param_2,int param_3,
+__stdcall st::fn_006D0CF0(AnonShape_006D0CF0_F5F86399 *param_1,int param_2,int param_3,
             RecoveredSourceFamily_dibcopy *param_4,char *param_5,int param_6,int param_7,int param_8
             ,int param_9,byte param_10)
 
@@ -800,7 +800,7 @@ st::fn_006D0CF0(AnonShape_006D0CF0_F5F86399 *param_1,int param_2,int param_3,
    ECX*0x1] | 006D103E dereference: MOV DL,byte ptr [EBX + EDX*0x1] | 006D1041 dereference: MOV
    AL,byte ptr [EBX + ECX*0x1] | 006D1073 dereference: MOV AL,byte ptr [EBX + EAX*0x1] */
 
-void st::fn_006D0F50(byte *param_1,int param_2,uint *param_3,int param_4,uint param_5,int param_6,
+void __stdcall st::fn_006D0F50(byte *param_1,int param_2,uint *param_3,int param_4,uint param_5,int param_6,
                  void *param_7,byte param_8,uint param_9)
 
 {
@@ -959,7 +959,7 @@ LAB_006d1089:
    Evidence: 006D10F0 returns return of Library::DKW::LIB::FUN_006aac70 @ 006D11BB | 006D10F0
    returns return of Library::DKW::LIB::FUN_006aac70 @ 006D11E2 */
 
-int st::fn_006D10F0(int param_1,int param_2,int param_3,uint param_4,int param_5)
+int __stdcall st::fn_006D10F0(int param_1,int param_2,int param_3,uint param_4,int param_5)
 
 {
   uint size;
@@ -1018,7 +1018,7 @@ int st::fn_006D10F0(int param_1,int param_2,int param_3,uint param_4,int param_5
 
 // 006D11F0 FUN_006d11f0
 #line 4 "decomp/ST.exe/functions/006D11F0/decomp.c"
-void st::fn_006D11F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006D11F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7,byte param_8)
 
 {
@@ -1061,7 +1061,7 @@ void st::fn_006D11F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,i
    006D130E dereference: MOV CL,byte ptr [EAX + -0x5] | 006D1324 dereference: MOV CL,byte ptr [EAX +
    -0x4] */
 
-void st::fn_006D1250(uint *param_1,void *param_2,int param_3,uint *param_4)
+void __stdcall st::fn_006D1250(uint *param_1,void *param_2,int param_3,uint *param_4)
 
 {
   byte bVar1;
@@ -1161,7 +1161,7 @@ LAB_006d13a9:
    AX,word ptr [EBP + EDX*0x2] | 006D146B dereference: MOV AX,word ptr [EBP + EDX*0x2] | 006D148A
    dereference: MOV AX,word ptr [EBP + EDX*0x2] */
 
-void st::fn_006D13C0(uint *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006D13C0(uint *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  void *param_7,byte param_8)
 
 {
@@ -1241,7 +1241,7 @@ LAB_006d147f:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_006D14C0(ushort *param_1,int param_2,int param_3,uint *param_4)
+void __stdcall st::fn_006D14C0(ushort *param_1,int param_2,int param_3,uint *param_4)
 
 {
   uint uVar1;
@@ -1332,7 +1332,7 @@ void st::fn_006D14C0(ushort *param_1,int param_2,int param_3,uint *param_4)
    [STPrototypeApplier] Propagated parameter 2.
    Evidence: 006D1610 -> 006CEA60 @ 006D162F */
 
-void st::fn_006D1610(undefined8 *param_1,undefined8 *param_2,RecoveredSourceFamily_dibcopy *param_3,
+void __stdcall st::fn_006D1610(undefined8 *param_1,undefined8 *param_2,RecoveredSourceFamily_dibcopy *param_3,
                  uint param_4,int param_5)
 
 {
@@ -1368,7 +1368,7 @@ void st::fn_006D1610(undefined8 *param_1,undefined8 *param_2,RecoveredSourceFami
 /* [STPrototypeApplier] Propagated parameter 4.
    Evidence: 0070B770 -> 006D1A10 @ 0070B8D8 */
 
-void st::fn_006D1A10(undefined4 *param_1,int param_2,int param_3,int param_4,
+void __stdcall st::fn_006D1A10(undefined4 *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_0070B770_23BC3DC8 *param_5,int param_6,int param_7,int param_8,
                  int param_9,int param_10)
 
@@ -1385,7 +1385,7 @@ void st::fn_006D1A10(undefined4 *param_1,int param_2,int param_3,int param_4,
 /* [STPrototypeApplier] Propagated parameter 4.
    Evidence: 0070B770 -> 006D1A50 @ 0070B86A */
 
-void st::fn_006D1A50(undefined4 *param_1,int param_2,int param_3,int param_4,
+void __stdcall st::fn_006D1A50(undefined4 *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_0070B770_23BC3DC8 *param_5,int param_6,int param_7,int param_8,
                  int param_9,int param_10)
 
@@ -1402,7 +1402,7 @@ void st::fn_006D1A50(undefined4 *param_1,int param_2,int param_3,int param_4,
 /* [STPrototypeApplier] Propagated parameter 4.
    Evidence: 0070B770 -> 006D1A90 @ 0070B7EA */
 
-void st::fn_006D1A90(undefined4 *param_1,int param_2,int param_3,int param_4,
+void __stdcall st::fn_006D1A90(undefined4 *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_0070B770_23BC3DC8 *param_5,int param_6,int param_7,int param_8,
                  int param_9,int param_10)
 
@@ -1417,7 +1417,7 @@ void st::fn_006D1A90(undefined4 *param_1,int param_2,int param_3,int param_4,
 // 006D1AD0 FUN_006d1ad0
 #line 1 "decomp/ST.exe/functions/006D1AD0/decomp.c"
 
-int st::fn_006D1AD0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall st::fn_006D1AD0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 int param_7,int param_8,int param_9)
 
 {
@@ -1600,7 +1600,7 @@ LAB_006d1ce7:
 
 // 006D1EC0 FUN_006d1ec0
 #line 4 "decomp/ST.exe/functions/006D1EC0/decomp.c"
-int st::fn_006D1EC0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall st::fn_006D1EC0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 undefined4 param_7,undefined4 param_8)
 
 {
@@ -1949,7 +1949,7 @@ LAB_006d2148:
 
 // 006D2510 FUN_006d2510
 #line 4 "decomp/ST.exe/functions/006D2510/decomp.c"
-void st::fn_006D2510(undefined4 *param_1)
+void __stdcall st::fn_006D2510(undefined4 *param_1)
 
 {
   param_1[1] = 0;
@@ -1959,7 +1959,7 @@ void st::fn_006D2510(undefined4 *param_1)
 
 // 006D2530 FUN_006d2530
 #line 4 "decomp/ST.exe/functions/006D2530/decomp.c"
-void st::fn_006D2530(int *param_1,undefined4 *param_2)
+void __stdcall st::fn_006D2530(int *param_1,undefined4 *param_2)
 
 {
   if ((undefined4 *)param_1[1] != 0) {
@@ -1977,7 +1977,7 @@ void st::fn_006D2530(int *param_1,undefined4 *param_2)
 // 006D2560 FUN_006d2560
 #line 1 "decomp/ST.exe/functions/006D2560/decomp.c"
 
-void st::fn_006D2560(int *param_1,int *param_2)
+void __stdcall st::fn_006D2560(int *param_1,int *param_2)
 
 {
   if (*param_2 == 0) {
@@ -1996,7 +1996,7 @@ void st::fn_006D2560(int *param_1,int *param_2)
 
 // 006D25A0 FUN_006d25a0
 #line 4 "decomp/ST.exe/functions/006D25A0/decomp.c"
-void st::fn_006D25A0(undefined4 *param_1)
+void __stdcall st::fn_006D25A0(undefined4 *param_1)
 
 {
   uint *puVar1;
@@ -2015,7 +2015,7 @@ void st::fn_006D25A0(undefined4 *param_1)
 
 // 006D25E0 FUN_006d25e0
 #line 4 "decomp/ST.exe/functions/006D25E0/decomp.c"
-void st::fn_006D25E0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5)
+void __stdcall st::fn_006D25E0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5)
 
 {
   bool bVar1;
@@ -2144,7 +2144,7 @@ cf_continue_loop_006D26AD:
 // 006D26D0 FUN_006d26d0
 #line 1 "decomp/ST.exe/functions/006D26D0/decomp.c"
 
-void st::fn_006D26D0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6,
+void __stdcall st::fn_006D26D0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6,
                  int param_7)
 
 {
@@ -2313,7 +2313,7 @@ cf_continue_loop_006D27EE:
    Evidence: one script-owned pointer shape is anchored by one library source basename, multiple
    semantic function names, and exact first-argument call flow */
 
-void st::fn_006D2820(byte *param_1,RecoveredSourceFamily_dibcopy *param_2,
+void __stdcall st::fn_006D2820(byte *param_1,RecoveredSourceFamily_dibcopy *param_2,
                  RecoveredRecord_006D2820_5C2BCC8C *param_3,int param_4,uint param_5,uint param_6,
                  uint param_7,int param_8,byte *param_9,int param_10,uint param_11,byte *param_12)
 
@@ -3057,7 +3057,7 @@ LAB_006d306f:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006D3300(uint *param_1,int param_2,RecoveredRecord_006D3300_0D49F2B9 *param_3,int param_4,
+void __stdcall st::fn_006D3300(uint *param_1,int param_2,RecoveredRecord_006D3300_0D49F2B9 *param_3,int param_4,
                  int param_5,int param_6,byte *param_7,int param_8,byte *param_9,int param_10,
                  int param_11,int param_12)
 
@@ -3359,7 +3359,7 @@ LAB_006d36c3:
    Evidence: all observed direct callers ignore the return register (ignored=6, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006D39F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006D39F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7)
 
 {
@@ -3397,7 +3397,7 @@ void st::fn_006D39F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,i
    Evidence: all observed direct callers ignore the return register (ignored=7, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006D3A50(undefined2 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006D3A50(undefined2 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7)
 
 {
@@ -3441,7 +3441,7 @@ void st::fn_006D3A50(undefined2 *param_1,int param_2,byte *param_3,int param_4,i
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_006D3C30(AnonShape_006D3C30_0FAA5DE6 *param_1,int param_2,int param_3,int param_4,
+void __stdcall st::fn_006D3C30(AnonShape_006D3C30_0FAA5DE6 *param_1,int param_2,int param_3,int param_4,
                  int param_5,AnonShape_006D3C30_B7073A5B *param_6)
 
 {
@@ -3501,7 +3501,7 @@ void st::fn_006D3C30(AnonShape_006D3C30_0FAA5DE6 *param_1,int param_2,int param_
 
 // 006D3D80 FUN_006d3d80
 #line 4 "decomp/ST.exe/functions/006D3D80/decomp.c"
-void st::fn_006D3D80(int param_1,int param_2,int param_3,byte *param_4,int param_5,int param_6,
+void __stdcall st::fn_006D3D80(int param_1,int param_2,int param_3,byte *param_4,int param_5,int param_6,
                  int param_7,int param_8,byte *param_9,int param_10,int param_11,int param_12,
                  int param_13,int param_14,int param_15,int param_16,int param_17,int param_18,
                  int param_19,byte *param_20,byte *param_21)
@@ -3752,7 +3752,7 @@ LAB_006d4180:
 
 // 006D46A0 FUN_006d46a0
 #line 4 "decomp/ST.exe/functions/006D46A0/decomp.c"
-void st::fn_006D46A0(undefined4 *param_1,DWORD param_2)
+void __stdcall st::fn_006D46A0(undefined4 *param_1,DWORD param_2)
 
 {
   DWORD dwErrCode;
@@ -3805,7 +3805,7 @@ void st::fn_006D46A0(undefined4 *param_1,DWORD param_2)
    every CFG path | 006C2460 @ 006C24B1 -> read as EAX on every CFG path | 006D49F0 @ 006D4A04 ->
    read as EAX on every CFG path */
 
-int st::fn_006D4930(AnonShape_006D4930_676532DD *param_1,LPDWORD lpNumberOfBytesRead,
+int __stdcall st::fn_006D4930(AnonShape_006D4930_676532DD *param_1,LPDWORD lpNumberOfBytesRead,
                 undefined4 *param_3,DWORD nNumberOfBytesToRead)
 
 {
@@ -3968,7 +3968,7 @@ undefined4 __cdecl st::fn_006D4CF0(AnonShape_006D4CF0_8A8947BE *param_1,int *par
 
 // 006D4EF0 FUN_006d4ef0
 #line 4 "decomp/ST.exe/functions/006D4EF0/decomp.c"
-int st::fn_006D4EF0(undefined4 *param_1,undefined4 param_2,int param_3)
+int __stdcall st::fn_006D4EF0(undefined4 *param_1,undefined4 param_2,int param_3)
 
 {
   void *this;
@@ -4001,7 +4001,7 @@ int st::fn_006D4EF0(undefined4 *param_1,undefined4 param_2,int param_3)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_006D4F50(int *param_1)
+void __stdcall st::fn_006D4F50(int *param_1)
 
 {
   if (param_1 != nullptr) {
@@ -4013,7 +4013,7 @@ void st::fn_006D4F50(int *param_1)
 
 // 006D4F70 FUN_006d4f70
 #line 4 "decomp/ST.exe/functions/006D4F70/decomp.c"
-int st::fn_006D4F70(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
+int __stdcall st::fn_006D4F70(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   void *this;
@@ -4041,7 +4041,7 @@ int st::fn_006D4F70(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 // 006D4FD0 FUN_006d4fd0
 #line 4 "decomp/ST.exe/functions/006D4FD0/decomp.c"
-void st::fn_006D4FD0(int *param_1)
+void __stdcall st::fn_006D4FD0(int *param_1)
 
 {
   if (param_1 != nullptr) {
@@ -4144,7 +4144,7 @@ void st::fn_006D5100(void)
 
 // 006D5110 FUN_006d5110
 #line 4 "decomp/ST.exe/functions/006D5110/decomp.c"
-void st::fn_006D5110(int param_1,undefined4 param_2,undefined4 param_3)
+void __stdcall st::fn_006D5110(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   /* ST_CALLSITE[006D5124]: CALL dword ptr [ECX] */
@@ -4155,7 +4155,7 @@ void st::fn_006D5110(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 006D5130 FUN_006d5130
 #line 4 "decomp/ST.exe/functions/006D5130/decomp.c"
-void st::fn_006D5130(int param_1)
+void __stdcall st::fn_006D5130(int param_1)
 
 {
   /* ST_CALLSITE[006D513C]: CALL dword ptr [ECX + 0x4] */
@@ -4166,7 +4166,7 @@ void st::fn_006D5130(int param_1)
 
 // 006D5150 FUN_006d5150
 #line 4 "decomp/ST.exe/functions/006D5150/decomp.c"
-void st::fn_006D5150(int param_1)
+void __stdcall st::fn_006D5150(int param_1)
 
 {
   /* ST_CALLSITE[006D515C]: CALL dword ptr [ECX + 0x8] */
@@ -4542,7 +4542,7 @@ undefined4 st::fn_006D5780(void)
 
 // 006D5790 FUN_006d5790
 #line 4 "decomp/ST.exe/functions/006D5790/decomp.c"
-void st::fn_006D5790(int param_1,undefined4 param_2,undefined4 param_3)
+void __stdcall st::fn_006D5790(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   /* ST_CALLSITE[006D57A4]: CALL dword ptr [ECX] */
@@ -4553,7 +4553,7 @@ void st::fn_006D5790(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 006D57B0 FUN_006d57b0
 #line 4 "decomp/ST.exe/functions/006D57B0/decomp.c"
-void st::fn_006D57B0(int param_1)
+void __stdcall st::fn_006D57B0(int param_1)
 
 {
   /* ST_CALLSITE[006D57BC]: CALL dword ptr [ECX + 0x4] */
@@ -4564,7 +4564,7 @@ void st::fn_006D57B0(int param_1)
 
 // 006D57D0 FUN_006d57d0
 #line 4 "decomp/ST.exe/functions/006D57D0/decomp.c"
-void st::fn_006D57D0(int param_1)
+void __stdcall st::fn_006D57D0(int param_1)
 
 {
   /* ST_CALLSITE[006D57DC]: CALL dword ptr [ECX + 0x8] */
@@ -4587,7 +4587,7 @@ undefined4 * __thiscall st::fn_006D57F0(void *this,byte param_1)
 
 // 006D5820 FUN_006d5820
 #line 4 "decomp/ST.exe/functions/006D5820/decomp.c"
-int st::fn_006D5820(AnonShape_006D5820_330472AB *param_1,undefined4 *param_2)
+int __stdcall st::fn_006D5820(AnonShape_006D5820_330472AB *param_1,undefined4 *param_2)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -4817,7 +4817,7 @@ st::fn_006D5CD0(void *this,undefined4 param_1,undefined4 param_2,undefined4 *par
 
 // 006D5D20 FUN_006d5d20
 #line 4 "decomp/ST.exe/functions/006D5D20/decomp.c"
-void st::fn_006D5D20(int param_1,undefined4 param_2,undefined4 param_3)
+void __stdcall st::fn_006D5D20(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   /* ST_CALLSITE[006D5D34]: CALL dword ptr [ECX] */
@@ -4828,7 +4828,7 @@ void st::fn_006D5D20(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 006D5D40 FUN_006d5d40
 #line 4 "decomp/ST.exe/functions/006D5D40/decomp.c"
-void st::fn_006D5D40(int param_1)
+void __stdcall st::fn_006D5D40(int param_1)
 
 {
   /* ST_CALLSITE[006D5D4C]: CALL dword ptr [ECX + 0x4] */
@@ -4839,7 +4839,7 @@ void st::fn_006D5D40(int param_1)
 
 // 006D5D60 FUN_006d5d60
 #line 4 "decomp/ST.exe/functions/006D5D60/decomp.c"
-void st::fn_006D5D60(int param_1)
+void __stdcall st::fn_006D5D60(int param_1)
 
 {
   /* ST_CALLSITE[006D5D6C]: CALL dword ptr [ECX + 0x8] */
@@ -4892,7 +4892,7 @@ void __fastcall st::fn_006D5DB0(undefined4 *param_1)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_006D5DF0(RecoveredRecord_006D5DF0_C161F94B *param_1,AnonShape_006D5DF0_C24DE923 *param_2)
+int __stdcall st::fn_006D5DF0(RecoveredRecord_006D5DF0_C161F94B *param_1,AnonShape_006D5DF0_C24DE923 *param_2)
 
 {
   int iVar1;
@@ -4914,7 +4914,7 @@ int st::fn_006D5DF0(RecoveredRecord_006D5DF0_C161F94B *param_1,AnonShape_006D5DF
 
 // 006D5E50 FUN_006d5e50
 #line 4 "decomp/ST.exe/functions/006D5E50/decomp.c"
-int st::fn_006D5E50(int param_1,undefined4 *param_2,undefined4 *param_3)
+int __stdcall st::fn_006D5E50(int param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -5116,7 +5116,7 @@ void __thiscall st::fn_006D6110(void *this,undefined4 param_1)
 
 // 006D6120 FUN_006d6120
 #line 4 "decomp/ST.exe/functions/006D6120/decomp.c"
-void st::fn_006D6120(RecoveredRecord_006D6120_E7E74722 *param_1)
+void __stdcall st::fn_006D6120(RecoveredRecord_006D6120_E7E74722 *param_1)
 
 {
   int *piVar1;
@@ -5130,7 +5130,7 @@ void st::fn_006D6120(RecoveredRecord_006D6120_E7E74722 *param_1)
 
 // 006D6140 FUN_006d6140
 #line 4 "decomp/ST.exe/functions/006D6140/decomp.c"
-void st::fn_006D6140(RecoveredRecord_006D6140_106215B5 *param_1)
+void __stdcall st::fn_006D6140(RecoveredRecord_006D6140_106215B5 *param_1)
 
 {
   int *piVar1;
@@ -5172,7 +5172,7 @@ undefined4 * __thiscall st::fn_006D6190(void *this,byte param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006D61C0 returns return of FUN_00748b37 @ 006D61D3 */
 
-LONG st::fn_006D61C0(RecoveredRecord_006D61C0_FF7D95EC *param_1)
+LONG __stdcall st::fn_006D61C0(RecoveredRecord_006D61C0_FF7D95EC *param_1)
 
 {
   int *piVar1;
@@ -5189,7 +5189,7 @@ LONG st::fn_006D61C0(RecoveredRecord_006D61C0_FF7D95EC *param_1)
 #line 4 "decomp/ST.exe/functions/006D61E0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006D61E0(int *param_1)
+void __stdcall st::fn_006D61E0(int *param_1)
 
 {
   int iVar1;
@@ -5219,7 +5219,7 @@ void st::fn_006D61E0(int *param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006D6250 returns return of FUN_00748dae @ 006D6261 */
 
-int st::fn_006D6250(int param_1,undefined4 *param_2)
+int __stdcall st::fn_006D6250(int param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -5233,7 +5233,7 @@ int st::fn_006D6250(int param_1,undefined4 *param_2)
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 006D6270 -> 00748DE3 @ 006D627B */
 
-void st::fn_006D6270(RecoveredRecordView_00748DE3_80EF0EA1 *param_1,undefined4 *param_2)
+void __stdcall st::fn_006D6270(RecoveredRecordView_00748DE3_80EF0EA1 *param_1,undefined4 *param_2)
 
 {
 
@@ -5243,7 +5243,7 @@ void st::fn_006D6270(RecoveredRecordView_00748DE3_80EF0EA1 *param_1,undefined4 *
 
 // 006D6290 FUN_006d6290
 #line 4 "decomp/ST.exe/functions/006D6290/decomp.c"
-int st::fn_006D6290(AnonShape_006D6290_6C97E0B2 *param_1,int *param_2)
+int __stdcall st::fn_006D6290(AnonShape_006D6290_6C97E0B2 *param_1,int *param_2)
 
 {
   AnonNested_006D6290_0018_C51D55FE *pAVar1;
@@ -5656,7 +5656,7 @@ st::fn_006D70B0(void *this,undefined4 param_1,int param_2,undefined4 param_3,und
 
 // 006D7100 FUN_006d7100
 #line 4 "decomp/ST.exe/functions/006D7100/decomp.c"
-void st::fn_006D7100(int param_1,undefined4 param_2,undefined4 param_3)
+void __stdcall st::fn_006D7100(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   /* ST_CALLSITE[006D7114]: CALL dword ptr [ECX] */
@@ -5667,7 +5667,7 @@ void st::fn_006D7100(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 006D7120 FUN_006d7120
 #line 4 "decomp/ST.exe/functions/006D7120/decomp.c"
-void st::fn_006D7120(int param_1)
+void __stdcall st::fn_006D7120(int param_1)
 
 {
   /* ST_CALLSITE[006D712C]: CALL dword ptr [ECX + 0x4] */
@@ -5678,7 +5678,7 @@ void st::fn_006D7120(int param_1)
 
 // 006D7140 FUN_006d7140
 #line 4 "decomp/ST.exe/functions/006D7140/decomp.c"
-void st::fn_006D7140(int param_1)
+void __stdcall st::fn_006D7140(int param_1)
 
 {
   /* ST_CALLSITE[006D714C]: CALL dword ptr [ECX + 0x8] */
@@ -5813,7 +5813,7 @@ LAB_006d728d:
 
 // 006D7310 FUN_006d7310
 #line 4 "decomp/ST.exe/functions/006D7310/decomp.c"
-void st::fn_006D7310(undefined4 param_1,undefined4 *param_2)
+void __stdcall st::fn_006D7310(undefined4 param_1,undefined4 *param_2)
 
 {
   st::fn_0074DCA1(reinterpret_cast<short *>(&DAT_007ee298),param_2);
@@ -5829,7 +5829,7 @@ void st::fn_006D7310(undefined4 param_1,undefined4 *param_2)
    [STPrototypeApplier] Propagated return.
    Evidence: 006D7330 returns return of FUN_0074ceb2 @ 006D7343 */
 
-int st::fn_006D7330(RecoveredRecordView_0074CEB2_37336361 *param_1,int *param_2)
+int __stdcall st::fn_006D7330(RecoveredRecordView_0074CEB2_37336361 *param_1,int *param_2)
 
 {
   int iVar1;
@@ -6189,7 +6189,7 @@ void st::fn_006D7540(int param_1)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_006D7770(AnonShape_006D7770_4ECBDE32 *param_1)
+int __stdcall st::fn_006D7770(AnonShape_006D7770_4ECBDE32 *param_1)
 
 {
   int *piVar1;
@@ -6220,7 +6220,7 @@ int st::fn_006D7770(AnonShape_006D7770_4ECBDE32 *param_1)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006D7830(undefined1 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void __stdcall st::fn_006D7830(undefined1 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                  undefined1 param_6)
 
 {
@@ -6334,7 +6334,7 @@ void st::fn_006D7830(undefined1 *param_1,int param_2,undefined4 *param_3,int par
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006D7A30(int param_1,int param_2,uint param_3,uint param_4,int param_5,byte param_6)
+void __stdcall st::fn_006D7A30(int param_1,int param_2,uint param_3,uint param_4,int param_5,byte param_6)
 
 {
   int param_3_after_write;
@@ -6460,7 +6460,7 @@ void st::fn_006D7A30(int param_1,int param_2,uint param_3,uint param_4,int param
 // 006D7CA0 FUN_006d7ca0
 #line 1 "decomp/ST.exe/functions/006D7CA0/decomp.c"
 
-void st::fn_006D7CA0(byte *param_1,int param_2,int param_3,int param_4,int param_5)
+void __stdcall st::fn_006D7CA0(byte *param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   byte *pbVar1;
@@ -6639,7 +6639,7 @@ LAB_006d7fc6:
 
 // 006D7FDA FUN_006d7fda
 #line 4 "decomp/ST.exe/functions/006D7FDA/decomp.c"
-uint st::fn_006D7FDA(void)
+uint __stdcall st::fn_006D7FDA(void)
 
 {
   uint uVar1;
@@ -6667,7 +6667,7 @@ uint st::fn_006D7FDA(void)
 
 // 006D8036 FUN_006d8036
 #line 4 "decomp/ST.exe/functions/006D8036/decomp.c"
-uint st::fn_006D8036(void)
+uint __stdcall st::fn_006D8036(void)
 
 {
   byte uVar1;
@@ -6845,7 +6845,7 @@ cf_common_exit_006D8217:
 
 // 006D822B FUN_006d822b
 #line 4 "decomp/ST.exe/functions/006D822B/decomp.c"
-int st::fn_006D822B(void)
+int __stdcall st::fn_006D822B(void)
 
 {
   int iVar1;
@@ -6867,7 +6867,7 @@ int st::fn_006D822B(void)
 /* [STPrototypeRepairApplier] Propagated parameter 0.
    Evidence: 006CEF60 -> 006D86E0 @ 006CF83E */
 
-void st::fn_006D86E0(RecoveredGlobalRecordView_00854F00 *param_1,int param_2,
+void __stdcall st::fn_006D86E0(RecoveredGlobalRecordView_00854F00 *param_1,int param_2,
                  RecoveredGlobalRecordView_00854F68 *param_3,int param_4,int param_5,int param_6,
                  uint param_7,byte param_8,char param_9)
 
@@ -7205,7 +7205,7 @@ LAB_006d8a3c:
    ptr [EBP + -0x14]; JL | 006D9E97 derived scalar comparison: CMP ECX,dword ptr [EBP + -0x14]; JL
     */
 
-void st::fn_006D8A60(byte *param_1,int param_2,RecoveredRecord_006D8A60_0D169E12 *param_3,int param_4,
+void __stdcall st::fn_006D8A60(byte *param_1,int param_2,RecoveredRecord_006D8A60_0D169E12 *param_3,int param_4,
                  uint param_5,uint param_6,int param_7,undefined *param_8,uint param_9,int param_10,
                  undefined *param_11,byte *param_12,int param_13,int param_14,uint param_15)
 
@@ -8697,7 +8697,7 @@ LAB_006d9f11:
 
 // 006D9F30 FUN_006d9f30
 #line 4 "decomp/ST.exe/functions/006D9F30/decomp.c"
-int st::fn_006D9F30(int *param_1,int param_2,int param_3,int param_4,int param_5)
+int __stdcall st::fn_006D9F30(int *param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   int *piVar1;
@@ -8774,7 +8774,7 @@ int st::fn_006D9F30(int *param_1,int param_2,int param_3,int param_4,int param_5
 /* [STPrototypeApplier] Propagated parameter 1.
    Evidence: 006CEF60 -> 006DA080 @ 006CF7E7 */
 
-int st::fn_006DA080(int *param_1,uint *param_2,int param_3,int param_4,int param_5,byte *param_6,
+int __stdcall st::fn_006DA080(int *param_1,uint *param_2,int param_3,int param_4,int param_5,byte *param_6,
                 int param_7,int param_8,int param_9,byte *param_10,undefined1 *param_11)
 
 {
@@ -8831,7 +8831,7 @@ LAB_006da0f3:
 
 // 006DA1A0 FUN_006da1a0
 #line 4 "decomp/ST.exe/functions/006DA1A0/decomp.c"
-void st::fn_006DA1A0(int param_1,int param_2,int param_3,int param_4,
+void __stdcall st::fn_006DA1A0(int param_1,int param_2,int param_3,int param_4,
                  RecoveredRecord_006DA1A0_A15A54BB *param_5,int param_6,int param_7,int param_8,
                  byte *param_9,undefined1 *param_10)
 
@@ -9037,7 +9037,7 @@ LAB_006da325:
 
 // 006DA4F0 FUN_006da4f0
 #line 4 "decomp/ST.exe/functions/006DA4F0/decomp.c"
-void st::fn_006DA4F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006DA4F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  uint *param_7)
 
 {
@@ -9280,7 +9280,7 @@ st::fn_006DA660(undefined4 param_1,undefined4 param_2,char *param_3,byte *param_
    Evidence: 006D3D80 -> 006DAC70 @ 006D4097; literal 0 at 006D4087 | 006D3D80 -> 006DAC70 @
    006D4178; literal 0 at 006D416E */
 
-void st::fn_006DAC70(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte param_5,int param_6
+void __stdcall st::fn_006DAC70(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte param_5,int param_6
                  ,int param_7,byte param_8)
 
 {
@@ -9323,7 +9323,7 @@ void st::fn_006DAC70(undefined1 *param_1,int param_2,byte *param_3,int param_4,b
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006DAEA0 returns return of Library::DKW::DDX::FUN_006dad00 @ 006DAECB */
 
-int st::fn_006DAEA0(int param_1,int param_2,int param_3,int param_4,int param_5,undefined4 param_6,
+int __stdcall st::fn_006DAEA0(int param_1,int param_2,int param_3,int param_4,int param_5,undefined4 param_6,
                 undefined1 param_7)
 
 {
@@ -9342,7 +9342,7 @@ int st::fn_006DAEA0(int param_1,int param_2,int param_3,int param_4,int param_5,
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006DAED0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006DAED0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,uint param_8)
 
 {
@@ -9422,7 +9422,7 @@ joined_r0x006daf6b:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006DAFD0(ushort *param_1,int param_2,ushort *param_3,int param_4,int param_5,int param_6)
+void __stdcall st::fn_006DAFD0(ushort *param_1,int param_2,ushort *param_3,int param_4,int param_5,int param_6)
 
 {
   ushort *puVar1;
@@ -9531,7 +9531,7 @@ void st::fn_006DAFD0(ushort *param_1,int param_2,ushort *param_3,int param_4,int
    EAX*0x2] | 006DB17B dereference: MOV AX,word ptr [EBP + EAX*0x2] | 006DB18A dereference: MOV
    AX,word ptr [EBP + EDX*0x2] | 006DB1AB dereference: MOV AX,word ptr [EBP + EAX*0x2] */
 
-void st::fn_006DB0D0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006DB0D0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,uint param_8,void *param_9)
 
 {
@@ -9631,7 +9631,7 @@ joined_r0x006db171:
    EDX*0x2] | 006DB2CD dereference: MOV AX,word ptr [EBX + EDX*0x2] | 006DB2D4 dereference: MOV
    AX,word ptr [EBX + EDX*0x2] */
 
-void st::fn_006DB1F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006DB1F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  void *param_7)
 
 {
@@ -9741,7 +9741,7 @@ void st::fn_006DB1F0(ushort *param_1,int param_2,byte *param_3,int param_4,int p
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006DB310(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall st::fn_006DB310(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,uint param_8)
 
 {
@@ -9854,7 +9854,7 @@ LAB_006db41f:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006DB450(undefined4 *param_1,int param_2,RecoveredRecord_006DB450_97F2DDBC *param_3,
+void __stdcall st::fn_006DB450(undefined4 *param_1,int param_2,RecoveredRecord_006DB450_97F2DDBC *param_3,
                  int param_4,int param_5,int param_6)
 
 {
@@ -10046,7 +10046,7 @@ LAB_006db4e1:
    void/unsized transport requires at least two callers; sites=00727DA0 @ 00727FF9 -> read as EAX on
    every CFG path | 00728170 @ 00728210 -> read as EAX on every CFG path */
 
-int st::fn_006DB5F0(int param_1,int param_2)
+int __stdcall st::fn_006DB5F0(int param_1,int param_2)
 
 {
   longlong lVar1;
@@ -10062,7 +10062,7 @@ int st::fn_006DB5F0(int param_1,int param_2)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=9, ignored=0, unknown=0 */
 
-int st::fn_006DB610(int param_1,int param_2)
+int __stdcall st::fn_006DB610(int param_1,int param_2)
 
 {
   /* ST_PSEUDO[packed_or_unaligned_piece]: expected named packed member, bit extract/compose, or unaligned load */
@@ -10076,7 +10076,7 @@ int st::fn_006DB610(int param_1,int param_2)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_006DB630(int param_1,int param_2,int param_3)
+int __stdcall st::fn_006DB630(int param_1,int param_2,int param_3)
 
 {
   return (int)(((longlong)param_1 * (longlong)param_2) / (longlong)param_3);
@@ -10088,7 +10088,7 @@ int st::fn_006DB630(int param_1,int param_2,int param_3)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006DB6D0 returns return of Library::DKW::STR::FUN_006db640 @ 006DB6E0 */
 
-int st::fn_006DB6D0(int param_1)
+int __stdcall st::fn_006DB6D0(int param_1)
 
 {
   int iVar1;
@@ -10100,7 +10100,7 @@ int st::fn_006DB6D0(int param_1)
 // 006DB6F0 FUN_006db6f0
 #line 1 "decomp/ST.exe/functions/006DB6F0/decomp.c"
 
-int st::fn_006DB6F0(int param_1)
+int __stdcall st::fn_006DB6F0(int param_1)
 
 {
   int iVar1;
@@ -10129,7 +10129,7 @@ int st::fn_006DB6F0(int param_1)
 // 006DB740 FUN_006db740
 #line 1 "decomp/ST.exe/functions/006DB740/decomp.c"
 
-int st::fn_006DB740(int param_1)
+int __stdcall st::fn_006DB740(int param_1)
 
 {
   int iVar1;
@@ -10141,7 +10141,7 @@ int st::fn_006DB740(int param_1)
 // 006DB760 FUN_006db760
 #line 1 "decomp/ST.exe/functions/006DB760/decomp.c"
 
-int st::fn_006DB760(int param_1)
+int __stdcall st::fn_006DB760(int param_1)
 
 {
   int iVar1;
@@ -10183,7 +10183,7 @@ LAB_006db7ce:
 // 006DB7F0 FUN_006db7f0
 #line 1 "decomp/ST.exe/functions/006DB7F0/decomp.c"
 
-int st::fn_006DB7F0(int param_1)
+int __stdcall st::fn_006DB7F0(int param_1)
 
 {
   int iVar1;
@@ -10202,7 +10202,7 @@ int st::fn_006DB7F0(int param_1)
 // 006DB820 FUN_006db820
 #line 1 "decomp/ST.exe/functions/006DB820/decomp.c"
 
-int st::fn_006DB820(int param_1)
+int __stdcall st::fn_006DB820(int param_1)
 
 {
   int iVar1;
@@ -10239,7 +10239,7 @@ LAB_006db87f:
 // 006DB8A0 FUN_006db8a0
 #line 1 "decomp/ST.exe/functions/006DB8A0/decomp.c"
 
-int st::fn_006DB8A0(int param_1)
+int __stdcall st::fn_006DB8A0(int param_1)
 
 {
   int iVar1;
@@ -10256,7 +10256,7 @@ int st::fn_006DB8A0(int param_1)
 #line 4 "decomp/ST.exe/functions/006DB8C0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-longlong st::fn_006DB8C0(float param_1,float param_2,float param_3,float param_4)
+longlong __stdcall st::fn_006DB8C0(float param_1,float param_2,float param_3,float param_4)
 
 {
   double dVar1;
@@ -10277,7 +10277,7 @@ longlong st::fn_006DB8C0(float param_1,float param_2,float param_3,float param_4
 // 006DB910 FUN_006db910
 #line 1 "decomp/ST.exe/functions/006DB910/decomp.c"
 
-int st::fn_006DB910(int param_1,int param_2,int param_3,int param_4)
+int __stdcall st::fn_006DB910(int param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar2;
@@ -10311,7 +10311,7 @@ int st::fn_006DB910(int param_1,int param_2,int param_3,int param_4)
    read as EAX on every CFG path | 00583E30 @ 00583F39 -> read as EAX on every CFG path | 0058F030 @
    0058F05F -> read as EAX on every CFG path */
 
-int st::fn_006DB990(uint param_1,int param_2)
+int __stdcall st::fn_006DB990(uint param_1,int param_2)
 
 {
   uint uVar1;
@@ -10329,7 +10329,7 @@ int st::fn_006DB990(uint param_1,int param_2)
 
 // 006DBA20 FUN_006dba20
 #line 4 "decomp/ST.exe/functions/006DBA20/decomp.c"
-uint st::fn_006DBA20(uint param_1,int param_2)
+uint __stdcall st::fn_006DBA20(uint param_1,int param_2)
 
 {
   int iVar1;
@@ -10392,7 +10392,7 @@ void __fastcall st::fn_006DC300(RecoveredRecord_006DC300_711D9253 *param_1)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_006DC310(void)
+void __stdcall st::fn_006DC310(void)
 
 {
   return;
@@ -10914,7 +10914,7 @@ void __fastcall st::fn_006DCD60(void *param_1)
 
 // 006DDBD0 FUN_006ddbd0
 #line 4 "decomp/ST.exe/functions/006DDBD0/decomp.c"
-undefined4 st::fn_006DDBD0(void)
+undefined4 __stdcall st::fn_006DDBD0(void)
 
 {
   return 1;

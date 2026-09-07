@@ -11,7 +11,7 @@
    [STPrototypeApplier] Propagated parameter 1.
    Evidence: 006736F0 -> 00672B60 @ 00673B35 */
 
-int st::fn_00672B60(char *param_1,RecoveredGlobalRecordView_0081194C *param_2)
+int __stdcall st::fn_00672B60(char *param_1,RecoveredGlobalRecordView_0081194C *param_2)
 
 {
   char cVar1;

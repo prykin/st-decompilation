@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .common import *
+from .conventions import restore_convention
 
 
 class PublicationPasses:
@@ -498,6 +499,12 @@ class PublicationPasses:
                     "machine-word variadic declaration",
                     address,
                 ))
+            # Unsized fallback declarations already carry an explicit review
+            # issue. A callee-cleaned varargs declaration cannot express that
+            # ABI; do not pretend an ignored __stdcall attribute fixes it.
+            unsized = re.fullmatch(r"undefined4 " + re.escape(replacement) + r"\(\.\.\.\)", signature)
+            if not (unsized and function.get("calling_convention") in {"__stdcall", "__thiscall", "__fastcall"}):
+                signature = restore_convention(signature, replacement, function.get("calling_convention"))
             lines.append(provenance)
             lines.append(signature + ";")
         for address in sorted(self.external_signatures):
@@ -663,4 +670,3 @@ address-stable per-translation-unit compiler audit.
             shutil.rmtree(previous)
         else:
             os.replace(staging, self.output)
-

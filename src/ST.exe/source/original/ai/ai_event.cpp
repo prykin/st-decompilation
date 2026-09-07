@@ -746,7 +746,7 @@ st::fn_0064DFA0
    [STPrototypeApplier] Propagated parameter 4.
    Evidence: 0064E300 -> 00668180 @ 0064E399 */
 
-uint st::fn_0064E300(int param_1,char *param_2,ushort param_3,char param_4,ushort param_5,char param_6,
+uint __stdcall st::fn_0064E300(int param_1,char *param_2,ushort param_3,char param_4,ushort param_5,char param_6,
                  uint param_7)
 
 {

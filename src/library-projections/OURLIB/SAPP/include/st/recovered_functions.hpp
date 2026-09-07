@@ -53,15 +53,15 @@ int __thiscall
 fn_006E4370
           (AppClassTy *st_this,STAppC_MainWindowProc_param_2Enum param_1,uint param_2,uint param_3);
 // 006E4480: quarantined current declaration; not ABI evidence
-int fn_006E4480(AnonShape_006E4480_50BB219F *param_1,int param_2);
+int __stdcall fn_006E4480(AnonShape_006E4480_50BB219F *param_1,int param_2);
 // 006E44E0: quarantined current declaration; not ABI evidence
 int __thiscall fn_006E44E0(void *st_this,int param_1);
 // 006E4540: quarantined current declaration; not ABI evidence
-int fn_006E4540(DArrayTy *param_1,int param_2);
+int __stdcall fn_006E4540(DArrayTy *param_1,int param_2);
 // 006E45A0: quarantined current declaration; not ABI evidence
 int __thiscall fn_006E45A0(void * st_this, int param_1);
 // 006E45C0: quarantined current declaration; not ABI evidence
-undefined4 fn_006E45C0(AnonShape_006E45C0_FB272364 *param_1);
+undefined4 __stdcall fn_006E45C0(AnonShape_006E45C0_FB272364 *param_1);
 // 006E4650: quarantined current declaration; not ABI evidence
 int __thiscall fn_006E4650(AppClassTy *st_this,int *param_1,int param_2);
 // 006E4D40: quarantined current declaration; not ABI evidence
@@ -88,7 +88,7 @@ fn_006E5580
 // 006E56B0: quarantined current declaration; not ABI evidence
 void __thiscall fn_006E56B0(StartSystemTy * st_this, uint param_1);
 // 006E5950: quarantined current declaration; not ABI evidence
-int fn_006E5950(int param_1);
+int __stdcall fn_006E5950(int param_1);
 // 006E5970: quarantined current declaration; not ABI evidence
 int __thiscall fn_006E5970(SystemClassTy *st_this,uint param_1,int param_2,int param_3);
 // 006E5C70: quarantined current declaration; not ABI evidence

@@ -524,7 +524,7 @@ st::fn_00540DC0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 par
    Diagnostic line evidence: 253 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00541030(void)
+void __stdcall st::fn_00541030(void)
 
 {
   int iVar3;

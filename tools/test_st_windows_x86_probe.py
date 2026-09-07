@@ -75,6 +75,23 @@ class WindowsProbeTests(unittest.TestCase):
         with self.assertRaises(probe.ProbeError):
             probe.abi_controls(assembly, assembly)
 
+    def test_source_transport_keeps_declarations_and_definitions(self):
+        source = probe.convention_transport_source()
+        for convention in ('cdecl', 'stdcall', 'thiscall', 'fastcall'):
+            self.assertEqual(source.count('__' + convention + ' st_fixture_transport_' + convention), 2)
+
+    def test_transport_control_rejects_syntax_valid_cdecl_substitution(self):
+        functions = {'_st_fixture_transport_cdecl': 'ret', '_st_fixture_transport_stdcall@8': 'ret 8',
+                     '_st_fixture_transport_thiscall': 'mov eax, dword ptr [ecx]\nret 4',
+                     '@st_fixture_transport_fastcall@8': 'lea eax, [ecx + edx]\nret'}
+        assembly = '\n'.join('00000000 <' + name + '>:\n' + '\n'.join(' 0: ' + line for line in body.splitlines())
+                             for name, body in functions.items())
+        self.assertEqual(len(probe.transport_abi_controls(assembly)), 4)
+        for bad in (assembly.replace('@8', ''), assembly.replace('ret 8', 'ret'),
+                    assembly.replace('[ecx]', '[edx]'), assembly.replace('[ecx + edx]', '[ecx + ecx]')):
+            with self.assertRaises(probe.ProbeError):
+                probe.transport_abi_controls(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

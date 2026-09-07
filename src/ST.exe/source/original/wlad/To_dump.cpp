@@ -183,7 +183,7 @@ LAB_00495c27:
    first-use mask */
 
 undefined4
-st::fn_00495EC0
+__stdcall st::fn_00495EC0
           (short param_1,short param_2,short param_3,byte param_4,
           RecoveredRecord_DumpClassC_00495EC0 *param_5)
 

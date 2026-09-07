@@ -3,7 +3,7 @@
 
 // 00430910 FUN_00430910
 #line 4 "decomp/ST.exe/functions/00430910/decomp.c"
-undefined4 st::fn_00430910(int param_1)
+undefined4 __stdcall st::fn_00430910(int param_1)
 
 {
   if (param_1 == 0xdc) {
@@ -20,7 +20,7 @@ undefined4 st::fn_00430910(int param_1)
 
 // 004353B0 FUN_004353b0
 #line 4 "decomp/ST.exe/functions/004353B0/decomp.c"
-void st::fn_004353B0(uint param_1,uint param_2,uint param_3)
+void __stdcall st::fn_004353B0(uint param_1,uint param_2,uint param_3)
 
 {
   STGameObjC *pSVar1;
@@ -63,7 +63,7 @@ void st::fn_004353B0(uint param_1,uint param_2,uint param_3)
 // 004357B0 FUN_004357b0
 #line 1 "decomp/ST.exe/functions/004357B0/decomp.c"
 
-int st::fn_004357B0(char playerId,AiPlrClassTy *aiPlayer)
+int __stdcall st::fn_004357B0(char playerId,AiPlrClassTy *aiPlayer)
 
 {
   g_packedRecords_A62x8[playerId].field1_0x1 = (int)aiPlayer;
@@ -79,7 +79,7 @@ int st::fn_004357B0(char playerId,AiPlrClassTy *aiPlayer)
    00652810 -> 004357F0 @ 006569FA | 00652810 -> 004357F0 @ 00656D9B | 00652810 -> 004357F0 @
    00656E60 | 00661CA0 -> 004357F0 @ 00661CE6 */
 
-AiPlrClassTy * st::fn_004357F0(char playerId)
+AiPlrClassTy * __stdcall st::fn_004357F0(char playerId)
 
 {
   return (AiPlrClassTy *)g_packedRecords_A62x8[playerId].field1_0x1;
@@ -91,7 +91,7 @@ AiPlrClassTy * st::fn_004357F0(char playerId)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 00435820 returns return of ST3DSMAPContext::sub_006EB350 @ 0043583B */
 
-int st::fn_00435820(int param_1,int param_2)
+int __stdcall st::fn_00435820(int param_1,int param_2)
 
 {
   int iVar1;
@@ -117,7 +117,7 @@ int st::fn_00435820(int param_1,int param_2)
    evidence=00435858 MOVSX ESI,byte ptr [EBP + 0x8] | 004358D8 address-of incoming slot passed to
    call; end entry lifetime */
 
-ushort st::fn_00435850(char param_1,int param_2,int *param_3)
+ushort __stdcall st::fn_00435850(char param_1,int param_2,int *param_3)
 
 {
   int _param_1 = static_cast<int>(param_1);
@@ -175,7 +175,7 @@ ushort st::fn_00435850(char param_1,int param_2,int *param_3)
    [STPrototypeApplier] Propagated parameter 5.
    Evidence: 00435930 -> 00435B90 @ 00435B00 */
 
-short st::fn_00435B90(uint param_1,DArrayTy *param_2,Global_sub_00435B90_param_3Enum param_3,
+short __stdcall st::fn_00435B90(uint param_1,DArrayTy *param_2,Global_sub_00435B90_param_3Enum param_3,
                   int *param_4,undefined4 param_5,int *param_6)
 
 {
@@ -883,7 +883,7 @@ switchD_00435c5c_caseD_1:
    Evidence: the complete machine CFG returns incoming pointer parameter param_1 (ordinal=0);
    restore its exact formal pointer type after the obsolete void-pointer normalization */
 
-uint * st::fn_0043E420(undefined4 *param_1,char param_2)
+uint * __stdcall st::fn_0043E420(undefined4 *param_1,char param_2)
 
 {
   int *piVar2;
@@ -897,7 +897,7 @@ uint * st::fn_0043E420(undefined4 *param_1,char param_2)
 
 // 0043E460 FUN_0043e460
 #line 4 "decomp/ST.exe/functions/0043E460/decomp.c"
-short st::fn_0043E460(char param_1)
+short __stdcall st::fn_0043E460(char param_1)
 
 {
   DArrayOf_STGameObjCPtr *pDVar1;
@@ -934,7 +934,7 @@ short st::fn_0043E460(char param_1)
    /SubmarineTitans/Recovered/Enums/Global_sub_0043E640_param_2Enum. Cases:
    CASE_38=56;CASE_39=57;CASE_4F=79;CASE_5E=94 */
 
-short st::fn_0043E640(char param_1,Global_sub_0043E640_param_2Enum param_2,int param_3,char param_4)
+short __stdcall st::fn_0043E640(char param_1,Global_sub_0043E640_param_2Enum param_2,int param_3,char param_4)
 
 {
   DArrayOf_STGameObjCPtr *pDVar1;
@@ -996,7 +996,7 @@ LAB_0043e6d3:
    CASE_38=56;CASE_39=57;CASE_4F=79;CASE_5E=94 */
 
 undefined4
-st::fn_0043E9A0(char param_1,Global_sub_0043E9A0_param_2Enum param_2,short param_3,short param_4,
+__stdcall st::fn_0043E9A0(char param_1,Global_sub_0043E9A0_param_2Enum param_2,short param_3,short param_4,
             short param_5,short param_6,short param_7,short param_8,int param_9,char param_10)
 
 {
@@ -1116,7 +1116,7 @@ LAB_0043eb0f:
    /SubmarineTitans/Recovered/Enums/Global_sub_0043EC20_param_2Enum. Cases:
    CASE_38=56;CASE_39=57;CASE_4F=79;CASE_5E=94 */
 
-uint * st::fn_0043EC20(char param_1,Global_sub_0043EC20_param_2Enum param_2,short param_3,short param_4
+uint * __stdcall st::fn_0043EC20(char param_1,Global_sub_0043EC20_param_2Enum param_2,short param_3,short param_4
                    ,short param_5,short param_6,short param_7,short param_8,int param_9,
                    char param_10)
 
@@ -1225,7 +1225,7 @@ LAB_0043eda0:
 // 0043F130 FUN_0043f130
 #line 1 "decomp/ST.exe/functions/0043F130/decomp.c"
 
-short st::fn_0043F130(char param_1,byte *param_2)
+short __stdcall st::fn_0043F130(char param_1,byte *param_2)
 
 {
   byte bVar1;
@@ -1286,7 +1286,7 @@ LAB_0043f1a5:
 // 0043F380 FUN_0043f380
 #line 4 "decomp/ST.exe/functions/0043F380/decomp.c"
 undefined4
-st::fn_0043F380(char param_1,byte *param_2,short param_3,short param_4,short param_5,short param_6,
+__stdcall st::fn_0043F380(char param_1,byte *param_2,short param_3,short param_4,short param_5,short param_6,
             short param_7,short param_8)
 
 {
@@ -1402,7 +1402,7 @@ LAB_0043f4cd:
 
 // 0043F580 FUN_0043f580
 #line 4 "decomp/ST.exe/functions/0043F580/decomp.c"
-uint * st::fn_0043F580(char param_1,byte *param_2,short param_3,short param_4,short param_5,
+uint * __stdcall st::fn_0043F580(char param_1,byte *param_2,short param_3,short param_4,short param_5,
                    short param_6,short param_7,short param_8)
 
 {
@@ -1518,7 +1518,7 @@ LAB_0043f6e8:
 /* [STPrototypeApplier] Propagated parameter 2.
    Evidence: 0043F7B0 -> 006AE1C0 @ 0043F9F5 | 0043F7B0 -> 006AE1C0 @ 0043FB11 */
 
-uint * st::fn_0043F7B0(byte param_1,int *param_2,uint *param_3,int param_4,int param_5,int *param_6,
+uint * __stdcall st::fn_0043F7B0(byte param_1,int *param_2,uint *param_3,int param_4,int param_5,int *param_6,
                    int param_7,int param_8,int param_9)
 
 {
@@ -1703,7 +1703,7 @@ LAB_0043fb16:
    CASE_1=1;CASE_2=2;CASE_4=4;CASE_5=5;CASE_6=6;CASE_7=7;CASE_8=8;CASE_9=9;CASE_A=10;CASE_B=11;CASE_C=12;CASE_D=13;CASE_E=14;CASE_F=15;CASE_10=16;CASE_11=17;CASE_12=18;CASE_13=19
     */
 
-void st::fn_0043FC50(Global_sub_0043FC50_param_1Enum param_1,int param_2)
+void __stdcall st::fn_0043FC50(Global_sub_0043FC50_param_1Enum param_1,int param_2)
 
 {
   switch(param_1) {

@@ -397,7 +397,7 @@ undefined4 * __fastcall st::fn_00691570(undefined4 *param_1)
    Evidence: 00691690 -> 00691650 @ 006918A2; string at 007D5978 | 00691690 -> 00691650 @ 00692096;
    string at 007D5968 | 00692390 -> 00691650 @ 006923A8; string at 007D59CC */
 
-char * st::fn_00691650(char *text,undefined4 param_2)
+char * __stdcall st::fn_00691650(char *text,undefined4 param_2)
 
 {
   /* ST_CALLSITE[00691665]: CALL dword ptr [0x0085bde8] */
@@ -410,7 +410,7 @@ char * st::fn_00691650(char *text,undefined4 param_2)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 00692390 returns used as parameter 2 of cMf32::RecChk @ 00691857 */
 
-char * st::fn_00692390(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+char * __stdcall st::fn_00692390(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   char *pcVar1;
@@ -677,7 +677,7 @@ void __fastcall st::fn_00692600(int *param_1)
    [EDI + 0x4] */
 
 RecoveredRecordView_006B4B20_F20E56A6 *
-st::fn_00692920(cMf32 *param_1,undefined4 *param_2,undefined4 *param_3,void *param_4,int param_5)
+__stdcall st::fn_00692920(cMf32 *param_1,undefined4 *param_2,undefined4 *param_3,void *param_4,int param_5)
 
 {
   uint *puVar1;
@@ -792,7 +792,7 @@ undefined4 __thiscall st::fn_00692AE0(void *this,uint param_1,int param_2)
    Evidence: 00691690 -> 00692BA0 @ 00691759 | 00691690 -> 00692BA0 @ 00691888 | 00691690 ->
    00692BA0 @ 006918FD | 00691690 -> 00692BA0 @ 006920B8 */
 
-void st::fn_00692BA0(RecoveredRecord_00692BA0_C4D2C982 *param_1)
+void __stdcall st::fn_00692BA0(RecoveredRecord_00692BA0_C4D2C982 *param_1)
 
 {
   int iVar1;
@@ -1063,7 +1063,7 @@ st::fn_00693910(RecoveredRecordView_00693910_0CDC4AE1 *param_1)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_006939D0(void)
+void __stdcall st::fn_006939D0(void)
 
 {
   return;
@@ -1071,7 +1071,7 @@ void st::fn_006939D0(void)
 
 // 006939F0 FUN_006939f0
 #line 4 "decomp/ST.exe/functions/006939F0/decomp.c"
-undefined4 st::fn_006939F0(void)
+undefined4 __stdcall st::fn_006939F0(void)
 
 {
   int iVar1;
@@ -1376,7 +1376,7 @@ int __thiscall st::fn_00694200(void *this,uint param_1)
 
 // 006942A0 FUN_006942a0
 #line 4 "decomp/ST.exe/functions/006942A0/decomp.c"
-int st::fn_006942A0(void)
+int __stdcall st::fn_006942A0(void)
 
 {
   int iVar2;
@@ -1729,7 +1729,7 @@ st::fn_00695010(void *this,int param_1,int param_2,RecoveredRecord_00695010_96BA
 // 006950F0 FUN_006950f0
 #line 1 "decomp/ST.exe/functions/006950F0/decomp.c"
 
-uint st::fn_006950F0(int param_1)
+uint __stdcall st::fn_006950F0(int param_1)
 
 {
   int iVar1;
@@ -1744,7 +1744,7 @@ uint st::fn_006950F0(int param_1)
 
 // 00695140 FUN_00695140
 #line 4 "decomp/ST.exe/functions/00695140/decomp.c"
-void st::fn_00695140(undefined4 *param_1,undefined4 *param_2)
+void __stdcall st::fn_00695140(undefined4 *param_1,undefined4 *param_2)
 
 {
   uint uVar1;
@@ -1771,7 +1771,7 @@ void st::fn_00695140(undefined4 *param_1,undefined4 *param_2)
    | 006951F6 dereference: MOV ESI,dword ptr [ECX + 0x8] | 006951FC dereference: ADD ESI,dword ptr
    [ECX + 0x1c] */
 
-int st::fn_00695180(RecoveredRecordView_0052EFB0_569FB924 *param_1,
+int __stdcall st::fn_00695180(RecoveredRecordView_0052EFB0_569FB924 *param_1,
                 RecoveredRecord_CGenerate_00695180 *param_2,
                 RecoveredRecord_00695180_6DC76A4C *param_3,int param_4)
 
@@ -2224,7 +2224,7 @@ int __thiscall st::fn_00696D00(void *this,AnonShape_00696D00_CB3CB395 *param_1,u
 // 00696EB0 FUN_00696eb0
 #line 4 "decomp/ST.exe/functions/00696EB0/decomp.c"
 undefined4
-st::fn_00696EB0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
+__stdcall st::fn_00696EB0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
 
 {
   uint uVar1;
@@ -2946,7 +2946,7 @@ st::fn_00698DB0(RecoveredRecord_00698DB0_1CB5EC78 *param_1,RecoveredRecord_00698
    00698EA0 dereference: MOV word ptr [ESI + -0xc],AX | 00698EB2 dereference: MOV word ptr [ESI +
    -0xa],CX */
 
-int st::fn_00698DE0(undefined1 *param_1,uint param_2,int param_3,undefined4 param_4,int param_5,
+int __stdcall st::fn_00698DE0(undefined1 *param_1,uint param_2,int param_3,undefined4 param_4,int param_5,
                 void *param_6,int param_7)
 
 {
@@ -3023,7 +3023,7 @@ int st::fn_00698DE0(undefined1 *param_1,uint param_2,int param_3,undefined4 para
 
 // 00698F90 FUN_00698f90
 #line 4 "decomp/ST.exe/functions/00698F90/decomp.c"
-undefined4 st::fn_00698F90(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6)
+undefined4 __stdcall st::fn_00698F90(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6)
 
 {
   int iVar1;
@@ -3104,7 +3104,7 @@ LAB_006990f1:
 
 // 0069AC20 FUN_0069ac20
 #line 4 "decomp/ST.exe/functions/0069AC20/decomp.c"
-int st::fn_0069AC20(int param_1,int param_2,int param_3,DArrayTy *param_4)
+int __stdcall st::fn_0069AC20(int param_1,int param_2,int param_3,DArrayTy *param_4)
 
 {
   dword dVar1;
@@ -3310,7 +3310,7 @@ st::fn_0069B8D0(RecoveredRecord_0069B8D0_BA32C79B *param_1,RecoveredRecord_0069B
 
 // 0069B910 FUN_0069b910
 #line 4 "decomp/ST.exe/functions/0069B910/decomp.c"
-int st::fn_0069B910(int param_1,int param_2,int *param_3,int param_4,int param_5,int param_6)
+int __stdcall st::fn_0069B910(int param_1,int param_2,int *param_3,int param_4,int param_5,int param_6)
 
 {
   int iVar1;
@@ -3629,7 +3629,7 @@ LAB_0069c428:
 
 // 0069C670 FUN_0069c670
 #line 4 "decomp/ST.exe/functions/0069C670/decomp.c"
-void st::fn_0069C670(DArrayTy *param_1,int param_2,uint param_3)
+void __stdcall st::fn_0069C670(DArrayTy *param_1,int param_2,uint param_3)
 
 {
   dword dVar1;
@@ -3676,7 +3676,7 @@ void st::fn_0069C670(DArrayTy *param_1,int param_2,uint param_3)
    + 0x4],EDX | 0069C757 dereference: MOV ECX,dword ptr [ESI + 0x8] | 0069C75B dereference: MOV
    dword ptr [ESI + 0x8],ECX */
 
-uint st::fn_0069C710(int param_1,int param_2,RecoveredRecord_0069C710_92A26D6D *param_3)
+uint __stdcall st::fn_0069C710(int param_1,int param_2,RecoveredRecord_0069C710_92A26D6D *param_3)
 
 {
   byte *pbVar1;
@@ -3714,7 +3714,7 @@ uint st::fn_0069C710(int param_1,int param_2,RecoveredRecord_0069C710_92A26D6D *
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 0069C8B0 -> 0069C790 @ 0069C9FA */
 
-int st::fn_0069C790(DArrayTy *param_1,int param_2,uint param_3,uint param_4)
+int __stdcall st::fn_0069C790(DArrayTy *param_1,int param_2,uint param_3,uint param_4)
 
 {
   int *piVar1;
@@ -3772,7 +3772,7 @@ int st::fn_0069C790(DArrayTy *param_1,int param_2,uint param_3,uint param_4)
 
 // 0069C8B0 FUN_0069c8b0
 #line 4 "decomp/ST.exe/functions/0069C8B0/decomp.c"
-uint * st::fn_0069C8B0(int param_1,int param_2,int param_3)
+uint * __stdcall st::fn_0069C8B0(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -4587,7 +4587,7 @@ void __thiscall st::fn_0069F5C0(void *this,uint param_1,uint param_2,uint param_
 
 // 0069F660 FUN_0069f660
 #line 4 "decomp/ST.exe/functions/0069F660/decomp.c"
-void st::fn_0069F660(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,uint *param_6)
+void __stdcall st::fn_0069F660(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,uint *param_6)
 
 {
   int iVar1;
@@ -4741,7 +4741,7 @@ int __cdecl st::fn_0069F7F0(int param_1,int param_2,int param_3,int param_4,int 
 // 0069F8D0 FUN_0069f8d0
 #line 4 "decomp/ST.exe/functions/0069F8D0/decomp.c"
 undefined2 *
-st::fn_0069F8D0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
+__stdcall st::fn_0069F8D0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
             int *param_8)
 
 {

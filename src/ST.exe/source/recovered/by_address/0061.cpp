@@ -1085,7 +1085,7 @@ cf_common_exit_006115EC:
 
 // 00613110 FUN_00613110
 #line 4 "decomp/ST.exe/functions/00613110/decomp.c"
-undefined4 st::fn_00613110(undefined4 param_1)
+undefined4 __stdcall st::fn_00613110(undefined4 param_1)
 
 {
   st::fn_0040581C();
@@ -2007,7 +2007,7 @@ st::fn_00615430(void *this,int param_1,int param_2,int param_3,int param_4,int p
 
 // 00615860 FUN_00615860
 #line 4 "decomp/ST.exe/functions/00615860/decomp.c"
-undefined4 st::fn_00615860(int param_1,int *param_2,int *param_3,int *param_4)
+undefined4 __stdcall st::fn_00615860(int param_1,int *param_2,int *param_3,int *param_4)
 
 {
   short sVar1;
@@ -2137,7 +2137,7 @@ undefined4 __fastcall st::fn_00615AD0(RecoveredRecordView_00615AD0_52CA5C0D *par
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_00615BB0(Global_sub_00615BB0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+void __stdcall st::fn_00615BB0(Global_sub_00615BB0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
                  int param_4,undefined2 *param_5)
 
 {
@@ -3592,7 +3592,7 @@ undefined4 __thiscall st::fn_00618900(void *this,int param_1,int param_2)
 // 006189C0 FUN_006189c0
 #line 1 "decomp/ST.exe/functions/006189C0/decomp.c"
 
-void st::fn_006189C0(int param_1,int *param_2,int param_3)
+void __stdcall st::fn_006189C0(int param_1,int *param_2,int param_3)
 
 {
   int iVar1;
@@ -3751,7 +3751,7 @@ undefined4 __thiscall st::fn_006193A0(void *this,undefined4 *param_1)
    Evidence: 00619540 parameter used as this of
    SubmarineTitans::Recovered::HiddenThis::AnonReceiver_00424E10::FUN_00424e10 @ 006195AB */
 
-int st::fn_00619540(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall st::fn_00619540(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_00619540_EF0F873C *param_4)
 
 {

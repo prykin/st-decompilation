@@ -1077,7 +1077,7 @@ LAB_0072716f:
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void st::fn_00727230(int *param_1)
+void __stdcall st::fn_00727230(int *param_1)
 
 {
   int scalar_param_1;
@@ -1671,7 +1671,7 @@ st::fn_007279B0(void *this,RecoveredRecord_007279B0_99D820F0 *param_1,int param_
    and at least two resolved callers consume the machine word; machine CFG audit: used=9, ignored=0,
    unknown=0 */
 
-int st::fn_00727C80(int *param_1,int param_2)
+int __stdcall st::fn_00727C80(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -1717,7 +1717,7 @@ int st::fn_00727C80(int *param_1,int param_2)
    full EAX (2), none consume AL/AX, and every RET path defines full EAX; sites=00727DA0 @ 00728139
    -> TEST TEST EAX,EAX | 00727DA0 @ 00728148 -> TEST TEST EAX,EAX */
 
-int st::fn_00727D50(int *param_1)
+int __stdcall st::fn_00727D50(int *param_1)
 
 {
   int iVar1;
@@ -1983,7 +1983,7 @@ LAB_0072876c:
    and at least two resolved callers consume the machine word; machine CFG audit: used=12,
    ignored=0, unknown=0 */
 
-int st::fn_007287E0(int *param_1,int param_2)
+int __stdcall st::fn_007287E0(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -3837,7 +3837,7 @@ st::fn_0072AC20(void *this,byte *param_1,byte *param_2,uint *param_3,int param_4
 // 0072AE80 FUN_0072ae80
 #line 1 "decomp/ST.exe/functions/0072AE80/decomp.c"
 
-void st::fn_0072AE80(void)
+void __stdcall st::fn_0072AE80(void)
 
 {
   DWORD DVar1;
@@ -3888,7 +3888,7 @@ void st::fn_0072AE80(void)
 
 // 0072AFC0 FUN_0072afc0
 #line 4 "decomp/ST.exe/functions/0072AFC0/decomp.c"
-void st::fn_0072AFC0(void)
+void __stdcall st::fn_0072AFC0(void)
 
 {
   if (DAT_0085713c != st::machine_word_boundary_cast<undefined4>((HANDLE)0x0)) {
@@ -3919,7 +3919,7 @@ void st::fn_0072AFC0(void)
 
 // 0072B070 FUN_0072b070
 #line 4 "decomp/ST.exe/functions/0072B070/decomp.c"
-void st::fn_0072B070(undefined4 param_1,undefined4 param_2)
+void __stdcall st::fn_0072B070(undefined4 param_1,undefined4 param_2)
 
 {
   DAT_00857130 = param_1;
@@ -3929,7 +3929,7 @@ void st::fn_0072B070(undefined4 param_1,undefined4 param_2)
 
 // 0072B090 FUN_0072b090
 #line 4 "decomp/ST.exe/functions/0072B090/decomp.c"
-void st::fn_0072B090(undefined4 param_1,undefined4 param_2)
+void __stdcall st::fn_0072B090(undefined4 param_1,undefined4 param_2)
 
 {
   DAT_00857120 = param_1;
@@ -3939,7 +3939,7 @@ void st::fn_0072B090(undefined4 param_1,undefined4 param_2)
 
 // 0072B0B0 FUN_0072b0b0
 #line 4 "decomp/ST.exe/functions/0072B0B0/decomp.c"
-void st::fn_0072B0B0(void)
+void __stdcall st::fn_0072B0B0(void)
 
 {
   alignas(4) byte st_stack_frame[172];

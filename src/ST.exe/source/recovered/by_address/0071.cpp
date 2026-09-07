@@ -1675,7 +1675,7 @@ void __fastcall st::fn_00717380(AnonShape_00717380_FEFD061B *param_1)
    least two direct callers consume it and no caller-use path is unresolved; machine CFG audit:
    used=2, ignored=0, unknown=0 */
 
-byte * st::fn_007175D0(byte *param_1,int param_2,int param_3,byte param_4)
+byte * __stdcall st::fn_007175D0(byte *param_1,int param_2,int param_3,byte param_4)
 
 {
   byte *pbVar1;
@@ -1701,7 +1701,7 @@ byte * st::fn_007175D0(byte *param_1,int param_2,int param_3,byte param_4)
 
 // 00717620 FUN_00717620
 #line 4 "decomp/ST.exe/functions/00717620/decomp.c"
-byte * st::fn_00717620(byte *param_1,int param_2,int param_3,byte param_4,byte param_5)
+byte * __stdcall st::fn_00717620(byte *param_1,int param_2,int param_3,byte param_4,byte param_5)
 
 {
   byte *pbVar1;
@@ -1730,7 +1730,7 @@ byte * st::fn_00717620(byte *param_1,int param_2,int param_3,byte param_4,byte p
 
 // 00717680 FUN_00717680
 #line 4 "decomp/ST.exe/functions/00717680/decomp.c"
-byte * st::fn_00717680(int param_1,byte *param_2,int param_3,int param_4,byte param_5,byte param_6)
+byte * __stdcall st::fn_00717680(int param_1,byte *param_2,int param_3,int param_4,byte param_5,byte param_6)
 
 {
   byte bVar1;
@@ -2195,7 +2195,7 @@ void __cdecl st::fn_007184B0(float *param_1,float *param_2)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_007193F0(void)
+void __stdcall st::fn_007193F0(void)
 
 {
   DAT_007f07c4 = 0;

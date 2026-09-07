@@ -302,7 +302,7 @@ AllocationRecord_0065CD10 * __cdecl st::fn_0065CD10(AllocationRecord_0065CD10 *p
    [STPrototypeApplier] Propagated return.
    Evidence: 0065D120 returns stored into global 008489CC @ 00685EC8 */
 
-RecoveredGlobalRecordView_008489CC * st::fn_0065D120(void)
+RecoveredGlobalRecordView_008489CC * __stdcall st::fn_0065D120(void)
 
 {
   int exceptionCode;

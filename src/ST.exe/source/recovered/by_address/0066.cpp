@@ -1295,7 +1295,7 @@ switchD_00668bab_switchD:
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 0066AB60 -> 004357F0 @ 0066AB8E */
 
-int st::fn_0066AB60(char playerId,byte *param_2,byte *param_3)
+int __stdcall st::fn_0066AB60(char playerId,byte *param_2,byte *param_3)
 
 {
   byte bVar1;
@@ -1377,7 +1377,7 @@ LAB_0066ac1d:
    Evidence: previous automatic narrow-width proof no longer qualifies; restoring generated baseline
    /uint */
 
-int st::fn_0066AC80(char param_1,ushort param_2)
+int __stdcall st::fn_0066AC80(char param_1,ushort param_2)
 
 {
   STGroupBoatC *pSVar1;

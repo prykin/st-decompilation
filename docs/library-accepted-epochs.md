@@ -70,6 +70,26 @@ protocol. The current writer refuses to overwrite a previous accepted epoch
 with an unrelated or second return delta. Do not work around this refusal by
 deleting the capsule or editing its hashes.
 
+Same-Program revalidation also retains the existing neutral-stack extent
+comparison. A surviving error may say `undefined4[8]` where the historical
+trial said `undefined4[4]`, after an independently proved REP-STOS carrier
+expansion. The publisher validates the complete scoped machine snapshot,
+original/projected raw inputs, source/debt digests and preceding epoch link,
+then independently replays the existing span and exact argument-token proof.
+The historical raw projection must equal the immutable passed candidate:
+complete C bytes and complete High/token/CFG/image tables (row ordering alone
+is immaterial). This avoids treating a stale linker/source binding as current
+authority. Legacy four-column compiler reports omitted locations; in that
+case the exact sealed historical source is recompiled on the same compiler,
+and its entire diagnostic multiset must reproduce before any location is used.
+Future trial reports retain line, column and location directly.
+Every diagnostic must still match one-for-one after that narrow in-memory
+comparison. Missing, duplicated or unrelated errors fail; both complete error
+messages and the machine anchor are retained in
+`compiler_control_extent_transitions`. Neither frozen control nor any error
+count is rewritten. The ordinary projection verifier runs again after capture;
+the publisher does not assume the new source binding while proving it.
+
 After capture, rebuild through the ordinary `link-surface`, `library-scope`,
 `library-reference`, `library-views`, `library-breakpoints`, `library-boundary`
 and `library-output-effects` writers. Do not run an old trial as if it were a

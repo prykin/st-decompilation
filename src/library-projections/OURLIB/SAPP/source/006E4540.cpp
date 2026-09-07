@@ -9,7 +9,7 @@
    Evidence: inferred static helper between nearest exact source anchors: e:\ourlib\sapp.cpp
    Implementation is intentionally excluded from the LLM decompilation corpus. */
 
-int st::fn_006E4540(DArrayTy *param_1,int param_2)
+int __stdcall st::fn_006E4540(DArrayTy *param_1,int param_2)
 
 {
   uint uVar1;

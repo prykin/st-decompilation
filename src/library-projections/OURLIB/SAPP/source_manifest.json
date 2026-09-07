@@ -43,8 +43,8 @@
     },
     {
       "path": "include/st/recovered_functions.hpp",
-      "sha256": "681d687c72b3c7ad70e4321c3d6bc694f4f86b884f175110ab2d78d38906bf6b",
-      "size": 6643
+      "sha256": "948011d1497d42b61f5f008c3b4ab629ba86fbf7fd75046e396160762afd5940",
+      "size": 6683
     },
     {
       "path": "include/st/recovered_globals.hpp",
@@ -108,8 +108,8 @@
     },
     {
       "path": "source/006E4480.cpp",
-      "sha256": "8727e6e0c4a7280af26d2a45443f87a1ad08a06c8b787089846e8afe10ee4c23",
-      "size": 1254
+      "sha256": "cadb8452d60f592c20ba99765e38b828bdc99029e7f1e8565cc16d2cc340ce75",
+      "size": 1264
     },
     {
       "path": "source/006E44E0.cpp",
@@ -118,13 +118,13 @@
     },
     {
       "path": "source/006E4540.cpp",
-      "sha256": "85936749cbc1a1993c33102d3a053fe7430ec2c72ebb76b4e0b11975ba99d9c4",
-      "size": 1213
+      "sha256": "896a4db9d4345453a44504de914b06be412c8af218988481fc1db5e85a9e253e",
+      "size": 1223
     },
     {
       "path": "source/006E45C0.cpp",
-      "sha256": "043ba5482cb67763feb1501c0140eb0eabd9a8da4c9838ad8943426c4cf76a99",
-      "size": 1081
+      "sha256": "ff48f5458d91b0237503f98c31f8b35a6a9503f579f6ae7b7ba4dd35907b6321",
+      "size": 1091
     },
     {
       "path": "source/006E4650.cpp",
@@ -163,8 +163,8 @@
     },
     {
       "path": "source/006E5950.cpp",
-      "sha256": "822e488818c9a311082f0c774d370ccc890967747d7b5cb4a5b79a9787a41e6f",
-      "size": 702
+      "sha256": "bd13ac6fd6a8a49ba4d11481c20cecab7c672f314bd3ee49816c319318632c94",
+      "size": 712
     },
     {
       "path": "source/006E5970.cpp",
@@ -188,17 +188,17 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "fc4647114d848b252cc22a6670e1813922acfe899db604bfea78fcc555e1b44b",
+  "generator_sha256": "ac658ff0fa2267a30ed89bc84121891fffc399f4e40901b0a8eb19f1ebe899eb",
   "input_files": {
     "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
-    "library/breakpoint_view/manifest.json": "1ed6bd1daa92db8fae5f7054a3d5373c800ddbc5043fad6fe467a6f2f8e8a3e4",
+    "library/breakpoint_view/manifest.json": "c2e00f5cfc966e49a62dd7b71d51a25a60b57e05d25478526deec9ce2efbfa49",
     "library/reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
-    "library/reference_manifest.json": "1ae557e2025cb95c83c34e065f7b700bcaacc694bb9f60ad1bd8ae80a284d5d1",
-    "library/scope_manifest.json": "512dcdce2e19032052c647d77f2da31914c826a1c9146621f0a458f3e45e69e8",
+    "library/reference_manifest.json": "383e0df5ec06a5cd47236b3033e55a1393bc4b278457560a196f9239e3dca143",
+    "library/scope_manifest.json": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -206,12 +206,12 @@
     "types.jsonl": "39281b57a2962a85bac8f5f4d45069d11f39e9f18e56451cdeed578fea4118f1"
   },
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
-  "library_breakpoints_sha256": "1ed6bd1daa92db8fae5f7054a3d5373c800ddbc5043fad6fe467a6f2f8e8a3e4",
+  "library_breakpoints_sha256": "c2e00f5cfc966e49a62dd7b71d51a25a60b57e05d25478526deec9ce2efbfa49",
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "1ae557e2025cb95c83c34e065f7b700bcaacc694bb9f60ad1bd8ae80a284d5d1",
+  "library_reference_sha256": "383e0df5ec06a5cd47236b3033e55a1393bc4b278457560a196f9239e3dca143",
   "mode": "reference_only",
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "512dcdce2e19032052c647d77f2da31914c826a1c9146621f0a458f3e45e69e8"
+  "scope_manifest_sha256": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886"
 }

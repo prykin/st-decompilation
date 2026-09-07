@@ -63,7 +63,7 @@ st::fn_006F0E30(RecoveredRecord_006F0E30_F311FECB *param_1,RecoveredRecord_006F0
 // 006F0EA0 FUN_006f0ea0
 #line 1 "decomp/ST.exe/functions/006F0EA0/decomp.c"
 
-int st::fn_006F0EA0(RecoveredRecord_006F0EA0_D55EB521 *param_1)
+int __stdcall st::fn_006F0EA0(RecoveredRecord_006F0EA0_D55EB521 *param_1)
 
 {
   return param_1->field_0016 + 0x18;
@@ -223,7 +223,7 @@ uint __cdecl st::fn_006F2D10(RecoveredRecord_006F2D10_2C6A4914 *param_1,byte *pa
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F4E70(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+void __stdcall st::fn_006F4E70(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                  byte *param_7,int param_8)
 
 {
@@ -416,7 +416,7 @@ LAB_006f4f9d:
 #line 4 "decomp/ST.exe/functions/006F4FE0/decomp.c"
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-byte * st::fn_006F4FE0(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+byte * __stdcall st::fn_006F4FE0(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                    int param_7,int param_8,byte *param_9,int param_10,int param_11)
 
 {
@@ -646,7 +646,7 @@ LAB_006f51af:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F5240(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+void __stdcall st::fn_006F5240(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                  int param_7,int param_8,byte *param_9,int param_10)
 
 {
@@ -875,7 +875,7 @@ cf_continue_loop_006F53F2:
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-byte * st::fn_006F5430(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+byte * __stdcall st::fn_006F5430(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                    int param_7,int param_8,uint param_9,int param_10,byte *param_11,int param_12,
                    int param_13)
 
@@ -1140,7 +1140,7 @@ cf_continue_loop_006F571D:
 #line 4 "decomp/ST.exe/functions/006F5760/decomp.c"
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void st::fn_006F5760(undefined1 *param_1,int param_2,uint *param_3,int param_4,int param_5,
+void __stdcall st::fn_006F5760(undefined1 *param_1,int param_2,uint *param_3,int param_4,int param_5,
                  byte *param_6,int param_7,int param_8,int param_9)
 
 {
@@ -1344,7 +1344,7 @@ LAB_006f58d2:
 #line 4 "decomp/ST.exe/functions/006F5920/decomp.c"
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-uint st::fn_006F5920(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+uint __stdcall st::fn_006F5920(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                  int param_7,int param_8,uint param_9,byte *param_10,int param_11,int param_12)
 
 {
@@ -1578,7 +1578,7 @@ LAB_006f5b32:
 // 006F5BD0 FUN_006f5bd0
 #line 4 "decomp/ST.exe/functions/006F5BD0/decomp.c"
 undefined1
-st::fn_006F5BD0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6)
+__stdcall st::fn_006F5BD0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6)
 
 {
   byte bVar1;
@@ -1667,7 +1667,7 @@ LAB_006f5c3f:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F5C60(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall st::fn_006F5C60(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11)
 
 {
@@ -1748,7 +1748,7 @@ void st::fn_006F5C60(undefined1 *param_1,int param_2,byte *param_3,int param_4,u
 #line 4 "decomp/ST.exe/functions/006F5D80/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F5D80(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006F5D80(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11)
 
 {
@@ -1920,7 +1920,7 @@ LAB_006f5df3:
 #line 4 "decomp/ST.exe/functions/006F6020/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F6020(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006F6020(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  byte *param_12,int param_13,int param_14)
 
@@ -2125,7 +2125,7 @@ LAB_006f6090:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F6330(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F6330(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13)
 
@@ -2342,7 +2342,7 @@ LAB_006f63e0:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F66C0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F66C0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,byte *param_14,int param_15,int param_16)
 
@@ -2593,7 +2593,7 @@ LAB_006f6770:
 #line 4 "decomp/ST.exe/functions/006F6AE0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F6AE0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006F6AE0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,byte *param_13,int param_14)
 
@@ -2818,7 +2818,7 @@ LAB_006f6b90:
    Evidence: 006F7166 exact 1-byte output store from zero-filled partial register load at 006F712A;
    exact partial-width MOV at 006F7161 */
 
-void st::fn_006F6EA0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F6EA0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,int param_14,byte *param_15,int param_16,int param_17)
 
@@ -3071,7 +3071,7 @@ LAB_006f6f50:
 #line 4 "decomp/ST.exe/functions/006F72F0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F72F0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F72F0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,byte *param_11,uint param_12,
                  int param_13)
 
@@ -3458,7 +3458,7 @@ LAB_006f73be:
 #line 4 "decomp/ST.exe/functions/006F77E0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F77E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F77E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,byte *param_11,uint param_12,
                  int param_13,int param_14)
 
@@ -3846,7 +3846,7 @@ LAB_006f78b6:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F7D10(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall st::fn_006F7D10(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13)
 
@@ -4017,7 +4017,7 @@ LAB_006f7d83:
 #line 4 "decomp/ST.exe/functions/006F7FC0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F7FC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006F7FC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11)
 
 {
@@ -4166,7 +4166,7 @@ LAB_006f802d:
 #line 4 "decomp/ST.exe/functions/006F81D0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F81D0(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall st::fn_006F81D0(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,byte *param_16)
 
@@ -4388,7 +4388,7 @@ LAB_006f827e:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F85A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
+void __stdcall st::fn_006F85A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
                  int param_6,int param_7,int param_8)
 
 {
@@ -4463,7 +4463,7 @@ void st::fn_006F85A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,b
 
 // 006F8660 FUN_006f8660
 #line 4 "decomp/ST.exe/functions/006F8660/decomp.c"
-void st::fn_006F8660(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6
+void __stdcall st::fn_006F8660(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6
                  ,uint param_7,int param_8)
 
 {
@@ -4648,7 +4648,7 @@ LAB_006f86ce:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F88A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
+void __stdcall st::fn_006F88A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
                  int param_6,int param_7,int param_8,int param_9,int param_10)
 
 {
@@ -4819,7 +4819,7 @@ LAB_006f8909:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F8AB0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F8AB0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12)
 
 {
@@ -5120,7 +5120,7 @@ LAB_006f8e6b:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F8F00(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F8F00(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,int param_14,int param_15)
 
@@ -5499,7 +5499,7 @@ LAB_006f947d:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006F94D0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006F94D0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12)
 
 {
@@ -5947,7 +5947,7 @@ LAB_006f9a4c:
 #line 4 "decomp/ST.exe/functions/006F9AD0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006F9AD0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,ushort *param_6
+void __stdcall st::fn_006F9AD0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,ushort *param_6
                  ,int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  byte *param_13,int param_14,int param_15)
 
@@ -6473,7 +6473,7 @@ LAB_006fa1f3:
 #line 4 "decomp/ST.exe/functions/006FA280/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FA280(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FA280(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13)
 
@@ -6788,7 +6788,7 @@ LAB_006fa631:
 #line 4 "decomp/ST.exe/functions/006FA7A0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FA7A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FA7A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,byte *param_14,int param_15,int param_16)
 
@@ -7190,7 +7190,7 @@ LAB_006fad74:
 #line 4 "decomp/ST.exe/functions/006FADC0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FADC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FADC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  ushort *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13)
 
@@ -7664,7 +7664,7 @@ LAB_006fb415:
 #line 4 "decomp/ST.exe/functions/006FB4A0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FB4A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FB4A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13,byte *param_14,int param_15,int param_16)
 
@@ -8222,7 +8222,7 @@ LAB_006fbcae:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FBD40(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006FBD40(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  int param_13,int param_14,int param_15)
 
@@ -8594,7 +8594,7 @@ LAB_006fc22a:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FC3E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006FC3E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  int param_13,int param_14,int param_15,byte *param_16,int param_17,int param_18)
 
@@ -9045,7 +9045,7 @@ LAB_006fca86:
 #line 4 "decomp/ST.exe/functions/006FCB30/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FCB30(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006FCB30(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  int param_13,int param_14,int param_15)
 
@@ -9598,7 +9598,7 @@ LAB_006fd39e:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FD430(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall st::fn_006FD430(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  int param_13,int param_14,int param_15,byte *param_16,int param_17,int param_18)
 
@@ -10263,7 +10263,7 @@ LAB_006fdbfd:
 #line 4 "decomp/ST.exe/functions/006FDEA0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FDEA0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FDEA0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,int param_16)
 
@@ -10633,7 +10633,7 @@ LAB_006fe395:
 #line 4 "decomp/ST.exe/functions/006FE570/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FE570(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FE570(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,int param_16,byte *param_17,
                  int param_18,int param_19)
@@ -11107,7 +11107,7 @@ LAB_006feca3:
 #line 4 "decomp/ST.exe/functions/006FED50/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FED50(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FED50(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13,int param_14,int param_15,int param_16)
 
@@ -11664,7 +11664,7 @@ LAB_006ff454:
 #line 4 "decomp/ST.exe/functions/006FF690/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_006FF690(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall st::fn_006FF690(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13,int param_14,int param_15,int param_16,byte *param_17,
                  int param_18,int param_19)

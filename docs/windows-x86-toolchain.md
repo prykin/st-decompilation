@@ -36,6 +36,9 @@ identical `.obj`, `.lib` and PE32 bytes. It checks:
 - a PE32 console entry inside actual executable section bytes;
 - a negative link without the fixture archive which must fail on all three
   missing providers and emit no executable.
+- source-writer convention transport into native declarations and definitions;
+  a syntax-valid missing-stdcall variant must fail the decorated-symbol and
+  stack-cleanup control. See [source ABI transport](source-abi-transport.md).
 
 The integer and floating objects both exist in the archive. The SDK-free entry
 requires only the integer member. The floating member retains its real CRT

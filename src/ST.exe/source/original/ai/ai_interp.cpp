@@ -4024,7 +4024,7 @@ cf_common_exit_00670431:
    [EDI + 0x2] | 00672029 dereference: MOVSX EDX,word ptr [EDI + 0x2] | 00672128 dereference: MOV
    AX,word ptr [EDI] */
 
-float * st::fn_00671F10(void *param_1,int *param_2,int *param_3)
+float * __stdcall st::fn_00671F10(void *param_1,int *param_2,int *param_3)
 
 {
   short sVar1;

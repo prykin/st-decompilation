@@ -255,7 +255,7 @@ int __fastcall st::fn_006308B0(RecoveredRecord_006308B0_717D06CB *param_1)
    void/unsized transport requires at least two callers; sites=00630430 @ 006305E9 -> read as EAX on
    every CFG path | 00631010 @ 006310CB -> read as EAX on every CFG path */
 
-int st::fn_00630FF0(void)
+int __stdcall st::fn_00630FF0(void)
 
 {
   return 1;
@@ -711,7 +711,7 @@ void __fastcall st::fn_00631F90(AnonShape_00631F90_0DA5B9BC *param_1)
 
 // 00631FD0 FUN_00631fd0
 #line 4 "decomp/ST.exe/functions/00631FD0/decomp.c"
-undefined4 * st::fn_00631FD0(void)
+undefined4 * __stdcall st::fn_00631FD0(void)
 
 {
   uint *puVar1;
@@ -740,7 +740,7 @@ undefined4 * __fastcall st::fn_00632000(undefined4 *param_1)
    CASE_19=25;CASE_1A=26;CASE_1B=27;CASE_1C=28;CASE_1D=29;CASE_1E=30;CASE_1F=31;CASE_20=32;CASE_21=33;CASE_22=34;CASE_23=35;CASE_24=36;CASE_25=37;CASE_28=40;CASE_53=83;CASE_54=84;CASE_55=85;CASE_56=86;CASE_57=87;CASE_58=88;CASE_59=89;CASE_5A=90;CASE_5B=91;CASE_5C=92;CASE_5D=93;CASE_5E=94;CASE_5F=95;CASE_60=96;CASE_61=97;CASE_62=98;CASE_63=99;CASE_64=100;CASE_65=101;CASE_66=102;CASE_67=103;CASE_68=104;CASE_69=105;CASE_6A=106;CASE_6B=107;CASE_6C=108;CASE_6D=109;CASE_6E=110;CASE_70=112;CASE_71=113;CASE_72=114;CASE_73=115
     */
 
-void st::fn_00632030(Global_sub_00632030_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+void __stdcall st::fn_00632030(Global_sub_00632030_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
                  undefined4 *param_4,undefined4 *param_5)
 
 {
@@ -2841,7 +2841,7 @@ LAB_00635b61:
 
 // 00635BF0 FUN_00635bf0
 #line 4 "decomp/ST.exe/functions/00635BF0/decomp.c"
-undefined4 st::fn_00635BF0(int param_1,int param_2,int param_3)
+undefined4 __stdcall st::fn_00635BF0(int param_1,int param_2,int param_3)
 
 {
   short sVar1;
@@ -3040,7 +3040,7 @@ void __thiscall st::fn_00636060(void *this,int param_1,int param_2,int param_3,i
 #line 4 "decomp/ST.exe/functions/00636170/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_00636170(void)
+undefined4 __stdcall st::fn_00636170(void)
 
 {
   int *piVar1;
@@ -3066,7 +3066,7 @@ undefined4 st::fn_00636170(void)
 
 // 00636200 FUN_00636200
 #line 4 "decomp/ST.exe/functions/00636200/decomp.c"
-undefined4 * st::fn_00636200(void)
+undefined4 * __stdcall st::fn_00636200(void)
 
 {
   uint *puVar1;
@@ -3095,7 +3095,7 @@ undefined4 * __fastcall st::fn_00636230(undefined4 *param_1)
    void/unsized transport requires at least two callers; sites=00636260 @ 006363BC -> read as EAX on
    every CFG path | 00636750 @ 00636790 -> read as EAX on every CFG path */
 
-int st::fn_006364B0(int param_1)
+int __stdcall st::fn_006364B0(int param_1)
 
 {
   ushort *puVar1;

@@ -8,7 +8,7 @@
    Diagnostic line evidence: 125 | 176 | 177 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_0054C740(void)
+void __stdcall st::fn_0054C740(void)
 
 {
   int errorCode;
@@ -172,7 +172,7 @@ st::fn_0054CC20
    [STPrototypeApplier] Propagated parameter 4.
    Evidence: 0054CA10 -> 0054CDD0 @ 0054CAB2 */
 
-int st::fn_0054CDD0(undefined4 *param_1,int param_2,undefined4 *param_3,int *param_4,int *param_5,
+int __stdcall st::fn_0054CDD0(undefined4 *param_1,int param_2,undefined4 *param_3,int *param_4,int *param_5,
                 undefined4 param_6)
 
 {

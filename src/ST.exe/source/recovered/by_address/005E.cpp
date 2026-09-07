@@ -401,7 +401,7 @@ int __thiscall st::fn_005EC4A0(void *this,undefined4 *param_1)
 
 // 005EC5E0 FUN_005ec5e0
 #line 4 "decomp/ST.exe/functions/005EC5E0/decomp.c"
-undefined4 st::fn_005EC5E0(int param_1)
+undefined4 __stdcall st::fn_005EC5E0(int param_1)
 
 {
   if (param_1 != 1) {
@@ -504,7 +504,7 @@ st::fn_005EC740(int param_1,undefined4 param_2,int param_3,undefined4 *param_4,c
 #line 4 "decomp/ST.exe/functions/005EC9F0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_005EC9F0(int param_1)
+undefined4 __stdcall st::fn_005EC9F0(int param_1)
 
 {
   byte *this;
@@ -1938,7 +1938,7 @@ cf_common_exit_005EF8D0:
 // 005EF950 FUN_005ef950
 #line 1 "decomp/ST.exe/functions/005EF950/decomp.c"
 
-int st::fn_005EF950(int param_1,int param_2)
+int __stdcall st::fn_005EF950(int param_1,int param_2)
 
 {
   int iVar1;

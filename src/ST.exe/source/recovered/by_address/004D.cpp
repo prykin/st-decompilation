@@ -98,7 +98,7 @@ undefined4 __fastcall st::fn_004D0670(RecoveredRecordView_004D0670_0B3E93E7 *par
 
 // 004D08C0 FUN_004d08c0
 #line 4 "decomp/ST.exe/functions/004D08C0/decomp.c"
-undefined4 st::fn_004D08C0(void)
+undefined4 __stdcall st::fn_004D08C0(void)
 
 {
   return 0;
@@ -106,7 +106,7 @@ undefined4 st::fn_004D08C0(void)
 
 // 004D08E0 FUN_004d08e0
 #line 4 "decomp/ST.exe/functions/004D08E0/decomp.c"
-undefined4 st::fn_004D08E0(void)
+undefined4 __stdcall st::fn_004D08E0(void)
 
 {
   return 1;
@@ -114,7 +114,7 @@ undefined4 st::fn_004D08E0(void)
 
 // 004D0900 FUN_004d0900
 #line 4 "decomp/ST.exe/functions/004D0900/decomp.c"
-undefined4 st::fn_004D0900(void)
+undefined4 __stdcall st::fn_004D0900(void)
 
 {
   return 1;
@@ -151,7 +151,7 @@ TLOFakeTy * __cdecl st::fn_004D0ED0(void)
    at least two resolved callers confirm that the entry is an externally observed ABI boundary;
    machine CFG audit: used=1, ignored=3, unknown=0 */
 
-int st::fn_004D0F00(void)
+int __stdcall st::fn_004D0F00(void)
 
 {
   uint local_20 [7];
@@ -1060,7 +1060,7 @@ undefined4 __fastcall st::fn_004D7390(RecoveredRecord_004D7040_D83D570C *param_1
 
 // 004D73B0 FUN_004d73b0
 #line 4 "decomp/ST.exe/functions/004D73B0/decomp.c"
-undefined4 st::fn_004D73B0(char param_1)
+undefined4 __stdcall st::fn_004D73B0(char param_1)
 
 {
   int iVar1;
@@ -1084,7 +1084,7 @@ undefined4 st::fn_004D73B0(char param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 004D7430 returns zeroed full register at 004D7460 @ 004D7464 */
 
-uint st::fn_004D7430(char param_1)
+uint __stdcall st::fn_004D7430(char param_1)
 
 {
   DArrayTy *array;
@@ -1102,7 +1102,7 @@ uint st::fn_004D7430(char param_1)
 
 // 004D78E0 FUN_004d78e0
 #line 4 "decomp/ST.exe/functions/004D78E0/decomp.c"
-undefined4 st::fn_004D78E0(char param_1)
+undefined4 __stdcall st::fn_004D78E0(char param_1)
 
 {
   int iVar1;
@@ -1220,7 +1220,7 @@ undefined4 st::fn_004D78E0(char param_1)
    every CFG path | 004C84C0 @ 004C8A91 -> read as EAX on every CFG path | 004D32C0 @ 004D465F ->
    read as EAX on every CFG path | 004E2340 @ 004E252B -> read as EAX on every CFG path */
 
-int st::fn_004D7B10(char param_1,int param_2)
+int __stdcall st::fn_004D7B10(char param_1,int param_2)
 
 {
   return *(int *)(param_2 * 0x44 + STRecordByteAddress(g_packedRecords_A62x8, param_1, 0x7DE));
@@ -1234,7 +1234,7 @@ int st::fn_004D7B10(char param_1,int param_2)
    every CFG path | 004D32C0 @ 004D468F -> read as EAX on every CFG path | 004DDD50 @ 004DDEBC ->
    read as EAX on every CFG path | 004E2340 @ 004E2548 -> read as EAX on every CFG path */
 
-int st::fn_004D7B50(char param_1,int param_2)
+int __stdcall st::fn_004D7B50(char param_1,int param_2)
 
 {
   return *(int *)(param_2 * 0x44 + STRecordByteAddress(g_packedRecords_A62x8, param_1, 0x7E2));
@@ -1249,7 +1249,7 @@ int st::fn_004D7B50(char param_1,int param_2)
    read as EAX on every CFG path | 004D32C0 @ 004D46BC -> read as EAX on every CFG path | 004E2340 @
    004E2562 -> read as EAX on every CFG path */
 
-int st::fn_004D7B90(char param_1,int param_2)
+int __stdcall st::fn_004D7B90(char param_1,int param_2)
 
 {
   return *(int *)(param_2 * 0x44 + STRecordByteAddress(g_packedRecords_A62x8, param_1, 0x7E6));
@@ -1262,7 +1262,7 @@ int st::fn_004D7B90(char param_1,int param_2)
    void/unsized transport requires at least two callers; sites=004C84C0 @ 004C8B38 -> read as EAX on
    every CFG path | 004D32C0 @ 004D46E9 -> read as EAX on every CFG path */
 
-int st::fn_004D7BD0(char param_1,int param_2)
+int __stdcall st::fn_004D7BD0(char param_1,int param_2)
 
 {
   return *(int *)(param_2 * 0x44 + STRecordByteAddress(g_packedRecords_A62x8, param_1, 0x7EA));
@@ -1270,7 +1270,7 @@ int st::fn_004D7BD0(char param_1,int param_2)
 
 // 004D7C10 FUN_004d7c10
 #line 4 "decomp/ST.exe/functions/004D7C10/decomp.c"
-undefined4 st::fn_004D7C10(char param_1,int param_2,int param_3,int param_4)
+undefined4 __stdcall st::fn_004D7C10(char param_1,int param_2,int param_3,int param_4)
 
 {
   uint uVar1;
@@ -1312,7 +1312,7 @@ undefined4 st::fn_004D7C10(char param_1,int param_2,int param_3,int param_4)
 
 // 004D7D30 FUN_004d7d30
 #line 4 "decomp/ST.exe/functions/004D7D30/decomp.c"
-undefined4 st::fn_004D7D30(char param_1,int param_2,int param_3,int param_4)
+undefined4 __stdcall st::fn_004D7D30(char param_1,int param_2,int param_3,int param_4)
 
 {
   uint uVar1;
@@ -1354,7 +1354,7 @@ undefined4 st::fn_004D7D30(char param_1,int param_2,int param_3,int param_4)
 
 // 004D7E50 FUN_004d7e50
 #line 4 "decomp/ST.exe/functions/004D7E50/decomp.c"
-undefined4 st::fn_004D7E50(char param_1,int param_2,int param_3,int param_4)
+undefined4 __stdcall st::fn_004D7E50(char param_1,int param_2,int param_3,int param_4)
 
 {
   uint uVar1;
@@ -1396,7 +1396,7 @@ undefined4 st::fn_004D7E50(char param_1,int param_2,int param_3,int param_4)
 
 // 004D7F70 FUN_004d7f70
 #line 4 "decomp/ST.exe/functions/004D7F70/decomp.c"
-undefined4 st::fn_004D7F70(char param_1,int param_2,int param_3,int param_4)
+undefined4 __stdcall st::fn_004D7F70(char param_1,int param_2,int param_3,int param_4)
 
 {
   uint uVar1;
@@ -1441,7 +1441,7 @@ undefined4 st::fn_004D7F70(char param_1,int param_2,int param_3,int param_4)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 004D8080 returns zeroed full register at 004D80B7 @ 004D80BB */
 
-uint st::fn_004D8080(char param_1,int param_2,undefined4 param_3)
+uint __stdcall st::fn_004D8080(char param_1,int param_2,undefined4 param_3)
 
 {
   *(undefined4 *)(param_2 * 0x44 + STRecordByteAddress(g_packedRecords_A62x8, param_1, 0x7DA)) = param_3;
@@ -1452,7 +1452,7 @@ uint st::fn_004D8080(char param_1,int param_2,undefined4 param_3)
 
 // 004D80D0 FUN_004d80d0
 #line 4 "decomp/ST.exe/functions/004D80D0/decomp.c"
-undefined4 st::fn_004D80D0(char param_1,int param_2)
+undefined4 __stdcall st::fn_004D80D0(char param_1,int param_2)
 
 {
   return *(undefined4 *)(param_2 * 0x44 + STRecordByteAddress(g_packedRecords_A62x8, param_1, 0x7DA));
@@ -1460,7 +1460,7 @@ undefined4 st::fn_004D80D0(char param_1,int param_2)
 
 // 004D8110 FUN_004d8110
 #line 4 "decomp/ST.exe/functions/004D8110/decomp.c"
-undefined4 st::fn_004D8110(undefined4 param_1)
+undefined4 __stdcall st::fn_004D8110(undefined4 param_1)
 
 {
   DAT_007fa138 = param_1;
@@ -1479,7 +1479,7 @@ undefined4 st::fn_004D8110(undefined4 param_1)
    Evidence: all observed direct callers ignore the return register (ignored=4, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_004D8190(void)
+void __stdcall st::fn_004D8190(void)
 
 {
   int iVar2;
@@ -1516,7 +1516,7 @@ void st::fn_004D8190(void)
    read as EAX on every CFG path | 004D9820 @ 004D99F1 -> read as EAX on every CFG path | 004D9820 @
    004D9A16 -> read as EAX on every CFG path */
 
-int st::fn_004D8230(void)
+int __stdcall st::fn_004D8230(void)
 
 {
   return DAT_007fa144;
@@ -1525,7 +1525,7 @@ int st::fn_004D8230(void)
 // 004D8250 FUN_004d8250
 #line 1 "decomp/ST.exe/functions/004D8250/decomp.c"
 
-int st::fn_004D8250(void)
+int __stdcall st::fn_004D8250(void)
 
 {
   int iVar1;
@@ -1539,7 +1539,7 @@ int st::fn_004D8250(void)
 // 004D8280 FUN_004d8280
 #line 1 "decomp/ST.exe/functions/004D8280/decomp.c"
 
-int st::fn_004D8280(void)
+int __stdcall st::fn_004D8280(void)
 
 {
   int iVar1;
@@ -1553,7 +1553,7 @@ int st::fn_004D8280(void)
 // 004D82B0 FUN_004d82b0
 #line 1 "decomp/ST.exe/functions/004D82B0/decomp.c"
 
-int st::fn_004D82B0(int param_1)
+int __stdcall st::fn_004D82B0(int param_1)
 
 {
   if ((DAT_007fa140 / 100 <= DAT_007fa13c) && (param_1 != 0)) {
@@ -1568,7 +1568,7 @@ int st::fn_004D82B0(int param_1)
 
 // 004D8320 FUN_004d8320
 #line 4 "decomp/ST.exe/functions/004D8320/decomp.c"
-undefined4 st::fn_004D8320(undefined4 param_1)
+undefined4 __stdcall st::fn_004D8320(undefined4 param_1)
 
 {
   DAT_007fa138 = param_1;
@@ -1581,7 +1581,7 @@ undefined4 st::fn_004D8320(undefined4 param_1)
 
 // 004D8360 FUN_004d8360
 #line 4 "decomp/ST.exe/functions/004D8360/decomp.c"
-undefined4 st::fn_004D8360(void)
+undefined4 __stdcall st::fn_004D8360(void)
 
 {
   if (DAT_007fa13c < DAT_007fa138) {
@@ -1596,7 +1596,7 @@ undefined4 st::fn_004D8360(void)
 
 // 004D83D0 FUN_004d83d0
 #line 4 "decomp/ST.exe/functions/004D83D0/decomp.c"
-undefined4 st::fn_004D83D0(undefined1 param_1,int param_2,int param_3,uint param_4,int param_5)
+undefined4 __stdcall st::fn_004D83D0(undefined1 param_1,int param_2,int param_3,uint param_4,int param_5)
 
 {
   int iVar1;
@@ -1643,7 +1643,7 @@ undefined4 st::fn_004D83D0(undefined1 param_1,int param_2,int param_3,uint param
 // 004D84E0 FUN_004d84e0
 #line 1 "decomp/ST.exe/functions/004D84E0/decomp.c"
 
-uint st::fn_004D84E0(int param_1)
+uint __stdcall st::fn_004D84E0(int param_1)
 
 {
   uint uVar1;
@@ -1668,7 +1668,7 @@ uint st::fn_004D84E0(int param_1)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_004D8530(STResourceC *param_1)
+void __stdcall st::fn_004D8530(STResourceC *param_1)
 
 {
   int iVar1;
@@ -1693,7 +1693,7 @@ void st::fn_004D8530(STResourceC *param_1)
 // 004D85B0 FUN_004d85b0
 #line 1 "decomp/ST.exe/functions/004D85B0/decomp.c"
 
-void st::fn_004D85B0(uint param_1)
+void __stdcall st::fn_004D85B0(uint param_1)
 
 {
   if (g_array_007FA150 != nullptr) {
@@ -1711,7 +1711,7 @@ void st::fn_004D85B0(uint param_1)
    EAX,dword ptr [EDI] | 004E0040 @ 004E00F7 MOV EAX,dword ptr [EDI + 0x259] | 004E0250 @ 004E028D
    MOV EAX,dword ptr [EDI] | 004E0250 @ 004E02EE MOV EAX,dword ptr [EDI + 0x259] */
 
-uint * st::fn_004D85E0(int param_1,int param_2,int param_3)
+uint * __stdcall st::fn_004D85E0(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -1744,7 +1744,7 @@ uint * st::fn_004D85E0(int param_1,int param_2,int param_3)
    receiver_calls=1; exact RET purge=8 matches declared stack bytes=8; sites=004D8719 ->
    STAllPlayersC::sub_004D8B70 receiver=/STAllPlayersC */
 
-undefined4 st::fn_004D86A0(STAllPlayersC *context,uint param_2,int param_3)
+undefined4 __stdcall st::fn_004D86A0(STAllPlayersC *context,uint param_2,int param_3)
 
 {
   uint uVar1;
@@ -1771,7 +1771,7 @@ undefined4 st::fn_004D86A0(STAllPlayersC *context,uint param_2,int param_3)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 004D8760 returns zeroed full register at 004D8798 @ 004D879B */
 
-uint st::fn_004D8760(int param_1)
+uint __stdcall st::fn_004D8760(int param_1)
 
 {
   st::fn_00403364((*(int *)(&DAT_007bf594 + param_1 * 4) * (int)g_worldGrid.sizeZ *
@@ -1782,7 +1782,7 @@ uint st::fn_004D8760(int param_1)
 // 004D87B0 FUN_004d87b0
 #line 1 "decomp/ST.exe/functions/004D87B0/decomp.c"
 
-int st::fn_004D87B0(char param_1,int param_2)
+int __stdcall st::fn_004D87B0(char param_1,int param_2)
 
 {
   int iVar1;
@@ -1800,7 +1800,7 @@ int st::fn_004D87B0(char param_1,int param_2)
 // 004D8800 FUN_004d8800
 #line 1 "decomp/ST.exe/functions/004D8800/decomp.c"
 
-int st::fn_004D8800(char param_1,int param_2)
+int __stdcall st::fn_004D8800(char param_1,int param_2)
 
 {
   int iVar1;
@@ -1831,7 +1831,7 @@ int st::fn_004D8800(char param_1,int param_2)
    every CFG path | 00677700 @ 0067772A -> unknown: terminal before explicit accumulator kill |
    0067A390 @ 0067A858 -> read as EAX on every CFG path */
 
-int st::fn_004D8870(char param_1)
+int __stdcall st::fn_004D8870(char param_1)
 
 {
   if (param_1 == 0xff) {
@@ -1842,7 +1842,7 @@ int st::fn_004D8870(char param_1)
 
 // 004D88B0 FUN_004d88b0
 #line 4 "decomp/ST.exe/functions/004D88B0/decomp.c"
-undefined4 st::fn_004D88B0(char param_1,undefined4 param_2)
+undefined4 __stdcall st::fn_004D88B0(char param_1,undefined4 param_2)
 
 {
   if (param_1 == 0xff) {
@@ -1855,7 +1855,7 @@ undefined4 st::fn_004D88B0(char param_1,undefined4 param_2)
 // 004D88F0 FUN_004d88f0
 #line 1 "decomp/ST.exe/functions/004D88F0/decomp.c"
 
-int st::fn_004D88F0(char param_1,int param_2)
+int __stdcall st::fn_004D88F0(char param_1,int param_2)
 
 {
   int iVar1;
@@ -1873,7 +1873,7 @@ int st::fn_004D88F0(char param_1,int param_2)
 // 004D8940 FUN_004d8940
 #line 1 "decomp/ST.exe/functions/004D8940/decomp.c"
 
-int st::fn_004D8940(char param_1,int param_2)
+int __stdcall st::fn_004D8940(char param_1,int param_2)
 
 {
   int iVar1;
@@ -1906,7 +1906,7 @@ int st::fn_004D8940(char param_1,int param_2)
    accumulator kill | 0067A390 @ 0067A86D -> read as EAX on every CFG path | 0067A390 @ 0067AC3A ->
    read as EAX on every CFG path */
 
-int st::fn_004D89B0(char param_1)
+int __stdcall st::fn_004D89B0(char param_1)
 
 {
   if (param_1 == 0xff) {
@@ -1917,7 +1917,7 @@ int st::fn_004D89B0(char param_1)
 
 // 004D89F0 FUN_004d89f0
 #line 4 "decomp/ST.exe/functions/004D89F0/decomp.c"
-undefined4 st::fn_004D89F0(char param_1,undefined4 param_2)
+undefined4 __stdcall st::fn_004D89F0(char param_1,undefined4 param_2)
 
 {
   if (param_1 == 0xff) {
@@ -1930,7 +1930,7 @@ undefined4 st::fn_004D89F0(char param_1,undefined4 param_2)
 // 004D8A30 FUN_004d8a30
 #line 1 "decomp/ST.exe/functions/004D8A30/decomp.c"
 
-int st::fn_004D8A30(char param_1,int param_2)
+int __stdcall st::fn_004D8A30(char param_1,int param_2)
 
 {
   int iVar1;
@@ -1948,7 +1948,7 @@ int st::fn_004D8A30(char param_1,int param_2)
 // 004D8A80 FUN_004d8a80
 #line 1 "decomp/ST.exe/functions/004D8A80/decomp.c"
 
-int st::fn_004D8A80(char param_1,int param_2)
+int __stdcall st::fn_004D8A80(char param_1,int param_2)
 
 {
   int iVar1;
@@ -1980,7 +1980,7 @@ int st::fn_004D8A80(char param_1,int param_2)
    unknown: terminal before explicit accumulator kill | 0067A390 @ 0067A882 -> read as EAX on every
    CFG path */
 
-int st::fn_004D8AF0(char param_1)
+int __stdcall st::fn_004D8AF0(char param_1)
 
 {
   if (param_1 == 0xff) {
@@ -1991,7 +1991,7 @@ int st::fn_004D8AF0(char param_1)
 
 // 004D8B30 FUN_004d8b30
 #line 4 "decomp/ST.exe/functions/004D8B30/decomp.c"
-undefined4 st::fn_004D8B30(char param_1,undefined4 param_2)
+undefined4 __stdcall st::fn_004D8B30(char param_1,undefined4 param_2)
 
 {
   if (param_1 == 0xff) {
@@ -2212,7 +2212,7 @@ undefined4 __fastcall st::fn_004D9350(TLOBaseTy *param_1)
 
 // 004D96B0 FUN_004d96b0
 #line 4 "decomp/ST.exe/functions/004D96B0/decomp.c"
-undefined4 st::fn_004D96B0(void)
+undefined4 __stdcall st::fn_004D96B0(void)
 
 {
   byte local_8 [4];
@@ -2461,7 +2461,7 @@ undefined4 __fastcall st::fn_004D9C20(TLOBaseTy *param_1)
 
 // 004D9C60 FUN_004d9c60
 #line 4 "decomp/ST.exe/functions/004D9C60/decomp.c"
-undefined4 st::fn_004D9C60(void)
+undefined4 __stdcall st::fn_004D9C60(void)
 
 {
   return 0;
@@ -2825,7 +2825,7 @@ LAB_004dad15:
 
 // 004DB020 FUN_004db020
 #line 4 "decomp/ST.exe/functions/004DB020/decomp.c"
-undefined4 st::fn_004DB020(int param_1,undefined4 param_2)
+undefined4 __stdcall st::fn_004DB020(int param_1,undefined4 param_2)
 
 {
   STPlaySystemC *pSVar1;
@@ -2842,7 +2842,7 @@ undefined4 st::fn_004DB020(int param_1,undefined4 param_2)
 
 // 004DB0A0 FUN_004db0a0
 #line 4 "decomp/ST.exe/functions/004DB0A0/decomp.c"
-undefined4 st::fn_004DB0A0(int param_1)
+undefined4 __stdcall st::fn_004DB0A0(int param_1)
 
 {
   if (g_packedRecords_A62x8[param_1].field1982_0xa0e == 1) {
@@ -2853,7 +2853,7 @@ undefined4 st::fn_004DB0A0(int param_1)
 
 // 004DB0F0 FUN_004db0f0
 #line 4 "decomp/ST.exe/functions/004DB0F0/decomp.c"
-undefined4 st::fn_004DB0F0(int param_1)
+undefined4 __stdcall st::fn_004DB0F0(int param_1)
 
 {
   STPlaySystemC *pSVar1;
@@ -2872,7 +2872,7 @@ undefined4 st::fn_004DB0F0(int param_1)
    entry-use width=/byte; unmasked_dword_reads=0; evidence=004DB9D9 MOV EAX,dword ptr [EBP + 0x14];
    first-use mask */
 
-STWorldObject * st::fn_004DB980(short param_1,short param_2,short param_3,byte param_4)
+STWorldObject * __stdcall st::fn_004DB980(short param_1,short param_2,short param_3,byte param_4)
 
 {
   if ((((-1 < param_1) && (param_1 < g_worldGrid.sizeX)) && (-1 < param_2)) &&
@@ -3217,7 +3217,7 @@ void __fastcall st::fn_004DC1E0(RecoveredRecordView_004DC1E0_3FE86E1C *param_1)
 
 // 004DC220 FUN_004dc220
 #line 4 "decomp/ST.exe/functions/004DC220/decomp.c"
-undefined4 st::fn_004DC220(void)
+undefined4 __stdcall st::fn_004DC220(void)
 
 {
   return 0;
@@ -3225,7 +3225,7 @@ undefined4 st::fn_004DC220(void)
 
 // 004DC240 FUN_004dc240
 #line 4 "decomp/ST.exe/functions/004DC240/decomp.c"
-undefined4 st::fn_004DC240(void)
+undefined4 __stdcall st::fn_004DC240(void)
 
 {
   return 0;
@@ -3753,7 +3753,7 @@ undefined4 __fastcall st::fn_004DD070(RecoveredRecordView_004DD070_2A8B2A30 *par
 
 // 004DD240 FUN_004dd240
 #line 4 "decomp/ST.exe/functions/004DD240/decomp.c"
-undefined4 st::fn_004DD240(void)
+undefined4 __stdcall st::fn_004DD240(void)
 
 {
   return 1;
@@ -4578,7 +4578,7 @@ undefined4 __thiscall st::fn_004DE300(void *this,Global_sub_004DE300_param_1Enum
 // 004DE410 FUN_004de410
 #line 1 "decomp/ST.exe/functions/004DE410/decomp.c"
 
-int st::fn_004DE410(void *param_1,int param_2,int param_3)
+int __stdcall st::fn_004DE410(void *param_1,int param_2,int param_3)
 
 {
   PackedRecord_A62x8 *pPVar1;
@@ -5423,7 +5423,7 @@ undefined4 __fastcall st::fn_004DF8C0(RecoveredRecord_004DF8C0_2C62FB74 *param_1
 
 // 004DF8F0 FUN_004df8f0
 #line 4 "decomp/ST.exe/functions/004DF8F0/decomp.c"
-undefined4 st::fn_004DF8F0(void)
+undefined4 __stdcall st::fn_004DF8F0(void)
 
 {
   return 0;
@@ -5501,7 +5501,7 @@ undefined4 __fastcall st::fn_004DFB00(RecoveredRecordView_004DFB00_7DEE7A43 *par
 // 004DFB90 FUN_004dfb90
 #line 1 "decomp/ST.exe/functions/004DFB90/decomp.c"
 
-int st::fn_004DFB90(uint param_1,int param_2,RecoveredRecord_004DFB90_1056A84E *param_3)
+int __stdcall st::fn_004DFB90(uint param_1,int param_2,RecoveredRecord_004DFB90_1056A84E *param_3)
 
 {
   int iVar1;

@@ -923,7 +923,7 @@ short * __cdecl st::fn_0042A290(cMf32 *param_1,char *text)
    Diagnostic line evidence: 1334 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_0042A860(void)
+void __stdcall st::fn_0042A860(void)
 
 {
   int iVar1;

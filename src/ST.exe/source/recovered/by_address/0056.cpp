@@ -3,7 +3,7 @@
 
 // 00561240 FUN_00561240
 #line 4 "decomp/ST.exe/functions/00561240/decomp.c"
-int * st::fn_00561240(int param_1,int param_2,int param_3)
+int * __stdcall st::fn_00561240(int param_1,int param_2,int param_3)
 
 {
   int param_1_after_write;
@@ -169,7 +169,7 @@ int * st::fn_00561240(int param_1,int param_2,int param_3)
 // 00561DC0 FUN_00561dc0
 #line 1 "decomp/ST.exe/functions/00561DC0/decomp.c"
 
-int st::fn_00561DC0(int param_1,int param_2,int param_3)
+int __stdcall st::fn_00561DC0(int param_1,int param_2,int param_3)
 
 {
   short sVar1;
@@ -296,7 +296,7 @@ int st::fn_00561DC0(int param_1,int param_2,int param_3)
 
 // 00562170 FUN_00562170
 #line 4 "decomp/ST.exe/functions/00562170/decomp.c"
-int st::fn_00562170(int *param_1,int param_2)
+int __stdcall st::fn_00562170(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -387,7 +387,7 @@ int st::fn_00562170(int *param_1,int param_2)
 
 // 005623C0 FUN_005623c0
 #line 4 "decomp/ST.exe/functions/005623C0/decomp.c"
-int st::fn_005623C0(int param_1,int param_2,int param_3,int *param_4,int param_5)
+int __stdcall st::fn_005623C0(int param_1,int param_2,int param_3,int *param_4,int param_5)
 
 {
   int scalar_param_4;
@@ -710,7 +710,7 @@ int st::fn_005623C0(int param_1,int param_2,int param_3,int *param_4,int param_5
 // 00562CD0 FUN_00562cd0
 #line 1 "decomp/ST.exe/functions/00562CD0/decomp.c"
 
-int st::fn_00562CD0(int param_1,int param_2,int param_3)
+int __stdcall st::fn_00562CD0(int param_1,int param_2,int param_3)
 
 {
   short sVar1;
@@ -760,7 +760,7 @@ int st::fn_00562CD0(int param_1,int param_2,int param_3)
 
 // 00562E10 FUN_00562e10
 #line 4 "decomp/ST.exe/functions/00562E10/decomp.c"
-void st::fn_00562E10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,int param_4)
+void __stdcall st::fn_00562E10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,int param_4)
 
 {
   int iVar1;
@@ -813,7 +813,7 @@ void st::fn_00562E10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,i
 
 // 00564DD0 FUN_00564dd0
 #line 4 "decomp/ST.exe/functions/00564DD0/decomp.c"
-void st::fn_00564DD0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4)
+void __stdcall st::fn_00564DD0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -865,7 +865,7 @@ void st::fn_00564DD0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,u
 
 // 00564F30 FUN_00564f30
 #line 4 "decomp/ST.exe/functions/00564F30/decomp.c"
-int st::fn_00564F30(int param_1,int param_2,int param_3,int *param_4,int param_5,int param_6)
+int __stdcall st::fn_00564F30(int param_1,int param_2,int param_3,int *param_4,int param_5,int param_6)
 
 {
   int scalar_param_4;
@@ -2131,7 +2131,7 @@ uint __fastcall st::fn_0056A4D0(RecoveredRecord_0056A4D0_88DA6D2B *param_1)
 
 // 0056A500 FUN_0056a500
 #line 4 "decomp/ST.exe/functions/0056A500/decomp.c"
-undefined4 st::fn_0056A500(void)
+undefined4 __stdcall st::fn_0056A500(void)
 
 {
   DWORD DVar1;
@@ -2164,7 +2164,7 @@ undefined4 st::fn_0056A500(void)
    full EAX (1), none consume AL/AX, and every RET path defines full EAX; sites=0056ADC0 @ 0056AE04
    -> TEST TEST EAX,EAX */
 
-int st::fn_0056A5C0(void)
+int __stdcall st::fn_0056A5C0(void)
 
 {
   /* ST_CALLSITE[0056A5C5]: CALL dword ptr [0x0085bc78] */

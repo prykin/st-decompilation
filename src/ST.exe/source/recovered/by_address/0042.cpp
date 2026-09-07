@@ -190,7 +190,7 @@ undefined4 st::fn_00423140(void)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_00423160(void)
+void __stdcall st::fn_00423160(void)
 
 {
   return;
@@ -202,7 +202,7 @@ void st::fn_00423160(void)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_00423180(void)
+void __stdcall st::fn_00423180(void)
 
 {
   return;
@@ -494,7 +494,7 @@ void __fastcall st::fn_00423E00(void *param_1)
 
 // 00423E30 FUN_00423e30
 #line 4 "decomp/ST.exe/functions/00423E30/decomp.c"
-void st::fn_00423E30(int param_1,uint param_2,int param_3)
+void __stdcall st::fn_00423E30(int param_1,uint param_2,int param_3)
 
 {
   uint uVar1;
@@ -1272,7 +1272,7 @@ LAB_0042a7e7:
    every CFG path | 0067C180 @ 0067C2C7 -> read as EAX on every CFG path | 0067C180 @ 0067C50B ->
    read as EAX on every CFG path */
 
-int st::fn_0042A990(char param_1)
+int __stdcall st::fn_0042A990(char param_1)
 
 {
   return (int)g_packedRecords_A62x8[param_1].field3_0x9;
@@ -1281,7 +1281,7 @@ int st::fn_0042A990(char param_1)
 // 0042A9C0 FUN_0042a9c0
 #line 1 "decomp/ST.exe/functions/0042A9C0/decomp.c"
 
-DArrayTy * st::fn_0042A9C0(char param_1)
+DArrayTy * __stdcall st::fn_0042A9C0(char param_1)
 
 {
   return g_packedRecords_A62x8[param_1].field2_0x5;
@@ -1296,7 +1296,7 @@ DArrayTy * st::fn_0042A9C0(char param_1)
    STAllPlayersC::ResetActivityFromTmp receiver=/STAllPlayersC | 0042AA10 ->
    STAllPlayersC::ResetActivityFromTmp receiver=/STAllPlayersC */
 
-void st::fn_0042A9F0(STAllPlayersC *context,char param_2)
+void __stdcall st::fn_0042A9F0(STAllPlayersC *context,char param_2)
 
 {
   int iVar1;
@@ -1339,7 +1339,7 @@ void st::fn_0042A9F0(STAllPlayersC *context,char param_2)
 
 // 0042AAC0 FUN_0042aac0
 #line 4 "decomp/ST.exe/functions/0042AAC0/decomp.c"
-void st::fn_0042AAC0(int param_1,uint param_2,int param_3)
+void __stdcall st::fn_0042AAC0(int param_1,uint param_2,int param_3)
 
 {
   int iVar1;
@@ -1365,7 +1365,7 @@ void st::fn_0042AAC0(int param_1,uint param_2,int param_3)
    entry-use width=/ushort; unmasked_dword_reads=0; evidence=0042B5D3 MOV EDX,dword ptr [EBP + 0xc];
    first-use mask */
 
-int st::fn_0042B5B0(char param_1,ushort param_2)
+int __stdcall st::fn_0042B5B0(char param_1,ushort param_2)
 
 {
   uint32_t _param_1;
@@ -1444,7 +1444,7 @@ int st::fn_0042B5B0(char param_1,ushort param_2)
    entry-use width=/ushort; unmasked_dword_reads=0; evidence=0042B783 MOV EDX,dword ptr [EBP + 0xc];
    first-use mask */
 
-STGroupBoatC * st::fn_0042B760(char param_1,ushort param_2)
+STGroupBoatC * __stdcall st::fn_0042B760(char param_1,ushort param_2)
 
 {
   uint uVar1;
@@ -1480,7 +1480,7 @@ STGroupBoatC * st::fn_0042B760(char param_1,ushort param_2)
    surviving MOVSX/MOVZX machine anchor; downstream prototype churn is not contradictory width
    evidence */
 
-uint st::fn_0042D770(STAllPlayersC *context,char param_2,int *param_3)
+uint __stdcall st::fn_0042D770(STAllPlayersC *context,char param_2,int *param_3)
 
 {
   DArrayTy *array;

@@ -260,7 +260,7 @@ void __cdecl st::fn_006823E0(int param_1,float *param_2)
    Diagnostic line evidence: 437 | 438 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_006827A0(void)
+void __stdcall st::fn_006827A0(void)
 
 {
   int exceptionCode;
@@ -287,7 +287,7 @@ void st::fn_006827A0(void)
    Diagnostic line evidence: 464 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00682850(void)
+void __stdcall st::fn_00682850(void)
 
 {
   float *pfVar1;
@@ -352,7 +352,7 @@ void st::fn_00682850(void)
    Diagnostic line evidence: 594 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00682D70(void)
+void __stdcall st::fn_00682D70(void)
 
 {
   byte *pbVar1;
@@ -674,7 +674,7 @@ st::fn_006839D0(RecoveredRecord_006839D0_1EDE16BA *param_1,int *param_2,ushort p
    [STPrototypeRepairApplier] Propagated parameter 0.
    Evidence: 00683C70 -> EXTERNAL:0000001F @ 00683F3F */
 
-uint * st::fn_00683C70(LPCSTR lpFileName,RecoveredRecordView_00683C70_9F6EAF4E *param_2,
+uint * __stdcall st::fn_00683C70(LPCSTR lpFileName,RecoveredRecordView_00683C70_9F6EAF4E *param_2,
                    undefined4 *param_3,int *param_4,undefined *param_5)
 
 {

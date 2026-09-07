@@ -67,7 +67,7 @@ st::fn_006E2B60(void *this,AnonShape_006E2B60_E36B924C *param_1,int param_2,int 
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006E2D50(int *param_1,int *param_2,int param_3,int param_4,int param_5,int param_6)
+void __stdcall st::fn_006E2D50(int *param_1,int *param_2,int param_3,int param_4,int param_5,int param_6)
 
 {
   int iVar1;
@@ -246,7 +246,7 @@ int __cdecl st::fn_006E3450(DArrayTy *param_1,int param_2,int *param_3,undefined
    Evidence: all observed direct callers ignore the return register (ignored=3, used=0), and
    decompilation contains no value return */
 
-void st::fn_006E3680(DArrayTy *param_1)
+void __stdcall st::fn_006E3680(DArrayTy *param_1)
 
 {
   uint uVar1;
@@ -296,7 +296,7 @@ int __thiscall st::fn_006E3A90(void *this,int param_1,undefined4 *param_2)
    reaches only unadjusted __thiscall receivers of /AppClassTy; receiver_calls=1; exact RET purge=4
    matches declared stack bytes=4; sites=006E3DBF -> AppClassTy::SendMessage receiver=/AppClassTy */
 
-int st::fn_006E3DB0(AppClassTy *context,RecoveredRecord_006E3DB0_0F66DDCF *param_2)
+int __stdcall st::fn_006E3DB0(AppClassTy *context,RecoveredRecord_006E3DB0_0F66DDCF *param_2)
 
 {
   int iVar1;
@@ -316,7 +316,7 @@ int st::fn_006E3DB0(AppClassTy *context,RecoveredRecord_006E3DB0_0F66DDCF *param
    __thiscall receivers of /AppClassTy; receiver_calls=1; exact RET purge=16 matches declared stack
    bytes=16; sites=006E42B2 -> AppClassTy::AddDecodeMessage receiver=/AppClassTy */
 
-int st::fn_006E4290(AppClassTy *context,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+int __stdcall st::fn_006E4290(AppClassTy *context,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                 undefined4 param_5)
 
 {
@@ -487,7 +487,7 @@ int __thiscall st::fn_006E4D40(void *this,RecoveredRecord_006E4D40_7C2E54EF *par
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 006E4FA0 -> EXTERNAL:00000050 @ 006E4FA7 */
 
-void st::fn_006E4FA0(DWORD dwMilliseconds)
+void __stdcall st::fn_006E4FA0(DWORD dwMilliseconds)
 
 {
   /* ST_CALLSITE[006E4FA7]: CALL dword ptr [0x0085bc6c] */
@@ -865,7 +865,7 @@ st::fn_006E6460(void *this,undefined4 param_1,int param_2,undefined2 param_3,und
    0x16] | 006E6568 dereference: MOV DL,byte ptr [ECX + 0x17] | 006E6576 dereference: MOV byte ptr
    [ECX + 0x16],AL */
 
-void st::fn_006E6540(RecoveredRecordView_006E6540_42B9D3AB *param_1,undefined4 param_2,
+void __stdcall st::fn_006E6540(RecoveredRecordView_006E6540_42B9D3AB *param_1,undefined4 param_2,
                  undefined4 param_3,int param_4)
 
 {
@@ -1079,7 +1079,7 @@ void __cdecl st::fn_006E8460(int param_1,int param_2,uint param_3,byte param_4)
    Evidence: all observed direct callers ignore the return register (ignored=3, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006E8840(AnonShape_006E8840_CF3FA5BA *param_1)
+void __stdcall st::fn_006E8840(AnonShape_006E8840_CF3FA5BA *param_1)
 
 {
   int iVar1;
@@ -1184,7 +1184,7 @@ int __thiscall st::fn_006E8AA0(void *this,uint *param_1,uint param_2)
    INT3; the reporter's residual EAX is not a source return; read_sites=006E8C53 MOV EAX,dword ptr
    [EBP + 0x8]; ret_sites=006E8C73 RET 0x4 */
 
-void st::fn_006E8C50(char *diagnosticName)
+void __stdcall st::fn_006E8C50(char *diagnosticName)
 
 {
   int iVar2;
@@ -1243,7 +1243,7 @@ undefined4 * __thiscall st::fn_006E9080(void *this,uint param_1,uint param_2,uin
    INT3; the reporter's residual EAX is not a source return; read_sites=006E91A3 MOV EAX,dword ptr
    [EBP + 0x8]; ret_sites=006E91C3 RET 0x4 */
 
-void st::fn_006E91A0(char *diagnosticName)
+void __stdcall st::fn_006E91A0(char *diagnosticName)
 
 {
   int iVar2;
@@ -1347,7 +1347,7 @@ void __thiscall st::fn_006E9490(void *this,uint *param_1,int param_2,int param_3
    Evidence: all observed direct callers ignore the return register (ignored=6, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_006E9A10(uint *param_1,int param_2,uint param_3)
+void __stdcall st::fn_006E9A10(uint *param_1,int param_2,uint param_3)
 
 {
   ushort uVar1;
@@ -1581,7 +1581,7 @@ st::fn_006EAD40(void *this,undefined4 param_1,undefined4 param_2,undefined4 para
 // 006EB4B0 FUN_006eb4b0
 #line 1 "decomp/ST.exe/functions/006EB4B0/decomp.c"
 
-int st::fn_006EB4B0(int param_1,int param_2)
+int __stdcall st::fn_006EB4B0(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1623,7 +1623,7 @@ int st::fn_006EB4B0(int param_1,int param_2)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 006EB540 returns zeroed full register at 006EB561 @ 006EB565 */
 
-uint st::fn_006EB540(RecoveredRecord_006EB540_A3400F06 *param_1)
+uint __stdcall st::fn_006EB540(RecoveredRecord_006EB540_A3400F06 *param_1)
 
 {
   /* ST_CALLSITE[006EB552]: CALL dword ptr [ECX + 0x80] */
@@ -1635,7 +1635,7 @@ uint st::fn_006EB540(RecoveredRecord_006EB540_A3400F06 *param_1)
 
 // 006EB570 FUN_006eb570
 #line 4 "decomp/ST.exe/functions/006EB570/decomp.c"
-undefined4 st::fn_006EB570(int *param_1,AnonShape_006EB570_80B255F3 *param_2)
+undefined4 __stdcall st::fn_006EB570(int *param_1,AnonShape_006EB570_80B255F3 *param_2)
 
 {
   alignas(4) byte st_stack_frame[192];

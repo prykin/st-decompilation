@@ -79,7 +79,7 @@ void __fastcall st::fn_00640240(RecoveredRecordView_00640240_E5896BE3 *param_1)
 
 // 00640320 FUN_00640320
 #line 4 "decomp/ST.exe/functions/00640320/decomp.c"
-void st::fn_00640320(RecoveredRecord_00640320_CB6178FE *param_1,undefined4 param_2,int *param_3,
+void __stdcall st::fn_00640320(RecoveredRecord_00640320_CB6178FE *param_1,undefined4 param_2,int *param_3,
                  AnonShape_00640320_15B2529E *param_4)
 
 {
@@ -725,7 +725,7 @@ int __fastcall st::fn_00646D00(RecoveredRecord_00646D00_34D7A97E *param_1)
 
 // 00646E00 FUN_00646e00
 #line 4 "decomp/ST.exe/functions/00646E00/decomp.c"
-int st::fn_00646E00(int param_1,int param_2,int param_3)
+int __stdcall st::fn_00646E00(int param_1,int param_2,int param_3)
 
 {
   short sVar1;
@@ -972,7 +972,7 @@ undefined4 st::fn_00647B40(void)
 
 // 00647B60 FUN_00647b60
 #line 4 "decomp/ST.exe/functions/00647B60/decomp.c"
-undefined4 st::fn_00647B60(RecoveredRecord_00647B60_9DCC946A *param_1)
+undefined4 __stdcall st::fn_00647B60(RecoveredRecord_00647B60_9DCC946A *param_1)
 
 {
   return param_1->field_0001;
@@ -980,7 +980,7 @@ undefined4 st::fn_00647B60(RecoveredRecord_00647B60_9DCC946A *param_1)
 
 // 00647B80 FUN_00647b80
 #line 4 "decomp/ST.exe/functions/00647B80/decomp.c"
-float10 st::fn_00647B80(RecoveredRecord_00647B80_0B3474AE *param_1)
+float10 __stdcall st::fn_00647B80(RecoveredRecord_00647B80_0B3474AE *param_1)
 
 {
   return (float10)param_1->field_0001;
@@ -1463,7 +1463,7 @@ LAB_0064a336:
 // 0064A450 FUN_0064a450
 #line 1 "decomp/ST.exe/functions/0064A450/decomp.c"
 
-DWORD st::fn_0064A450(void)
+DWORD __stdcall st::fn_0064A450(void)
 
 {
   DWORD DVar1;
@@ -1499,7 +1499,7 @@ DWORD st::fn_0064A450(void)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_0064A580(void)
+void __stdcall st::fn_0064A580(void)
 
 {
   if (st::machine_word_boundary_cast<uint>(HANDLE_008118f8) != st::machine_word_boundary_cast<uint>((HANDLE)0x0)) {
@@ -3204,7 +3204,7 @@ undefined4 __cdecl st::fn_0064F620(RecoveredRecord_0064F620_E51BA62D *param_1)
 
 // 0064F6E0 FUN_0064f6e0
 #line 4 "decomp/ST.exe/functions/0064F6E0/decomp.c"
-undefined4 st::fn_0064F6E0(void)
+undefined4 __stdcall st::fn_0064F6E0(void)
 
 {
   return 1;

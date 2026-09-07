@@ -1511,7 +1511,7 @@ st::fn_0042C5F0
    unmasked_dword_reads=0; evidence=0042CE1F MOVSX EAX,byte ptr [EBP + 0x8] | 0042CE3A MOVSX
    EAX,byte ptr [EBP + 0x8] */
 
-undefined4 st::fn_0042CDE0(char param_1,int param_2,int param_3,char param_4,short param_5)
+undefined4 __stdcall st::fn_0042CDE0(char param_1,int param_2,int param_3,char param_4,short param_5)
 
 {
   alignas(4) byte st_stack_frame[36];
@@ -1982,7 +1982,7 @@ LAB_0042d5ff:
    E:\__titans\wlad\to_allpl.cpp
    STAllPlayersC::RemoveActiveTV */
 
-void st::fn_0042D6B0(char param_1)
+void __stdcall st::fn_0042D6B0(char param_1)
 
 {
   int iVar1;
@@ -3634,7 +3634,7 @@ st::fn_00430620
    Diagnostic line evidence: 2151 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-undefined1 st::fn_00430750(Global_sub_00430750_param_1Enum param_1)
+undefined1 __stdcall st::fn_00430750(Global_sub_00430750_param_1Enum param_1)
 
 {
   byte uVar2;
@@ -9706,7 +9706,7 @@ cf_common_exit_0043A47C:
    evidence */
 
 undefined4
-st::fn_0043AAF0
+__stdcall st::fn_0043AAF0
           (short param_1,uint param_2,DArrayTy *param_3,uint param_4,int *param_5,int *param_6,
           int *param_7,uint *param_8)
 
@@ -11925,7 +11925,7 @@ cf_common_exit_0043C94C:
    E:\__titans\wlad\to_allpl.cpp
    STAllPlayersC::GetObjsList */
 
-uint * st::fn_0043E4E0(char param_1)
+uint * __stdcall st::fn_0043E4E0(char param_1)
 
 {
   STGameObjC *this;
@@ -12261,7 +12261,7 @@ LAB_0043f2b2:
    E:\__titans\wlad\to_allpl.cpp
    STAllPlayersC::GetNInTmp */
 
-uint st::fn_00440600(int param_1,int param_2)
+uint __stdcall st::fn_00440600(int param_1,int param_2)
 
 {
   int iVar2;
@@ -12357,7 +12357,7 @@ int __thiscall st::fn_00440860(STAllPlayersC *this,int param_1,int *param_2,uint
    /STAllPlayersC; receiver_calls=1; exact RET purge=12 matches declared stack bytes=12;
    sites=004409A0 -> STAllPlayersC::GetObjPtr receiver=/STAllPlayersC */
 
-void st::fn_00440990(STAllPlayersC *context,undefined4 param_2,int *param_3,uint param_4)
+void __stdcall st::fn_00440990(STAllPlayersC *context,undefined4 param_2,int *param_3,uint param_4)
 
 {
   DArrayTy *array;
@@ -13740,7 +13740,7 @@ undefined4 __thiscall st::fn_00442300(STAllPlayersC *this,char param_1,uint para
    receivers of /STAllPlayersC; receiver_calls=1; exact RET purge=8 matches declared stack bytes=8;
    sites=00442B6F -> STAllPlayersC::GetObjPtr receiver=/STAllPlayersC */
 
-undefined4 st::fn_00442B40(STAllPlayersC *context,undefined4 *param_2,uint param_3)
+undefined4 __stdcall st::fn_00442B40(STAllPlayersC *context,undefined4 *param_2,uint param_3)
 
 {
   ushort uVar1;
@@ -15408,7 +15408,7 @@ uint __thiscall st::fn_004455C0(STAllPlayersC *this,undefined4 *param_1)
    void/unsized transport requires at least two callers; sites=004DE4F0 @ 004DE582 -> read as EAX on
    every CFG path | 004DFC70 @ 004DFCE8 -> read as EAX on every CFG path */
 
-int st::fn_004458D0
+int __stdcall st::fn_004458D0
               (STAllPlayersC_GetBoatWeaponInfo_param_1Enum param_1,undefined4 *param_2,
               undefined4 *param_3,undefined4 *param_4)
 
@@ -18126,7 +18126,7 @@ st::fn_00449B60
    reclaims them, every RET pops that exact width, and complete callee CFG dataflow finds no
    incoming ECX consumption */
 
-int st::fn_00449CE0(ushort param_1,void *param_2)
+int __stdcall st::fn_00449CE0(ushort param_1,void *param_2)
 
 {
   int iVar2;
@@ -18483,7 +18483,7 @@ st::fn_0044A440(STAllPlayersC *this,uint param_1,STResourceC *param_2)
    reclaims them, every RET pops that exact width, and complete callee CFG dataflow finds no
    incoming ECX consumption */
 
-int st::fn_0044A5B0(ushort param_1,void *param_2)
+int __stdcall st::fn_0044A5B0(ushort param_1,void *param_2)
 
 {
   int iVar2;
@@ -18604,7 +18604,7 @@ st::fn_0044A730
    reclaims them, every RET pops that exact width, and complete callee CFG dataflow finds no
    incoming ECX consumption */
 
-int st::fn_0044A8A0(ushort param_1,void *param_2)
+int __stdcall st::fn_0044A8A0(ushort param_1,void *param_2)
 
 {
   int iVar2;
@@ -18730,7 +18730,7 @@ st::fn_0044AA20
    0044AB90 @ 0043A292 | 00439100 -> 0044AB90 @ 0043A301 | 00439100 -> 0044AB90 @ 0043A3AB |
    00439100 -> 0044AB90 @ 0043A3DF | 00439100 -> 0044AB90 @ 0043A443 */
 
-int st::fn_0044AB90
+int __stdcall st::fn_0044AB90
               (char playerId,dword tempGroup,int objectType,char ownerPlayerId,DArrayTy *objectIds,
               short objectId)
 
@@ -18921,7 +18921,7 @@ LAB_0044ae21:
    Evidence: all observed direct callers ignore the return register (ignored=55, used=0), and
    decompilation contains no value return */
 
-void st::fn_0044AF50(char param_1,int param_2)
+void __stdcall st::fn_0044AF50(char param_1,int param_2)
 
 {
   DArrayTy *array;

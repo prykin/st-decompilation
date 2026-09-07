@@ -1094,7 +1094,7 @@ LAB_0040c875:
    Diagnostic line evidence: 2357 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_0040E0F0(int param_1,int param_2,int param_3,int param_4,int param_5)
+int __stdcall st::fn_0040E0F0(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   alignas(4) byte st_stack_frame[232];
@@ -1404,7 +1404,7 @@ LAB_0040e872:
    Diagnostic line evidence: 2635 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_0040FC40(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
+int __stdcall st::fn_0040FC40(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
 
 {
   alignas(4) byte st_stack_frame[344];
@@ -1882,7 +1882,7 @@ cf_common_exit_0041098F:
    Diagnostic line evidence: 2726 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_00410DC0(int param_1,int param_2,int param_3,int param_4,int param_5)
+int __stdcall st::fn_00410DC0(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   int param_4_after_write;
@@ -2006,7 +2006,7 @@ cf_break_loop_00411005:
    Diagnostic line evidence: 2926 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_00411260(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6)
+int __stdcall st::fn_00411260(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6)
 
 {
   alignas(4) byte st_stack_frame[228];
@@ -2345,7 +2345,7 @@ LAB_00411975:
    Diagnostic line evidence: 3130 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_00411E50(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6,
+int __stdcall st::fn_00411E50(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6,
                 int param_7)
 
 {
@@ -2688,7 +2688,7 @@ LAB_004125c1:
    Diagnostic line evidence: 3194 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_00412960(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall st::fn_00412960(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 RecoveredRecordView_00412960_AA54A22A *param_7,int param_8)
 
 {
@@ -2785,7 +2785,7 @@ int st::fn_00412960(int param_1,int param_2,int param_3,int param_4,int param_5,
    Diagnostic line evidence: 3241 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_00413050(int param_1,int param_2,int param_3,int param_4,int param_5)
+int __stdcall st::fn_00413050(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -2831,7 +2831,7 @@ int st::fn_00413050(int param_1,int param_2,int param_3,int param_4,int param_5)
    definition)
    [STSourceProvenanceApplier end] */
 
-void st::fn_00414980(int param_1)
+void __stdcall st::fn_00414980(int param_1)
 
 {
   uint uVar1;
@@ -2863,7 +2863,7 @@ void st::fn_00414980(int param_1)
    E:\__titans\wlad\Grpway3d.cpp
    STGroupBoatC::Way3DGrpDistribTgt */
 
-int st::fn_00415160
+int __stdcall st::fn_00415160
               (STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,int param_5)
 
 {
@@ -3031,7 +3031,7 @@ LAB_00415472:
    E:\__titans\wlad\Grpway3d.cpp
    STGroupBoatC::Way3DGrpGetDistrPoint */
 
-uint * st::fn_00415590
+uint * __stdcall st::fn_00415590
                  (STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,undefined4 param_5
                  ,int param_6,int param_7,int param_8)
 

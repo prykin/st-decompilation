@@ -90,6 +90,12 @@ Library projections remain separate trees with their own receipts and debt
 gates. Rebuild changed producer-bound library reports through their writers;
 never edit their hashes to silence stale-proof checks.
 
+An intentional restoration of an omitted calling convention is not byte
+equivalence. Use the separate [source ABI transport gate](source-abi-transport.md)
+to prove only exact metadata-bound attribute insertions, then the full compiler
+controls and native COFF negative fixture. Do not weaken the refactor gate or
+treat unknown/unsized varargs declarations as accepted Windows ABIs.
+
 ## Resource and failure contract
 
 - `.env` configures `ST_JAVA_HEAP`, `ST_COMPILE_JOBS`, `ST_CONTAINER_MEMORY`,

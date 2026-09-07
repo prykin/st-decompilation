@@ -916,7 +916,7 @@ st::fn_005F15F0(void *this,ushort param_1,short param_2,undefined2 param_3,undef
 #line 4 "decomp/ST.exe/functions/005F1700/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ushort * st::fn_005F1700(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+ushort * __stdcall st::fn_005F1700(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                      uint param_7)
 
 {
@@ -1002,7 +1002,7 @@ ushort * st::fn_005F1700(int param_1,int param_2,int param_3,int param_4,int par
 #line 4 "decomp/ST.exe/functions/005F1E40/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * st::fn_005F1E40(int param_1,int param_2,int param_3,int param_4,int param_5)
+undefined4 * __stdcall st::fn_005F1E40(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   ushort *puVar1;
@@ -1059,7 +1059,7 @@ STBHEShellC * __cdecl st::fn_005F3410(void)
    Evidence: 005F3530 parameter used as this of
    SubmarineTitans::Recovered::HiddenThis::AnonReceiver_00424E10::FUN_00424e10 @ 005F35AA */
 
-int st::fn_005F3530(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall st::fn_005F3530(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_005F3530_2D2C1A49 *param_4)
 
 {
@@ -1082,7 +1082,7 @@ int st::fn_005F3530(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *
 
 // 005F3940 FUN_005f3940
 #line 4 "decomp/ST.exe/functions/005F3940/decomp.c"
-int st::fn_005F3940(int param_1,int param_2,int param_3)
+int __stdcall st::fn_005F3940(int param_1,int param_2,int param_3)
 
 {
   short sVar1;
@@ -1169,7 +1169,7 @@ void __fastcall st::fn_005F3B00(STBHEShellC *param_1)
    void/unsized transport requires at least two callers; sites=005F3BF0 @ 005F3EC5 -> read as EAX on
    every CFG path | 005F3BF0 @ 005F4096 -> read as EAX on every CFG path */
 
-int st::fn_005F3B30(float param_1,float param_2,float param_3,float param_4,float *param_5)
+int __stdcall st::fn_005F3B30(float param_1,float param_2,float param_3,float param_4,float *param_5)
 
 {
   float fVar1;
@@ -1198,7 +1198,7 @@ int st::fn_005F3B30(float param_1,float param_2,float param_3,float param_4,floa
    entry-use width=/byte; unmasked_dword_reads=0; evidence=005F4A80 MOV EBX,dword ptr [EBP + 0xc];
    first-use mask */
 
-undefined4 st::fn_005F4A30(int param_1,byte param_2,int param_3)
+undefined4 __stdcall st::fn_005F4A30(int param_1,byte param_2,int param_3)
 
 {
   uint *puVar1;
@@ -1358,7 +1358,7 @@ STColl3C * __cdecl st::fn_005F65D0(void)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_005F6AB0(void)
+void __stdcall st::fn_005F6AB0(void)
 
 {
   return;
@@ -1366,7 +1366,7 @@ void st::fn_005F6AB0(void)
 
 // 005F6AD0 FUN_005f6ad0
 #line 4 "decomp/ST.exe/functions/005F6AD0/decomp.c"
-undefined4 st::fn_005F6AD0(void)
+undefined4 __stdcall st::fn_005F6AD0(void)
 
 {
   return 1;
@@ -1997,7 +1997,7 @@ undefined4 __fastcall st::fn_005F95B0(RecoveredRecordView_005F95B0_EAB4932B *par
 // 005F9BD0 FUN_005f9bd0
 #line 1 "decomp/ST.exe/functions/005F9BD0/decomp.c"
 
-void st::fn_005F9BD0(short param_1,short param_2,int param_3,int param_4,int *param_5,int *param_6)
+void __stdcall st::fn_005F9BD0(short param_1,short param_2,int param_3,int param_4,int *param_5,int *param_6)
 
 {
   short sVar1;
@@ -2366,7 +2366,7 @@ LAB_005fa524:
 // 005FA5E0 FUN_005fa5e0
 #line 1 "decomp/ST.exe/functions/005FA5E0/decomp.c"
 
-int st::fn_005FA5E0(int param_1,int param_2,int param_3,int param_4)
+int __stdcall st::fn_005FA5E0(int param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -3001,7 +3001,7 @@ int __thiscall st::fn_005FCC00(void *this,undefined4 *param_1)
 
 // 005FCD40 FUN_005fcd40
 #line 4 "decomp/ST.exe/functions/005FCD40/decomp.c"
-undefined4 st::fn_005FCD40(int param_1)
+undefined4 __stdcall st::fn_005FCD40(int param_1)
 
 {
   if (param_1 != 1) {
@@ -3418,7 +3418,7 @@ LAB_005fd4eb:
 
 // 005FD5C0 FUN_005fd5c0
 #line 4 "decomp/ST.exe/functions/005FD5C0/decomp.c"
-undefined4 st::fn_005FD5C0(int *param_1,int param_2,int *param_3,int *param_4)
+undefined4 __stdcall st::fn_005FD5C0(int *param_1,int param_2,int *param_3,int *param_4)
 
 {
   int iVar1;
@@ -3559,7 +3559,7 @@ st::fn_005FD750(uint param_1,short param_2,short param_3,ushort param_4,uint par
 
 // 005FD830 FUN_005fd830
 #line 4 "decomp/ST.exe/functions/005FD830/decomp.c"
-undefined4 st::fn_005FD830(void)
+undefined4 __stdcall st::fn_005FD830(void)
 
 {
   return 1;
@@ -3700,7 +3700,7 @@ void __fastcall st::fn_005FDA60(RecoveredRecordView_005FDA60_59035400 *param_1)
    void/unsized transport requires at least two callers; sites=005FE5D0 @ 005FE689 -> read as EAX on
    every CFG path | 006001E0 @ 006002F5 -> read as EAX on every CFG path */
 
-int st::fn_005FE280(short *param_1,int param_2,int *param_3,int *param_4,int *param_5)
+int __stdcall st::fn_005FE280(short *param_1,int param_2,int *param_3,int *param_4,int *param_5)
 
 {
   short *psVar1;
@@ -3739,7 +3739,7 @@ int st::fn_005FE280(short *param_1,int param_2,int *param_3,int *param_4,int *pa
    evidence */
 
 undefined4
-st::fn_005FE360(short *param_1,int param_2,int param_3,short param_4,int param_5,short param_6,
+__stdcall st::fn_005FE360(short *param_1,int param_2,int param_3,short param_4,int param_5,short param_6,
             short param_7)
 
 {
@@ -3940,7 +3940,7 @@ cf_common_exit_005FE866:
 
 // 005FE990 FUN_005fe990
 #line 4 "decomp/ST.exe/functions/005FE990/decomp.c"
-undefined4 st::fn_005FE990(int param_1,int param_2)
+undefined4 __stdcall st::fn_005FE990(int param_1,int param_2)
 
 {
   uint uVar1;
@@ -4232,7 +4232,7 @@ LAB_005fef0e:
    EAX*0x8 + 0x10] | 005FF177 dereference: ADD ESI,dword ptr [EAX + 0xc] | 005FF18F dereference: MOV
    EBX,dword ptr [ECX + 0x10] | 005FF192 dereference: ADD EBX,dword ptr [ECX + 0xc] */
 
-void st::fn_005FF150(RecoveredRecordView_005FF150_0B034029 *param_1,int *param_2,int param_3)
+void __stdcall st::fn_005FF150(RecoveredRecordView_005FF150_0B034029 *param_1,int *param_2,int param_3)
 
 {
   int iVar1;

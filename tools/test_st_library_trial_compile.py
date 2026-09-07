@@ -5,6 +5,16 @@ import st_library_trial_compile as t
 import st_link_surface as link
 
 class TrialCompilerTests(unittest.TestCase):
+    def test_diagnostic_locations_survive_trial_serialization(self):
+        from types import SimpleNamespace
+        import st_library_trial_compile as compiler
+        diagnostic = SimpleNamespace(severity='error', kind='call_argument_type', message='bad /repo/value',
+                                     line=71, column=35, location='/repo/functions/00001000/decomp.c')
+        row = compiler.diagnostic_row(Path('/repo'), '00001000', diagnostic)
+        self.assertEqual((row['line'], row['column']), (71, 35))
+        self.assertEqual(row['location'], '<repo>/functions/00001000/decomp.c')
+        self.assertEqual(row['message'], 'bad <repo>/value')
+
     def test_trial_adapter_cannot_replace_source_writer_methods(self):
         methods = {name for name, value in t.TrialSourceInputs.__dict__.items() if callable(value)}
         self.assertEqual(methods, {"__init__"})

@@ -15,6 +15,7 @@ import tempfile
 
 from sttool.process import run, supervised
 from sttool.producers import producer_digest
+from sttool.source.conventions import restore_convention
 
 
 class ProbeError(ValueError):
@@ -149,6 +150,7 @@ def build_control(repo, profile, root):
         # input is explicitly introduced as a C++ filename.
         invoke([*compiler, "/Tp" + str(fixtures / (name + ".cpp")), "/Fo" + name + ".obj"], root, root / (name + ".compile.log"))
         coff_header((root / (name + ".obj")).read_bytes())
+    convention_control = build_convention_control(profile, root, compiler)
     invoke([profile["librarian"], "/nologo", "/out:fixtures.lib", "floating.obj", "integer.obj"],
            root, root / "archive.log")
     members = archive_members((root / "fixtures.lib").read_bytes())
@@ -182,9 +184,69 @@ def build_control(repo, profile, root):
         if not re.search(r"(?m)\s" + re.escape(name) + r"$", defined):
             raise ProbeError("required decorated symbol missing from archive: " + name)
     return dict(artifacts={name: digest(root / name) for name in
-                          ("integer.obj", "floating.obj", "entry.obj", "fixtures.lib", "fixture.exe")},
+                          ("integer.obj", "floating.obj", "entry.obj", "fixtures.lib", "fixture.exe",
+                           "conventions.obj", "missing-convention.obj")},
                 abi=controls, pe=pe, archive_members=[name for name, _ in members],
+                convention_transport=convention_control,
                 missing_provider_negative_control="rejected without an executable")
+
+
+def convention_transport_source():
+    """Synthetic source assembly inputs, not recovered game implementations."""
+    bodies = []
+    for convention, parameters, expression in (
+            ('__cdecl', 'int x, int y', 'x + y'),
+            ('__stdcall', 'int x, int y', 'x + y'),
+            ('__thiscall', 'int *receiver, int x', '*receiver + x'),
+            ('__fastcall', 'int x, int y', 'x + y')):
+        symbol = 'st_fixture_transport_' + convention[2:]
+        body = f'int {symbol}({parameters}) {{ return {expression}; }}'
+        bodies.append(restore_convention(body, symbol, convention))
+    declarations = [body.split('{', 1)[0].rstrip() + ';' for body in bodies]
+    return 'extern "C" {\n' + '\n'.join(declarations + bodies) + '\n}\n'
+
+
+def transport_abi_controls(assembly):
+    functions = function_assembly(assembly)
+    required = {'_st_fixture_transport_cdecl': 0, '_st_fixture_transport_stdcall@8': 8,
+                '_st_fixture_transport_thiscall': 4, '@st_fixture_transport_fastcall@8': 0}
+    for name, cleanup in required.items():
+        body = functions.get(name, '')
+        returns = re.findall(r'(?m)^ret(?:\s+(0x[0-9a-f]+|[0-9]+))?\s*$', body)
+        if not returns or any(int(value or '0', 0) != cleanup for value in returns):
+            raise ProbeError('source convention transport changed symbol/cleanup: ' + name)
+    if not re.search(r'\[ecx\]', functions['_st_fixture_transport_thiscall']):
+        raise ProbeError('source thiscall transport lost ECX receiver')
+    if not all(re.search(r'\b' + register + r'\b', functions['@st_fixture_transport_fastcall@8']) for register in ('ecx', 'edx')):
+        raise ProbeError('source fastcall transport lost register arguments')
+    return required
+
+
+def build_convention_control(profile, root, compiler):
+    source = convention_transport_source()
+    (root / 'conventions.cpp').write_text(source)
+    # This deliberately compiles too: syntax success alone cannot detect that
+    # removing a default stdcall changed decoration and callee stack cleanup.
+    (root / 'missing-convention.cpp').write_text(source.replace('__stdcall ', ''))
+    assemblies = {}
+    for name in ('conventions', 'missing-convention'):
+        invoke([*compiler, '/Tp' + name + '.cpp', '/Fo' + name + '.obj'], root, root / (name + '.compile.log'))
+        coff_header((root / (name + '.obj')).read_bytes())
+        assemblies[name] = invoke([profile['disassembler'], '--disassemble', '--no-show-raw-insn',
+                                  '--x86-asm-syntax=intel', name + '.obj'], root, root / (name + '.asm.log'))
+    required = transport_abi_controls(assemblies['conventions'])
+    missing = function_assembly(assemblies['missing-convention'])
+    if ('_st_fixture_transport_stdcall@8' in missing or
+            not re.search(r'(?m)^ret\s*$', missing.get('_st_fixture_transport_stdcall', ''))):
+        raise ProbeError('missing-convention control did not reproduce cdecl degradation')
+    try:
+        transport_abi_controls(assemblies['missing-convention'])
+    except ProbeError:
+        pass
+    else:
+        raise ProbeError('source ABI gate accepted missing stdcall')
+    return dict(source_sha256=digest(root / 'conventions.cpp'), decorated_cleanup=required,
+                missing_convention_control='compiled, but ABI gate rejected cdecl decoration/RET 0')
 
 
 @supervised

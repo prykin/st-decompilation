@@ -1194,7 +1194,7 @@ HDC __cdecl st::fn_005421D0(ushort *param_1,undefined *param_2,BYTE param_3)
 
 // 00543410 FUN_00543410
 #line 4 "decomp/ST.exe/functions/00543410/decomp.c"
-void st::fn_00543410(undefined4 param_1,undefined4 param_2,int param_3,undefined *param_4)
+void __stdcall st::fn_00543410(undefined4 param_1,undefined4 param_2,int param_3,undefined *param_4)
 
 {
   if (-1 < param_3 + -1) {
@@ -1494,7 +1494,7 @@ cf_common_exit_0054BA0C:
    full EAX (1), none consume AL/AX, and every RET path defines full EAX; sites=005449B0 @ 00544ED6
    -> TEST TEST EAX,EAX */
 
-int st::fn_0054BDF0(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6)
+int __stdcall st::fn_0054BDF0(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6)
 
 {
   int iVar1;
@@ -1582,7 +1582,7 @@ int __cdecl st::fn_0054CA10(int *param_1,undefined4 param_2,cMf32 *param_3,int p
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=2, ignored=0, unknown=0 */
 
-int st::fn_0054CBB0(int param_1,undefined4 *param_2)
+int __stdcall st::fn_0054CBB0(int param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -1613,7 +1613,7 @@ int st::fn_0054CBB0(int param_1,undefined4 *param_2)
 
 // 0054CD90 FUN_0054cd90
 #line 4 "decomp/ST.exe/functions/0054CD90/decomp.c"
-undefined4 st::fn_0054CD90(void)
+undefined4 __stdcall st::fn_0054CD90(void)
 
 {
   return 0;
@@ -1621,7 +1621,7 @@ undefined4 st::fn_0054CD90(void)
 
 // 0054CDB0 FUN_0054cdb0
 #line 4 "decomp/ST.exe/functions/0054CDB0/decomp.c"
-undefined4 st::fn_0054CDB0(void)
+undefined4 __stdcall st::fn_0054CDB0(void)
 
 {
   return 0;

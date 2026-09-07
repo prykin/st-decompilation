@@ -9,7 +9,7 @@
    pass
    Evidence: body pattern verified */
 
-byte st::fn_004406C0(char recordIndex)
+byte __stdcall st::fn_004406C0(char recordIndex)
 
 {
   if (recordIndex == 0xff) {
@@ -26,7 +26,7 @@ byte st::fn_004406C0(char recordIndex)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_00440700(int param_1)
+void __stdcall st::fn_00440700(int param_1)
 
 {
   byte local_24 [12];
@@ -45,7 +45,7 @@ void st::fn_00440700(int param_1)
 #line 1 "decomp/ST.exe/functions/00440750/decomp.c"
 
 
-void st::fn_00440750(int param_1)
+void __stdcall st::fn_00440750(int param_1)
 
 {
   byte local_24 [12];
@@ -65,7 +65,7 @@ void st::fn_00440750(int param_1)
 /* [STAbiConsistencyApplier] stack_parameter_width: parameter=/char Evidence: entry-use width=/char;
    unmasked_dword_reads=0; evidence=004407A3 MOVSX EAX,byte ptr [EBP + 0x8] */
 
-void st::fn_004407A0(char param_1,undefined4 param_2,undefined4 param_3)
+void __stdcall st::fn_004407A0(char param_1,undefined4 param_2,undefined4 param_3)
 
 {
   DArrayTy *array;
@@ -96,7 +96,7 @@ void st::fn_004407A0(char param_1,undefined4 param_2,undefined4 param_3)
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 0042F2B0 -> 00440820 @ 0042FF76; STAllPlayersC::UnRegisterObject parameter param_1 */
 
-void st::fn_00440820(int param_1,undefined4 param_2)
+void __stdcall st::fn_00440820(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -472,7 +472,7 @@ void __thiscall st::fn_00444E70(void *this,ushort *param_1)
    purge=0 matches declared stack bytes=0; sites=00446A79 -> STAllPlayersC::DeletePGPairs
    receiver=/STAllPlayersC */
 
-void st::fn_00446A70(STAllPlayersC *context)
+void __stdcall st::fn_00446A70(STAllPlayersC *context)
 
 {
   int iVar1;
@@ -492,7 +492,7 @@ void st::fn_00446A70(STAllPlayersC *context)
 /* [STAbiConsistencyApplier] stack_parameter_width: parameter=/char Evidence: entry-use width=/char;
    unmasked_dword_reads=0; evidence=00449A96 MOVSX EAX,byte ptr [EBP + 0x8] */
 
-uint st::fn_00449A90(char param_1,short param_2)
+uint __stdcall st::fn_00449A90(char param_1,short param_2)
 
 {
   alignas(4) byte st_stack_frame[48];
@@ -538,7 +538,7 @@ uint st::fn_00449A90(char param_1,short param_2)
 /* [STPrototypeRepairApplier] Propagated parameter 1.
    Evidence: 0044CC90 -> 006ACC70 @ 0044CCAE */
 
-void st::fn_0044CC90(uint param_1,DArrayTy *groupContent,undefined4 param_3)
+void __stdcall st::fn_0044CC90(uint param_1,DArrayTy *groupContent,undefined4 param_3)
 
 {
   uint uVar1;
@@ -577,7 +577,7 @@ void st::fn_0044CC90(uint param_1,DArrayTy *groupContent,undefined4 param_3)
    [STPrototypeRepairApplier] Propagated parameter 1.
    Evidence: 0044CD20 -> 006ACC70 @ 0044CD3E */
 
-void st::fn_0044CD20(uint param_1,DArrayTy *groupContent,undefined4 param_3)
+void __stdcall st::fn_0044CD20(uint param_1,DArrayTy *groupContent,undefined4 param_3)
 
 {
   uint uVar1;
@@ -613,7 +613,7 @@ void st::fn_0044CD20(uint param_1,DArrayTy *groupContent,undefined4 param_3)
 /* [STPrototypeApplier] Propagated parameter 1.
    Evidence: 00436F20 -> 0044CDB0 @ 004374A4 | 0044CDB0 -> 006ACC70 @ 0044CDDA */
 
-void st::fn_0044CDB0(uint param_1,DArrayTy *groupContent,int param_3)
+void __stdcall st::fn_0044CDB0(uint param_1,DArrayTy *groupContent,int param_3)
 
 {
   uint uVar1;
@@ -852,7 +852,7 @@ uint __fastcall st::fn_0044CE40(STAllPlayersC *param_1)
    /SubmarineTitans/Recovered/Enums/Global_sub_0044D320_param_2Enum. Cases:
    CASE_1=1;CASE_2=2;CASE_4=4;CASE_8=8;CASE_10=16;CASE_28=40 */
 
-byte * st::fn_0044D320(STAllPlayersC *context,Global_sub_0044D320_param_2Enum param_2)
+byte * __stdcall st::fn_0044D320(STAllPlayersC *context,Global_sub_0044D320_param_2Enum param_2)
 
 {
   int param_2_after_write;
@@ -1515,7 +1515,7 @@ switchD_0044d3a8_caseD_3:
    [STPrototypeApplier] Propagated parameter 0.
    Evidence: 004B31C0 -> 0044E1B0 @ 004B31DA; FUN_004b31c0 parameter param_1 */
 
-int st::fn_0044E1B0(RecoveredRecord_004B31C0_F3AB8C37 *param_1)
+int __stdcall st::fn_0044E1B0(RecoveredRecord_004B31C0_F3AB8C37 *param_1)
 
 {
   return st::storage_bit_cast<uint>(static_cast<uint32_t>((ushort)g_packedRecords_A62x8[(int)param_1].field4_0xd < DAT_00808a97));
@@ -1523,7 +1523,7 @@ int st::fn_0044E1B0(RecoveredRecord_004B31C0_F3AB8C37 *param_1)
 
 // 0044E1F0 FUN_0044e1f0
 #line 4 "decomp/ST.exe/functions/0044E1F0/decomp.c"
-undefined2 st::fn_0044E1F0(int param_1)
+undefined2 __stdcall st::fn_0044E1F0(int param_1)
 
 {
   return g_packedRecords_A62x8[param_1].field4_0xd;
@@ -1531,7 +1531,7 @@ undefined2 st::fn_0044E1F0(int param_1)
 
 // 0044E220 FUN_0044e220
 #line 4 "decomp/ST.exe/functions/0044E220/decomp.c"
-void st::fn_0044E220(void)
+void __stdcall st::fn_0044E220(void)
 
 {
   void *pvVar1;
@@ -1557,7 +1557,7 @@ void st::fn_0044E220(void)
    receivers of /STAllPlayersC; receiver_calls=1; exact RET purge=16 matches declared stack
    bytes=16; sites=0044E2CD -> STAllPlayersC::GetObjPtr receiver=/STAllPlayersC */
 
-void st::fn_0044E260(STAllPlayersC *context,uint param_2,uint param_3,uint param_4,int *param_5)
+void __stdcall st::fn_0044E260(STAllPlayersC *context,uint param_2,uint param_3,uint param_4,int *param_5)
 
 {
   int param_2_after_write;

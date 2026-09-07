@@ -101,7 +101,7 @@ void __fastcall st::fn_004F0A60(RecoveredRecordView_004F0A60_ACA1737C *param_1)
    and at least two resolved callers consume the machine word; machine CFG audit: used=3, ignored=0,
    unknown=0 */
 
-int st::fn_004F19D0(char param_1,Global_sub_004F19D0_param_2Enum param_2,undefined4 *param_3,
+int __stdcall st::fn_004F19D0(char param_1,Global_sub_004F19D0_param_2Enum param_2,undefined4 *param_3,
                 undefined4 *param_4)
 
 {
@@ -179,7 +179,7 @@ int st::fn_004F19D0(char param_1,Global_sub_004F19D0_param_2Enum param_2,undefin
 
 // 004F1D20 FUN_004f1d20
 #line 4 "decomp/ST.exe/functions/004F1D20/decomp.c"
-void st::fn_004F1D20(RecoveredRecord_004F1D20_D68BC0B9 *param_1)
+void __stdcall st::fn_004F1D20(RecoveredRecord_004F1D20_D68BC0B9 *param_1)
 
 {
   int iVar1;
@@ -999,7 +999,7 @@ void __thiscall st::fn_004F91A0(void *this,byte param_1,undefined1 *param_2,int 
 // 004F9260 FUN_004f9260
 #line 1 "decomp/ST.exe/functions/004F9260/decomp.c"
 
-void st::fn_004F9260(char param_1)
+void __stdcall st::fn_004F9260(char param_1)
 
 {
   if (param_1 == '\0') {

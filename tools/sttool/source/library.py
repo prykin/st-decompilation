@@ -10,6 +10,7 @@ from typing import Any, Mapping
 from .common import *
 
 from .generator import SourceTreeGenerator
+from .conventions import restore_convention
 
 class LibraryReferenceGenerator(SourceTreeGenerator):
     """Isolated declaration assembly, deliberately NOT the recovery transformer.
@@ -68,7 +69,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
                 candidates[spelling].update(addresses)
         resolved = {k: address_symbol(next(iter(v))) for k, v in candidates.items() if len(v) == 1}
         spellings = sorted(resolved, key=lambda name: (-len(name), name))
-        names = re.compile(r"(?<![A-Za-z0-9_.>:])(?:" + "|".join(re.escape(n) for n in spellings) + r")(?![A-Za-z0-9_])")
+        names = re.compile(r"(?<![A-Za-z0-9_.>:])(?:" + "|".join(re.escape(n) for n in spellings) + r")(?![A-Za-z0-9_])") if spellings else None
         type_names = set(self.type_emitter.paths_by_display_name) if self.type_emitter else set()
         def replace(piece: str) -> str:
             nonlocal replaced
@@ -82,7 +83,8 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
                 if match.group() in type_names and not re.match(r"\s*\(", piece[match.end():]):
                     return match.group()
                 return resolved[match.group()]
-            piece = names.sub(symbol, piece)
+            if names is not None:
+                piece = names.sub(symbol, piece)
             # Only the exact global symbol whose name collides with a type.
             for name, alias in sorted(self.global_type_collisions.items()):
                 if any(re.match(r"^[^ ]+ " + re.escape(name) + r"(?: =|$)", str(r))
@@ -93,7 +95,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         body = QUALIFIED_ADDRESS_SYMBOL_RE.sub(lambda m: m.group(1), body)
         if not replaced:
             raise GenerationError("reference definition identity missing: " + address)
-        return body
+        return restore_convention(body, function_symbol(address), function.get("calling_convention"))
 
     def _write_tree(self, root: Path) -> None:
         import st_library_reference as reference
@@ -233,4 +235,3 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             manifest["library_views_sha256"] = sha256_file(self.library_scope / "source_views/manifest.json")
             manifest["library_declaration_probe"] = self.library_declaration_probe
         path.write_text(json_dump(manifest), encoding="utf-8")
-

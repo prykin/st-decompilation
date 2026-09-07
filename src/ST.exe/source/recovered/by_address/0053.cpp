@@ -3,7 +3,7 @@
 
 // 005335E0 FUN_005335e0
 #line 4 "decomp/ST.exe/functions/005335E0/decomp.c"
-void st::fn_005335E0(void)
+void __stdcall st::fn_005335E0(void)
 
 {
   char cVar1;

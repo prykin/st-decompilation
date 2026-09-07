@@ -1712,7 +1712,7 @@ void * __cdecl st::fn_00495950(void)
 
 // 00495E50 FUN_00495e50
 #line 4 "decomp/ST.exe/functions/00495E50/decomp.c"
-void st::fn_00495E50(void)
+void __stdcall st::fn_00495E50(void)
 
 {
   short *psVar1;
@@ -1735,7 +1735,7 @@ void st::fn_00495E50(void)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_00495EA0(void)
+void __stdcall st::fn_00495EA0(void)
 
 {
   return;
@@ -1748,7 +1748,7 @@ void st::fn_00495EA0(void)
    first-use mask */
 
 undefined4
-st::fn_00495FF0(short param_1,short param_2,short param_3,byte param_4,
+__stdcall st::fn_00495FF0(short param_1,short param_2,short param_3,byte param_4,
             RecoveredRecordView_00495FF0_A2A90B23 *param_5)
 
 {
@@ -1787,7 +1787,7 @@ st::fn_00495FF0(short param_1,short param_2,short param_3,byte param_4,
    path | 004B80D0 @ 004B842F -> read as EAX on every CFG path | 004B9FA0 @ 004BAD16 -> read as EAX
    on every CFG path | 004D11D0 @ 004D1382 -> killed on every CFG path */
 
-int st::fn_004960D0(short param_1,short param_2,short param_3)
+int __stdcall st::fn_004960D0(short param_1,short param_2,short param_3)
 
 {
   int iVar1;
@@ -1819,7 +1819,7 @@ int st::fn_004960D0(short param_1,short param_2,short param_3)
    on every CFG path | 004D2760 @ 004D27F0 -> killed on every CFG path | 004D32C0 @ 004D38B2 ->
    killed on every CFG path */
 
-int st::fn_00496140(short param_1,short param_2,short param_3)
+int __stdcall st::fn_00496140(short param_1,short param_2,short param_3)
 
 {
   int iVar1;
@@ -1849,7 +1849,7 @@ int st::fn_00496140(short param_1,short param_2,short param_3)
    TEST TEST EAX,EAX | 0058D160 @ 0058D2F0 -> TEST TEST EAX,EAX | 0058D160 @ 0058D380 -> TEST TEST
    EAX,EAX | 0058F680 @ 0058FBF1 -> TEST TEST EAX,EAX */
 
-int st::fn_004961B0(short param_1,short param_2,short param_3)
+int __stdcall st::fn_004961B0(short param_1,short param_2,short param_3)
 
 {
   if ((((-1 < param_1) && (param_1 < g_worldGrid.sizeX)) && (-1 < param_2)) &&
@@ -1872,7 +1872,7 @@ int st::fn_004961B0(short param_1,short param_2,short param_3)
    005FE801 -> read as EAX on every CFG path | 0062A8B0 @ 0062A8C5 -> read as EAX on every CFG path
     */
 
-int st::fn_00496250(int param_1,int param_2,int param_3)
+int __stdcall st::fn_00496250(int param_1,int param_2,int param_3)
 
 {
   short sVar1;
@@ -2139,7 +2139,7 @@ switchD_0049655f_default:
    [STPrototypeApplier] Propagated parameter 4.
    Evidence: 00496CC0 -> 004969F0 @ 00496D38 | 00496CC0 -> 004969F0 @ 00496D81 */
 
-void st::fn_004969F0(int param_1,int param_2,int param_3,int param_4,uint param_5,undefined4 param_6,
+void __stdcall st::fn_004969F0(int param_1,int param_2,int param_3,int param_4,uint param_5,undefined4 param_6,
                  uint param_7)
 
 {
@@ -2181,7 +2181,7 @@ void st::fn_004969F0(int param_1,int param_2,int param_3,int param_4,uint param_
    [STPrototypeApplier] Propagated parameter 5.
    Evidence: 00496E40 -> 00496A90 @ 00496E60; address of FUN_00496e40 parameter param_4 */
 
-uint st::fn_00496A90(int param_1,int param_2,uint *param_3,undefined4 param_4,int param_5,uint *param_6
+uint __stdcall st::fn_00496A90(int param_1,int param_2,uint *param_3,undefined4 param_4,int param_5,uint *param_6
                  )
 
 {
@@ -2218,7 +2218,7 @@ uint st::fn_00496A90(int param_1,int param_2,uint *param_3,undefined4 param_4,in
 
 // 00496B30 FUN_00496b30
 #line 4 "decomp/ST.exe/functions/00496B30/decomp.c"
-void st::fn_00496B30(uint param_1,int param_2,int param_3)
+void __stdcall st::fn_00496B30(uint param_1,int param_2,int param_3)
 
 {
   uint uVar1;
@@ -2300,7 +2300,7 @@ void st::fn_00496B30(uint param_1,int param_2,int param_3)
 /* [STPrototypeApplier] Propagated parameter 2.
    Evidence: 00496CC0 -> 00496A90 @ 00496CE2 */
 
-void st::fn_00496CC0(int param_1,int param_2,uint *param_3,undefined4 param_4,uint param_5,
+void __stdcall st::fn_00496CC0(int param_1,int param_2,uint *param_3,undefined4 param_4,uint param_5,
                  void *param_6)
 
 {
@@ -2354,7 +2354,7 @@ void st::fn_00496CC0(int param_1,int param_2,uint *param_3,undefined4 param_4,ui
 
 // 00496F00 FUN_00496f00
 #line 4 "decomp/ST.exe/functions/00496F00/decomp.c"
-undefined4 st::fn_00496F00(int param_1)
+undefined4 __stdcall st::fn_00496F00(int param_1)
 
 {
   uint uVar1;
@@ -2389,7 +2389,7 @@ undefined4 st::fn_00496F00(int param_1)
 
 // 00496F70 FUN_00496f70
 #line 4 "decomp/ST.exe/functions/00496F70/decomp.c"
-void st::fn_00496F70(int param_1,int param_2,undefined4 param_3,int param_4)
+void __stdcall st::fn_00496F70(int param_1,int param_2,undefined4 param_3,int param_4)
 
 {
   int iVar1;
@@ -2420,7 +2420,7 @@ void st::fn_00496F70(int param_1,int param_2,undefined4 param_3,int param_4)
 // 00497000 FUN_00497000
 #line 1 "decomp/ST.exe/functions/00497000/decomp.c"
 
-void st::fn_00497000(void)
+void __stdcall st::fn_00497000(void)
 
 {
   int *slotStorage;
@@ -2445,7 +2445,7 @@ void st::fn_00497000(void)
    0061A39E -> read as EAX on every CFG path | 006406D0 @ 006413FB -> read as EAX on every CFG path
     */
 
-int st::fn_00497030(int param_1,int param_2,int param_3,int param_4,int param_5)
+int __stdcall st::fn_00497030(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   uint uVar1;
@@ -2486,7 +2486,7 @@ int st::fn_00497030(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 // 00497110 FUN_00497110
 #line 4 "decomp/ST.exe/functions/00497110/decomp.c"
-void st::fn_00497110(RecoveredRecordView_00497110_2502479B *param_1,
+void __stdcall st::fn_00497110(RecoveredRecordView_00497110_2502479B *param_1,
                  RecoveredRecordView_00497110_CEDB446E *param_2)
 
 {
@@ -2542,7 +2542,7 @@ void st::fn_00497110(RecoveredRecordView_00497110_2502479B *param_1,
 /* [STPrototypeApplier] Propagated parameter 3.
    Evidence: 00496CC0 -> 00497370 @ 00496D62; FUN_00496cc0 parameter param_5 */
 
-undefined4 st::fn_00497370(int param_1,int param_2,uint param_3,uint param_4,void *param_5)
+undefined4 __stdcall st::fn_00497370(int param_1,int param_2,uint param_3,uint param_4,void *param_5)
 
 {
   alignas(4) byte st_stack_frame[140];
@@ -2781,7 +2781,7 @@ LAB_004974ca:
 // 004977C0 FUN_004977c0
 #line 1 "decomp/ST.exe/functions/004977C0/decomp.c"
 
-void st::fn_004977C0(int param_1,int *param_2,int param_3)
+void __stdcall st::fn_004977C0(int param_1,int *param_2,int param_3)
 
 {
   int iVar1;
@@ -2820,7 +2820,7 @@ void st::fn_004977C0(int param_1,int *param_2,int param_3)
 // 00497850 FUN_00497850
 #line 4 "decomp/ST.exe/functions/00497850/decomp.c"
 undefined4
-st::fn_00497850(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,uint param_7,
+__stdcall st::fn_00497850(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,uint param_7,
             int *param_8,int *param_9,int *param_10)
 
 {
@@ -2958,7 +2958,7 @@ st::fn_00497850(int param_1,int param_2,int param_3,int param_4,int param_5,int 
    establishes signed source width 2 | 0049794D TEST AX,AX classifies dword parameter loaded at
    0049794A | 00497952 CMP AX,word ptr [0x007fb244] classifies dword parameter loaded at 0049794A */
 
-int st::fn_00497920(RecoveredRecord_STBoatC_0040AE40 *param_1,int param_2,int param_3,int param_4)
+int __stdcall st::fn_00497920(RecoveredRecord_STBoatC_0040AE40 *param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;

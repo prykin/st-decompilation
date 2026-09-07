@@ -9,7 +9,7 @@
    [STPrototypeApplier] Propagated return.
    Evidence: 007602E0 returns return of FUN_006a3be0 @ 007602F0 */
 
-int * st::fn_007602E0(undefined4 param_1,uint param_2)
+int * __stdcall st::fn_007602E0(undefined4 param_1,uint param_2)
 
 {
   int *piVar1;
@@ -27,7 +27,7 @@ int * st::fn_007602E0(undefined4 param_1,uint param_2)
    [STPrototypeApplier] Propagated parameter 1.
    Evidence: 00760300 -> 006A4950 @ 00760307 */
 
-void st::fn_00760300(undefined4 param_1,int *param_2)
+void __stdcall st::fn_00760300(undefined4 param_1,int *param_2)
 
 {
   st::fn_00405D8A(param_2);
@@ -42,7 +42,7 @@ void st::fn_00760300(undefined4 param_1,int *param_2)
    [STPrototypeApplier] Propagated return.
    Evidence: 00760320 returns return of FUN_006a3be0 @ 00760330 */
 
-int * st::fn_00760320(undefined4 param_1,uint param_2)
+int * __stdcall st::fn_00760320(undefined4 param_1,uint param_2)
 
 {
   int *piVar1;
@@ -56,7 +56,7 @@ int * st::fn_00760320(undefined4 param_1,uint param_2)
 /* [STPrototypeApplier] Propagated parameter 1.
    Evidence: 00760340 -> 006A4950 @ 00760347 */
 
-void st::fn_00760340(undefined4 param_1,int *param_2)
+void __stdcall st::fn_00760340(undefined4 param_1,int *param_2)
 
 {
   st::fn_00405D8A(param_2);
@@ -65,7 +65,7 @@ void st::fn_00760340(undefined4 param_1,int *param_2)
 
 // 00760360 FUN_00760360
 #line 4 "decomp/ST.exe/functions/00760360/decomp.c"
-undefined4 st::fn_00760360(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 __stdcall st::fn_00760360(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   return param_3;
@@ -73,7 +73,7 @@ undefined4 st::fn_00760360(undefined4 param_1,undefined4 param_2,undefined4 para
 
 // 00760390 FUN_00760390
 #line 4 "decomp/ST.exe/functions/00760390/decomp.c"
-undefined4 st::fn_00760390(void)
+undefined4 __stdcall st::fn_00760390(void)
 
 {
   return 0;
@@ -85,7 +85,7 @@ undefined4 st::fn_00760390(void)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_007603A0(void)
+void __stdcall st::fn_007603A0(void)
 
 {
   return;
@@ -93,7 +93,7 @@ void st::fn_007603A0(void)
 
 // 007603B0 FUN_007603b0
 #line 4 "decomp/ST.exe/functions/007603B0/decomp.c"
-void st::fn_007603B0(RecoveredRecord_007603B0_A9712D31 *param_1,AnonShape_007603B0_DAA8AD99 *param_2,
+void __stdcall st::fn_007603B0(RecoveredRecord_007603B0_A9712D31 *param_1,AnonShape_007603B0_DAA8AD99 *param_2,
                  int *param_3,int *param_4,int param_5)
 
 {
@@ -254,7 +254,7 @@ void st::fn_007603B0(RecoveredRecord_007603B0_A9712D31 *param_1,AnonShape_007603
 
 // 00760970 FUN_00760970
 #line 4 "decomp/ST.exe/functions/00760970/decomp.c"
-void st::fn_00760970(int param_1,AnonShape_00760970_DF0E462C *param_2,int *param_3,int *param_4,
+void __stdcall st::fn_00760970(int param_1,AnonShape_00760970_DF0E462C *param_2,int *param_3,int *param_4,
                  int param_5)
 
 {
@@ -415,7 +415,7 @@ void st::fn_00760970(int param_1,AnonShape_00760970_DF0E462C *param_2,int *param
 #line 4 "decomp/ST.exe/functions/00760DF0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_00760DF0(int param_1,AnonShape_00760DF0_41372EAE *param_2,int *param_3,int *param_4,
+void __stdcall st::fn_00760DF0(int param_1,AnonShape_00760DF0_41372EAE *param_2,int *param_3,int *param_4,
                  int param_5)
 
 {
@@ -545,7 +545,7 @@ void st::fn_00760DF0(int param_1,AnonShape_00760DF0_41372EAE *param_2,int *param
 
 // 007611C0 FUN_007611c0
 #line 4 "decomp/ST.exe/functions/007611C0/decomp.c"
-void st::fn_007611C0(int param_1,AnonShape_007611C0_0B5C7A2E *param_2,int *param_3,int *param_4,
+void __stdcall st::fn_007611C0(int param_1,AnonShape_007611C0_0B5C7A2E *param_2,int *param_3,int *param_4,
                  int param_5)
 
 {
@@ -653,7 +653,7 @@ void st::fn_007611C0(int param_1,AnonShape_007611C0_0B5C7A2E *param_2,int *param
 
 // 00761550 FUN_00761550
 #line 4 "decomp/ST.exe/functions/00761550/decomp.c"
-void st::fn_00761550(RecoveredRecord_00761550_95FF8642 *param_1,int param_2,int param_3,int *param_4,
+void __stdcall st::fn_00761550(RecoveredRecord_00761550_95FF8642 *param_1,int param_2,int param_3,int *param_4,
                  int param_5)
 
 {
@@ -725,7 +725,7 @@ void st::fn_00761550(RecoveredRecord_00761550_95FF8642 *param_1,int param_2,int 
 
 // 00761770 FUN_00761770
 #line 4 "decomp/ST.exe/functions/00761770/decomp.c"
-void st::fn_00761770(RecoveredRecord_00761770_BECA703F *param_1,
+void __stdcall st::fn_00761770(RecoveredRecord_00761770_BECA703F *param_1,
                  RecoveredRecord_00761770_EA1E009F *param_2,int *param_3,int *param_4,int param_5)
 
 {

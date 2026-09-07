@@ -193,7 +193,7 @@ MReportTy * __cdecl st::fn_005C2620(void)
 
 // 005C2760 FUN_005c2760
 #line 4 "decomp/ST.exe/functions/005C2760/decomp.c"
-void st::fn_005C2760(void)
+void __stdcall st::fn_005C2760(void)
 
 {
   DWORD DVar1;

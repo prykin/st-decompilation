@@ -108,7 +108,7 @@ LAB_0040cd0a:
    full EAX (2), none consume AL/AX, and every RET path defines full EAX; sites=0040D540 @ 0040DD1B
    -> TEST TEST EAX,EAX | 0040D540 @ 0040DDCB -> TEST TEST EAX,EAX */
 
-int st::fn_0040CE20(AnonShape_0040D540_1BB7A4CF *param_1,RecoveredRecordView_0040CE20_65C5764C *param_2
+int __stdcall st::fn_0040CE20(AnonShape_0040D540_1BB7A4CF *param_1,RecoveredRecordView_0040CE20_65C5764C *param_2
                 ,int *param_3,int *param_4,int *param_5,uint *param_6)
 
 {
@@ -289,7 +289,7 @@ joined_r0x0040d327:
 // 0040D540 FUN_0040d540
 #line 1 "decomp/ST.exe/functions/0040D540/decomp.c"
 
-int st::fn_0040D540(AnonShape_0040D540_1BB7A4CF *param_1,uint param_2)
+int __stdcall st::fn_0040D540(AnonShape_0040D540_1BB7A4CF *param_1,uint param_2)
 
 {
   short sVar1;
@@ -636,7 +636,7 @@ LAB_0040dde1:
 /* WARNING: Unable to track spacebase fully for stack */
 /* WARNING: Unable to use type for symbol piVar10 */
 
-undefined4 st::fn_0040EB90(void)
+undefined4 __stdcall st::fn_0040EB90(void)
 
 {
   alignas(4) byte st_stack_frame[148];
@@ -951,7 +951,7 @@ int __cdecl st::fn_0040F220(AnonShape_0040F220_61B59860 *param_1,AnonShape_0040F
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=7, ignored=0, unknown=0 */
 
-int st::fn_0040F270(int *param_1,int *param_2,int *param_3,int param_4,int param_5,int param_6,
+int __stdcall st::fn_0040F270(int *param_1,int *param_2,int *param_3,int param_4,int param_5,int param_6,
                 int param_7,int param_8,int param_9)
 
 {
@@ -1031,7 +1031,7 @@ int st::fn_0040F270(int *param_1,int *param_2,int *param_3,int param_4,int param
    [EDI + EDX*0x1],CL | 0040F667 MOV byte ptr [EDI],DL | 0040F6CC MOV byte ptr [ESI + EAX*0x1],DL |
    0040F711 MOV byte ptr [ESI + EAX*0x1],DL | 0040F761 MOV byte ptr [ESI],DL */
 
-void st::fn_0040F4D0(byte *param_1,uint param_2,int param_3,int param_4)
+void __stdcall st::fn_0040F4D0(byte *param_1,uint param_2,int param_3,int param_4)
 
 {
   alignas(4) byte st_stack_frame[92];
@@ -1204,7 +1204,7 @@ void st::fn_0040F4D0(byte *param_1,uint param_2,int param_3,int param_4)
 // 0040F840 FUN_0040f840
 #line 1 "decomp/ST.exe/functions/0040F840/decomp.c"
 
-int st::fn_0040F840(byte *param_1,int param_2,int param_3,uint param_4)
+int __stdcall st::fn_0040F840(byte *param_1,int param_2,int param_3,uint param_4)
 
 {
   int param_4_after_write;

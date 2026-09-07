@@ -128,6 +128,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   Microsoft CRT/STL/SDK installation requires local license authorization;
   component payloads and raw compiler artifacts remain outside Git. See
   `docs/windows-x86-toolchain.md`.
+- Preserve exported calling conventions on both generated definitions and
+  declarations: Ghidra may omit its default `__stdcall`, while a Linux syntax
+  audit erases the distinction. `st_source_convention_audit.py` checks exact
+  address coverage and an attribute-only delta; the native COFF fixture must
+  reject a syntax-valid missing-stdcall control. Unknown ABIs and existing
+  unsized callee-cleaned `(...)` fallbacks remain review, not accepted Windows
+  contracts. See `docs/source-abi-transport.md`.
 - Quarantined library INT3 projections use `docker/run.sh library-breakpoints`:
   change only the session callback for the exact one-byte language contract,
   require the exact High CFG continuation, and execute a real resumable trap.

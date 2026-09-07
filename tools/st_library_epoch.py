@@ -123,6 +123,114 @@ def predecessor_declarations(functions, slots, before, after, proposals):
     return result, returns
 
 
+def compare_compiler_control(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies):
+    """Keep every old error; only replay an exact already-proved carrier span."""
+    from st_library_diagnostic_views import match, key
+    comparable, admissions = match(before, after, proofs, old_tokens, new_tokens, old_bodies, new_bodies)
+    if Counter(map(key, before)) != Counter(map(key, comparable)):
+        raise link.InventoryError("predecessor compiler control differs beyond a proved carrier extent")
+    return admissions
+
+
+def recompile_control_locations(repo, stage, trial, original, compiler_version):
+    """Recover omitted legacy locations by recompiling the exact sealed source.
+
+    The old four-column report is never edited or guessed from current lines.
+    The entire historical diagnostic multiset must reproduce on the same driver.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    import st_library_trial_compile as compiler
+    source = repo / ".st-local/library-return-inputs" / file_digest(trial / "manifest.tsv") / "before-source"
+    output = stage / "epoch-location-control"
+    audit = compiler.TrialCompiler(source, output, "clang++", 4, 0, True)
+    units = audit.validate()
+    if audit.compiler_version != compiler_version:
+        raise link.InventoryError("historical location replay changed compiler version")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        compiled = list(pool.map(audit.compile_one, units))
+    rows = [compiler.diagnostic_row(repo, Path(result.translation_unit).stem, d)
+            for result in compiled for d in result.diagnostics]
+    if Counter(map(compiler.diagnostic_key, rows)) != Counter(map(compiler.diagnostic_key, original)):
+        raise link.InventoryError("historical compiler control no longer reproduces exactly")
+    output.mkdir(exist_ok=True)
+    link.write_tsv(output / "diagnostics.tsv", ["address", "severity", "kind", "message", "line", "column", "location"], rows)
+    link.write_json(output / "manifest.json", dict(schema="st-epoch-diagnostic-location-control-v1", status="passed",
+                    source_manifest_sha256=file_digest(source / "source_manifest.json"),
+                    original_report_sha256=file_digest(stage / "compiler-gate/before_diagnostics.tsv"),
+                    compiler=compiler_version, diagnostics_sha256=file_digest(output / "diagnostics.tsv")))
+    return rows
+
+
+def same_candidate_view_machine(sealed, current, families):
+    """Require exact passed-trial facts; row order is not a second machine epoch."""
+    for name in ("tokens.tsv", "high_ops.tsv", "blocks.tsv", "breakpoints.tsv", "image_spans.tsv"):
+        rows = lambda root: Counter(tuple(sorted(r.items())) for r in link.read_tsv(root / name))
+        if rows(sealed) != rows(current):
+            raise link.InventoryError("compiler projection differs from sealed candidate machine: " + name)
+    old = {r["address"]: r for r in link.read_tsv(sealed / "functions.tsv")}
+    new = link.read_tsv(current / "functions.tsv")
+    if len(new) != len(old) or {r["address"] for r in new} != set(old):
+        raise link.InventoryError("compiler projection changed sealed candidate coverage")
+    for row in new:
+        expected = old[row["address"]]
+        if (set(row) != set(expected) | {"family", "trust"} or row["trust"] != "reference_only" or
+                row["family"] != families.get(row["address"]) or any(row[k] != v for k, v in expected.items())):
+            raise link.InventoryError("compiler projection changed a sealed candidate declaration")
+        name = "functions/" + row["address"] + "/decomp.c"
+        if (sealed / name).read_bytes() != (current / name).read_bytes():
+            raise link.InventoryError("compiler projection changed sealed candidate C: " + row["address"])
+
+
+def revalidate_compiler_control(repo, scope, trial, before, after):
+    """Validate machine/view/source inputs without assuming the new epoch.
+
+    The ordinary projection verifier requires the *old* source binding and
+    cannot validate a capsule which is currently being recaptured. Reprove the
+    exact existing adapters here, retaining all frozen files and diagnostics.
+    This is publisher-only; source consumers do not depend on this machinery.
+    """
+    import st_library_scope as scope_tools
+    import st_library_breakpoints as bp
+    import st_library_views as views
+    from st_source_tree import code_mask
+    # capture() has already checked the exact reserved family root. Do not
+    # traverse the current linker/source binding through reference.context().
+    suffix = scope.relative_to(repo / "recovery/ST.exe/libraries")
+    projected, source = scope / "breakpoint_view", repo / "src/library-projections" / suffix
+    if source.resolve() != source.absolute():
+        raise link.InventoryError("symlink in historical compiler projection")
+    raw = projected / "machine"
+    scope_tools.verify_machine(repo, scope, scope / "machine")
+    if pairs(scope / "binding.tsv")["program_semantic_sha256"] != pairs(trial / "manifest.tsv")["candidate_semantic_sha256"]:
+        raise link.InventoryError("compiler-control Listing facts belong to another Program")
+    same_candidate_view_machine(trial / "after", raw, {r["address"]: r["family"] for r in link.read_tsv(scope / "selection.tsv")})
+    pm = link.read_json(projected / "manifest.json")
+    reference.check_files(projected, pm["files"], ("manifest.json",))
+    if pm.get("accepted_return_epoch_sha256") != file_digest(scope / "accepted_return_epoch.json"):
+        raise link.InventoryError("projection is not bound to the preceding accepted epoch")
+    # Reprove against the immutable passed candidate, avoiding a circular
+    # dependency on a linker inventory for the not-yet-recaptured source epoch.
+    proofs, adapters = bp.replay(scope, trial / "after")
+    if (link.read_tsv(projected / "continuations.tsv") != [{k: str(v) for k, v in r.items()} for r in proofs] or
+            link.read_json(projected / "views.json") != adapters):
+        raise link.InventoryError("existing compiler-control views no longer independently replay")
+    debt = scope / "breakpoint_debt"
+    dm = link.read_json(debt / "manifest.json")
+    reference.check_files(debt, dm["files"], ("manifest.json",))
+    sm = link.read_json(source / "source_manifest.json")
+    if (dm["projection_sha256"] != file_digest(projected / "manifest.json") or
+            dm["source_sha256"] != file_digest(source / "source_manifest.json") or
+            sm.get("library_breakpoints_sha256") != dm["projection_sha256"]):
+        raise link.InventoryError("compiler control changed its source/projection binding")
+    reference.check_files(source, {r["path"]: r["sha256"] for r in sm["files"]},
+                          ("source_manifest.json", ".st-generated-source-tree.json"))
+    addresses = {r["address"] for r in before + after}
+    bodies = lambda root: {a: code_mask((root / "functions" / a / "decomp.c").read_text()) for a in addresses}
+    old_raw = trial / "before"  # already sealed by application_matches()
+    return compare_compiler_control(before, after, adapters["edits"], views.Facts(scope, old_raw).tokens,
+                                    views.Facts(scope, raw).tokens, bodies(old_raw), bodies(raw))
+
+
 def capture(repo, scope, stage, applied, compile_root, before_compile):
     # Delayed imports avoid a cycle: the projection writers consume capsules,
     # whereas only this explicit publisher needs the return inference driver.
@@ -198,9 +306,15 @@ def capture(repo, scope, stage, applied, compile_root, before_compile):
         raise link.InventoryError("return control does not cover every Program declaration")
     if candidate != receipt["program_semantic_sha256"] or candidate == binding["program_semantic_sha256"]:
         raise link.InventoryError("accepted Program is not the exact new return candidate")
-    if Counter(map(compiler.diagnostic_key, link.read_tsv(scope / "breakpoint_debt/diagnostics.tsv"))) != Counter(
-            map(compiler.diagnostic_key, link.read_tsv(report / "before_diagnostics.tsv"))):
-        raise link.InventoryError("predecessor compiler control differs from return trial")
+    current_diagnostics = link.read_tsv(scope / "breakpoint_debt/diagnostics.tsv")
+    original_diagnostics = link.read_tsv(report / "before_diagnostics.tsv")
+    extent_transitions = []
+    if Counter(map(compiler.diagnostic_key, current_diagnostics)) != Counter(map(compiler.diagnostic_key, original_diagnostics)):
+        if previous is None:
+            raise link.InventoryError("predecessor compiler control differs from return trial")
+        if any("line" not in row for row in original_diagnostics):
+            original_diagnostics = recompile_control_locations(repo, stage, trial, original_diagnostics, gate["compiler"])
+        extent_transitions = revalidate_compiler_control(repo, scope, trial, original_diagnostics, current_diagnostics)
     original = repo / "decomp/ST.exe/libraries" / scope.relative_to(repo / "recovery/ST.exe/libraries")
     old_reference = previous["predecessor_reference"] if previous else file_digest(original / "reference_manifest.json")
     controls = {}
@@ -233,6 +347,7 @@ def capture(repo, scope, stage, applied, compile_root, before_compile):
         accepted_source_sha256=file_digest(repo / "src/ST.exe/source_manifest.json"),
         accepted_snapshot_sha256=file_digest(repo / "ghidra/ST.exe.snapshot.tsv"),
         warning_inclusive_game_tus=count, returns=proposals, signature_transitions=signatures,
+        compiler_control_extent_transitions=extent_transitions,
         game_compile_controls={phase: {name: file_digest(root / name) for name in ("summary.json", "issues.jsonl")}
                                for phase, root in (("before", before_compile), ("after", compile_root))},
         game_warnings={phase: link.read_json(root / "summary.json")["statistics"]["warnings"]

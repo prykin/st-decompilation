@@ -8,7 +8,7 @@
    Diagnostic line evidence: 37 | 50 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-int st::fn_00566600(int param_1)
+int __stdcall st::fn_00566600(int param_1)
 
 {
   char cVar1;

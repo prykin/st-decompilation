@@ -18,6 +18,7 @@ from .boundaries import BoundariesPasses
 from .calls import CallsPasses
 from .storage import StoragePasses
 from .publication import PublicationPasses
+from .conventions import restore_convention
 
 class SourceTreeGenerator(ReadabilityPasses, BoundariesPasses, CallsPasses, StoragePasses, PublicationPasses):
     def __init__(self, repo: Path, corpus: Path, output: Path, receipt: Path):
@@ -405,6 +406,7 @@ class SourceTreeGenerator(ReadabilityPasses, BoundariesPasses, CallsPasses, Stor
                     f"could not preload definition for {address} "
                     f"{function['qualified_name']!r}"
                 )
+            rewritten = restore_convention(rewritten, function_symbol(address), function.get("calling_convention"))
             self.body_declarations[address] = self._body_declaration(address, rewritten)
 
 
@@ -688,7 +690,7 @@ class SourceTreeGenerator(ReadabilityPasses, BoundariesPasses, CallsPasses, Stor
                 f"could not find {function['qualified_name']!r} in exported definition",
                 address,
             ))
-        return transformed
+        return restore_convention(transformed, function_symbol(address), function.get("calling_convention"))
 
 
     def _rewrite_referenced_string_literals(

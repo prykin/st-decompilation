@@ -90,7 +90,7 @@ int __fastcall st::fn_00580380(STResourceC *param_1)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_005803C0(void)
+void __stdcall st::fn_005803C0(void)
 
 {
   return;
@@ -368,7 +368,7 @@ undefined4 __fastcall st::fn_00580DC0(STJellyGunC *param_1)
 // 00580F50 FUN_00580f50
 #line 1 "decomp/ST.exe/functions/00580F50/decomp.c"
 
-void st::fn_00580F50(void)
+void __stdcall st::fn_00580F50(void)
 
 {
   int iVar1;
@@ -391,7 +391,7 @@ void st::fn_00580F50(void)
 // 00580FA0 FUN_00580fa0
 #line 1 "decomp/ST.exe/functions/00580FA0/decomp.c"
 
-void st::fn_00580FA0(void)
+void __stdcall st::fn_00580FA0(void)
 
 {
   int iVar1;
@@ -417,7 +417,7 @@ void st::fn_00580FA0(void)
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 005804F0 -> 00580FF0 @ 0058053D; FUN_005804f0 parameter param_2 */
 
-void st::fn_00580FF0(ushort param_1,word param_2)
+void __stdcall st::fn_00580FF0(ushort param_1,word param_2)
 
 {
   int iVar1;
@@ -442,7 +442,7 @@ void st::fn_00580FF0(ushort param_1,word param_2)
 // 00581060 FUN_00581060
 #line 1 "decomp/ST.exe/functions/00581060/decomp.c"
 
-void st::fn_00581060(void)
+void __stdcall st::fn_00581060(void)
 
 {
   int iVar1;
@@ -3990,7 +3990,7 @@ LAB_0058d697:
 
 // 0058D6F0 FUN_0058d6f0
 #line 4 "decomp/ST.exe/functions/0058D6F0/decomp.c"
-undefined4 st::fn_0058D6F0(void)
+undefined4 __stdcall st::fn_0058D6F0(void)
 
 {
   PTR_00811718 = nullptr;
@@ -4001,7 +4001,7 @@ undefined4 st::fn_0058D6F0(void)
 // 0058D720 FUN_0058d720
 #line 1 "decomp/ST.exe/functions/0058D720/decomp.c"
 
-void st::fn_0058D720(void)
+void __stdcall st::fn_0058D720(void)
 
 {
   if (PTR_00811718 != nullptr) {

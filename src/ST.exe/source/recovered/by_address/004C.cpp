@@ -603,7 +603,7 @@ undefined4 __fastcall st::fn_004C3020(RecoveredRecordView_004C3020_65C82BB8 *par
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_004C3480(void)
+void __stdcall st::fn_004C3480(void)
 
 {
   return;
@@ -1044,7 +1044,7 @@ undefined4 __thiscall st::fn_004C9430(void *this,int param_1,int param_2)
    every CFG path | 004C9770 @ 004C9BBA -> read as EAX on every CFG path | 004CABB0 @ 004CAD3C ->
    read as EAX on every CFG path */
 
-int st::fn_004CBA10(void)
+int __stdcall st::fn_004CBA10(void)
 
 {
   return 1;
@@ -2496,7 +2496,7 @@ undefined4 __thiscall st::fn_004CF3E0(void *this,int param_1)
 
 // 004CF410 FUN_004cf410
 #line 4 "decomp/ST.exe/functions/004CF410/decomp.c"
-undefined4 st::fn_004CF410(void)
+undefined4 __stdcall st::fn_004CF410(void)
 
 {
   return 0;
@@ -2508,7 +2508,7 @@ undefined4 st::fn_004CF410(void)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 004CF430 returns zeroed full register at 004CF435 @ 004CF437 */
 
-uint st::fn_004CF430(void)
+uint __stdcall st::fn_004CF430(void)
 
 {
   st::fn_00404395();

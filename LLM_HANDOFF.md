@@ -78,10 +78,19 @@ checkpoint have semantic fingerprint
 The game corpus manifest remains
 `f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512`;
 the current regenerated source manifest is
+`039372cd86cee3692fcf3c0268b242f9aba18b25d7a193b5dae06b492f928a72`.
+After the return-only repair, source assembly restores 1,165 omitted
+`__stdcall` definition attributes and their declarations, plus one omitted
+cdecl declaration. The convention-only delta gate allows no other body,
+type, cast or audit changes. The preceding source manifest was
 `a136f8a4c930a4048281da6d5d2531d81e270462d3678947e6dbfcd50b1df494`.
-The only game-tree declaration delta is the exact return word; all game bodies
-remain unchanged. ABI/export/compile gates and packed snapshot verification
-pass. This does not close the 19 remaining SAPP compiler errors or Q-066.
+All 328 TUs retain zero errors and the existing 1,477 warnings with per-address
+nonincrease. Native COFF controls prove that a syntax-valid missing-stdcall
+variant changes decoration/RET cleanup and is rejected. This is an ABI
+transport repair, not new Program inference or Q-066 closure.
+See `docs/source-abi-transport.md`: 105 unsized callee-cleaned varargs boundaries
+and 405 unknown Listing conventions remain explicit review (656 declaration/
+definition rows), not accepted native ABIs. The 19 SAPP errors remain open.
 An explicit warning-inclusive control corrects earlier misleading reports:
 both the exact predecessor tree and this candidate have 1,477 warnings, with
 byte-identical diagnostic lists. The default audit had omitted warnings from
@@ -103,8 +112,9 @@ The previously missing `00581BF0` caller is included; output effects now have
 tooling suite passes 396 tests.
 The wrapper proof rejects a computed call even if it has one known reference;
 the memory-effect proof rejects later EBP resets and reentered prologues.
-All current source payloads remain byte-equivalent to the pre-tooling game
-tree; compiler error and per-address warning nonincrease controls pass.
+That tooling-only checkpoint kept source payloads byte-equivalent. The later
+calling-convention checkpoint intentionally changes only the exact attributes
+listed above; compiler error and per-address warning nonincrease controls pass.
 The fresh return-only confirming analyzer independently revalidates the
 accepted `006E3A70` repair and produces zero new return proposals. This does
 not close the remaining Q-066 output/layout/lifetime obligations.

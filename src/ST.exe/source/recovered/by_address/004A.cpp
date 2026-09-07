@@ -101,7 +101,7 @@ OpticClassC * __cdecl st::fn_004A88F0(void)
    Evidence: all observed direct callers ignore the return register (ignored=11, used=0), and
    decompilation contains no value return */
 
-void st::fn_004A8E00(int param_1,int param_2,int param_3)
+void __stdcall st::fn_004A8E00(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -149,7 +149,7 @@ LAB_004a8e4a:
 #line 4 "decomp/ST.exe/functions/004A8F20/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_004A8F20(int param_1)
+void __stdcall st::fn_004A8F20(int param_1)
 
 {
   longlong lVar1;
@@ -174,7 +174,7 @@ void st::fn_004A8F20(int param_1)
    Evidence: all observed direct callers ignore the return register (ignored=3, used=0, unknown=0),
    and decompilation contains no value return */
 
-void st::fn_004A9990(void)
+void __stdcall st::fn_004A9990(void)
 
 {
   double dVar1;
@@ -216,7 +216,7 @@ void st::fn_004A9990(void)
 #line 4 "decomp/ST.exe/functions/004A9C80/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_004A9C80(int param_1)
+void __stdcall st::fn_004A9C80(int param_1)
 
 {
   char cVar1;
@@ -269,7 +269,7 @@ LAB_004a9cfb:
 #line 4 "decomp/ST.exe/functions/004A9D60/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004A9D60(float param_1)
+undefined4 __stdcall st::fn_004A9D60(float param_1)
 
 {
   uint uVar1;
@@ -330,7 +330,7 @@ undefined4 st::fn_004A9D60(float param_1)
 #line 4 "decomp/ST.exe/functions/004A9FB0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004A9FB0(float param_1)
+undefined4 __stdcall st::fn_004A9FB0(float param_1)
 
 {
   uint uVar1;
@@ -391,7 +391,7 @@ undefined4 st::fn_004A9FB0(float param_1)
 #line 4 "decomp/ST.exe/functions/004AA200/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004AA200(float param_1)
+undefined4 __stdcall st::fn_004AA200(float param_1)
 
 {
   uint uVar1;
@@ -452,7 +452,7 @@ undefined4 st::fn_004AA200(float param_1)
 #line 4 "decomp/ST.exe/functions/004AA450/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004AA450(float param_1)
+undefined4 __stdcall st::fn_004AA450(float param_1)
 
 {
   uint uVar1;
@@ -513,7 +513,7 @@ undefined4 st::fn_004AA450(float param_1)
 #line 4 "decomp/ST.exe/functions/004AA6A0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004AA6A0(float param_1)
+undefined4 __stdcall st::fn_004AA6A0(float param_1)
 
 {
   uint uVar1;
@@ -572,7 +572,7 @@ undefined4 st::fn_004AA6A0(float param_1)
 #line 4 "decomp/ST.exe/functions/004AA8D0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004AA8D0(float param_1)
+undefined4 __stdcall st::fn_004AA8D0(float param_1)
 
 {
   uint uVar1;
@@ -631,7 +631,7 @@ undefined4 st::fn_004AA8D0(float param_1)
 #line 4 "decomp/ST.exe/functions/004AAB00/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004AAB00(float param_1)
+undefined4 __stdcall st::fn_004AAB00(float param_1)
 
 {
   uint uVar1;
@@ -690,7 +690,7 @@ undefined4 st::fn_004AAB00(float param_1)
 #line 4 "decomp/ST.exe/functions/004AAD30/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 st::fn_004AAD30(float param_1)
+undefined4 __stdcall st::fn_004AAD30(float param_1)
 
 {
   uint uVar1;
@@ -748,7 +748,7 @@ undefined4 st::fn_004AAD30(float param_1)
 // 004AAF60 FUN_004aaf60
 #line 1 "decomp/ST.exe/functions/004AAF60/decomp.c"
 
-void st::fn_004AAF60(int param_1)
+void __stdcall st::fn_004AAF60(int param_1)
 
 {
   uint uVar1;
@@ -805,7 +805,7 @@ cf_common_exit_004AAFC2:
    width on every path; sites=00420340 @ 004203B3 -> read as AL on every CFG path | 00420AE0 @
    00420B57 -> read as AL on every CFG path */
 
-byte st::fn_004AB030(void)
+byte __stdcall st::fn_004AB030(void)
 
 {
   return (byte)DAT_0080743c;
@@ -817,7 +817,7 @@ byte st::fn_004AB030(void)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 004AB050 returns stored into /VisibleClassTy+0x10c @ 0055787D */
 
-int st::fn_004AB050(void)
+int __stdcall st::fn_004AB050(void)
 
 {
   return DAT_008073fc;
@@ -827,7 +827,7 @@ int st::fn_004AB050(void)
 #line 4 "decomp/ST.exe/functions/004AB270/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_004AB270(int param_1)
+void __stdcall st::fn_004AB270(int param_1)
 
 {
   if ((-1 < param_1) && (param_1 < 10)) {
@@ -846,7 +846,7 @@ void st::fn_004AB270(int param_1)
 #line 4 "decomp/ST.exe/functions/004AB300/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_004AB300(int param_1)
+void __stdcall st::fn_004AB300(int param_1)
 
 {
   int iVar1;
@@ -900,7 +900,7 @@ switchD_004ab3a0_default:
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 004AB530 -> 004AB470 @ 004AB5FF; FUN_004ab530 parameter param_2 */
 
-void st::fn_004AB470(uint *param_1,int param_2)
+void __stdcall st::fn_004AB470(uint *param_1,int param_2)
 
 {
   DAT_008073d8 = st::machine_word_boundary_cast<undefined4>(param_1);
@@ -925,7 +925,7 @@ void st::fn_004AB470(uint *param_1,int param_2)
    Evidence: 004AB530 -> 004AB470 @ 004AB5FF | 004FAD60 -> 004AB530 @ 004FAE21;
    CPanelTy::sub_004FAD60 parameter param_1 */
 
-void st::fn_004AB530(int param_1,uint *param_2,int param_3)
+void __stdcall st::fn_004AB530(int param_1,uint *param_2,int param_3)
 
 {
   float fVar1;
@@ -958,7 +958,7 @@ void st::fn_004AB530(int param_1,uint *param_2,int param_3)
 #line 4 "decomp/ST.exe/functions/004AB650/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_004AB650(void)
+void __stdcall st::fn_004AB650(void)
 
 {
   float fVar1;
@@ -1794,7 +1794,7 @@ int __thiscall st::fn_004AD670(void *this,char param_1)
    EDX,dword ptr [EAX + 0x30] | 004AD6E7 dereference: FLD float ptr [EAX + 0x28] | 004AD6F1
    dereference: MOV EDX,dword ptr [EAX + 0x2c] | 004AD6FD dereference: FLD float ptr [EAX + 0x24] */
 
-int st::fn_004AD6C0(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall st::fn_004AD6C0(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_004AD6C0_4545EBEE *param_4)
 
 {
@@ -1824,7 +1824,7 @@ int st::fn_004AD6C0(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *
    Evidence: 004AD740 returns return of
    SubmarineTitans::Recovered::HiddenThis::AnonReceiver_004248D0::FUN_00424e10 @ 004AD779 */
 
-int st::fn_004AD740(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall st::fn_004AD740(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_004AD740_D55C36BD *param_4)
 
 {

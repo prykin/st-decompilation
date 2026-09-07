@@ -7607,64 +7607,64 @@ int __thiscall fn_0040CC80(void *st_this,uint param_1);
 // 0040CDB0 STGroupBoatC::sub_0040CDB0
 void __thiscall fn_0040CDB0(STGroupBoatC *st_this,uint param_1);
 // 0040CE20 FUN_0040ce20
-int fn_0040CE20(AnonShape_0040D540_1BB7A4CF *param_1,RecoveredRecordView_0040CE20_65C5764C *param_2
+int __stdcall fn_0040CE20(AnonShape_0040D540_1BB7A4CF *param_1,RecoveredRecordView_0040CE20_65C5764C *param_2
                 ,int *param_3,int *param_4,int *param_5,uint *param_6);
 // 0040D540 FUN_0040d540
-int fn_0040D540(AnonShape_0040D540_1BB7A4CF *param_1,uint param_2);
+int __stdcall fn_0040D540(AnonShape_0040D540_1BB7A4CF *param_1,uint param_2);
 // 0040E0F0 FUN_0040e0f0
-int fn_0040E0F0(int param_1,int param_2,int param_3,int param_4,int param_5);
+int __stdcall fn_0040E0F0(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 0040EB90 FUN_0040eb90
-undefined4 fn_0040EB90(void);
+undefined4 __stdcall fn_0040EB90(void);
 // 0040F1D0 FUN_0040f1d0
 int __cdecl fn_0040F1D0(int *param_1,int *param_2);
 // 0040F220 FUN_0040f220
 int __cdecl fn_0040F220(AnonShape_0040F220_61B59860 *param_1,AnonShape_0040F220_06315B9F *param_2);
 // 0040F270 FUN_0040f270
-int fn_0040F270(int *param_1,int *param_2,int *param_3,int param_4,int param_5,int param_6,
+int __stdcall fn_0040F270(int *param_1,int *param_2,int *param_3,int param_4,int param_5,int param_6,
                 int param_7,int param_8,int param_9);
 // 0040F4D0 FUN_0040f4d0
-void fn_0040F4D0(byte *param_1,uint param_2,int param_3,int param_4);
+void __stdcall fn_0040F4D0(byte *param_1,uint param_2,int param_3,int param_4);
 // 0040F840 FUN_0040f840
-int fn_0040F840(byte *param_1,int param_2,int param_3,uint param_4);
+int __stdcall fn_0040F840(byte *param_1,int param_2,int param_3,uint param_4);
 // 0040FC40 FUN_0040fc40
-int fn_0040FC40(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+int __stdcall fn_0040FC40(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 // 00410DC0 FUN_00410dc0
-int fn_00410DC0(int param_1,int param_2,int param_3,int param_4,int param_5);
+int __stdcall fn_00410DC0(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 00411260 FUN_00411260
-int fn_00411260(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6);
+int __stdcall fn_00411260(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6);
 // 00411CF0 FUN_00411cf0
-int fn_00411CF0(char *param_1,int param_2);
+int __stdcall fn_00411CF0(char *param_1,int param_2);
 // 00411E50 FUN_00411e50
-int fn_00411E50(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6,
+int __stdcall fn_00411E50(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6,
                 int param_7);
 // 00412960 FUN_00412960
-int fn_00412960(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall fn_00412960(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 RecoveredRecordView_00412960_AA54A22A *param_7,int param_8);
 // 00412B80 FUN_00412b80
-int fn_00412B80(int param_1,int param_2,int param_3);
+int __stdcall fn_00412B80(int param_1,int param_2,int param_3);
 // 00412DE0 FUN_00412de0
-int fn_00412DE0(int param_1,int param_2,int param_3);
+int __stdcall fn_00412DE0(int param_1,int param_2,int param_3);
 // 00413050 FUN_00413050
-int fn_00413050(int param_1,int param_2,int param_3,int param_4,int param_5);
+int __stdcall fn_00413050(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 00413170 FUN_00413170
-int fn_00413170(int param_1,int param_2,int param_3,int param_4,undefined4 *param_5,int param_6);
+int __stdcall fn_00413170(int param_1,int param_2,int param_3,int param_4,undefined4 *param_5,int param_6);
 // 004137F0 FUN_004137f0
 undefined4
-fn_004137F0(RecoveredRecordView_004137F0_0E69B2C0 *param_1,int param_2,uint param_3,int param_4);
+__stdcall fn_004137F0(RecoveredRecordView_004137F0_0E69B2C0 *param_1,int param_2,uint param_3,int param_4);
 // 00413AF0 FUN_00413af0
-void fn_00413AF0(STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,int param_5);
+void __stdcall fn_00413AF0(STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,int param_5);
 // 00414980 FUN_00414980
-void fn_00414980(int param_1);
+void __stdcall fn_00414980(int param_1);
 // 00414A70 FUN_00414a70
-void fn_00414A70(int param_1,int param_2);
+void __stdcall fn_00414A70(int param_1,int param_2);
 // 00415050 FUN_00415050
-void fn_00415050(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5,
+void __stdcall fn_00415050(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5,
                  undefined4 param_6);
 // 00415160 STGroupBoatC::Way3DGrpDistribTgt
-int fn_00415160
+int __stdcall fn_00415160
               (STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,int param_5);
 // 00415590 STGroupBoatC::Way3DGrpGetDistrPoint
-uint * fn_00415590
+uint * __stdcall fn_00415590
                  (STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,undefined4 param_5
                  ,int param_6,int param_7,int param_8);
 // 004158E0 STGameObjC::STGameObjC
@@ -7700,9 +7700,9 @@ void __thiscall fn_00416840(void *st_this,undefined2 *param_1,undefined2 *param_
 // 004168B0 FUN_004168b0
 void __fastcall fn_004168B0(RecoveredRecord_004168B0_1FFF2915 *param_1);
 // 004168D0 FUN_004168d0
-undefined2 fn_004168D0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5);
+undefined2 __stdcall fn_004168D0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5);
 // 00416DB0 FUN_00416db0
-undefined2 fn_00416DB0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5);
+undefined2 __stdcall fn_00416DB0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5);
 // 004176C0 STBoatC::sub_004176C0
 uint __thiscall fn_004176C0(STBoatC *st_this,short param_1);
 // 00417740 FUN_00417740
@@ -7742,7 +7742,7 @@ undefined4 fn_00418CE0(void);
 // 00418D00 FUN_00418d00
 void fn_00418D00(void);
 // 00418D20 FUN_00418d20
-uint fn_00418D20(short param_1,short param_2,short param_3,short param_4,short param_5,
+uint __stdcall fn_00418D20(short param_1,short param_2,short param_3,short param_4,short param_5,
                  short param_6);
 // 00419A90 FUN_00419a90
 undefined4 __fastcall fn_00419A90(STFishC *param_1);
@@ -7768,45 +7768,45 @@ void __thiscall fn_00419DF0(STGameObjC *st_this);
 // 0041A680 STGameObjC::ResetSelfCheckFlag
 void __thiscall fn_0041A680(STGameObjC *st_this);
 // 0041AB60 FUN_0041ab60
-void fn_0041AB60(undefined4 *param_1);
+void __stdcall fn_0041AB60(undefined4 *param_1);
 // 0041AB90 FUN_0041ab90
-void fn_0041AB90(undefined4 *param_1);
+void __stdcall fn_0041AB90(undefined4 *param_1);
 // 0041ABC0 FUN_0041abc0
-void fn_0041ABC0(int *param_1);
+void __stdcall fn_0041ABC0(int *param_1);
 // 0041ABF0 FUN_0041abf0
-void fn_0041ABF0(int *param_1);
+void __stdcall fn_0041ABF0(int *param_1);
 // 0041AC40 FUN_0041ac40
-void fn_0041AC40(int *param_1);
+void __stdcall fn_0041AC40(int *param_1);
 // 0041AC90 FUN_0041ac90
-void fn_0041AC90(undefined4 *param_1);
+void __stdcall fn_0041AC90(undefined4 *param_1);
 // 0041ACC0 FUN_0041acc0
-void fn_0041ACC0(undefined4 *param_1);
+void __stdcall fn_0041ACC0(undefined4 *param_1);
 // 0041ACF0 FUN_0041acf0
-void fn_0041ACF0(undefined4 *param_1);
+void __stdcall fn_0041ACF0(undefined4 *param_1);
 // 0041AD20 FUN_0041ad20
-void fn_0041AD20(int *param_1);
+void __stdcall fn_0041AD20(int *param_1);
 // 0041AD50 FUN_0041ad50
-void fn_0041AD50(undefined4 *param_1);
+void __stdcall fn_0041AD50(undefined4 *param_1);
 // 0041AD80 FUN_0041ad80
-void fn_0041AD80(undefined4 *param_1);
+void __stdcall fn_0041AD80(undefined4 *param_1);
 // 0041ADB0 FUN_0041adb0
-void fn_0041ADB0(undefined4 *param_1);
+void __stdcall fn_0041ADB0(undefined4 *param_1);
 // 0041ADE0 FUN_0041ade0
-void fn_0041ADE0(undefined4 *param_1);
+void __stdcall fn_0041ADE0(undefined4 *param_1);
 // 0041AE10 FUN_0041ae10
-void fn_0041AE10(undefined4 *param_1);
+void __stdcall fn_0041AE10(undefined4 *param_1);
 // 0041AE40 FUN_0041ae40
 void __thiscall fn_0041AE40(void *st_this,undefined4 *param_1);
 // 0041AE80 FUN_0041ae80
 undefined4 __fastcall fn_0041AE80(int param_1);
 // 0041AEA0 FUN_0041aea0
-void fn_0041AEA0(undefined1 *param_1);
+void __stdcall fn_0041AEA0(undefined1 *param_1);
 // 0041AEC0 FUN_0041aec0
 void fn_0041AEC0(void);
 // 0041AEE0 FUN_0041aee0
-void fn_0041AEE0(void);
+void __stdcall fn_0041AEE0(void);
 // 0041AF10 FUN_0041af10
-void fn_0041AF10(void);
+void __stdcall fn_0041AF10(void);
 // 0041AF40 STGameObjC::GetMessage
 int __thiscall fn_0041AF40(STGameObjC *st_this,STMessage *message);
 // 0041C2C0 FUN_0041c2c0
@@ -7896,12 +7896,12 @@ void __fastcall fn_0041DA30(RecoveredRecord_STTorpC_0041DA30 *param_1);
 undefined4 fn_0041DBC0(void);
 // 0041DBE0 FUN_0041dbe0
 undefined4
-fn_0041DBE0(undefined4 param_1,undefined2 *param_2,undefined2 *param_3,undefined2 *param_4,
+__stdcall fn_0041DBE0(undefined4 param_1,undefined2 *param_2,undefined2 *param_3,undefined2 *param_4,
             undefined4 *param_5);
 // 0041DC20 FUN_0041dc20
 void fn_0041DC20(void);
 // 0041DC40 FUN_0041dc40
-uint * fn_0041DC40(undefined4 *param_1,short param_2,ushort param_3,short param_4);
+uint * __stdcall fn_0041DC40(undefined4 *param_1,short param_2,ushort param_3,short param_4);
 // 0041DD00 FUN_0041dd00
 void __thiscall fn_0041DD00(void *st_this,int param_1);
 // 0041E510 FUN_0041e510
@@ -7913,7 +7913,7 @@ uint __fastcall fn_0041F310(int param_1);
 // 0041F330 FUN_0041f330
 uint __fastcall fn_0041F330(TLOBaseTy *param_1);
 // 0041F350 FUN_0041f350
-undefined4 fn_0041F350(void);
+undefined4 __stdcall fn_0041F350(void);
 // 0041F370 FUN_0041f370
 undefined4 fn_0041F370(void);
 // 0041F390 FUN_0041f390
@@ -7950,9 +7950,9 @@ undefined4 __fastcall fn_00423120(RecoveredRecord_00423120_79B5B62D *param_1);
 // 00423140 FUN_00423140
 undefined4 fn_00423140(void);
 // 00423160 FUN_00423160
-void fn_00423160(void);
+void __stdcall fn_00423160(void);
 // 00423180 FUN_00423180
-void fn_00423180(void);
+void __stdcall fn_00423180(void);
 // 004231A0 FUN_004231a0
 undefined4 fn_004231A0(void);
 // 004231C0 FUN_004231c0
@@ -7998,7 +7998,7 @@ undefined4 __thiscall fn_00423D80(void *st_this,DArrayTy *groupContent);
 // 00423E00 FUN_00423e00
 void __fastcall fn_00423E00(void *param_1);
 // 00423E30 FUN_00423e30
-void fn_00423E30(int param_1,uint param_2,int param_3);
+void __stdcall fn_00423E30(int param_1,uint param_2,int param_3);
 // 00423E70 STGroupBoatC::sub_00423E70
 STGameObjC * __thiscall fn_00423E70(STGroupBoatC *st_this,ushort param_1);
 // 00423EA0 STGroupC::FUN_00423ea0
@@ -8075,17 +8075,17 @@ short * __cdecl fn_0042A290(cMf32 *param_1,char *text);
 // 0042A780 FUN_0042a780
 void __cdecl fn_0042A780(int *param_1);
 // 0042A860 FUN_0042a860
-void fn_0042A860(void);
+void __stdcall fn_0042A860(void);
 // 0042A940 STAllPlayersC::STAllPlayersC
 STAllPlayersC * __thiscall fn_0042A940(STAllPlayersC *st_this);
 // 0042A990 FUN_0042a990
-int fn_0042A990(char param_1);
+int __stdcall fn_0042A990(char param_1);
 // 0042A9C0 FUN_0042a9c0
-DArrayTy * fn_0042A9C0(char param_1);
+DArrayTy * __stdcall fn_0042A9C0(char param_1);
 // 0042A9F0 FUN_0042a9f0
-void fn_0042A9F0(STAllPlayersC *context,char param_2);
+void __stdcall fn_0042A9F0(STAllPlayersC *context,char param_2);
 // 0042AAC0 FUN_0042aac0
-void fn_0042AAC0(int param_1,uint param_2,int param_3);
+void __stdcall fn_0042AAC0(int param_1,uint param_2,int param_3);
 // 0042AB00 STAllPlayersC::GetGObjFromZone
 void __thiscall
 fn_0042AB00
@@ -8103,14 +8103,14 @@ fn_0042B1F0
           (STAllPlayersC *st_this,char param_1,short param_2,short param_3,short param_4,short param_5,
           short param_6,short param_7,int *param_8,int *param_9,int *param_10,int *param_11);
 // 0042B5B0 FUN_0042b5b0
-int fn_0042B5B0(char param_1,ushort param_2);
+int __stdcall fn_0042B5B0(char param_1,ushort param_2);
 // 0042B620 STAllPlayersC::GetObjPtr
 STGameObjC * __thiscall
 fn_0042B620
           (STAllPlayersC *st_this,char objPtr,ushort param_2,
           STAllPlayersC_GetObjPtr_param_3Enum param_3);
 // 0042B760 FUN_0042b760
-STGroupBoatC * fn_0042B760(char param_1,ushort param_2);
+STGroupBoatC * __stdcall fn_0042B760(char param_1,ushort param_2);
 // 0042B7D0 STAllPlayersC::AddObjsToGroup
 undefined4 __thiscall
 fn_0042B7D0
@@ -8142,7 +8142,7 @@ undefined4 __thiscall
 fn_0042C5F0
           (STAllPlayersC *st_this,char param_1,int param_2,char param_3,uint param_4);
 // 0042CDE0 STAllPlayersC::PushTV
-undefined4 fn_0042CDE0(char param_1,int param_2,int param_3,char param_4,short param_5);
+undefined4 __stdcall fn_0042CDE0(char param_1,int param_2,int param_3,char param_4,short param_5);
 // 0042CEF0 STAllPlayersC::DelObjFromSaveTmps
 void __thiscall
 fn_0042CEF0(STAllPlayersC *st_this,int param_1,char param_2,short param_3);
@@ -8159,9 +8159,9 @@ void __thiscall
 fn_0042D4F0
           (STAllPlayersC *st_this,char param_1,int param_2,int param_3,int param_4);
 // 0042D6B0 STAllPlayersC::RemoveActiveTV
-void fn_0042D6B0(char param_1);
+void __stdcall fn_0042D6B0(char param_1);
 // 0042D770 FUN_0042d770
-uint fn_0042D770(STAllPlayersC *context,char param_2,int *param_3);
+uint __stdcall fn_0042D770(STAllPlayersC *context,char param_2,int *param_3);
 // 0042D980 STAllPlayersC::GetActiveCenter
 undefined4 __thiscall
 fn_0042D980
@@ -8190,9 +8190,9 @@ undefined4 __thiscall
 fn_00430620
           (STAllPlayersC *st_this,short param_1,RecoveredRecordView_005EFAE0_855D930D *param_2);
 // 00430750 FUN_00430750
-undefined1 fn_00430750(Global_sub_00430750_param_1Enum param_1);
+undefined1 __stdcall fn_00430750(Global_sub_00430750_param_1Enum param_1);
 // 00430910 FUN_00430910
-undefined4 fn_00430910(int param_1);
+undefined4 __stdcall fn_00430910(int param_1);
 // 00430960 STAllPlayersC::UnRegisterTorpedo
 undefined4 __thiscall
 fn_00430960(STAllPlayersC *st_this,short param_1,int param_2);
@@ -8210,25 +8210,25 @@ fn_00433E90
 // 00435060 STAllPlayersC::SelfCheckObjControl
 void __thiscall fn_00435060(STAllPlayersC *st_this);
 // 004353B0 FUN_004353b0
-void fn_004353B0(uint param_1,uint param_2,uint param_3);
+void __stdcall fn_004353B0(uint param_1,uint param_2,uint param_3);
 // 004354E0 STAllPlayersC::ReplaceObject
 void __thiscall
 fn_004354E0(STAllPlayersC *st_this,char param_1,undefined4 param_2,undefined4 param_3);
 // 004357B0 FUN_004357b0
-int fn_004357B0(char playerId,AiPlrClassTy *aiPlayer);
+int __stdcall fn_004357B0(char playerId,AiPlrClassTy *aiPlayer);
 // 004357F0 FUN_004357f0
-AiPlrClassTy * fn_004357F0(char playerId);
+AiPlrClassTy * __stdcall fn_004357F0(char playerId);
 // 00435820 FUN_00435820
-int fn_00435820(int param_1,int param_2);
+int __stdcall fn_00435820(int param_1,int param_2);
 // 00435850 FUN_00435850
-ushort fn_00435850(char param_1,int param_2,int *param_3);
+ushort __stdcall fn_00435850(char param_1,int param_2,int *param_3);
 // 00435930 STAllPlayersC::GetCursorType
 short __thiscall
 fn_00435930
           (STAllPlayersC *st_this,Global_sub_00435B90_param_3Enum param_1,
           RecoveredRecordView_00435930_B686CBAB *param_2,undefined4 param_3,int *param_4);
 // 00435B90 FUN_00435b90
-short fn_00435B90(uint param_1,DArrayTy *param_2,Global_sub_00435B90_param_3Enum param_3,
+short __stdcall fn_00435B90(uint param_1,DArrayTy *param_2,Global_sub_00435B90_param_3Enum param_3,
                   int *param_4,undefined4 param_5,int *param_6);
 // 00436F20 STAllPlayersC::CmdToPlsObj
 void __thiscall fn_00436F20(STAllPlayersC *st_this,void *command);
@@ -8238,7 +8238,7 @@ void __thiscall fn_00438E30(STAllPlayersC *st_this,int param_1);
 void __thiscall fn_00439100(STAllPlayersC *st_this,int param_1);
 // 0043AAF0 STAllPlayersC::GetCamPoint
 undefined4
-fn_0043AAF0
+__stdcall fn_0043AAF0
           (short param_1,uint param_2,DArrayTy *param_3,uint param_4,int *param_5,int *param_6,
           int *param_7,uint *param_8);
 // 0043AE40 STAllPlayersC::SetActivePanel
@@ -8249,13 +8249,13 @@ void __thiscall
 fn_0043BEB0
           (STAllPlayersC *st_this,undefined4 param_1,RecoveredRecordView_0043BEB0_8330D129 *param_2);
 // 0043E420 FUN_0043e420
-uint * fn_0043E420(undefined4 *param_1,char param_2);
+uint * __stdcall fn_0043E420(undefined4 *param_1,char param_2);
 // 0043E460 FUN_0043e460
-short fn_0043E460(char param_1);
+short __stdcall fn_0043E460(char param_1);
 // 0043E4E0 STAllPlayersC::GetObjsList
-uint * fn_0043E4E0(char param_1);
+uint * __stdcall fn_0043E4E0(char param_1);
 // 0043E640 FUN_0043e640
-short fn_0043E640(char param_1,Global_sub_0043E640_param_2Enum param_2,int param_3,char param_4);
+short __stdcall fn_0043E640(char param_1,Global_sub_0043E640_param_2Enum param_2,int param_3,char param_4);
 // 0043E780 STAllPlayersC::GetTOBJList
 uint * __thiscall
 fn_0043E780
@@ -8263,10 +8263,10 @@ fn_0043E780
           int param_3,char param_4);
 // 0043E9A0 FUN_0043e9a0
 undefined4
-fn_0043E9A0(char param_1,Global_sub_0043E9A0_param_2Enum param_2,short param_3,short param_4,
+__stdcall fn_0043E9A0(char param_1,Global_sub_0043E9A0_param_2Enum param_2,short param_3,short param_4,
             short param_5,short param_6,short param_7,short param_8,int param_9,char param_10);
 // 0043EC20 FUN_0043ec20
-uint * fn_0043EC20(char param_1,Global_sub_0043EC20_param_2Enum param_2,short param_3,short param_4
+uint * __stdcall fn_0043EC20(char param_1,Global_sub_0043EC20_param_2Enum param_2,short param_3,short param_4
                    ,short param_5,short param_6,short param_7,short param_8,int param_9,
                    char param_10);
 // 0043EED0 STAllPlayersC::GetTOBJListFromDArr
@@ -8275,37 +8275,37 @@ fn_0043EED0
           (STAllPlayersC *st_this,uint param_1,RecoveredRecordView_0043EED0_30C6163F *param_2,
           STAllPlayersC_GetTOBJListFromDArr_param_3Enum param_3,int param_4,char param_5);
 // 0043F130 FUN_0043f130
-short fn_0043F130(char param_1,byte *param_2);
+short __stdcall fn_0043F130(char param_1,byte *param_2);
 // 0043F200 STAllPlayersC::GetTOBJList
 uint * __thiscall fn_0043F200(STAllPlayersC *st_this,char param_1,byte *param_2);
 // 0043F380 FUN_0043f380
 undefined4
-fn_0043F380(char param_1,byte *param_2,short param_3,short param_4,short param_5,short param_6,
+__stdcall fn_0043F380(char param_1,byte *param_2,short param_3,short param_4,short param_5,short param_6,
             short param_7,short param_8);
 // 0043F580 FUN_0043f580
-uint * fn_0043F580(char param_1,byte *param_2,short param_3,short param_4,short param_5,
+uint * __stdcall fn_0043F580(char param_1,byte *param_2,short param_3,short param_4,short param_5,
                    short param_6,short param_7,short param_8);
 // 0043F7B0 FUN_0043f7b0
-uint * fn_0043F7B0(byte param_1,int *param_2,uint *param_3,int param_4,int param_5,int *param_6,
+uint * __stdcall fn_0043F7B0(byte param_1,int *param_2,uint *param_3,int param_4,int param_5,int *param_6,
                    int param_7,int param_8,int param_9);
 // 0043FC50 FUN_0043fc50
-void fn_0043FC50(Global_sub_0043FC50_param_1Enum param_1,int param_2);
+void __stdcall fn_0043FC50(Global_sub_0043FC50_param_1Enum param_1,int param_2);
 // 00440600 STAllPlayersC::GetNInTmp
-uint fn_00440600(int param_1,int param_2);
+uint __stdcall fn_00440600(int param_1,int param_2);
 // 004406C0 LookupRecordByte
-byte fn_004406C0(char recordIndex);
+byte __stdcall fn_004406C0(char recordIndex);
 // 00440700 FUN_00440700
-void fn_00440700(int param_1);
+void __stdcall fn_00440700(int param_1);
 // 00440750 FUN_00440750
-void fn_00440750(int param_1);
+void __stdcall fn_00440750(int param_1);
 // 004407A0 FUN_004407a0
-void fn_004407A0(char param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_004407A0(char param_1,undefined4 param_2,undefined4 param_3);
 // 00440820 FUN_00440820
-void fn_00440820(int param_1,undefined4 param_2);
+void __stdcall fn_00440820(int param_1,undefined4 param_2);
 // 00440860 STAllPlayersC::_ChangeMD
 int __thiscall fn_00440860(STAllPlayersC *st_this,int param_1,int *param_2,uint param_3);
 // 00440990 STAllPlayersC::_ChangeDock
-void fn_00440990(STAllPlayersC *context,undefined4 param_2,int *param_3,uint param_4);
+void __stdcall fn_00440990(STAllPlayersC *context,undefined4 param_2,int *param_3,uint param_4);
 // 00440AA0 STAllPlayersC::_AssignDocks
 uint * __thiscall
 fn_00440AA0(STAllPlayersC *st_this,char param_1,DArrayTy *param_2,DArrayTy *param_3);
@@ -8314,7 +8314,7 @@ void __thiscall fn_00441CE0(STAllPlayersC *st_this,char param_1);
 // 00442300 STAllPlayersC::_AddMDPairs
 undefined4 __thiscall fn_00442300(STAllPlayersC *st_this,char param_1,uint param_2);
 // 00442B40 STAllPlayersC::_SubMDObject
-undefined4 fn_00442B40(STAllPlayersC *context,undefined4 *param_2,uint param_3);
+undefined4 __stdcall fn_00442B40(STAllPlayersC *context,undefined4 *param_2,uint param_3);
 // 00442E50 STAllPlayersC::_AssignMDPairs
 uint * __thiscall
 fn_00442E50
@@ -8327,7 +8327,7 @@ void __thiscall fn_00444E70(void *st_this,ushort *param_1);
 // 004455C0 STAllPlayersC::CreateBoat
 uint __thiscall fn_004455C0(STAllPlayersC *st_this,undefined4 *param_1);
 // 004458D0 STAllPlayersC::GetBoatWeaponInfo
-int fn_004458D0
+int __stdcall fn_004458D0
               (STAllPlayersC_GetBoatWeaponInfo_param_1Enum param_1,undefined4 *param_2,
               undefined4 *param_3,undefined4 *param_4);
 // 00445A40 STAllPlayersC::RegisterPGPair
@@ -8342,7 +8342,7 @@ fn_00446520(STAllPlayersC *st_this,char param_1,short param_2,int param_3);
 // 00446910 STAllPlayersC::DeletePGPairs
 void __thiscall fn_00446910(STAllPlayersC *st_this,char param_1);
 // 00446A70 FUN_00446a70
-void fn_00446A70(STAllPlayersC *context);
+void __stdcall fn_00446A70(STAllPlayersC *context);
 // 00446AA0 STAllPlayersC::OptimizeGuardBoats
 void __thiscall fn_00446AA0(STAllPlayersC *st_this,char param_1);
 // 00446F80 STAllPlayersC::DistributeGuardBoats
@@ -8353,14 +8353,14 @@ fn_00448120
           (STAllPlayersC *st_this,uint param_1,uint param_2,int param_3,short param_4,uint param_5,
           int param_6,int param_7,DArrayTy *param_8);
 // 00449A90 FUN_00449a90
-uint fn_00449A90(char param_1,short param_2);
+uint __stdcall fn_00449A90(char param_1,short param_2);
 // 00449B60 STAllPlayersC::DestroyObjectMsg
 undefined4 __thiscall
 fn_00449B60
           (STAllPlayersC *st_this,char param_1,uint param_2,
           STAllPlayersC_DestroyObjectMsg_param_3Enum param_3,undefined4 param_4);
 // 00449CE0 STAllPlayersC::RegisterArtefact
-int fn_00449CE0(ushort param_1,void *param_2);
+int __stdcall fn_00449CE0(ushort param_1,void *param_2);
 // 00449E60 STAllPlayersC::UnRegisterArtefact
 undefined4 __thiscall
 fn_00449E60
@@ -8376,23 +8376,23 @@ int __thiscall fn_0044A2C0(STAllPlayersC *st_this,ushort param_1,void *param_2);
 undefined4 __thiscall
 fn_0044A440(STAllPlayersC *st_this,uint param_1,STResourceC *param_2);
 // 0044A5B0 STAllPlayersC::RegisterContainer
-int fn_0044A5B0(ushort param_1,void *param_2);
+int __stdcall fn_0044A5B0(ushort param_1,void *param_2);
 // 0044A730 STAllPlayersC::UnRegisterContainer
 undefined4 __thiscall
 fn_0044A730
           (STAllPlayersC *st_this,uint param_1,RecoveredRecordView_0044A730_60F0F4F3 *param_2);
 // 0044A8A0 STAllPlayersC::RegisterBlot
-int fn_0044A8A0(ushort param_1,void *param_2);
+int __stdcall fn_0044A8A0(ushort param_1,void *param_2);
 // 0044AA20 STAllPlayersC::UnRegisterBlot
 undefined4 __thiscall
 fn_0044AA20
           (STAllPlayersC *st_this,uint param_1,RecoveredRecordView_0044AA20_60F0F4F3 *param_2);
 // 0044AB90 STAllPlayersC::CheckTmps
-int fn_0044AB90
+int __stdcall fn_0044AB90
               (char playerId,dword tempGroup,int objectType,char ownerPlayerId,DArrayTy *objectIds,
               short objectId);
 // 0044AF50 STAllPlayersC::PushTV
-void fn_0044AF50(char param_1,int param_2);
+void __stdcall fn_0044AF50(char param_1,int param_2);
 // 0044B030 STAllPlayersC::ActivateTV
 void __thiscall fn_0044B030(STAllPlayersC *st_this,char param_1,int param_2,int objPtr);
 // 0044B280 STAllPlayersC::CalibrateTmp
@@ -8415,23 +8415,23 @@ fn_0044C720
           (STAllPlayersC *st_this,int param_1,int param_2,int param_3,int param_4,int param_5,
           int *param_6);
 // 0044CC90 FUN_0044cc90
-void fn_0044CC90(uint param_1,DArrayTy *groupContent,undefined4 param_3);
+void __stdcall fn_0044CC90(uint param_1,DArrayTy *groupContent,undefined4 param_3);
 // 0044CD20 FUN_0044cd20
-void fn_0044CD20(uint param_1,DArrayTy *groupContent,undefined4 param_3);
+void __stdcall fn_0044CD20(uint param_1,DArrayTy *groupContent,undefined4 param_3);
 // 0044CDB0 FUN_0044cdb0
-void fn_0044CDB0(uint param_1,DArrayTy *groupContent,int param_3);
+void __stdcall fn_0044CDB0(uint param_1,DArrayTy *groupContent,int param_3);
 // 0044CE40 FUN_0044ce40
 uint __fastcall fn_0044CE40(STAllPlayersC *param_1);
 // 0044D320 FUN_0044d320
-byte * fn_0044D320(STAllPlayersC *context,Global_sub_0044D320_param_2Enum param_2);
+byte * __stdcall fn_0044D320(STAllPlayersC *context,Global_sub_0044D320_param_2Enum param_2);
 // 0044E1B0 FUN_0044e1b0
-int fn_0044E1B0(RecoveredRecord_004B31C0_F3AB8C37 *param_1);
+int __stdcall fn_0044E1B0(RecoveredRecord_004B31C0_F3AB8C37 *param_1);
 // 0044E1F0 FUN_0044e1f0
-undefined2 fn_0044E1F0(int param_1);
+undefined2 __stdcall fn_0044E1F0(int param_1);
 // 0044E220 FUN_0044e220
-void fn_0044E220(void);
+void __stdcall fn_0044E220(void);
 // 0044E260 FUN_0044e260
-void fn_0044E260(STAllPlayersC *context,uint param_2,uint param_3,uint param_4,int *param_5);
+void __stdcall fn_0044E260(STAllPlayersC *context,uint param_2,uint param_3,uint param_4,int *param_5);
 // 0044E660 FUN_0044e660
 void * __cdecl fn_0044E660(void);
 // 0044E690 STBoatC::STBoatC
@@ -8830,61 +8830,61 @@ void * __cdecl fn_00495950(void);
 // 00495980 DumpClassC::GetMessage
 int __thiscall fn_00495980(DumpClassC *st_this,STMessage *message);
 // 00495E50 FUN_00495e50
-void fn_00495E50(void);
+void __stdcall fn_00495E50(void);
 // 00495EA0 FUN_00495ea0
-void fn_00495EA0(void);
+void __stdcall fn_00495EA0(void);
 // 00495EC0 DumpClassC::WritePtr
 undefined4
-fn_00495EC0
+__stdcall fn_00495EC0
           (short param_1,short param_2,short param_3,byte param_4,
           RecoveredRecord_DumpClassC_00495EC0 *param_5);
 // 00495FF0 FUN_00495ff0
 undefined4
-fn_00495FF0(short param_1,short param_2,short param_3,byte param_4,
+__stdcall fn_00495FF0(short param_1,short param_2,short param_3,byte param_4,
             RecoveredRecordView_00495FF0_A2A90B23 *param_5);
 // 004960D0 FUN_004960d0
-int fn_004960D0(short param_1,short param_2,short param_3);
+int __stdcall fn_004960D0(short param_1,short param_2,short param_3);
 // 00496140 FUN_00496140
-int fn_00496140(short param_1,short param_2,short param_3);
+int __stdcall fn_00496140(short param_1,short param_2,short param_3);
 // 004961B0 FUN_004961b0
-int fn_004961B0(short param_1,short param_2,short param_3);
+int __stdcall fn_004961B0(short param_1,short param_2,short param_3);
 // 00496250 FUN_00496250
-int fn_00496250(int param_1,int param_2,int param_3);
+int __stdcall fn_00496250(int param_1,int param_2,int param_3);
 // 004969F0 FUN_004969f0
-void fn_004969F0(int param_1,int param_2,int param_3,int param_4,uint param_5,undefined4 param_6,
+void __stdcall fn_004969F0(int param_1,int param_2,int param_3,int param_4,uint param_5,undefined4 param_6,
                  uint param_7);
 // 00496A90 FUN_00496a90
-uint fn_00496A90(int param_1,int param_2,uint *param_3,undefined4 param_4,int param_5,uint *param_6
+uint __stdcall fn_00496A90(int param_1,int param_2,uint *param_3,undefined4 param_4,int param_5,uint *param_6
                  );
 // 00496B30 FUN_00496b30
-void fn_00496B30(uint param_1,int param_2,int param_3);
+void __stdcall fn_00496B30(uint param_1,int param_2,int param_3);
 // 00496CC0 FUN_00496cc0
-void fn_00496CC0(int param_1,int param_2,uint *param_3,undefined4 param_4,uint param_5,
+void __stdcall fn_00496CC0(int param_1,int param_2,uint *param_3,undefined4 param_4,uint param_5,
                  void *param_6);
 // 00496E40 DumpClassC::sub_00496E40
 void __thiscall
 fn_00496E40(DumpClassC *st_this,int param_1,int param_2,undefined4 param_3,int param_4);
 // 00496F00 FUN_00496f00
-undefined4 fn_00496F00(int param_1);
+undefined4 __stdcall fn_00496F00(int param_1);
 // 00496F70 FUN_00496f70
-void fn_00496F70(int param_1,int param_2,undefined4 param_3,int param_4);
+void __stdcall fn_00496F70(int param_1,int param_2,undefined4 param_3,int param_4);
 // 00497000 FUN_00497000
-void fn_00497000(void);
+void __stdcall fn_00497000(void);
 // 00497030 FUN_00497030
-int fn_00497030(int param_1,int param_2,int param_3,int param_4,int param_5);
+int __stdcall fn_00497030(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 00497110 FUN_00497110
-void fn_00497110(RecoveredRecordView_00497110_2502479B *param_1,
+void __stdcall fn_00497110(RecoveredRecordView_00497110_2502479B *param_1,
                  RecoveredRecordView_00497110_CEDB446E *param_2);
 // 00497370 FUN_00497370
-undefined4 fn_00497370(int param_1,int param_2,uint param_3,uint param_4,void *param_5);
+undefined4 __stdcall fn_00497370(int param_1,int param_2,uint param_3,uint param_4,void *param_5);
 // 004977C0 FUN_004977c0
-void fn_004977C0(int param_1,int *param_2,int param_3);
+void __stdcall fn_004977C0(int param_1,int *param_2,int param_3);
 // 00497850 FUN_00497850
 undefined4
-fn_00497850(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,uint param_7,
+__stdcall fn_00497850(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,uint param_7,
             int *param_8,int *param_9,int *param_10);
 // 00497920 FUN_00497920
-int fn_00497920(RecoveredRecord_STBoatC_0040AE40 *param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_00497920(RecoveredRecord_STBoatC_0040AE40 *param_1,int param_2,int param_3,int param_4);
 // 00497AF0 STGroupBoatC::STGroupBoatC
 STGroupBoatC * __thiscall fn_00497AF0(STGroupBoatC *st_this);
 // 00497CD0 STGroupBoatC::InitWay
@@ -9009,57 +9009,57 @@ OpticClassC * __cdecl fn_004A88F0(void);
 // 004A8920 OpticClassC::GetMessage
 int __thiscall fn_004A8920(OpticClassC *st_this,STMessage *message);
 // 004A8E00 FUN_004a8e00
-void fn_004A8E00(int param_1,int param_2,int param_3);
+void __stdcall fn_004A8E00(int param_1,int param_2,int param_3);
 // 004A8F20 FUN_004a8f20
-void fn_004A8F20(int param_1);
+void __stdcall fn_004A8F20(int param_1);
 // 004A8FC0 OpticClassC::InitOptic
 void __thiscall fn_004A8FC0(OpticClassC *st_this);
 // 004A9540 OpticClassC::ReInitOptic
 void __thiscall fn_004A9540(OpticClassC *st_this,int param_1);
 // 004A9990 FUN_004a9990
-void fn_004A9990(void);
+void __stdcall fn_004A9990(void);
 // 004A9B60 OpticClassC::sub_004A9B60
 void __thiscall
 fn_004A9B60(OpticClassC *st_this,int param_1,int param_2,int param_3,int param_4);
 // 004A9C80 FUN_004a9c80
-void fn_004A9C80(int param_1);
+void __stdcall fn_004A9C80(int param_1);
 // 004A9D60 FUN_004a9d60
-undefined4 fn_004A9D60(float param_1);
+undefined4 __stdcall fn_004A9D60(float param_1);
 // 004A9FB0 FUN_004a9fb0
-undefined4 fn_004A9FB0(float param_1);
+undefined4 __stdcall fn_004A9FB0(float param_1);
 // 004AA200 FUN_004aa200
-undefined4 fn_004AA200(float param_1);
+undefined4 __stdcall fn_004AA200(float param_1);
 // 004AA450 FUN_004aa450
-undefined4 fn_004AA450(float param_1);
+undefined4 __stdcall fn_004AA450(float param_1);
 // 004AA6A0 FUN_004aa6a0
-undefined4 fn_004AA6A0(float param_1);
+undefined4 __stdcall fn_004AA6A0(float param_1);
 // 004AA8D0 FUN_004aa8d0
-undefined4 fn_004AA8D0(float param_1);
+undefined4 __stdcall fn_004AA8D0(float param_1);
 // 004AAB00 FUN_004aab00
-undefined4 fn_004AAB00(float param_1);
+undefined4 __stdcall fn_004AAB00(float param_1);
 // 004AAD30 FUN_004aad30
-undefined4 fn_004AAD30(float param_1);
+undefined4 __stdcall fn_004AAD30(float param_1);
 // 004AAF60 FUN_004aaf60
-void fn_004AAF60(int param_1);
+void __stdcall fn_004AAF60(int param_1);
 // 004AB030 FUN_004ab030
-byte fn_004AB030(void);
+byte __stdcall fn_004AB030(void);
 // 004AB050 FUN_004ab050
-int fn_004AB050(void);
+int __stdcall fn_004AB050(void);
 // 004AB070 OpticClassC::sub_004AB070
 int __thiscall
 fn_004AB070
           (OpticClassC *st_this,OpticClassC_sub_004AB070_param_1Enum param_1,float param_2,int param_3,
           int param_4);
 // 004AB270 FUN_004ab270
-void fn_004AB270(int param_1);
+void __stdcall fn_004AB270(int param_1);
 // 004AB300 FUN_004ab300
-void fn_004AB300(int param_1);
+void __stdcall fn_004AB300(int param_1);
 // 004AB470 FUN_004ab470
-void fn_004AB470(uint *param_1,int param_2);
+void __stdcall fn_004AB470(uint *param_1,int param_2);
 // 004AB530 FUN_004ab530
-void fn_004AB530(int param_1,uint *param_2,int param_3);
+void __stdcall fn_004AB530(int param_1,uint *param_2,int param_3);
 // 004AB650 FUN_004ab650
-void fn_004AB650(void);
+void __stdcall fn_004AB650(void);
 // 004AB810 STT3DSprC::STT3DSprC
 STT3DSprC * __thiscall fn_004AB810(STT3DSprC *st_this);
 // 004AB880 STT3DSprC::LoadSequence
@@ -9179,10 +9179,10 @@ int __fastcall fn_004AD650(STT3DSprC *param_1);
 // 004AD670 FUN_004ad670
 int __thiscall fn_004AD670(void *st_this,char param_1);
 // 004AD6C0 FUN_004ad6c0
-int fn_004AD6C0(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall fn_004AD6C0(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_004AD6C0_4545EBEE *param_4);
 // 004AD740 FUN_004ad740
-int fn_004AD740(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall fn_004AD740(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_004AD740_D55C36BD *param_4);
 // 004AD790 STT3DSprC::SaveSpr
 undefined4 * __thiscall fn_004AD790(STT3DSprC *st_this,uint *param_1);
@@ -9242,7 +9242,7 @@ undefined4 __cdecl fn_004B2D10(byte param_1,int param_2,int param_3,int param_4)
 // 004B31C0 FUN_004b31c0
 undefined4 __cdecl fn_004B31C0(RecoveredRecord_004B31C0_F3AB8C37 *param_1,int param_2);
 // 004B33D0 FUN_004b33d0
-int fn_004B33D0(uint param_1,int *param_2);
+int __stdcall fn_004B33D0(uint param_1,int *param_2);
 // 004B6D20 FUN_004b6d20
 undefined4 __fastcall fn_004B6D20(void *param_1);
 // 004B6D70 FUN_004b6d70
@@ -9250,29 +9250,29 @@ undefined4 __fastcall fn_004B6D70(void *param_1,undefined4 param_2);
 // 004B6E30 FUN_004b6e30
 undefined4 __thiscall fn_004B6E30(void *st_this,int param_1,Global_sub_004B6E30_param_2Enum param_2);
 // 004B6FC0 FUN_004b6fc0
-undefined4 fn_004B6FC0(char param_1);
+undefined4 __stdcall fn_004B6FC0(char param_1);
 // 004B7030 FUN_004b7030
-uint fn_004B7030(char param_1);
+uint __stdcall fn_004B7030(char param_1);
 // 004B7080 FUN_004b7080
-int fn_004B7080(STAllPlayersC *context,uint param_2,int param_3);
+int __stdcall fn_004B7080(STAllPlayersC *context,uint param_2,int param_3);
 // 004B70D0 FUN_004b70d0
-int fn_004B70D0(STAllPlayersC *context,uint param_2,int param_3);
+int __stdcall fn_004B70D0(STAllPlayersC *context,uint param_2,int param_3);
 // 004B7140 FUN_004b7140
-int fn_004B7140(STAllPlayersC *context,uint param_2,int param_3);
+int __stdcall fn_004B7140(STAllPlayersC *context,uint param_2,int param_3);
 // 004B71C0 FUN_004b71c0
-int fn_004B71C0(char param_1);
+int __stdcall fn_004B71C0(char param_1);
 // 004B71F0 FUN_004b71f0
-int fn_004B71F0(STAllPlayersC *context,uint param_2,int param_3);
+int __stdcall fn_004B71F0(STAllPlayersC *context,uint param_2,int param_3);
 // 004B7240 FUN_004b7240
-int fn_004B7240(STAllPlayersC *context,uint param_2,int param_3);
+int __stdcall fn_004B7240(STAllPlayersC *context,uint param_2,int param_3);
 // 004B72B0 FUN_004b72b0
-int fn_004B72B0(char param_1);
+int __stdcall fn_004B72B0(char param_1);
 // 004B72E0 FUN_004b72e0
-int fn_004B72E0(char param_1,int param_2);
+int __stdcall fn_004B72E0(char param_1,int param_2);
 // 004B7350 FUN_004b7350
-undefined4 fn_004B7350(uint param_1,Global_sub_004B7350_param_2Enum param_2);
+undefined4 __stdcall fn_004B7350(uint param_1,Global_sub_004B7350_param_2Enum param_2);
 // 004B7520 FUN_004b7520
-int fn_004B7520(uint param_1,Global_sub_004B7520_param_2Enum param_2);
+int __stdcall fn_004B7520(uint param_1,Global_sub_004B7520_param_2Enum param_2);
 // 004B76D0 STAllPlayersC::sub_004B76D0
 void __thiscall fn_004B76D0(STAllPlayersC *st_this,uint param_1,int param_2);
 // 004B7710 STAllPlayersC::sub_004B7710
@@ -9284,7 +9284,7 @@ int __thiscall fn_004B79C0(STAllPlayersC *st_this,char param_1,int param_2);
 // 004B7A60 FUN_004b7a60
 void __fastcall fn_004B7A60(RecoveredRecord_004B7A60_1232A2D3 *param_1);
 // 004B7A80 FUN_004b7a80
-undefined4 fn_004B7A80(void);
+undefined4 __stdcall fn_004B7A80(void);
 // 004B7AA0 FUN_004b7aa0
 undefined4 __fastcall fn_004B7AA0(TLOBaseTy *param_1);
 // 004B7B20 FUN_004b7b20
@@ -9343,7 +9343,7 @@ undefined4 __fastcall fn_004BE1A0(int *param_1);
 // 004BE1D0 TLOBaseTy::sub_004BE1D0
 uint __thiscall fn_004BE1D0(TLOBaseTy *st_this);
 // 004BE200 FUN_004be200
-void fn_004BE200(void);
+void __stdcall fn_004BE200(void);
 // 004BE220 TLOBaseTy::sub_004BE220
 dword __thiscall fn_004BE220(TLOBaseTy *st_this);
 // 004BE240 TLOBaseTy::sub_004BE240
@@ -9399,7 +9399,7 @@ uint __fastcall fn_004C3000(int param_1);
 // 004C3020 FUN_004c3020
 undefined4 __fastcall fn_004C3020(RecoveredRecordView_004C3020_65C82BB8 *param_1);
 // 004C3480 FUN_004c3480
-void fn_004C3480(void);
+void __stdcall fn_004C3480(void);
 // 004C34A0 TLOBaseTy::sub_004C34A0
 undefined4 __thiscall fn_004C34A0(TLOBaseTy *st_this,int param_1);
 // 004C3570 TLOBaseTy::fireProc
@@ -9523,7 +9523,7 @@ fn_004CAFC0
           (TLOBaseTy *st_this,TLOBaseTy_sub_004CAFC0_param_1Enum param_1,uint param_2,uint *param_3,
           uint *param_4);
 // 004CBA10 FUN_004cba10
-int fn_004CBA10(void);
+int __stdcall fn_004CBA10(void);
 // 004CBA30 TLOBaseTy::sub_004CBA30
 undefined4 __thiscall fn_004CBA30(TLOBaseTy *st_this);
 // 004CBAD0 FUN_004cbad0
@@ -9621,9 +9621,9 @@ undefined4 __thiscall fn_004CEB00(TLOBaseTy *st_this,int param_1);
 // 004CF3E0 FUN_004cf3e0
 undefined4 __thiscall fn_004CF3E0(void *st_this,int param_1);
 // 004CF410 FUN_004cf410
-undefined4 fn_004CF410(void);
+undefined4 __stdcall fn_004CF410(void);
 // 004CF430 FUN_004cf430
-uint fn_004CF430(void);
+uint __stdcall fn_004CF430(void);
 // 004CF450 FUN_004cf450
 undefined4 __thiscall fn_004CF450(void *st_this,int param_1);
 // 004CF4E0 TLOBaseTy::FUN_004cf4e0
@@ -9657,11 +9657,11 @@ undefined4 __fastcall fn_004D0310(TLOBaseTy *param_1);
 // 004D0670 FUN_004d0670
 undefined4 __fastcall fn_004D0670(RecoveredRecordView_004D0670_0B3E93E7 *param_1);
 // 004D08C0 FUN_004d08c0
-undefined4 fn_004D08C0(void);
+undefined4 __stdcall fn_004D08C0(void);
 // 004D08E0 FUN_004d08e0
-undefined4 fn_004D08E0(void);
+undefined4 __stdcall fn_004D08E0(void);
 // 004D0900 FUN_004d0900
-undefined4 fn_004D0900(void);
+undefined4 __stdcall fn_004D0900(void);
 // 004D0920 TLOFakeTy::TLOFakeTy
 TLOFakeTy * __thiscall fn_004D0920(TLOFakeTy *st_this);
 // 004D0970 TLOFakeTy::sub_004D0970
@@ -9673,7 +9673,7 @@ int __thiscall fn_004D0B90(TLOFakeTy *st_this,STMessage *message);
 // 004D0ED0 CreateTLOFake
 TLOFakeTy * __cdecl fn_004D0ED0(void);
 // 004D0F00 FUN_004d0f00
-int fn_004D0F00(void);
+int __stdcall fn_004D0F00(void);
 // 004D0F80 FUN_004d0f80
 undefined4 fn_004D0F80(void);
 // 004D0FA0 FUN_004d0fa0
@@ -9744,9 +9744,9 @@ undefined4 __fastcall fn_004D7270(RecoveredRecordView_004D7270_E82BF26F *param_1
 // 004D7390 FUN_004d7390
 undefined4 __fastcall fn_004D7390(RecoveredRecord_004D7040_D83D570C *param_1);
 // 004D73B0 FUN_004d73b0
-undefined4 fn_004D73B0(char param_1);
+undefined4 __stdcall fn_004D73B0(char param_1);
 // 004D7430 FUN_004d7430
-uint fn_004D7430(char param_1);
+uint __stdcall fn_004D7430(char param_1);
 // 004D7480 STAllPlayersC::sub_004D7480
 undefined4 __thiscall
 fn_004D7480
@@ -9761,81 +9761,81 @@ fn_004D76E0
           (STAllPlayersC *st_this,char param_1,int param_2,int *param_3,int param_4,int param_5,
           int param_6,int param_7);
 // 004D78E0 FUN_004d78e0
-undefined4 fn_004D78E0(char param_1);
+undefined4 __stdcall fn_004D78E0(char param_1);
 // 004D7B10 FUN_004d7b10
-int fn_004D7B10(char param_1,int param_2);
+int __stdcall fn_004D7B10(char param_1,int param_2);
 // 004D7B50 FUN_004d7b50
-int fn_004D7B50(char param_1,int param_2);
+int __stdcall fn_004D7B50(char param_1,int param_2);
 // 004D7B90 FUN_004d7b90
-int fn_004D7B90(char param_1,int param_2);
+int __stdcall fn_004D7B90(char param_1,int param_2);
 // 004D7BD0 FUN_004d7bd0
-int fn_004D7BD0(char param_1,int param_2);
+int __stdcall fn_004D7BD0(char param_1,int param_2);
 // 004D7C10 FUN_004d7c10
-undefined4 fn_004D7C10(char param_1,int param_2,int param_3,int param_4);
+undefined4 __stdcall fn_004D7C10(char param_1,int param_2,int param_3,int param_4);
 // 004D7D30 FUN_004d7d30
-undefined4 fn_004D7D30(char param_1,int param_2,int param_3,int param_4);
+undefined4 __stdcall fn_004D7D30(char param_1,int param_2,int param_3,int param_4);
 // 004D7E50 FUN_004d7e50
-undefined4 fn_004D7E50(char param_1,int param_2,int param_3,int param_4);
+undefined4 __stdcall fn_004D7E50(char param_1,int param_2,int param_3,int param_4);
 // 004D7F70 FUN_004d7f70
-undefined4 fn_004D7F70(char param_1,int param_2,int param_3,int param_4);
+undefined4 __stdcall fn_004D7F70(char param_1,int param_2,int param_3,int param_4);
 // 004D8080 FUN_004d8080
-uint fn_004D8080(char param_1,int param_2,undefined4 param_3);
+uint __stdcall fn_004D8080(char param_1,int param_2,undefined4 param_3);
 // 004D80D0 FUN_004d80d0
-undefined4 fn_004D80D0(char param_1,int param_2);
+undefined4 __stdcall fn_004D80D0(char param_1,int param_2);
 // 004D8110 FUN_004d8110
-undefined4 fn_004D8110(undefined4 param_1);
+undefined4 __stdcall fn_004D8110(undefined4 param_1);
 // 004D8190 FUN_004d8190
-void fn_004D8190(void);
+void __stdcall fn_004D8190(void);
 // 004D8230 FUN_004d8230
-int fn_004D8230(void);
+int __stdcall fn_004D8230(void);
 // 004D8250 FUN_004d8250
-int fn_004D8250(void);
+int __stdcall fn_004D8250(void);
 // 004D8280 FUN_004d8280
-int fn_004D8280(void);
+int __stdcall fn_004D8280(void);
 // 004D82B0 FUN_004d82b0
-int fn_004D82B0(int param_1);
+int __stdcall fn_004D82B0(int param_1);
 // 004D8320 FUN_004d8320
-undefined4 fn_004D8320(undefined4 param_1);
+undefined4 __stdcall fn_004D8320(undefined4 param_1);
 // 004D8360 FUN_004d8360
-undefined4 fn_004D8360(void);
+undefined4 __stdcall fn_004D8360(void);
 // 004D83D0 FUN_004d83d0
-undefined4 fn_004D83D0(undefined1 param_1,int param_2,int param_3,uint param_4,int param_5);
+undefined4 __stdcall fn_004D83D0(undefined1 param_1,int param_2,int param_3,uint param_4,int param_5);
 // 004D84E0 FUN_004d84e0
-uint fn_004D84E0(int param_1);
+uint __stdcall fn_004D84E0(int param_1);
 // 004D8530 FUN_004d8530
-void fn_004D8530(STResourceC *param_1);
+void __stdcall fn_004D8530(STResourceC *param_1);
 // 004D85B0 FUN_004d85b0
-void fn_004D85B0(uint param_1);
+void __stdcall fn_004D85B0(uint param_1);
 // 004D85E0 FUN_004d85e0
-uint * fn_004D85E0(int param_1,int param_2,int param_3);
+uint * __stdcall fn_004D85E0(int param_1,int param_2,int param_3);
 // 004D86A0 FUN_004d86a0
-undefined4 fn_004D86A0(STAllPlayersC *context,uint param_2,int param_3);
+undefined4 __stdcall fn_004D86A0(STAllPlayersC *context,uint param_2,int param_3);
 // 004D8760 FUN_004d8760
-uint fn_004D8760(int param_1);
+uint __stdcall fn_004D8760(int param_1);
 // 004D87B0 FUN_004d87b0
-int fn_004D87B0(char param_1,int param_2);
+int __stdcall fn_004D87B0(char param_1,int param_2);
 // 004D8800 FUN_004d8800
-int fn_004D8800(char param_1,int param_2);
+int __stdcall fn_004D8800(char param_1,int param_2);
 // 004D8870 FUN_004d8870
-int fn_004D8870(char param_1);
+int __stdcall fn_004D8870(char param_1);
 // 004D88B0 FUN_004d88b0
-undefined4 fn_004D88B0(char param_1,undefined4 param_2);
+undefined4 __stdcall fn_004D88B0(char param_1,undefined4 param_2);
 // 004D88F0 FUN_004d88f0
-int fn_004D88F0(char param_1,int param_2);
+int __stdcall fn_004D88F0(char param_1,int param_2);
 // 004D8940 FUN_004d8940
-int fn_004D8940(char param_1,int param_2);
+int __stdcall fn_004D8940(char param_1,int param_2);
 // 004D89B0 FUN_004d89b0
-int fn_004D89B0(char param_1);
+int __stdcall fn_004D89B0(char param_1);
 // 004D89F0 FUN_004d89f0
-undefined4 fn_004D89F0(char param_1,undefined4 param_2);
+undefined4 __stdcall fn_004D89F0(char param_1,undefined4 param_2);
 // 004D8A30 FUN_004d8a30
-int fn_004D8A30(char param_1,int param_2);
+int __stdcall fn_004D8A30(char param_1,int param_2);
 // 004D8A80 FUN_004d8a80
-int fn_004D8A80(char param_1,int param_2);
+int __stdcall fn_004D8A80(char param_1,int param_2);
 // 004D8AF0 FUN_004d8af0
-int fn_004D8AF0(char param_1);
+int __stdcall fn_004D8AF0(char param_1);
 // 004D8B30 FUN_004d8b30
-undefined4 fn_004D8B30(char param_1,undefined4 param_2);
+undefined4 __stdcall fn_004D8B30(char param_1,undefined4 param_2);
 // 004D8B70 STAllPlayersC::sub_004D8B70
 undefined4 __thiscall fn_004D8B70(STAllPlayersC *st_this,char param_1);
 // 004D8D00 FUN_004d8d00
@@ -9859,7 +9859,7 @@ undefined4 __fastcall fn_004D95A0(RecoveredRecord_004D95A0_E0EC0EDA *param_1);
 // 004D9620 FUN_004d9620
 undefined4 __fastcall fn_004D9620(RecoveredRecord_004D9620_0A743BB7 *param_1);
 // 004D96B0 FUN_004d96b0
-undefined4 fn_004D96B0(void);
+undefined4 __stdcall fn_004D96B0(void);
 // 004D9700 FUN_004d9700
 undefined4 __fastcall fn_004D9700(TLOBaseTy *param_1);
 // 004D9790 FUN_004d9790
@@ -9875,7 +9875,7 @@ undefined4 __fastcall fn_004D9BD0(RecoveredRecordView_004D9BD0_719E5213 *param_1
 // 004D9C20 FUN_004d9c20
 undefined4 __fastcall fn_004D9C20(TLOBaseTy *param_1);
 // 004D9C60 FUN_004d9c60
-undefined4 fn_004D9C60(void);
+undefined4 __stdcall fn_004D9C60(void);
 // 004D9C80 FUN_004d9c80
 undefined4 __fastcall fn_004D9C80(RecoveredRecordView_004D9C80_63C53606 *param_1);
 // 004D9FE0 FUN_004d9fe0
@@ -9892,18 +9892,18 @@ fn_004DA390(STAllPlayersC *st_this,uint param_1,byte *param_2,int param_3);
 // 004DA9C0 FUN_004da9c0
 undefined4 __fastcall fn_004DA9C0(undefined4 param_1);
 // 004DB020 FUN_004db020
-undefined4 fn_004DB020(int param_1,undefined4 param_2);
+undefined4 __stdcall fn_004DB020(int param_1,undefined4 param_2);
 // 004DB0A0 FUN_004db0a0
-undefined4 fn_004DB0A0(int param_1);
+undefined4 __stdcall fn_004DB0A0(int param_1);
 // 004DB0F0 FUN_004db0f0
-undefined4 fn_004DB0F0(int param_1);
+undefined4 __stdcall fn_004DB0F0(int param_1);
 // 004DB160 STAllPlayersC::sub_004DB160
 void __thiscall
 fn_004DB160
           (STAllPlayersC *st_this,int param_1,undefined4 param_2,int *param_3,int *param_4,int *param_5
           ,int *param_6);
 // 004DB980 FUN_004db980
-STWorldObject * fn_004DB980(short param_1,short param_2,short param_3,byte param_4);
+STWorldObject * __stdcall fn_004DB980(short param_1,short param_2,short param_3,byte param_4);
 // 004DBA20 FUN_004dba20
 void __fastcall fn_004DBA20(RecoveredRecordView_004DBA20_33E5A864 *param_1);
 // 004DBA70 FUN_004dba70
@@ -9924,9 +9924,9 @@ void __thiscall fn_004DC150(TLOBaseTy *st_this);
 // 004DC1E0 FUN_004dc1e0
 void __fastcall fn_004DC1E0(RecoveredRecordView_004DC1E0_3FE86E1C *param_1);
 // 004DC220 FUN_004dc220
-undefined4 fn_004DC220(void);
+undefined4 __stdcall fn_004DC220(void);
 // 004DC240 FUN_004dc240
-undefined4 fn_004DC240(void);
+undefined4 __stdcall fn_004DC240(void);
 // 004DC260 FUN_004dc260
 undefined4 __fastcall fn_004DC260(TLOBaseTy *param_1);
 // 004DC470 FUN_004dc470
@@ -9962,7 +9962,7 @@ undefined4 __fastcall fn_004DCE00(RecoveredRecordView_004DCE00_6036DD04 *param_1
 // 004DD070 FUN_004dd070
 undefined4 __fastcall fn_004DD070(RecoveredRecordView_004DD070_2A8B2A30 *param_1);
 // 004DD240 FUN_004dd240
-undefined4 fn_004DD240(void);
+undefined4 __stdcall fn_004DD240(void);
 // 004DD260 FUN_004dd260
 undefined4 __fastcall fn_004DD260(RecoveredRecordView_004DD260_80F87573 *param_1);
 // 004DD2B0 FUN_004dd2b0
@@ -10015,7 +10015,7 @@ undefined4 __thiscall fn_004DE1E0(void *st_this,Global_sub_004DE1E0_param_1Enum 
 // 004DE300 FUN_004de300
 undefined4 __thiscall fn_004DE300(void *st_this,Global_sub_004DE300_param_1Enum param_1);
 // 004DE410 FUN_004de410
-int fn_004DE410(void *param_1,int param_2,int param_3);
+int __stdcall fn_004DE410(void *param_1,int param_2,int param_3);
 // 004DE4F0 FUN_004de4f0
 int __thiscall fn_004DE4F0(void *st_this,int param_1);
 // 004DE7B0 FUN_004de7b0
@@ -10062,7 +10062,7 @@ fn_004DF6F0(void *st_this,TLOBaseTy_sub_004CAFC0_param_1Enum param_1,int param_2
 // 004DF8C0 FUN_004df8c0
 undefined4 __fastcall fn_004DF8C0(RecoveredRecord_004DF8C0_2C62FB74 *param_1);
 // 004DF8F0 FUN_004df8f0
-undefined4 fn_004DF8F0(void);
+undefined4 __stdcall fn_004DF8F0(void);
 // 004DF910 FUN_004df910
 int __fastcall fn_004DF910(RecoveredRecord_004DF910_541A5D53 *param_1);
 // 004DF950 FUN_004df950
@@ -10072,7 +10072,7 @@ undefined4 __thiscall fn_004DF9F0(TLOBaseTy *st_this);
 // 004DFB00 FUN_004dfb00
 undefined4 __fastcall fn_004DFB00(RecoveredRecordView_004DFB00_7DEE7A43 *param_1);
 // 004DFB90 FUN_004dfb90
-int fn_004DFB90(uint param_1,int param_2,RecoveredRecord_004DFB90_1056A84E *param_3);
+int __stdcall fn_004DFB90(uint param_1,int param_2,RecoveredRecord_004DFB90_1056A84E *param_3);
 // 004DFC70 FUN_004dfc70
 int __thiscall fn_004DFC70(void *st_this,int *param_1);
 // 004DFE90 FUN_004dfe90
@@ -10161,37 +10161,37 @@ undefined4 __fastcall fn_004E3880(RecoveredRecordView_004E3880_20FD9D65 *param_1
 // 004E3910 FUN_004e3910
 undefined4 __fastcall fn_004E3910(int *param_1);
 // 004E4070 FUN_004e4070
-undefined4 fn_004E4070(void);
+undefined4 __stdcall fn_004E4070(void);
 // 004E4090 FUN_004e4090
-undefined4 fn_004E4090(int param_1);
+undefined4 __stdcall fn_004E4090(int param_1);
 // 004E40C0 FUN_004e40c0
-int fn_004E40C0(int param_1);
+int __stdcall fn_004E40C0(int param_1);
 // 004E4100 FUN_004e4100
-int fn_004E4100(int param_1);
+int __stdcall fn_004E4100(int param_1);
 // 004E4140 FUN_004e4140
-int fn_004E4140(int param_1);
+int __stdcall fn_004E4140(int param_1);
 // 004E4180 FUN_004e4180
-int fn_004E4180(int param_1);
+int __stdcall fn_004E4180(int param_1);
 // 004E41C0 FUN_004e41c0
-int fn_004E41C0(int param_1);
+int __stdcall fn_004E41C0(int param_1);
 // 004E41F0 FUN_004e41f0
-void fn_004E41F0(int param_1,undefined4 param_2);
+void __stdcall fn_004E41F0(int param_1,undefined4 param_2);
 // 004E4230 FUN_004e4230
-int fn_004E4230(int param_1,int param_2);
+int __stdcall fn_004E4230(int param_1,int param_2);
 // 004E4270 STAllPlayersC::sub_004E4270
 void __thiscall fn_004E4270(STAllPlayersC *st_this,int param_1,int param_2);
 // 004E42E0 FUN_004e42e0
-uint fn_004E42E0(int param_1);
+uint __stdcall fn_004E42E0(int param_1);
 // 004E4330 FUN_004e4330
-int fn_004E4330(int param_1,int param_2);
+int __stdcall fn_004E4330(int param_1,int param_2);
 // 004E4380 FUN_004e4380
-int fn_004E4380(int param_1,int param_2);
+int __stdcall fn_004E4380(int param_1,int param_2);
 // 004E43C0 FUN_004e43c0
-int fn_004E43C0(int param_1,int param_2);
+int __stdcall fn_004E43C0(int param_1,int param_2);
 // 004E4410 FUN_004e4410
-int fn_004E4410(byte *param_1);
+int __stdcall fn_004E4410(byte *param_1);
 // 004E4440 FUN_004e4440
-void fn_004E4440(int param_1,undefined4 param_2);
+void __stdcall fn_004E4440(int param_1,undefined4 param_2);
 // 004E4480 FUN_004e4480
 undefined4 __fastcall fn_004E4480(RecoveredRecord_004E4480_A040BC9C *param_1);
 // 004E4520 FUN_004e4520
@@ -10203,7 +10203,7 @@ undefined4 __fastcall fn_004E4670(void *param_1);
 // 004E46F0 FUN_004e46f0
 undefined4 __fastcall fn_004E46F0(int *param_1);
 // 004E48D0 FUN_004e48d0
-undefined4 fn_004E48D0(void);
+undefined4 __stdcall fn_004E48D0(void);
 // 004E48F0 FUN_004e48f0
 undefined4 __fastcall fn_004E48F0(RecoveredRecord_004E48F0_57009E81 *param_1);
 // 004E4990 FUN_004e4990
@@ -10223,94 +10223,94 @@ undefined4 __fastcall fn_004E4F30(STMineSetC *param_1);
 // 004E5140 FUN_004e5140
 void __cdecl fn_004E5140(int param_1);
 // 004E51B0 FUN_004e51b0
-undefined4 fn_004E51B0(int *param_1,uint *param_2,uint *param_3);
+undefined4 __stdcall fn_004E51B0(int *param_1,uint *param_2,uint *param_3);
 // 004E5910 FUN_004e5910
-int fn_004E5910(int param_1,uint param_2);
+int __stdcall fn_004E5910(int param_1,uint param_2);
 // 004E5990 FUN_004e5990
-int fn_004E5990(int param_1,uint param_2,int param_3);
+int __stdcall fn_004E5990(int param_1,uint param_2,int param_3);
 // 004E5A10 FUN_004e5a10
-void fn_004E5A10(int param_1,uint param_2);
+void __stdcall fn_004E5A10(int param_1,uint param_2);
 // 004E5A80 FUN_004e5a80
-void fn_004E5A80(int param_1,uint param_2);
+void __stdcall fn_004E5A80(int param_1,uint param_2);
 // 004E5AF0 FUN_004e5af0
-void fn_004E5AF0(int param_1,uint param_2,int param_3);
+void __stdcall fn_004E5AF0(int param_1,uint param_2,int param_3);
 // 004E5B80 FUN_004e5b80
-void fn_004E5B80(int param_1,uint param_2,int param_3);
+void __stdcall fn_004E5B80(int param_1,uint param_2,int param_3);
 // 004E5C40 FUN_004e5c40
-bool fn_004E5C40(byte *param_1,uint param_2);
+bool __stdcall fn_004E5C40(byte *param_1,uint param_2);
 // 004E5CC0 STAllPlayersC::sub_004E5CC0
 int __thiscall fn_004E5CC0(STAllPlayersC *st_this,int param_1,uint param_2,int param_3);
 // 004E5D50 FUN_004e5d50
-void fn_004E5D50(int param_1,uint param_2);
+void __stdcall fn_004E5D50(int param_1,uint param_2);
 // 004E5DC0 FUN_004e5dc0
-void fn_004E5DC0(int param_1,uint param_2);
+void __stdcall fn_004E5DC0(int param_1,uint param_2);
 // 004E5E30 FUN_004e5e30
-int fn_004E5E30(int param_1,uint *param_2);
+int __stdcall fn_004E5E30(int param_1,uint *param_2);
 // 004E5EB0 FUN_004e5eb0
-void fn_004E5EB0(byte *param_1,uint param_2);
+void __stdcall fn_004E5EB0(byte *param_1,uint param_2);
 // 004E5F20 FUN_004e5f20
-void fn_004E5F20(byte *param_1,uint param_2);
+void __stdcall fn_004E5F20(byte *param_1,uint param_2);
 // 004E5F90 FUN_004e5f90
-int fn_004E5F90(int param_1,uint param_2);
+int __stdcall fn_004E5F90(int param_1,uint param_2);
 // 004E6010 FUN_004e6010
-int fn_004E6010(byte *param_1,int param_2);
+int __stdcall fn_004E6010(byte *param_1,int param_2);
 // 004E6080 FUN_004e6080
-void fn_004E6080(int param_1,int param_2,undefined4 param_3);
+void __stdcall fn_004E6080(int param_1,int param_2,undefined4 param_3);
 // 004E60D0 FUN_004e60d0
-undefined4 fn_004E60D0(int param_1,int param_2);
+undefined4 __stdcall fn_004E60D0(int param_1,int param_2);
 // 004E6140 FUN_004e6140
-int fn_004E6140(int param_1,int param_2);
+int __stdcall fn_004E6140(int param_1,int param_2);
 // 004E6190 FUN_004e6190
-void fn_004E6190(STAllPlayersC *context,int param_2,uint param_3);
+void __stdcall fn_004E6190(STAllPlayersC *context,int param_2,uint param_3);
 // 004E6210 FUN_004e6210
-void fn_004E6210(int param_1,int param_2);
+void __stdcall fn_004E6210(int param_1,int param_2);
 // 004E6280 FUN_004e6280
-undefined4 fn_004E6280(int param_1,uint param_2);
+undefined4 __stdcall fn_004E6280(int param_1,uint param_2);
 // 004E6310 STAllPlayersC::sub_004E6310
 void __thiscall
 fn_004E6310(STAllPlayersC *st_this,byte *param_1,uint param_2,uint param_3);
 // 004E6680 FUN_004e6680
-void fn_004E6680(int param_1);
+void __stdcall fn_004E6680(int param_1);
 // 004E68A0 FUN_004e68a0
-void fn_004E68A0(byte *param_1,undefined1 *param_2,uint param_3,undefined4 *param_4);
+void __stdcall fn_004E68A0(byte *param_1,undefined1 *param_2,uint param_3,undefined4 *param_4);
 // 004E6A80 FUN_004e6a80
-int fn_004E6A80(byte *param_1,int param_2);
+int __stdcall fn_004E6A80(byte *param_1,int param_2);
 // 004E6B40 FUN_004e6b40
-void fn_004E6B40(byte *param_1,void *param_2,uint *param_3);
+void __stdcall fn_004E6B40(byte *param_1,void *param_2,uint *param_3);
 // 004E6C20 STAllPlayersC::sub_004E6C20
 int __thiscall fn_004E6C20(STAllPlayersC *st_this,byte *param_1,int param_2);
 // 004E6D00 FUN_004e6d00
-void fn_004E6D00(STAllPlayersC *context,byte *param_2,void *param_3,uint *param_4);
+void __stdcall fn_004E6D00(STAllPlayersC *context,byte *param_2,void *param_3,uint *param_4);
 // 004E6E10 FUN_004e6e10
-void fn_004E6E10(int param_1,uint param_2,undefined4 *param_3,undefined4 *param_4);
+void __stdcall fn_004E6E10(int param_1,uint param_2,undefined4 *param_3,undefined4 *param_4);
 // 004E6F00 FUN_004e6f00
-int fn_004E6F00(int param_1);
+int __stdcall fn_004E6F00(int param_1);
 // 004E6FE0 STAllPlayersC::sub_004E6FE0
 int __thiscall fn_004E6FE0(STAllPlayersC *st_this,int param_1);
 // 004E70F0 FUN_004e70f0
-void fn_004E70F0(int param_1,int param_2,int param_3,uint *param_4);
+void __stdcall fn_004E70F0(int param_1,int param_2,int param_3,uint *param_4);
 // 004E7230 FUN_004e7230
-void fn_004E7230(int param_1,int param_2,undefined4 *param_3,undefined4 *param_4);
+void __stdcall fn_004E7230(int param_1,int param_2,undefined4 *param_3,undefined4 *param_4);
 // 004E7390 FUN_004e7390
-void fn_004E7390(STAllPlayersC *context,byte *param_2,uint param_3,uint param_4,int param_5);
+void __stdcall fn_004E7390(STAllPlayersC *context,byte *param_2,uint param_3,uint param_4,int param_5);
 // 004E75F0 STAllPlayersC::sub_004E75F0
 void __thiscall fn_004E75F0(STAllPlayersC *st_this,int param_1);
 // 004E76E0 FUN_004e76e0
-undefined4 fn_004E76E0(int param_1,uint *param_2,byte param_3);
+undefined4 __stdcall fn_004E76E0(int param_1,uint *param_2,byte param_3);
 // 004E7980 FUN_004e7980
-undefined4 fn_004E7980(uint *param_1,int param_2,byte param_3);
+undefined4 __stdcall fn_004E7980(uint *param_1,int param_2,byte param_3);
 // 004E7D70 FUN_004e7d70
-undefined4 fn_004E7D70(int param_1);
+undefined4 __stdcall fn_004E7D70(int param_1);
 // 004E7E10 FUN_004e7e10
-undefined4 fn_004E7E10(uint *param_1);
+undefined4 __stdcall fn_004E7E10(uint *param_1);
 // 004E7EB0 FUN_004e7eb0
-void fn_004E7EB0(int param_1,int param_2,int param_3);
+void __stdcall fn_004E7EB0(int param_1,int param_2,int param_3);
 // 004E7F20 STAllPlayersC::sub_004E7F20
 int __thiscall fn_004E7F20(STAllPlayersC *st_this,int param_1,int param_2,int param_3);
 // 004E7FC0 FUN_004e7fc0
-int fn_004E7FC0(int param_1);
+int __stdcall fn_004E7FC0(int param_1);
 // 004E8030 FUN_004e8030
-int fn_004E8030(STBoatC_field_06F7State param_1);
+int __stdcall fn_004E8030(STBoatC_field_06F7State param_1);
 // 004E80F0 STAllPlayersC::sub_004E80F0
 int __thiscall
 fn_004E80F0
@@ -10320,7 +10320,7 @@ int __cdecl fn_004E81B0(int param_1,int param_2,int param_3);
 // 004E8230 FUN_004e8230
 int __cdecl fn_004E8230(int param_1,int param_2,int param_3);
 // 004E82B0 FUN_004e82b0
-void fn_004E82B0(void);
+void __stdcall fn_004E82B0(void);
 // 004E8B10 FUN_004e8b10
 int __thiscall fn_004E8B10(void *st_this,uint param_1);
 // 004E8CC0 FUN_004e8cc0
@@ -10374,7 +10374,7 @@ int __thiscall fn_004EA620(TLOBaseTy *st_this);
 // 004EA6C0 FUN_004ea6c0
 uint __fastcall fn_004EA6C0(int param_1);
 // 004EA6E0 FUN_004ea6e0
-void fn_004EA6E0(uint param_1,int param_2,int param_3,undefined4 param_4);
+void __stdcall fn_004EA6E0(uint param_1,int param_2,int param_3,undefined4 param_4);
 // 004EA7A0 FUN_004ea7a0
 undefined4 __fastcall fn_004EA7A0(RecoveredRecordView_004EA7A0_FED0CB95 *param_1);
 // 004EA7E0 FUN_004ea7e0
@@ -10396,7 +10396,7 @@ undefined4 __thiscall fn_004EB010(STAllPlayersC *st_this,int param_1);
 // 004EB150 FUN_004eb150
 undefined4 __thiscall fn_004EB150(void *st_this,int param_1);
 // 004EB300 FUN_004eb300
-undefined4 fn_004EB300(STAllPlayersC *context,uint param_2,int param_3,int param_4,int param_5);
+undefined4 __stdcall fn_004EB300(STAllPlayersC *context,uint param_2,int param_3,int param_4,int param_5);
 // 004EB600 TLOBaseTy::sub_004EB600
 void __thiscall fn_004EB600(TLOBaseTy *st_this,short *param_1);
 // 004EB6D0 FUN_004eb6d0
@@ -10422,9 +10422,9 @@ undefined4 __fastcall fn_004EC2A0(RecoveredRecordView_004EC2A0_85163159 *param_1
 // 004EC400 FUN_004ec400
 undefined4 __fastcall fn_004EC400(RecoveredRecordView_004EC400_1F183DE9 *param_1);
 // 004EC6C0 FUN_004ec6c0
-undefined4 fn_004EC6C0(void);
+undefined4 __stdcall fn_004EC6C0(void);
 // 004EC6E0 FUN_004ec6e0
-undefined4 fn_004EC6E0(void);
+undefined4 __stdcall fn_004EC6E0(void);
 // 004EC700 FUN_004ec700
 void __thiscall
 fn_004EC700(void *st_this,Global_sub_004EC700_param_1Enum param_1,int param_2,uint *param_3,
@@ -10450,7 +10450,7 @@ undefined4 __fastcall fn_004ECDF0(RecoveredRecordView_004D9BD0_719E5213 *param_1
 // 004ECE40 FUN_004ece40
 undefined4 __fastcall fn_004ECE40(TLOBaseTy *param_1);
 // 004ECE80 FUN_004ece80
-undefined4 fn_004ECE80(void);
+undefined4 __stdcall fn_004ECE80(void);
 // 004ECEA0 FUN_004ecea0
 undefined4 __fastcall fn_004ECEA0(RecoveredRecordView_004D9C80_63C53606 *param_1);
 // 004ED210 FUN_004ed210
@@ -10546,12 +10546,12 @@ void __thiscall fn_004F1890(CPanelTy *st_this,byte param_1);
 // 004F1950 CPanelTy::sub_004F1950
 void __thiscall fn_004F1950(CPanelTy *st_this);
 // 004F19D0 FUN_004f19d0
-int fn_004F19D0(char param_1,Global_sub_004F19D0_param_2Enum param_2,undefined4 *param_3,
+int __stdcall fn_004F19D0(char param_1,Global_sub_004F19D0_param_2Enum param_2,undefined4 *param_3,
                 undefined4 *param_4);
 // 004F1C80 CPanelTy::sub_004F1C80
 void __thiscall fn_004F1C80(CPanelTy *st_this,uint param_1,uint param_2);
 // 004F1D20 FUN_004f1d20
-void fn_004F1D20(RecoveredRecord_004F1D20_D68BC0B9 *param_1);
+void __stdcall fn_004F1D20(RecoveredRecord_004F1D20_D68BC0B9 *param_1);
 // 004F1D90 CPanelTy::PaintDamageXY
 void __thiscall
 fn_004F1D90
@@ -10640,7 +10640,7 @@ void __thiscall fn_004F9120(CPanelTy *st_this,byte param_1,char param_2,undefine
 // 004F91A0 FUN_004f91a0
 void __thiscall fn_004F91A0(void *st_this,byte param_1,undefined1 *param_2,int *param_3);
 // 004F9260 FUN_004f9260
-void fn_004F9260(char param_1);
+void __stdcall fn_004F9260(char param_1);
 // 004F92B0 CPanelTy::OutText
 void __thiscall fn_004F92B0(CPanelTy *st_this,int *param_1,int param_2);
 // 004F9480 CPanelTy::OutText
@@ -10715,7 +10715,7 @@ fn_00501D00
 // 00501FF0 CPanelTy::Update2PanelWB
 void __thiscall fn_00501FF0(CPanelTy *st_this);
 // 00502330 FUN_00502330
-void fn_00502330(void);
+void __stdcall fn_00502330(void);
 // 00502360 CPanelTy::SetControlBoat
 void __thiscall fn_00502360(CPanelTy *st_this);
 // 00502990 CPanelTy::PaintCtrlBoatSI
@@ -10759,7 +10759,7 @@ void __thiscall fn_005061C0(CPanelTy *st_this,int param_1);
 // 00507F60 CPanelTy::Update4PanelWB
 void __thiscall fn_00507F60(CPanelTy *st_this);
 // 005097B0 FUN_005097b0
-void fn_005097B0(void);
+void __stdcall fn_005097B0(void);
 // 005097E0 CPanelTy::SetControlObj
 void __thiscall fn_005097E0(CPanelTy *st_this,char param_1);
 // 0050A340 CPanelTy::PaintCtrlObjSI
@@ -10918,7 +10918,7 @@ void __thiscall fn_00521B90(IntercomPanelTy *st_this);
 // 00521CF0 FUN_00521cf0
 void __fastcall fn_00521CF0(AnonShape_00521CF0_154649D2 *param_1);
 // 00522810 FUN_00522810
-void fn_00522810(char *param_1);
+void __stdcall fn_00522810(char *param_1);
 // 00522D40 IntercomPanelTy::SwitchIntercomPanel
 void __thiscall fn_00522D40(IntercomPanelTy *st_this,byte param_1);
 // 00522E80 IntercomPanelTy::GetMessage
@@ -11117,7 +11117,7 @@ void __thiscall fn_00532D50(OptPanelTy *st_this,uint param_1);
 // 00533470 OptPanelTy::CheckFiles
 undefined4 __thiscall fn_00533470(OptPanelTy *st_this,byte *param_1);
 // 005335E0 FUN_005335e0
-void fn_005335E0(void);
+void __stdcall fn_005335E0(void);
 // 00533880 OptPanelTy::Question
 void __thiscall fn_00533880(OptPanelTy *st_this,char param_1);
 // 00533A10 OptPanelTy::Notification
@@ -11321,7 +11321,7 @@ fn_00540DC0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
               undefined4 param_6,uint param_7,uint param_8,uint param_9,uint param_10,uint param_11,
               uint param_12);
 // 00541030 DelAllAccelerators
-void fn_00541030(void);
+void __stdcall fn_00541030(void);
 // 005411A0 FUN_005411a0
 void __cdecl fn_005411A0(DArrayTy *param_1,char *param_2,char *text);
 // 005412B0 FUN_005412b0
@@ -11343,13 +11343,13 @@ undefined4 __thiscall fn_00542480(InterSystemC *st_this);
 // 005424A0 InterSystemC::CreateInterfObjects
 undefined4 __thiscall fn_005424A0(InterSystemC *st_this);
 // 00542D80 CreateInterSystem
-void fn_00542D80(void);
+void __stdcall fn_00542D80(void);
 // 00542EC0 InterSystemC::DoneSystem
 void __thiscall fn_00542EC0(InterSystemC *st_this);
 // 00542F40 InterSystemC::GetMessage
 int __thiscall fn_00542F40(InterSystemC *st_this,STMessage *message);
 // 00543410 FUN_00543410
-void fn_00543410(undefined4 param_1,undefined4 param_2,int param_3,undefined *param_4);
+void __stdcall fn_00543410(undefined4 param_1,undefined4 param_2,int param_3,undefined *param_4);
 // 00543450 CreateCursor
 CursorClassTy * __cdecl fn_00543450(void);
 // 00543600 CursorClassTy::InitCursor
@@ -11424,7 +11424,7 @@ undefined4 __thiscall
 fn_0054B9A0(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
             int param_7);
 // 0054BDF0 FUN_0054bdf0
-int fn_0054BDF0(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6);
+int __stdcall fn_0054BDF0(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6);
 // 0054BE70 CPanelTy::OutProc
 void __thiscall
 fn_0054BE70(CPanelTy *st_this,DDXContext *param_1,undefined4 param_2,undefined4 param_3,
@@ -11434,24 +11434,24 @@ undefined4 __thiscall
 fn_0054BF40
           (CursorClassTy *st_this,CursorClassTy_SetGCType_param_1Enum param_1,int param_2,int param_3);
 // 0054C740 CreatePlaySystem
-void fn_0054C740(void);
+void __stdcall fn_0054C740(void);
 // 0054CA10 FUN_0054ca10
 int __cdecl fn_0054CA10(int *param_1,undefined4 param_2,cMf32 *param_3,int param_4);
 // 0054CB40 STPlaySystemC::STPlaySystemC
 STPlaySystemC * __thiscall fn_0054CB40(STPlaySystemC *st_this,AppClassTy *param_1);
 // 0054CBB0 FUN_0054cbb0
-int fn_0054CBB0(int param_1,undefined4 *param_2);
+int __stdcall fn_0054CBB0(int param_1,undefined4 *param_2);
 // 0054CC20 STPlaySystemC::CreateGameObject
 int __thiscall
 fn_0054CC20
           (STPlaySystemC *st_this,int param_1,undefined4 *param_2,int *param_3,undefined4 param_4,
           int param_5);
 // 0054CD90 FUN_0054cd90
-undefined4 fn_0054CD90(void);
+undefined4 __stdcall fn_0054CD90(void);
 // 0054CDB0 FUN_0054cdb0
-undefined4 fn_0054CDB0(void);
+undefined4 __stdcall fn_0054CDB0(void);
 // 0054CDD0 FUN_0054cdd0
-int fn_0054CDD0(undefined4 *param_1,int param_2,undefined4 *param_3,int *param_4,int *param_5,
+int __stdcall fn_0054CDD0(undefined4 *param_1,int param_2,undefined4 *param_3,int *param_4,int *param_5,
                 undefined4 param_6);
 // 0054CF00 STPlaySystemC::vfunc_8
 int __thiscall
@@ -11508,7 +11508,7 @@ void __thiscall fn_005501D0(void *st_this,void *command);
 // 00550250 STPlaySystemC::SendMail
 void __thiscall fn_00550250(STPlaySystemC *st_this);
 // 00550380 FUN_00550380
-void fn_00550380(byte param_1);
+void __stdcall fn_00550380(byte param_1);
 // 005503C0 FUN_005503c0
 void __thiscall fn_005503C0(void *st_this,int param_1);
 // 00550430 STPlaySystemC::sub_00550430
@@ -11519,7 +11519,7 @@ fn_005504F0(STPlaySystemC *st_this,int param_1,UINT param_2,int param_3);
 // 005505D0 STPlaySystemC::sub_005505D0
 void __thiscall fn_005505D0(STPlaySystemC *st_this,int param_1,int *param_2);
 // 00550830 FUN_00550830
-void fn_00550830(RecoveredRecord_00550830_31BFDEFC *param_1);
+void __stdcall fn_00550830(RecoveredRecord_00550830_31BFDEFC *param_1);
 // 005508F0 STPlaySystemC::sub_005508F0
 void __thiscall fn_005508F0(STPlaySystemC *st_this,int param_1);
 // 00550BB0 FUN_00550bb0
@@ -11567,9 +11567,9 @@ undefined4 __cdecl fn_00553060(int param_1);
 // 005530E0 FUN_005530e0
 byte * __cdecl fn_005530E0(int param_1);
 // 005531F0 FUN_005531f0
-void fn_005531F0(void);
+void __stdcall fn_005531F0(void);
 // 00553270 FUN_00553270
-void fn_00553270(void);
+void __stdcall fn_00553270(void);
 // 005532F0 FUN_005532f0
 byte * __cdecl fn_005532F0(Global_sub_005532F0_param_1Enum param_1);
 // 00553390 FUN_00553390
@@ -11611,7 +11611,7 @@ int * __fastcall fn_005545C0(int *param_1);
 // 00554660 cLoadingTy::ShowScr
 void __thiscall fn_00554660(cLoadingTy *st_this,int param_1,int param_2);
 // 005547D0 FUN_005547d0
-void fn_005547D0(int param_1,int param_2);
+void __stdcall fn_005547D0(int param_1,int param_2);
 // 00554800 cLoadingTy::InitParam
 void __thiscall
 fn_00554800
@@ -11632,7 +11632,7 @@ fn_00555040
 // 00555570 cLoadingTy::sub_00555570
 void __thiscall fn_00555570(cLoadingTy *st_this);
 // 00555600 FUN_00555600
-void fn_00555600(undefined4 param_1);
+void __stdcall fn_00555600(undefined4 param_1);
 // 00555650 FUN_00555650
 void __fastcall fn_00555650(RecoveredRecord_00555650_8E7D0F7D *param_1);
 // 00555680 cLoadingTy::sub_00555680
@@ -11646,7 +11646,7 @@ void __fastcall fn_005557B0(AnonShape_005557B0_28260162 *param_1);
 // 00555840 FUN_00555840
 char * __cdecl fn_00555840(undefined4 param_1);
 // 00555880 FUN_00555880
-undefined4 fn_00555880(RecoveredRecord_TraksClassTy_00555880 *param_1);
+undefined4 __stdcall fn_00555880(RecoveredRecord_TraksClassTy_00555880 *param_1);
 // 00555910 TraksClassTy::DrawTrakSprite
 void __thiscall
 fn_00555910(TraksClassTy *st_this,RecoveredRecord_TraksClassTy_00555910 *param_1);
@@ -11804,13 +11804,13 @@ fn_0055BBC0
           (VisibleClassTy *st_this,byte param_1,short param_2,short param_3,char param_4,uint param_5,
           byte param_6,int param_7);
 // 0055BCB0 FUN_0055bcb0
-void fn_0055BCB0(void);
+void __stdcall fn_0055BCB0(void);
 // 0055BD40 FUN_0055bd40
 CFsgsConnection * __thiscall fn_0055BD40(void *st_this,byte param_1);
 // 0055BD80 FUN_0055bd80
-int fn_0055BD80(void);
+int __stdcall fn_0055BD80(void);
 // 0055BDD0 FUN_0055bdd0
-void fn_0055BDD0(char *param_1,char *source);
+void __stdcall fn_0055BDD0(char *param_1,char *source);
 // 0055BEB0 FUN_0055beb0
 void __thiscall fn_0055BEB0(void *st_this,DWORD lastError);
 // 0055BF20 FUN_0055bf20
@@ -11840,7 +11840,7 @@ void __thiscall fn_0055C500(void *st_this,int param_1);
 // 0055C550 FUN_0055c550
 void __fastcall fn_0055C550(int param_1);
 // 0055C590 FUN_0055c590
-void fn_0055C590(undefined4 param_1,LPCVOID lpBuffer,LPCVOID nNumberOfBytesToWrite);
+void __stdcall fn_0055C590(undefined4 param_1,LPCVOID lpBuffer,LPCVOID nNumberOfBytesToWrite);
 // 0055C6C0 FUN_0055c6c0
 void __thiscall fn_0055C6C0(void *st_this,int param_1);
 // 0055C740 FUN_0055c740
@@ -11869,7 +11869,7 @@ fn_0055D500(void *st_this,undefined4 param_1,undefined4 param_2,int param_3,unde
 // 0055D550 FUN_0055d550
 void __thiscall fn_0055D550(void *st_this,byte *param_1,uint param_2,byte *param_3);
 // 0055D590 FUN_0055d590
-byte * fn_0055D590(char *text,uint param_2,byte *param_3);
+byte * __stdcall fn_0055D590(char *text,uint param_2,byte *param_3);
 // 0055D630 FUN_0055d630
 void __thiscall fn_0055D630(void *st_this,undefined4 param_1,int param_2,undefined4 param_3);
 // 0055D670 FUN_0055d670
@@ -11881,11 +11881,11 @@ void __cdecl fn_0055D6F0(int param_1,int param_2,int param_3);
 // 0055D730 LoadGamePlt
 int __cdecl fn_0055D730(int param_1,byte param_2);
 // 0055D910 FUN_0055d910
-void fn_0055D910(void);
+void __stdcall fn_0055D910(void);
 // 0055DA40 LoadStartPlt
 int __cdecl fn_0055DA40(cMf32 *param_1,byte param_2);
 // 0055DB70 FUN_0055db70
-void fn_0055DB70(void);
+void __stdcall fn_0055DB70(void);
 // 0055DBF0 DarkScreen
 void __cdecl fn_0055DBF0(DDXContext *param_1,int param_2,int param_3);
 // 0055DCD0 SetPalette
@@ -11894,46 +11894,46 @@ fn_0055DCD0(undefined4 *param_1,int *param_2,cMf32 *param_3,char *param_4,int pa
 // 0055DDF0 FUN_0055ddf0
 void __cdecl fn_0055DDF0(undefined4 *param_1,int *param_2,ushort *param_3,int param_4,int param_5);
 // 0055DE60 FUN_0055de60
-int fn_0055DE60(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_0055DE60(int param_1,int param_2,int param_3,int param_4);
 // 0055DEE0 FUN_0055dee0
-void fn_0055DEE0(byte *param_1);
+void __stdcall fn_0055DEE0(byte *param_1);
 // 0055EE70 FUN_0055ee70
-int fn_0055EE70(byte *param_1,int param_2,int param_3);
+int __stdcall fn_0055EE70(byte *param_1,int param_2,int param_3);
 // 0055F0C0 FUN_0055f0c0
-int * fn_0055F0C0(int *param_1,uint param_2,uint param_3,int param_4,uint param_5,
+int * __stdcall fn_0055F0C0(int *param_1,uint param_2,uint param_3,int param_4,uint param_5,
                   callback_0055F0C0_p5 *param_6,callback_0055F0C0_p6 *param_7);
 // 0055F410 AiCalcDispositionAreas
-void fn_0055F410
+void __stdcall fn_0055F410
                (uint param_1,int param_2,int param_3,void *param_4,int param_5,void *param_6,
                int param_7,int param_8,int param_9,uint param_10);
 // 00561240 FUN_00561240
-int * fn_00561240(int param_1,int param_2,int param_3);
+int * __stdcall fn_00561240(int param_1,int param_2,int param_3);
 // 00561670 FUN_00561670
 undefined4 * __cdecl fn_00561670(int param_1,int param_2,int param_3,int *param_4,int param_5);
 // 00561DC0 FUN_00561dc0
-int fn_00561DC0(int param_1,int param_2,int param_3);
+int __stdcall fn_00561DC0(int param_1,int param_2,int param_3);
 // 00562170 FUN_00562170
-int fn_00562170(int *param_1,int param_2);
+int __stdcall fn_00562170(int *param_1,int param_2);
 // 005623C0 FUN_005623c0
-int fn_005623C0(int param_1,int param_2,int param_3,int *param_4,int param_5);
+int __stdcall fn_005623C0(int param_1,int param_2,int param_3,int *param_4,int param_5);
 // 00562CD0 FUN_00562cd0
-int fn_00562CD0(int param_1,int param_2,int param_3);
+int __stdcall fn_00562CD0(int param_1,int param_2,int param_3);
 // 00562E10 FUN_00562e10
-void fn_00562E10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,int param_4);
+void __stdcall fn_00562E10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,int param_4);
 // 00562F50 AiAiCalcMinesFields
-void fn_00562F50(uint param_1,int param_2,int param_3,void *param_4,int param_5,int param_6,
+void __stdcall fn_00562F50(uint param_1,int param_2,int param_3,void *param_4,int param_5,int param_6,
                         int param_7,int param_8,int param_9,uint param_10);
 // 00564DD0 FUN_00564dd0
-void fn_00564DD0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4);
+void __stdcall fn_00564DD0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4);
 // 00564F30 FUN_00564f30
-int fn_00564F30(int param_1,int param_2,int param_3,int *param_4,int param_5,int param_6);
+int __stdcall fn_00564F30(int param_1,int param_2,int param_3,int *param_4,int param_5,int param_6);
 // 00565820 AiMinesDistribTgts
-uint * fn_00565820(uint param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+uint * __stdcall fn_00565820(uint param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                          uint param_7);
 // 00566590 CreateSoundManager
 SoundManagerTy * __cdecl fn_00566590(void);
 // 00566600 FUN_00566600
-int fn_00566600(int param_1);
+int __stdcall fn_00566600(int param_1);
 // 00566900 SoundManagerTy::sub_00566900
 void __thiscall fn_00566900(SoundManagerTy *st_this);
 // 00566970 SoundManagerTy::sub_00566970
@@ -12010,9 +12010,9 @@ fn_0056A2A0(void *st_this,cMf32 *param_1,char *param_2,int param_3,undefined4 *p
 // 0056A4D0 FUN_0056a4d0
 uint __fastcall fn_0056A4D0(RecoveredRecord_0056A4D0_88DA6D2B *param_1);
 // 0056A500 FUN_0056a500
-undefined4 fn_0056A500(void);
+undefined4 __stdcall fn_0056A500(void);
 // 0056A5C0 FUN_0056a5c0
-int fn_0056A5C0(void);
+int __stdcall fn_0056A5C0(void);
 // 0056A5F0 STAppC::STAppC
 STAppC * __thiscall fn_0056A5F0(STAppC *st_this,undefined4 param_1);
 // 0056A820 FUN_0056a820
@@ -12074,9 +12074,9 @@ void __fastcall fn_005713B0(int param_1);
 // 00571400 STAppC::ReadCmdPlay
 void __thiscall fn_00571400(STAppC *st_this,int param_1);
 // 005717E0 FUN_005717e0
-bool fn_005717E0(char *param_1);
+bool __stdcall fn_005717E0(char *param_1);
 // 00571810 FUN_00571810
-bool fn_00571810(char *param_1);
+bool __stdcall fn_00571810(char *param_1);
 // 005718D0 FUN_005718d0
 void __fastcall fn_005718D0(int param_1);
 // 00571A30 FUN_00571a30
@@ -12084,12 +12084,12 @@ void __cdecl
 fn_00571A30(RecoveredRecordView_00571A30_BA76E758 *param_1,
             RecoveredRecordView_00571A30_CCE71750 *param_2,char param_3);
 // 00571C90 FUN_00571c90
-uint fn_00571C90(STSprGameObjC *context,int param_2);
+uint __stdcall fn_00571C90(STSprGameObjC *context,int param_2);
 // 00571CD0 FUN_00571cd0
 RecoveredRecordView_00571CD0_140859AA * __fastcall
 fn_00571CD0(RecoveredRecordView_00571CD0_140859AA *param_1);
 // 00571DC0 FUN_00571dc0
-uint fn_00571DC0(void);
+uint __stdcall fn_00571DC0(void);
 // 00571E40 FUN_00571e40
 undefined4 __thiscall fn_00571E40(void *st_this,LPDWORD lpcbData);
 // 00572510 FUN_00572510
@@ -12101,7 +12101,7 @@ undefined4 __fastcall fn_00572BA0(int param_1);
 // 00572D30 FUN_00572d30
 undefined4 __thiscall fn_00572D30(void *st_this,BYTE *param_1,BYTE *param_2);
 // 00573240 FUN_00573240
-void fn_00573240(void);
+void __stdcall fn_00573240(void);
 // 00573260 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_00573260::FUN_00573260
 void __thiscall
 fn_00573260
@@ -12147,7 +12147,7 @@ undefined4 fn_005759D0(...);
 // 005759F0 FUN_005759f0
 void fn_005759F0(void);
 // 00575A10 FUN_00575a10
-undefined4 fn_00575A10(HINSTANCE param_1,undefined4 param_2,undefined4 param_3,int param_4);
+undefined4 __stdcall fn_00575A10(HINSTANCE param_1,undefined4 param_2,undefined4 param_3,int param_4);
 // 00575C80 FUN_00575c80
 int __cdecl
 fn_00575C80(RecoveredRecord_00575C80_99224805 *param_1,RecoveredRecord_00575C80_4DEA529C *param_2);
@@ -12160,9 +12160,9 @@ BaseSystemC * __thiscall fn_00576AA0(BaseSystemC *st_this,AppClassTy *param_1);
 // 00576AD0 BaseSystemC::CreateSystemObjects
 undefined4 __thiscall fn_00576AD0(BaseSystemC *st_this);
 // 00576BB0 CreateBaseSystem
-void fn_00576BB0(void);
+void __stdcall fn_00576BB0(void);
 // 00576CE0 DestroyBaseSystem
-void fn_00576CE0(void);
+void __stdcall fn_00576CE0(void);
 // 00576DD0 GameSystemC::GameSystemC
 GameSystemC * __thiscall fn_00576DD0(GameSystemC *st_this,AppClassTy *param_1);
 // 00576E10 GameSystemC::CreateSystemObjects
@@ -12172,7 +12172,7 @@ undefined4 __thiscall fn_00576EF0(GameSystemC *st_this);
 // 005770D0 GameSystemC::DoneSystem
 void __thiscall fn_005770D0(GameSystemC *st_this);
 // 00577280 CreateGameSystem
-void fn_00577280(void);
+void __stdcall fn_00577280(void);
 // 00577440 FUN_00577440
 void __fastcall fn_00577440(void *param_1);
 // 00577690 GameSystemC::sub_00577690
@@ -12184,9 +12184,9 @@ DebugSystemC * __thiscall fn_005781C0(DebugSystemC *st_this,AppClassTy *param_1)
 // 00578200 DebugSystemC::CreateSystemObjects
 undefined4 __thiscall fn_00578200(DebugSystemC *st_this);
 // 005782D0 FUN_005782d0
-void fn_005782D0(void);
+void __stdcall fn_005782D0(void);
 // 00578370 FUN_00578370
-void fn_00578370(void);
+void __stdcall fn_00578370(void);
 // 005783F0 FUN_005783f0
 int __fastcall fn_005783F0(RecoveredRecord_005783F0_545AD987 *param_1);
 // 00578430 STCrabC::vfunc_DC
@@ -12262,7 +12262,7 @@ void __fastcall fn_0057CB30(RecoveredRecordView_0057CB30_39CFDDE6 *param_1);
 // 0057CB80 FUN_0057cb80
 int __thiscall fn_0057CB80(void *st_this,undefined4 param_1,int param_2);
 // 0057CBF0 FUN_0057cbf0
-int fn_0057CBF0(Global_sub_0057CBF0_param_1Enum param_1,int param_2);
+int __stdcall fn_0057CBF0(Global_sub_0057CBF0_param_1Enum param_1,int param_2);
 // 0057CC60 CreateSTFish
 STFishC * __cdecl fn_0057CC60(void);
 // 0057CC90 FUN_0057cc90
@@ -12291,7 +12291,7 @@ STDcResourcC * __cdecl fn_0057F1A0(void);
 // 0057F1D0 STDcResourcC::STDcResourcC
 STDcResourcC * __thiscall fn_0057F1D0(STDcResourcC *st_this);
 // 0057F240 FUN_0057f240
-int fn_0057F240(int param_1,int param_2);
+int __stdcall fn_0057F240(int param_1,int param_2);
 // 0057F2E0 STDcResourcC::sub_0057F2E0
 undefined4 * __thiscall fn_0057F2E0(STDcResourcC *st_this,int param_1,int param_2);
 // 0057F3A0 STDcResourcC::sub_0057F3A0
@@ -12313,7 +12313,7 @@ void __thiscall fn_005802A0(STResourceC *st_this,int param_1,int param_2);
 // 00580380 FUN_00580380
 int __fastcall fn_00580380(STResourceC *param_1);
 // 005803C0 FUN_005803c0
-void fn_005803C0(void);
+void __stdcall fn_005803C0(void);
 // 005803E0 FUN_005803e0
 void __fastcall fn_005803E0(void *param_1);
 // 00580450 FUN_00580450
@@ -12355,13 +12355,13 @@ undefined4 __fastcall fn_00580DC0(STJellyGunC *param_1);
 // 00580F20 STDcResourcC::vfunc_11C
 dword __thiscall fn_00580F20(STDcResourcC *st_this);
 // 00580F50 FUN_00580f50
-void fn_00580F50(void);
+void __stdcall fn_00580F50(void);
 // 00580FA0 FUN_00580fa0
-void fn_00580FA0(void);
+void __stdcall fn_00580FA0(void);
 // 00580FF0 FUN_00580ff0
-void fn_00580FF0(ushort param_1,word param_2);
+void __stdcall fn_00580FF0(ushort param_1,word param_2);
 // 00581060 FUN_00581060
-void fn_00581060(void);
+void __stdcall fn_00581060(void);
 // 005810B0 STDcResourcC::vfunc_2C
 dword __thiscall fn_005810B0(STDcResourcC *st_this);
 // 005810D0 STJellyManC::STJellyManC
@@ -12550,9 +12550,9 @@ int __cdecl fn_0058D480(int param_1,int param_2,int param_3,int param_4,int para
 int __cdecl
 fn_0058D5E0(int param_1,int param_2,int param_3,int param_4,undefined4 param_5,int param_6);
 // 0058D6F0 FUN_0058d6f0
-undefined4 fn_0058D6F0(void);
+undefined4 __stdcall fn_0058D6F0(void);
 // 0058D720 FUN_0058d720
-void fn_0058D720(void);
+void __stdcall fn_0058D720(void);
 // 0058D750 STSharkC::STSharkC
 STSharkC * __thiscall fn_0058D750(STSharkC *st_this);
 // 0058D7C0 STSharkC::GetMessage
@@ -12624,7 +12624,7 @@ void __thiscall fn_005925A0(CampaignTy *st_this);
 // 00592620 CampaignTy::sub_00592620
 void __thiscall fn_00592620(CampaignTy *st_this);
 // 005926A0 FUN_005926a0
-void fn_005926A0(int *param_1);
+void __stdcall fn_005926A0(int *param_1);
 // 005926E0 CampaignTy::AnimationCampaign
 void __thiscall fn_005926E0(CampaignTy *st_this);
 // 00593040 CampaignTy::GetMessage
@@ -13032,7 +13032,7 @@ int __thiscall fn_005C1A90(MReportTy *st_this,STMessage *message);
 // 005C2620 CreateMReport
 MReportTy * __cdecl fn_005C2620(void);
 // 005C2760 FUN_005c2760
-void fn_005C2760(void);
+void __stdcall fn_005C2760(void);
 // 005C28C0 StartSystemTy::OutBmpProc
 void __thiscall
 fn_005C28C0
@@ -13172,23 +13172,23 @@ HDC __cdecl fn_005DA310(int param_1,undefined *param_2,BYTE param_3);
 // 005DA610 StartSystemTy::StartSystemTy
 StartSystemTy * __thiscall fn_005DA610(StartSystemTy *st_this,AppClassTy *param_1);
 // 005DA7A0 FUN_005da7a0
-undefined4 fn_005DA7A0(void);
+undefined4 __stdcall fn_005DA7A0(void);
 // 005DA910 StartSystemTy::sub_005DA910
 void __thiscall fn_005DA910(StartSystemTy *st_this);
 // 005DA940 StartSystemTy::sub_005DA940
 int __thiscall fn_005DA940(StartSystemTy *st_this,int param_1);
 // 005DA980 FUN_005da980
-int fn_005DA980(int param_1);
+int __stdcall fn_005DA980(int param_1);
 // 005DAA60 FUN_005daa60
-void fn_005DAA60(void);
+void __stdcall fn_005DAA60(void);
 // 005DAA90 StartSystemTy::sub_005DAA90
 int __thiscall fn_005DAA90(StartSystemTy *st_this);
 // 005DAB30 StartSystemTy::sub_005DAB30
 void __thiscall fn_005DAB30(StartSystemTy *st_this);
 // 005DAB70 FUN_005dab70
-int fn_005DAB70(StartSystemTy *context,int param_2,undefined4 param_3);
+int __stdcall fn_005DAB70(StartSystemTy *context,int param_2,undefined4 param_3);
 // 005DAC60 FUN_005dac60
-void fn_005DAC60(void);
+void __stdcall fn_005DAC60(void);
 // 005DAC80 StartSystemTy::GetIP
 void __thiscall fn_005DAC80(StartSystemTy *st_this);
 // 005DADF0 StartSystemTy::InitChat
@@ -13196,7 +13196,7 @@ void __thiscall fn_005DADF0(StartSystemTy *st_this);
 // 005DAF20 StartSystemTy::sub_005DAF20
 void __thiscall fn_005DAF20(StartSystemTy *st_this);
 // 005DB010 FUN_005db010
-void fn_005DB010(void);
+void __stdcall fn_005DB010(void);
 // 005DB030 FUN_005db030
 undefined4 __cdecl fn_005DB030(byte *param_1,undefined4 param_2,char param_3);
 // 005DB2A0 StartSystemTy::sub_005DB2A0
@@ -13265,9 +13265,9 @@ fn_005DF7C0
           (MTaskTy *st_this,int *param_1,int param_2,undefined4 param_3,int param_4,int param_5,
           undefined4 param_6,undefined4 param_7,DArrayTy *param_8);
 // 005DF930 FUN_005df930
-void fn_005DF930(int param_1,uint param_2,int param_3);
+void __stdcall fn_005DF930(int param_1,uint param_2,int param_3);
 // 005DF9B0 FUN_005df9b0
-void fn_005DF9B0(int param_1,uint param_2,int param_3);
+void __stdcall fn_005DF9B0(int param_1,uint param_2,int param_3);
 // 005DFA30 MTaskTy::InitMTask
 void __thiscall fn_005DFA30(MTaskTy *st_this,char param_1,undefined1 param_2);
 // 005E0470 MTaskTy::DoneMTask
@@ -13367,7 +13367,7 @@ void __thiscall fn_005EC510(STArtiafactC *st_this,char *param_1);
 // 005EC550 STArtiafactC::vfunc_70
 void __thiscall fn_005EC550(STArtiafactC *st_this,char *param_1);
 // 005EC5E0 FUN_005ec5e0
-undefined4 fn_005EC5E0(int param_1);
+undefined4 __stdcall fn_005EC5E0(int param_1);
 // 005EC620 STArtiafactC::vfunc_13C
 dword __thiscall fn_005EC620(STArtiafactC *st_this);
 // 005EC640 STArtiafactC::vfunc_140
@@ -13385,7 +13385,7 @@ STSprGameObjC * __thiscall fn_005EC7E0(STSprGameObjC *st_this);
 // 005EC850 STAllPlayersC::FUN_005ec850
 int __thiscall fn_005EC850(STAllPlayersC *st_this,int *param_1);
 // 005EC9F0 FUN_005ec9f0
-undefined4 fn_005EC9F0(int param_1);
+undefined4 __stdcall fn_005EC9F0(int param_1);
 // 005ECD70 FUN_005ecd70
 int __thiscall
 fn_005ECD70(void *st_this,int param_1,int param_2,int param_3,int param_4,char param_5,
@@ -13437,7 +13437,7 @@ void __thiscall fn_005EF6C0(void *st_this,int param_1);
 // 005EF7A0 FUN_005ef7a0
 bool __thiscall fn_005EF7A0(void *st_this,short param_1,short param_2,short param_3);
 // 005EF950 FUN_005ef950
-int fn_005EF950(int param_1,int param_2);
+int __stdcall fn_005EF950(int param_1,int param_2);
 // 005EF9F0 STSprGameObjC::FUN_005ef9f0
 dword __thiscall fn_005EF9F0(STSprGameObjC *st_this);
 // 005EFA10 STSprGameObjC::FUN_005efa10
@@ -13544,7 +13544,7 @@ int __thiscall
 fn_005F15F0(void *st_this,ushort param_1,short param_2,undefined2 param_3,undefined1 param_4,
             undefined2 param_5,char param_6);
 // 005F1700 FUN_005f1700
-ushort * fn_005F1700(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+ushort * __stdcall fn_005F1700(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                      uint param_7);
 // 005F19A0 STManBasisC::sub_005F19A0
 void __thiscall fn_005F19A0(STManBasisC *st_this);
@@ -13552,7 +13552,7 @@ void __thiscall fn_005F19A0(STManBasisC *st_this);
 undefined4 __thiscall
 fn_005F1D80(VisibleClassTy *st_this,int param_1,int param_2,int param_3);
 // 005F1E40 FUN_005f1e40
-undefined4 * fn_005F1E40(int param_1,int param_2,int param_3,int param_4,int param_5);
+undefined4 * __stdcall fn_005F1E40(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 005F1FA0 STManBasisC::sub_005F1FA0
 byte * __thiscall fn_005F1FA0(STManBasisC *st_this,int *param_1);
 // 005F2110 STManBasisC::sub_005F2110
@@ -13577,16 +13577,16 @@ void __thiscall fn_005F3470(STBHEShellC *st_this);
 // 005F34B0 STBHEShellC::sub_005F34B0
 void __thiscall fn_005F34B0(STBHEShellC *st_this);
 // 005F3530 FUN_005f3530
-int fn_005F3530(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall fn_005F3530(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_005F3530_2D2C1A49 *param_4);
 // 005F35F0 STBHEShellC::sub_005F35F0
 undefined4 __thiscall fn_005F35F0(STBHEShellC *st_this,int param_1);
 // 005F3940 FUN_005f3940
-int fn_005F3940(int param_1,int param_2,int param_3);
+int __stdcall fn_005F3940(int param_1,int param_2,int param_3);
 // 005F3B00 FUN_005f3b00
 void __fastcall fn_005F3B00(STBHEShellC *param_1);
 // 005F3B30 FUN_005f3b30
-int fn_005F3B30(float param_1,float param_2,float param_3,float param_4,float *param_5);
+int __stdcall fn_005F3B30(float param_1,float param_2,float param_3,float param_4,float *param_5);
 // 005F3BF0 STBHEShellC::sub_005F3BF0
 int __thiscall
 fn_005F3BF0(STBHEShellC *st_this,int param_1,int param_2,undefined4 param_3,char param_4);
@@ -13596,7 +13596,7 @@ fn_005F4370(STBHEShellC *st_this,int *param_1,int *param_2,int *param_3,int para
 // 005F4680 STBHEShellC::sub_005F4680
 void __thiscall fn_005F4680(STBHEShellC *st_this);
 // 005F4A30 FUN_005f4a30
-undefined4 fn_005F4A30(int param_1,byte param_2,int param_3);
+undefined4 __stdcall fn_005F4A30(int param_1,byte param_2,int param_3);
 // 005F4C50 STBHEShellC::sub_005F4C50
 undefined4 __thiscall
 fn_005F4C50
@@ -13633,9 +13633,9 @@ byte * __thiscall fn_005F66F0(STColl3C *st_this,uint *param_1);
 // 005F68B0 STColl3C::sub_005F68B0
 int __thiscall fn_005F68B0(STColl3C *st_this,RecoveredRecord_005F68B0_23767193 *param_1);
 // 005F6AB0 FUN_005f6ab0
-void fn_005F6AB0(void);
+void __stdcall fn_005F6AB0(void);
 // 005F6AD0 FUN_005f6ad0
-undefined4 fn_005F6AD0(void);
+undefined4 __stdcall fn_005F6AD0(void);
 // 005F6AF0 STColl3C::LoadImagSpr
 undefined4 __thiscall fn_005F6AF0(STColl3C *st_this,int param_1);
 // 005F6DF0 FUN_005f6df0
@@ -13677,7 +13677,7 @@ int __thiscall fn_005F94C0(STColl3C *st_this);
 // 005F95B0 FUN_005f95b0
 undefined4 __fastcall fn_005F95B0(RecoveredRecordView_005F95B0_EAB4932B *param_1);
 // 005F9BD0 FUN_005f9bd0
-void fn_005F9BD0(short param_1,short param_2,int param_3,int param_4,int *param_5,int *param_6);
+void __stdcall fn_005F9BD0(short param_1,short param_2,int param_3,int param_4,int *param_5,int *param_6);
 // 005F9CB0 FUN_005f9cb0
 undefined4 __thiscall fn_005F9CB0(void *st_this,int param_1,int *param_2,int *param_3,int *param_4);
 // 005F9E40 FUN_005f9e40
@@ -13699,7 +13699,7 @@ int __thiscall
 fn_005FA360(void *st_this,undefined4 *param_1,int param_2,int param_3,int param_4,int *param_5,
             int *param_6,int *param_7);
 // 005FA5E0 FUN_005fa5e0
-int fn_005FA5E0(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_005FA5E0(int param_1,int param_2,int param_3,int param_4);
 // 005FA7F0 FUN_005fa7f0
 int __thiscall fn_005FA7F0(void *st_this,undefined4 param_1,undefined4 param_2,undefined4 param_3);
 // 005FA8B0 STColl3C::sub_005FA8B0
@@ -13763,7 +13763,7 @@ void __thiscall fn_005FCC70(STContainerC *st_this,char *param_1);
 // 005FCCB0 STContainerC::vfunc_70
 void __thiscall fn_005FCCB0(STContainerC *st_this,char *param_1);
 // 005FCD40 FUN_005fcd40
-undefined4 fn_005FCD40(int param_1);
+undefined4 __stdcall fn_005FCD40(int param_1);
 // 005FCD80 STContainerC::vfunc_12C
 dword __thiscall fn_005FCD80(STContainerC *st_this);
 // 005FCDA0 STContainerC::vfunc_130
@@ -13798,7 +13798,7 @@ undefined2 __fastcall fn_005FD380(int param_1);
 // 005FD3A0 FUN_005fd3a0
 int __thiscall fn_005FD3A0(void *st_this,STMessage *message);
 // 005FD5C0 FUN_005fd5c0
-undefined4 fn_005FD5C0(int *param_1,int param_2,int *param_3,int *param_4);
+undefined4 __stdcall fn_005FD5C0(int *param_1,int param_2,int *param_3,int *param_4);
 // 005FD6A0 FUN_005fd6a0
 int __fastcall fn_005FD6A0(RecoveredRecord_005FD6A0_EC193285 *param_1);
 // 005FD6E0 FUN_005fd6e0
@@ -13810,7 +13810,7 @@ void __cdecl
 fn_005FD750(uint param_1,short param_2,short param_3,ushort param_4,uint param_5,undefined4 param_6
             );
 // 005FD830 FUN_005fd830
-undefined4 fn_005FD830(void);
+undefined4 __stdcall fn_005FD830(void);
 // 005FD850 FUN_005fd850
 int __fastcall fn_005FD850(RecoveredRecordView_005FD850_C5173AC4 *param_1);
 // 005FD940 FUN_005fd940
@@ -13822,22 +13822,22 @@ int __thiscall
 fn_005FDB50
           (RecoveredReceiver_005FDB50 *st_this,int param_1,int param_2);
 // 005FE280 FUN_005fe280
-int fn_005FE280(short *param_1,int param_2,int *param_3,int *param_4,int *param_5);
+int __stdcall fn_005FE280(short *param_1,int param_2,int *param_3,int *param_4,int *param_5);
 // 005FE360 FUN_005fe360
 undefined4
-fn_005FE360(short *param_1,int param_2,int param_3,short param_4,int param_5,short param_6,
+__stdcall fn_005FE360(short *param_1,int param_2,int param_3,short param_4,int param_5,short param_6,
             short param_7);
 // 005FE5D0 FUN_005fe5d0
 int __thiscall
 fn_005FE5D0(void *st_this,int param_1,undefined2 *param_2,RecoveredRecord_005FE5D0_FE3006E4 *param_3);
 // 005FE990 FUN_005fe990
-undefined4 fn_005FE990(int param_1,int param_2);
+undefined4 __stdcall fn_005FE990(int param_1,int param_2);
 // 005FEA50 FUN_005fea50
 void __fastcall fn_005FEA50(RecoveredRecordView_005FEA50_4A5A0C2A *param_1);
 // 005FEB60 FUN_005feb60
 int __thiscall fn_005FEB60(void *st_this,int param_1,int param_2,int param_3);
 // 005FF150 FUN_005ff150
-void fn_005FF150(RecoveredRecordView_005FF150_0B034029 *param_1,int *param_2,int param_3);
+void __stdcall fn_005FF150(RecoveredRecordView_005FF150_0B034029 *param_1,int *param_2,int param_3);
 // 005FF1F0 FUN_005ff1f0
 int __thiscall fn_005FF1F0(void *st_this,undefined4 param_1,int param_2,int param_3);
 // 005FF3A0 FUN_005ff3a0
@@ -13854,7 +13854,7 @@ void __thiscall fn_00600110(void *st_this,int param_1,int param_2,int soundId);
 uint __thiscall fn_006001E0(void *st_this,int param_1);
 // 00600580 FUN_00600580
 undefined4
-fn_00600580(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
+__stdcall fn_00600580(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
             undefined4 *param_8,undefined4 *param_9);
 // 00600750 FUN_00600750
 undefined4 __fastcall fn_00600750(RecoveredRecordView_00600750_34156DAE *param_1);
@@ -13869,10 +13869,10 @@ fn_00601500
           int param_5,int param_6,int param_7,int param_8,int param_9,ushort param_10,int param_11,
           int param_12,int param_13);
 // 00601D10 FUN_00601d10
-void fn_00601D10(int param_1,int param_2,RecoveredRecord_00601D10_11B39116 *param_3,short param_4,
+void __stdcall fn_00601D10(int param_1,int param_2,RecoveredRecord_00601D10_11B39116 *param_3,short param_4,
                  ushort param_5,int param_6,undefined4 param_7);
 // 00601DB0 FUN_00601db0
-int fn_00601DB0(Global_sub_00601DB0_param_1Enum param_1);
+int __stdcall fn_00601DB0(Global_sub_00601DB0_param_1Enum param_1);
 // 00601F80 STDestC::GetMessage
 int __thiscall fn_00601F80(STDestC *st_this,STMessage *message);
 // 006023C0 CreateSTDest
@@ -13898,7 +13898,7 @@ undefined4 fn_00602880(void);
 // 006028A0 FUN_006028a0
 int __thiscall fn_006028A0(void *st_this,int param_1,int param_2,int param_3);
 // 006029C0 FUN_006029c0
-int fn_006029C0(void);
+int __stdcall fn_006029C0(void);
 // 00602BE0 STDestC::sub_00602BE0
 void __thiscall fn_00602BE0(STDestC *st_this);
 // 00602E90 STDestC::sub_00602E90
@@ -13966,14 +13966,14 @@ fn_00606050
           (STExplosion *st_this,int param_1,int param_2,int param_3,int param_4,uint *param_5,
           undefined4 param_6,int param_7,undefined4 param_8,undefined1 param_9);
 // 00606A50 FUN_00606a50
-undefined4 fn_00606A50(Global_sub_00606A50_param_1Enum param_1);
+undefined4 __stdcall fn_00606A50(Global_sub_00606A50_param_1Enum param_1);
 // 00606CD0 FUN_00606cd0
 undefined4
-fn_00606CD0(Global_sub_00606CD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+__stdcall fn_00606CD0(Global_sub_00606CD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
             undefined4 *param_4,undefined4 *param_5);
 // 00606FD0 FUN_00606fd0
 undefined4
-fn_00606FD0(Global_sub_00606FD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+__stdcall fn_00606FD0(Global_sub_00606FD0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
             undefined4 *param_4,undefined4 *param_5);
 // 00607200 FUN_00607200
 int __thiscall
@@ -13982,7 +13982,7 @@ fn_00607200(void *st_this,int param_1,int param_2,int param_3,Global_sub_00606CD
 int __thiscall fn_00607A60(void *st_this,int param_1,int param_2,int param_3);
 // 00607EE0 FUN_00607ee0
 undefined4
-fn_00607EE0(Global_sub_00607EE0_param_1Enum param_1,void **param_2,undefined4 *param_3,
+__stdcall fn_00607EE0(Global_sub_00607EE0_param_1Enum param_1,void **param_2,undefined4 *param_3,
             undefined4 *param_4,undefined4 *param_5,undefined4 *param_6);
 // 00608B50 FUN_00608b50
 int __thiscall
@@ -14045,7 +14045,7 @@ void __thiscall fn_0060CA40(void *st_this,int param_1);
 // 0060CB60 FUN_0060cb60
 int __thiscall fn_0060CB60(void *st_this,int param_1);
 // 0060CBE0 FUN_0060cbe0
-undefined2 * fn_0060CBE0(undefined2 *param_1,int *param_2);
+undefined2 * __stdcall fn_0060CBE0(undefined2 *param_1,int *param_2);
 // 0060CCF0 FUN_0060ccf0
 int __thiscall
 fn_0060CCF0(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
@@ -14073,7 +14073,7 @@ undefined4 __fastcall fn_0060DAB0(RecoveredRecordView_0060DAB0_E9F1DDF5 *param_1
 // 0060DD70 FUN_0060dd70
 int __fastcall fn_0060DD70(RecoveredRecordView_0060DD70_6BD00D59 *param_1);
 // 0060E210 FUN_0060e210
-int fn_0060E210(void *param_1,undefined4 param_2,int param_3,int param_4,int param_5);
+int __stdcall fn_0060E210(void *param_1,undefined4 param_2,int param_3,int param_4,int param_5);
 // 0060E470 FUN_0060e470
 undefined4 __cdecl
 fn_0060E470(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
@@ -14092,7 +14092,7 @@ void * __cdecl fn_0060EC40(void);
 // 0060EC70 FUN_0060ec70
 undefined4 * __fastcall fn_0060EC70(undefined4 *param_1);
 // 0060ECC0 FUN_0060ecc0
-undefined4 fn_0060ECC0(void);
+undefined4 __stdcall fn_0060ECC0(void);
 // 0060ECE0 FUN_0060ece0
 void __thiscall
 fn_0060ECE0(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
@@ -14102,13 +14102,13 @@ int __thiscall
 fn_0060EF40
           (RecoveredReceiver_0060EF40 *st_this,int param_1);
 // 0060F940 FUN_0060f940
-int fn_0060F940(int param_1,int param_2,RecoveredRecordView_0060F940_8057A92D *param_3,int param_4,
+int __stdcall fn_0060F940(int param_1,int param_2,RecoveredRecordView_0060F940_8057A92D *param_3,int param_4,
                 int param_5,int param_6,int param_7,int param_8,int param_9,int param_10,
                 int param_11,int param_12,int param_13,int *param_14,int *param_15);
 // 006101B0 FUN_006101b0
 int __fastcall fn_006101B0(RecoveredReceiver_0060EF40 *param_1);
 // 00613110 FUN_00613110
-undefined4 fn_00613110(undefined4 param_1);
+undefined4 __stdcall fn_00613110(undefined4 param_1);
 // 00613140 FUN_00613140
 undefined4 __thiscall
 fn_00613140(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
@@ -14145,11 +14145,11 @@ undefined4 __thiscall
 fn_00615430(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
             int param_7,int param_8,int param_9,undefined4 *param_10);
 // 00615860 FUN_00615860
-undefined4 fn_00615860(int param_1,int *param_2,int *param_3,int *param_4);
+undefined4 __stdcall fn_00615860(int param_1,int *param_2,int *param_3,int *param_4);
 // 00615AD0 FUN_00615ad0
 undefined4 __fastcall fn_00615AD0(RecoveredRecordView_00615AD0_52CA5C0D *param_1);
 // 00615BB0 FUN_00615bb0
-void fn_00615BB0(Global_sub_00615BB0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+void __stdcall fn_00615BB0(Global_sub_00615BB0_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
                  int param_4,undefined2 *param_5);
 // 00615E70 FUN_00615e70
 void __thiscall
@@ -14213,7 +14213,7 @@ fn_00618240(void *st_this,int param_1,int param_2,int param_3,undefined4 *param_
 // 00618900 FUN_00618900
 undefined4 __thiscall fn_00618900(void *st_this,int param_1,int param_2);
 // 006189C0 FUN_006189c0
-void fn_006189C0(int param_1,int *param_2,int param_3);
+void __stdcall fn_006189C0(int param_1,int *param_2,int param_3);
 // 00618A50 FUN_00618a50
 uint __thiscall fn_00618A50(void *st_this,int param_1,int *param_2);
 // 00618AD0 JumpManagC::sub_00618AD0
@@ -14239,7 +14239,7 @@ undefined4 __thiscall fn_006193A0(void *st_this,undefined4 *param_1);
 // 006193E0 STJumpMineC::sub_006193E0
 undefined4 __thiscall fn_006193E0(STJumpMineC *st_this);
 // 00619540 FUN_00619540
-int fn_00619540(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall fn_00619540(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_00619540_EF0F873C *param_4);
 // 006195E0 STJumpMineC::LoadImagJMine
 int __thiscall fn_006195E0(STJumpMineC *st_this,int param_1);
@@ -14449,7 +14449,7 @@ fn_00622AB0(STAllPlayersC *st_this,RecoveredRecord_00622AB0_330E12AF *param_1);
 // 00622BA0 STMineSetC::sub_00622BA0
 undefined4 __thiscall fn_00622BA0(STMineSetC *st_this);
 // 00623040 FUN_00623040
-int fn_00623040(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall fn_00623040(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 AnonShape_00623040_D312340A *param_4);
 // 00623170 STMineSetC::LoadImagMineSet
 undefined4 __thiscall fn_00623170(STMineSetC *st_this,int param_1);
@@ -14475,7 +14475,7 @@ fn_00624920
           int *param_4);
 // 006253B0 FUN_006253b0
 undefined4
-fn_006253B0(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+__stdcall fn_006253B0(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
             int param_7,int param_8);
 // 006255B0 FUN_006255b0
 undefined4 __thiscall
@@ -14484,7 +14484,7 @@ fn_006255B0(void *st_this,int param_1,undefined4 param_2,int param_3,int param_4
 // 00625730 STMineSetC::sub_00625730
 undefined4 __thiscall fn_00625730(STMineSetC *st_this);
 // 006263B0 FUN_006263b0
-undefined4 fn_006263B0(Global_sub_006263B0_param_1Enum param_1);
+undefined4 __stdcall fn_006263B0(Global_sub_006263B0_param_1Enum param_1);
 // 006264D0 FUN_006264d0
 undefined4 __thiscall fn_006264D0(void *st_this,int *param_1,int param_2);
 // 00626B50 STMineSetC::sub_00626B50
@@ -14507,7 +14507,7 @@ dword __thiscall fn_00626EA0(STMineSetC *st_this);
 // 00626EC0 FUN_00626ec0
 undefined4 __fastcall fn_00626EC0(int param_1);
 // 00626F10 FUN_00626f10
-undefined4 fn_00626F10(Global_sub_00626F10_param_1Enum param_1);
+undefined4 __stdcall fn_00626F10(Global_sub_00626F10_param_1Enum param_1);
 // 00626FA0 STMineSetC::vfunc_EC
 dword __thiscall fn_00626FA0(STMineSetC *st_this);
 // 00626FC0 STMineSetC::sub_00626FC0
@@ -14551,7 +14551,7 @@ undefined4 __thiscall fn_00627A60(STMineSetC *st_this);
 // 00627AA0 STMineSetC::sub_00627AA0
 bool __thiscall fn_00627AA0(STMineSetC *st_this,uint param_1);
 // 00627D90 FUN_00627d90
-undefined4 fn_00627D90(undefined4 param_1);
+undefined4 __stdcall fn_00627D90(undefined4 param_1);
 // 00627DB0 FUN_00627db0
 void __thiscall fn_00627DB0(void *st_this,int param_1,int param_2,int soundId);
 // 00627E80 STMineSetC::sub_00627E80
@@ -14559,7 +14559,7 @@ undefined4 __thiscall fn_00627E80(STMineSetC *st_this);
 // 00627EB0 STParticleC::GetMessage
 int __thiscall fn_00627EB0(STParticleC *st_this,STMessage *message);
 // 00629010 FUN_00629010
-uint * fn_00629010(void);
+uint * __stdcall fn_00629010(void);
 // 00629040 FUN_00629040
 RecoveredRecord_00629040_09AFDC96 * __fastcall
 fn_00629040(RecoveredRecord_00629040_09AFDC96 *param_1);
@@ -14581,7 +14581,7 @@ int __thiscall fn_0062A370(STParticleC *st_this,int param_1);
 void __thiscall fn_0062A860(STParticleC *st_this);
 // 0062A8B0 FUN_0062a8b0
 undefined4
-fn_0062A8B0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,int param_4,int param_5,
+__stdcall fn_0062A8B0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,int param_4,int param_5,
             int param_6);
 // 0062AB10 FUN_0062ab10
 undefined4 __thiscall
@@ -14596,7 +14596,7 @@ void __thiscall fn_0062AF90(void *st_this,int param_1,int param_2,int param_3);
 // 0062B300 FUN_0062b300
 undefined4 __fastcall fn_0062B300(RecoveredRecordView_0062B300_D23B876C *param_1);
 // 0062B420 FUN_0062b420
-int fn_0062B420(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall fn_0062B420(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_0062B420_AD9C86C8 *param_4);
 // 0062B4A0 STParticleC::sub_0062B4A0
 byte __thiscall fn_0062B4A0(STParticleC *st_this);
@@ -14635,7 +14635,7 @@ void __cdecl fn_0062C2A0(int *param_1);
 bool __cdecl
 fn_0062C2D0(RecoveredRecordView_0062C2D0_7D89257C *param_1,int param_2,int param_3,int param_4);
 // 0062CA00 FUN_0062ca00
-int fn_0062CA00(void);
+int __stdcall fn_0062CA00(void);
 // 0062CA20 FUN_0062ca20
 int __cdecl fn_0062CA20(undefined4 *param_1,uint *param_2);
 // 0062CA70 FUN_0062ca70
@@ -14665,11 +14665,11 @@ undefined4 __thiscall
 fn_0062D2D0(void *st_this,int param_1,int param_2,int param_3,undefined4 param_4,int *param_5,
             int param_6);
 // 0062D550 FUN_0062d550
-uint * fn_0062D550(int *param_1,int *param_2);
+uint * __stdcall fn_0062D550(int *param_1,int *param_2);
 // 0062D670 STManRub3C::sub_0062D670
 byte * __thiscall fn_0062D670(STManRub3C *st_this,uint *param_1);
 // 0062D7D0 FUN_0062d7d0
-int fn_0062D7D0(int *param_1,int *param_2);
+int __stdcall fn_0062D7D0(int *param_1,int *param_2);
 // 0062D840 STManRub3C::sub_0062D840
 int __thiscall fn_0062D840(STManRub3C *st_this,undefined4 *param_1);
 // 0062D910 STManRub3C::AddNewDock
@@ -14678,7 +14678,7 @@ fn_0062D910
           (STManRub3C *st_this,int param_1,ushort param_2,ushort param_3,ushort param_4,int param_5,
           ushort param_6,int *param_7);
 // 0062DB10 FUN_0062db10
-void fn_0062DB10(int *param_1);
+void __stdcall fn_0062DB10(int *param_1);
 // 0062DB50 FUN_0062db50
 uint __thiscall fn_0062DB50(void *st_this,int param_1,int param_2);
 // 0062DBD0 FUN_0062dbd0
@@ -14693,7 +14693,7 @@ fn_0062DD80(STManRub3C *st_this,int param_1,int param_2,int param_3,int param_4)
 // 0062DF30 FUN_0062df30
 uint __thiscall fn_0062DF30(void *st_this,int param_1,int param_2);
 // 0062DFB0 FUN_0062dfb0
-void fn_0062DFB0(void);
+void __stdcall fn_0062DFB0(void);
 // 0062DFD0 FUN_0062dfd0
 uint __thiscall fn_0062DFD0(void *st_this,int param_1,int param_2,int *param_3);
 // 0062E0F0 FUN_0062e0f0
@@ -14701,7 +14701,7 @@ void __thiscall fn_0062E0F0(void *st_this,int param_1);
 // 0062E130 STManRub3C::sub_0062E130
 void __thiscall fn_0062E130(STManRub3C *st_this);
 // 0062E170 FUN_0062e170
-void fn_0062E170(undefined4 param_1,int param_2,int param_3,int param_4,undefined4 param_5,
+void __stdcall fn_0062E170(undefined4 param_1,int param_2,int param_3,int param_4,undefined4 param_5,
                  undefined4 param_6,undefined4 param_7);
 // 0062E240 FUN_0062e240
 void __thiscall
@@ -14711,7 +14711,7 @@ fn_0062E240(void *st_this,undefined4 param_1,int param_2,int param_3,int param_4
 void __thiscall fn_0062E3A0(void *st_this,int *param_1,uint param_2,int param_3);
 // 0062E440 FUN_0062e440
 undefined4
-fn_0062E440(int param_1,ushort param_2,ushort param_3,ushort param_4,int param_5,uint param_6);
+__stdcall fn_0062E440(int param_1,ushort param_2,ushort param_3,ushort param_4,int param_5,uint param_6);
 // 0062E490 FUN_0062e490
 undefined4 __thiscall fn_0062E490(void *st_this,int *param_1);
 // 0062E520 FUN_0062e520
@@ -14768,7 +14768,7 @@ void __fastcall fn_0062FE00(STJellyGunC *param_1);
 // 0062FEA0 STRubbishC::sub_0062FEA0
 int __thiscall fn_0062FEA0(STRubbishC *st_this,int param_1,int param_2);
 // 0062FFD0 FUN_0062ffd0
-int fn_0062FFD0(int param_1,int param_2);
+int __stdcall fn_0062FFD0(int param_1,int param_2);
 // 00630000 FUN_00630000
 void __thiscall fn_00630000(void *st_this,int param_1);
 // 006300E0 FUN_006300e0
@@ -14815,7 +14815,7 @@ ushort * __thiscall
 fn_00630C50
           (STManRuinC *st_this,undefined4 param_1,int param_2,int param_3,int param_4,int param_5);
 // 00630FF0 FUN_00630ff0
-int fn_00630FF0(void);
+int __stdcall fn_00630FF0(void);
 // 00631010 STManRuinC::sub_00631010
 void __thiscall fn_00631010(STManRuinC *st_this);
 // 00631190 STManRuinC::FUN_00631190
@@ -14863,11 +14863,11 @@ fn_00631E00(void *st_this,uint param_1,int param_2,undefined4 *param_3,undefined
 // 00631F90 FUN_00631f90
 void __fastcall fn_00631F90(AnonShape_00631F90_0DA5B9BC *param_1);
 // 00631FD0 FUN_00631fd0
-undefined4 * fn_00631FD0(void);
+undefined4 * __stdcall fn_00631FD0(void);
 // 00632000 FUN_00632000
 undefined4 * __fastcall fn_00632000(undefined4 *param_1);
 // 00632030 FUN_00632030
-void fn_00632030(Global_sub_00632030_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
+void __stdcall fn_00632030(Global_sub_00632030_param_1Enum param_1,undefined4 *param_2,undefined4 *param_3,
                  undefined4 *param_4,undefined4 *param_5);
 // 006324C0 FUN_006324c0
 void __thiscall
@@ -14886,7 +14886,7 @@ void __thiscall fn_00633770(void *st_this,int param_1,int param_2);
 // 00635A40 FUN_00635a40
 void __thiscall fn_00635A40(void *st_this,int param_1);
 // 00635BF0 FUN_00635bf0
-undefined4 fn_00635BF0(int param_1,int param_2,int param_3);
+undefined4 __stdcall fn_00635BF0(int param_1,int param_2,int param_3);
 // 00635DA0 FUN_00635da0
 undefined4 __cdecl fn_00635DA0(int param_1,int param_2,int param_3);
 // 00635F50 FUN_00635f50
@@ -14896,9 +14896,9 @@ void __fastcall fn_00635FD0(RecoveredRecord_00635FD0_23FED72E *param_1);
 // 00636060 FUN_00636060
 void __thiscall fn_00636060(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5);
 // 00636170 FUN_00636170
-undefined4 fn_00636170(void);
+undefined4 __stdcall fn_00636170(void);
 // 00636200 FUN_00636200
-undefined4 * fn_00636200(void);
+undefined4 * __stdcall fn_00636200(void);
 // 00636230 FUN_00636230
 undefined4 * __fastcall fn_00636230(undefined4 *param_1);
 // 00636260 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_00636260::FUN_00636260
@@ -14907,7 +14907,7 @@ fn_00636260
           (RecoveredReceiver_00636260 *st_this,uint param_1,int param_2,int param_3,int param_4,
           int param_5,int param_6,int param_7);
 // 006364B0 FUN_006364b0
-int fn_006364B0(int param_1);
+int __stdcall fn_006364B0(int param_1);
 // 006366D0 FUN_006366d0
 void __fastcall fn_006366D0(AnonShape_006366D0_80B1100F *param_1);
 // 00636750 FUN_00636750
@@ -15043,7 +15043,7 @@ undefined4 __thiscall fn_00640170(void *st_this,int param_1,int param_2,undefine
 // 00640240 FUN_00640240
 void __fastcall fn_00640240(RecoveredRecordView_00640240_E5896BE3 *param_1);
 // 00640320 FUN_00640320
-void fn_00640320(RecoveredRecord_00640320_CB6178FE *param_1,undefined4 param_2,int *param_3,
+void __stdcall fn_00640320(RecoveredRecord_00640320_CB6178FE *param_1,undefined4 param_2,int *param_3,
                  AnonShape_00640320_15B2529E *param_4);
 // 00640390 FUN_00640390
 void __thiscall fn_00640390(void *st_this,int param_1);
@@ -15106,7 +15106,7 @@ byte * __thiscall fn_00646D40(STVolcanoC *st_this,undefined4 *param_1);
 // 00646DB0 STVolcanoC::sub_00646DB0
 undefined4 __thiscall fn_00646DB0(STVolcanoC *st_this,undefined4 *param_1);
 // 00646E00 FUN_00646e00
-int fn_00646E00(int param_1,int param_2,int param_3);
+int __stdcall fn_00646E00(int param_1,int param_2,int param_3);
 // 006472B0 STVolcanoC::sub_006472B0
 undefined4 __thiscall fn_006472B0(STVolcanoC *st_this);
 // 00647370 FUN_00647370
@@ -15126,9 +15126,9 @@ AiBossClassTy * __thiscall fn_00647AD0(AiBossClassTy *st_this);
 // 00647B40 FUN_00647b40
 undefined4 fn_00647B40(void);
 // 00647B60 FUN_00647b60
-undefined4 fn_00647B60(RecoveredRecord_00647B60_9DCC946A *param_1);
+undefined4 __stdcall fn_00647B60(RecoveredRecord_00647B60_9DCC946A *param_1);
 // 00647B80 FUN_00647b80
-float10 fn_00647B80(RecoveredRecord_00647B80_0B3474AE *param_1);
+float10 __stdcall fn_00647B80(RecoveredRecord_00647B80_0B3474AE *param_1);
 // 00647BA0 FUN_00647ba0
 undefined4 __thiscall fn_00647BA0(void *st_this,RecoveredRecord_00647BA0_F0CA3D39 *param_1);
 // 00647BE0 FUN_00647be0
@@ -15183,24 +15183,24 @@ void __cdecl fn_00648DD0(uint param_1);
 // 00648E70 CreateArbiter
 int __cdecl fn_00648E70(int param_1,char *param_2);
 // 00648FE0 CreateAi
-void fn_00648FE0(void);
+void __stdcall fn_00648FE0(void);
 // 006494C0 CreatePlrDataForWS
-undefined4 * fn_006494C0(void);
+undefined4 * __stdcall fn_006494C0(void);
 // 00649790 CreatePlrDataForBO
-undefined4 * fn_00649790(void);
+undefined4 * __stdcall fn_00649790(void);
 // 00649A60 CreatePlrData
 undefined4 * __cdecl fn_00649A60(int param_1);
 // 00649B90 CreateBossData
-undefined4 * fn_00649B90(void);
+undefined4 * __stdcall fn_00649B90(void);
 // 00649EB0 CreateDefaultBossData
-undefined4 * fn_00649EB0(void);
+undefined4 * __stdcall fn_00649EB0(void);
 // 00649FF0 FUN_00649ff0
 undefined4 * __cdecl
 fn_00649FF0(uint *param_1,undefined4 *param_2,undefined4 *param_3,int *param_4);
 // 0064A450 FUN_0064a450
-DWORD fn_0064A450(void);
+DWORD __stdcall fn_0064A450(void);
 // 0064A580 FUN_0064a580
-void fn_0064A580(void);
+void __stdcall fn_0064A580(void);
 // 0064A5B0 FUN_0064a5b0
 void __cdecl fn_0064A5B0(LPDWORD lpNumberOfBytesWritten);
 // 0064A630 FUN_0064a630
@@ -15279,7 +15279,7 @@ uint __cdecl fn_0064E260(undefined4 param_1,undefined4 param_2,STResourceC *para
 // 0064E290 FUN_0064e290
 undefined4 __cdecl fn_0064E290(undefined4 param_1,undefined4 param_2,void *param_3,uint param_4);
 // 0064E300 FUN_0064e300
-uint fn_0064E300(int param_1,char *param_2,ushort param_3,char param_4,ushort param_5,char param_6,
+uint __stdcall fn_0064E300(int param_1,char *param_2,ushort param_3,char param_4,ushort param_5,char param_6,
                  uint param_7);
 // 0064E510 FUN_0064e510
 int __thiscall fn_0064E510(void *st_this,int param_1);
@@ -15387,7 +15387,7 @@ undefined4 __cdecl fn_0064F5E0(int param_1);
 // 0064F620 FUN_0064f620
 undefined4 __cdecl fn_0064F620(RecoveredRecord_0064F620_E51BA62D *param_1);
 // 0064F6E0 FUN_0064f6e0
-undefined4 fn_0064F6E0(void);
+undefined4 __stdcall fn_0064F6E0(void);
 // 0064F700 FUN_0064f700
 undefined4 __cdecl fn_0064F700(short *param_1);
 // 0064F780 FUN_0064f780
@@ -15541,7 +15541,7 @@ void __cdecl fn_0065D030(RecoveredRecordView_0065D030_884B498B *param_1);
 // 0065D0F0 FUN_0065d0f0
 void __cdecl fn_0065D0F0(int *param_1);
 // 0065D120 FUN_0065d120
-RecoveredGlobalRecordView_008489CC * fn_0065D120(void);
+RecoveredGlobalRecordView_008489CC * __stdcall fn_0065D120(void);
 // 0065D1F0 FUN_0065d1f0
 void __cdecl fn_0065D1F0(int *param_1);
 // 0065D230 AiFltClassTy::AiFltClassTy
@@ -15632,7 +15632,7 @@ undefined4 __thiscall fn_0065F5C0(AiFltClassTy *st_this,short *param_1);
 // 0065F660 AiFltClassTy::AppendPoint
 int __thiscall fn_0065F660(AiFltClassTy *st_this,short *param_1,int param_2);
 // 0065F840 FUN_0065f840
-uint * fn_0065F840(DArrayTy *param_1,uint param_2,int param_3);
+uint * __stdcall fn_0065F840(DArrayTy *param_1,uint param_2,int param_3);
 // 0065F980 AiFltClassTy::sub_0065F980
 void __thiscall fn_0065F980(AiFltClassTy *st_this);
 // 0065FA10 FUN_0065fa10
@@ -15745,24 +15745,24 @@ int __thiscall
 fn_00668F50
           (RecoveredReceiver_0064A970 *st_this,char *param_1,uint param_2,uint *param_3);
 // 0066AB60 FUN_0066ab60
-int fn_0066AB60(char playerId,byte *param_2,byte *param_3);
+int __stdcall fn_0066AB60(char playerId,byte *param_2,byte *param_3);
 // 0066AC80 FUN_0066ac80
-int fn_0066AC80(char param_1,ushort param_2);
+int __stdcall fn_0066AC80(char param_1,ushort param_2);
 // 0066ACC0 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_0064A970::FUN_0066acc0
 uint * __thiscall
 fn_0066ACC0
           (RecoveredReceiver_0064A970 *st_this,char *param_1,int param_2,int *param_3);
 // 00671F10 FUN_00671f10
-float * fn_00671F10(void *param_1,int *param_2,int *param_3);
+float * __stdcall fn_00671F10(void *param_1,int *param_2,int *param_3);
 // 00672440 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_0064A970::FUN_00672440
 int __thiscall
 fn_00672440
           (RecoveredReceiver_0064A970 *st_this,RecoveredGlobalRecordView_00848A14 *param_1,int param_2,
           short *param_3);
 // 006728F0 FUN_006728f0
-undefined4 fn_006728F0(undefined4 *param_1);
+undefined4 __stdcall fn_006728F0(undefined4 *param_1);
 // 00672930 FUN_00672930
-undefined4 fn_00672930(int param_1);
+undefined4 __stdcall fn_00672930(int param_1);
 // 00672970 FUN_00672970
 void __thiscall fn_00672970(void *st_this,byte param_1);
 // 006729B0 FUN_006729b0
@@ -15778,41 +15778,41 @@ void __thiscall fn_00672AB0(void *st_this,byte param_1);
 // 00672AF0 FUN_00672af0
 void __thiscall fn_00672AF0(void *st_this,byte param_1);
 // 00672B30 FUN_00672b30
-undefined1 fn_00672B30(void);
+undefined1 __stdcall fn_00672B30(void);
 // 00672B60 FUN_00672b60
-int fn_00672B60(char *param_1,RecoveredGlobalRecordView_0081194C *param_2);
+int __stdcall fn_00672B60(char *param_1,RecoveredGlobalRecordView_0081194C *param_2);
 // 00672F00 FUN_00672f00
-int fn_00672F00(void);
+int __stdcall fn_00672F00(void);
 // 00673110 FUN_00673110
 int __cdecl fn_00673110(byte *param_1,byte *param_2);
 // 00673160 FUN_00673160
 int __cdecl fn_00673160(char *str1,char *str2);
 // 00673190 FUN_00673190
-void fn_00673190(undefined4 param_1);
+void __stdcall fn_00673190(undefined4 param_1);
 // 00673210 FUN_00673210
-int fn_00673210(int param_1);
+int __stdcall fn_00673210(int param_1);
 // 006734C0 FUN_006734c0
-int fn_006734C0(void);
+int __stdcall fn_006734C0(void);
 // 00673690 FUN_00673690
-void fn_00673690(undefined4 param_1);
+void __stdcall fn_00673690(undefined4 param_1);
 // 006736B0 FUN_006736b0
-void fn_006736B0(void);
+void __stdcall fn_006736B0(void);
 // 006736F0 FUN_006736f0
-int fn_006736F0(void);
+int __stdcall fn_006736F0(void);
 // 00673D20 FUN_00673d20
-int fn_00673D20(void);
+int __stdcall fn_00673D20(void);
 // 006747E0 FUN_006747e0
-void fn_006747E0(AnonShape_006747E0_C06E010E *param_1,int param_2);
+void __stdcall fn_006747E0(AnonShape_006747E0_C06E010E *param_1,int param_2);
 // 006748D0 FUN_006748d0
-int fn_006748D0(void);
+int __stdcall fn_006748D0(void);
 // 00674AF0 FUN_00674af0
-char * fn_00674AF0(int param_1);
+char * __stdcall fn_00674AF0(int param_1);
 // 00674C10 FUN_00674c10
 undefined4 __cdecl fn_00674C10(undefined4 param_1);
 // 00674C40 FUN_00674c40
 void __cdecl fn_00674C40(byte *_Drive);
 // 00674CE0 FUN_00674ce0
-void fn_00674CE0(void);
+void __stdcall fn_00674CE0(void);
 // 00674D20 FUN_00674d20
 void __cdecl fn_00674D20(char *param_1);
 // 00674DE0 FUN_00674de0
@@ -15820,7 +15820,7 @@ undefined4 __cdecl fn_00674DE0(undefined4 param_1);
 // 00674E10 FUN_00674e10
 void __cdecl fn_00674E10(byte *_Drive);
 // 00674EB0 FUN_00674eb0
-void fn_00674EB0(void);
+void __stdcall fn_00674EB0(void);
 // 00674EF0 FUN_00674ef0
 void __cdecl fn_00674EF0(char *resourceString);
 // 00674FB0 FUN_00674fb0
@@ -15860,11 +15860,11 @@ int __cdecl fn_00676260(uint param_1,int param_2);
 // 006763F0 _GetEmbrGrpTobjGrpExch
 int __cdecl fn_006763F0(uint param_1,int param_2,int param_3);
 // 006765B0 FUN_006765b0
-void fn_006765B0(void);
+void __stdcall fn_006765B0(void);
 // 006766C0 FUN_006766c0
-void fn_006766C0(void);
+void __stdcall fn_006766C0(void);
 // 006767D0 FUN_006767d0
-int fn_006767D0(void);
+int __stdcall fn_006767D0(void);
 // 00676930 FUN_00676930
 void __cdecl fn_00676930(uint param_1);
 // 00676C40 FUN_00676c40
@@ -15881,7 +15881,7 @@ undefined4 fn_006771E0(void);
 // 00677200 FUN_00677200
 undefined4 __cdecl fn_00677200(undefined4 param_1,undefined4 param_2,STFishC *param_3);
 // 00677220 FUN_00677220
-uint fn_00677220(void);
+uint __stdcall fn_00677220(void);
 // 00677250 FUN_00677250
 undefined4 __cdecl fn_00677250(undefined4 param_1,undefined4 param_2,int param_3,uint *param_4);
 // 00677290 FUN_00677290
@@ -16117,7 +16117,7 @@ uint * __cdecl fn_0067E7E0(cMf32 *param_1,int param_2);
 // 0067EC60 FUN_0067ec60
 undefined * __cdecl fn_0067EC60(undefined4 param_1);
 // 0067ECA0 FUN_0067eca0
-byte * fn_0067ECA0(void);
+byte * __stdcall fn_0067ECA0(void);
 // 0067ECE0 FUN_0067ece0
 byte * __cdecl fn_0067ECE0(undefined4 param_1);
 // 0067ED20 FUN_0067ed20
@@ -16129,11 +16129,11 @@ int __cdecl fn_0067EE40(int param_1);
 // 0067EE70 FUN_0067ee70
 undefined4 __cdecl fn_0067EE70(int param_1);
 // 0067EEA0 FUN_0067eea0
-char * fn_0067EEA0(byte *param_1);
+char * __stdcall fn_0067EEA0(byte *param_1);
 // 0067EEE0 FUN_0067eee0
-void fn_0067EEE0(byte *param_1);
+void __stdcall fn_0067EEE0(byte *param_1);
 // 0067EF20 FUN_0067ef20
-undefined4 fn_0067EF20(byte *param_1,int *param_2);
+undefined4 __stdcall fn_0067EF20(byte *param_1,int *param_2);
 // 0067EF60 FUN_0067ef60
 int __cdecl fn_0067EF60(byte *param_1,int *param_2);
 // 0067F030 FUN_0067f030
@@ -16143,15 +16143,15 @@ undefined4 __cdecl fn_0067F0F0(char *param_1,uint param_2);
 // 0067F180 FUN_0067f180
 int __cdecl fn_0067F180(byte *param_1,char *param_2);
 // 0067F1D0 FUN_0067f1d0
-void fn_0067F1D0(void);
+void __stdcall fn_0067F1D0(void);
 // 0067F260 FUN_0067f260
-void fn_0067F260(void);
+void __stdcall fn_0067F260(void);
 // 0067F2B0 FUN_0067f2b0
-void fn_0067F2B0(LPCSTR lpFileName,int param_2);
+void __stdcall fn_0067F2B0(LPCSTR lpFileName,int param_2);
 // 0067F420 FUN_0067f420
-void fn_0067F420(void);
+void __stdcall fn_0067F420(void);
 // 0067F460 FUN_0067f460
-void fn_0067F460(void);
+void __stdcall fn_0067F460(void);
 // 0067F4B0 FUN_0067f4b0
 int __cdecl fn_0067F4B0(uint param_1);
 // 0067F4F0 FUN_0067f4f0
@@ -16163,9 +16163,9 @@ int __cdecl fn_0067F5E0(byte *param_1);
 // 0067F740 FUN_0067f740
 int __cdecl fn_0067F740(char *text,undefined4 param_2);
 // 0067F790 FUN_0067f790
-void fn_0067F790(void);
+void __stdcall fn_0067F790(void);
 // 0067F7D0 FUN_0067f7d0
-void fn_0067F7D0(void);
+void __stdcall fn_0067F7D0(void);
 // 0067F820 FUN_0067f820
 float10 __cdecl fn_0067F820(uint param_1);
 // 0067F860 FUN_0067f860
@@ -16177,11 +16177,11 @@ uint __cdecl fn_0067F950(byte *param_1);
 // 0067FAB0 FUN_0067fab0
 int __cdecl fn_0067FAB0(byte *param_1,undefined4 param_2);
 // 0067FB00 FUN_0067fb00
-void fn_0067FB00(void);
+void __stdcall fn_0067FB00(void);
 // 0067FB40 FUN_0067fb40
-void fn_0067FB40(void);
+void __stdcall fn_0067FB40(void);
 // 0067FBD0 FUN_0067fbd0
-char * fn_0067FBD0(void);
+char * __stdcall fn_0067FBD0(void);
 // 0067FC10 FUN_0067fc10
 int __cdecl fn_0067FC10(byte *param_1);
 // 0067FCA0 FUN_0067fca0
@@ -16201,27 +16201,27 @@ int __cdecl fn_0067FFA0(char *param_1);
 // 0067FFF0 FUN_0067fff0
 int __cdecl fn_0067FFF0(char *param_1);
 // 00680040 FUN_00680040
-void fn_00680040(void);
+void __stdcall fn_00680040(void);
 // 00680070 FUN_00680070
-void fn_00680070(void);
+void __stdcall fn_00680070(void);
 // 006800A0 FUN_006800a0
 int __cdecl fn_006800A0(byte *param_1);
 // 00680270 FUN_00680270
-void fn_00680270(LPCSTR param_1);
+void __stdcall fn_00680270(LPCSTR param_1);
 // 006802A0 FUN_006802a0
 void __cdecl fn_006802A0(int exceptionCode,char *resourceString);
 // 00680310 FUN_00680310
-void fn_00680310(void);
+void __stdcall fn_00680310(void);
 // 00680340 FUN_00680340
 void __cdecl fn_00680340(char *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 // 006803B0 FUN_006803b0
 undefined4 * __cdecl fn_006803B0(byte param_1);
 // 00680530 FUN_00680530
-void fn_00680530(void);
+void __stdcall fn_00680530(void);
 // 00680550 FUN_00680550
 void __cdecl fn_00680550(undefined1 param_1);
 // 00680570 FUN_00680570
-char fn_00680570(void);
+char __stdcall fn_00680570(void);
 // 00680590 FUN_00680590
 undefined4 * __cdecl fn_00680590(byte *param_1);
 // 00680650 FUN_00680650
@@ -16237,67 +16237,67 @@ void __cdecl fn_006809B0(byte *param_1,uint param_2);
 // 006809F0 FUN_006809f0
 undefined4 __cdecl fn_006809F0(uint *param_1);
 // 00680B00 FUN_00680b00
-undefined4 fn_00680B00(void);
+undefined4 __stdcall fn_00680B00(void);
 // 00680B50 FUN_00680b50
-undefined4 fn_00680B50(void);
+undefined4 __stdcall fn_00680B50(void);
 // 00680BD0 FUN_00680bd0
-undefined4 fn_00680BD0(void);
+undefined4 __stdcall fn_00680BD0(void);
 // 00680C20 FUN_00680c20
-undefined4 fn_00680C20(void);
+undefined4 __stdcall fn_00680C20(void);
 // 00680C70 FUN_00680c70
-undefined4 fn_00680C70(void);
+undefined4 __stdcall fn_00680C70(void);
 // 00680D00 FUN_00680d00
-int fn_00680D00(void);
+int __stdcall fn_00680D00(void);
 // 00680D40 FUN_00680d40
-undefined4 fn_00680D40(void);
+undefined4 __stdcall fn_00680D40(void);
 // 00680E00 FUN_00680e00
-undefined4 fn_00680E00(void);
+undefined4 __stdcall fn_00680E00(void);
 // 00680E50 FUN_00680e50
-int fn_00680E50(void);
+int __stdcall fn_00680E50(void);
 // 00680EE0 FUN_00680ee0
-undefined4 fn_00680EE0(void);
+undefined4 __stdcall fn_00680EE0(void);
 // 00680FA0 FUN_00680fa0
-undefined4 fn_00680FA0(void);
+undefined4 __stdcall fn_00680FA0(void);
 // 00680FF0 FUN_00680ff0
-undefined4 fn_00680FF0(void);
+undefined4 __stdcall fn_00680FF0(void);
 // 00681070 FUN_00681070
-undefined4 fn_00681070(void);
+undefined4 __stdcall fn_00681070(void);
 // 00681140 FUN_00681140
-undefined4 fn_00681140(void);
+undefined4 __stdcall fn_00681140(void);
 // 00681280 FUN_00681280
-undefined4 fn_00681280(void);
+undefined4 __stdcall fn_00681280(void);
 // 006812D0 FUN_006812d0
-undefined4 fn_006812D0(void);
+undefined4 __stdcall fn_006812D0(void);
 // 00681400 FUN_00681400
-undefined4 fn_00681400(void);
+undefined4 __stdcall fn_00681400(void);
 // 006814A0 FUN_006814a0
-undefined4 fn_006814A0(void);
+undefined4 __stdcall fn_006814A0(void);
 // 00681540 FUN_00681540
-undefined4 fn_00681540(void);
+undefined4 __stdcall fn_00681540(void);
 // 00681670 FUN_00681670
-undefined4 fn_00681670(void);
+undefined4 __stdcall fn_00681670(void);
 // 006817A0 FUN_006817a0
-undefined4 fn_006817A0(void);
+undefined4 __stdcall fn_006817A0(void);
 // 006818B0 FUN_006818b0
-undefined4 fn_006818B0(void);
+undefined4 __stdcall fn_006818B0(void);
 // 006819A0 FUN_006819a0
-undefined4 fn_006819A0(void);
+undefined4 __stdcall fn_006819A0(void);
 // 00681AD0 FUN_00681ad0
-undefined4 fn_00681AD0(void);
+undefined4 __stdcall fn_00681AD0(void);
 // 00681BB0 FUN_00681bb0
-undefined4 fn_00681BB0(void);
+undefined4 __stdcall fn_00681BB0(void);
 // 00681CA0 FUN_00681ca0
-undefined4 fn_00681CA0(void);
+undefined4 __stdcall fn_00681CA0(void);
 // 00681D20 FUN_00681d20
-int fn_00681D20(void);
+int __stdcall fn_00681D20(void);
 // 00681E60 FUN_00681e60
-undefined4 fn_00681E60(void);
+undefined4 __stdcall fn_00681E60(void);
 // 00681EF0 FUN_00681ef0
-undefined4 fn_00681EF0(void);
+undefined4 __stdcall fn_00681EF0(void);
 // 00681F10 FUN_00681f10
-int fn_00681F10(void);
+int __stdcall fn_00681F10(void);
 // 00681F50 FUN_00681f50
-int fn_00681F50(void);
+int __stdcall fn_00681F50(void);
 // 00681F70 FUN_00681f70
 int __cdecl fn_00681F70(int param_1);
 // 00681FE0 FUN_00681fe0
@@ -16313,11 +16313,11 @@ undefined4 fn_00682270(...);
 // 00682290 FUN_00682290
 void fn_00682290(void);
 // 006822C0 FUN_006822c0
-int fn_006822C0(char *param_1);
+int __stdcall fn_006822C0(char *param_1);
 // 00682300 FUN_00682300
-float10 fn_00682300(char *param_1);
+float10 __stdcall fn_00682300(char *param_1);
 // 00682340 FUN_00682340
-int fn_00682340(RecoveredRecord_00682340_3ED6F00B *param_1);
+int __stdcall fn_00682340(RecoveredRecord_00682340_3ED6F00B *param_1);
 // 00682370 FUN_00682370
 void __cdecl fn_00682370(undefined4 *param_1);
 // 006823A0 FUN_006823a0
@@ -16329,75 +16329,75 @@ void __cdecl fn_006826A0(int param_1);
 // 00682720 FUN_00682720
 void __cdecl fn_00682720(int param_1);
 // 006827A0 FUN_006827a0
-void fn_006827A0(void);
+void __stdcall fn_006827A0(void);
 // 00682810 FUN_00682810
 void __cdecl fn_00682810(int param_1);
 // 00682850 FUN_00682850
-void fn_00682850(void);
+void __stdcall fn_00682850(void);
 // 006829B0 FUN_006829b0
-void fn_006829B0(void);
+void __stdcall fn_006829B0(void);
 // 00682CF0 FUN_00682cf0
-void fn_00682CF0(void);
+void __stdcall fn_00682CF0(void);
 // 00682D30 FUN_00682d30
-void fn_00682D30(void);
+void __stdcall fn_00682D30(void);
 // 00682D70 FUN_00682d70
-void fn_00682D70(void);
+void __stdcall fn_00682D70(void);
 // 00682DF0 FUN_00682df0
-void fn_00682DF0(void);
+void __stdcall fn_00682DF0(void);
 // 00682EC0 FUN_00682ec0
-void fn_00682EC0(void);
+void __stdcall fn_00682EC0(void);
 // 00682FB0 FUN_00682fb0
 int __cdecl fn_00682FB0(int param_1);
 // 00682FE0 FUN_00682fe0
-void fn_00682FE0(void);
+void __stdcall fn_00682FE0(void);
 // 00683010 FUN_00683010
-void fn_00683010(void);
+void __stdcall fn_00683010(void);
 // 00683040 FUN_00683040
-void fn_00683040(void);
+void __stdcall fn_00683040(void);
 // 00683070 FUN_00683070
-void fn_00683070(void);
+void __stdcall fn_00683070(void);
 // 006830F0 FUN_006830f0
 int __cdecl fn_006830F0(int param_1);
 // 00683120 FUN_00683120
-void fn_00683120(void);
+void __stdcall fn_00683120(void);
 // 00683150 FUN_00683150
-void fn_00683150(void);
+void __stdcall fn_00683150(void);
 // 00683180 FUN_00683180
-void fn_00683180(void);
+void __stdcall fn_00683180(void);
 // 006831F0 FUN_006831f0
-void fn_006831F0(void);
+void __stdcall fn_006831F0(void);
 // 00683220 FUN_00683220
-void fn_00683220(void);
+void __stdcall fn_00683220(void);
 // 00683250 FUN_00683250
-void fn_00683250(void);
+void __stdcall fn_00683250(void);
 // 00683280 FUN_00683280
-void fn_00683280(void);
+void __stdcall fn_00683280(void);
 // 006832B0 FUN_006832b0
-void fn_006832B0(void);
+void __stdcall fn_006832B0(void);
 // 006832E0 FUN_006832e0
-void fn_006832E0(void);
+void __stdcall fn_006832E0(void);
 // 00683310 FUN_00683310
-void fn_00683310(void);
+void __stdcall fn_00683310(void);
 // 006833B0 FUN_006833b0
-void fn_006833B0(void);
+void __stdcall fn_006833B0(void);
 // 00683400 FUN_00683400
-void fn_00683400(void);
+void __stdcall fn_00683400(void);
 // 00683450 FUN_00683450
-void fn_00683450(void);
+void __stdcall fn_00683450(void);
 // 006834A0 FUN_006834a0
-void fn_006834A0(void);
+void __stdcall fn_006834A0(void);
 // 006834F0 FUN_006834f0
 int __cdecl fn_006834F0(int param_1);
 // 00683520 FUN_00683520
-void fn_00683520(void);
+void __stdcall fn_00683520(void);
 // 00683560 FUN_00683560
-void fn_00683560(void);
+void __stdcall fn_00683560(void);
 // 00683590 FUN_00683590
-void fn_00683590(void);
+void __stdcall fn_00683590(void);
 // 00683600 FUN_00683600
-void fn_00683600(void);
+void __stdcall fn_00683600(void);
 // 00683670 FUN_00683670
-int fn_00683670(void);
+int __stdcall fn_00683670(void);
 // 006836C0 FUN_006836c0
 int __cdecl fn_006836C0(DArrayTy *param_1,byte *param_2);
 // 00683780 FUN_00683780
@@ -16408,7 +16408,7 @@ int __cdecl fn_006838B0(int *param_1,char param_2,byte *param_3,int param_4);
 int __cdecl
 fn_006839D0(RecoveredRecord_006839D0_1EDE16BA *param_1,int *param_2,ushort param_3,int param_4);
 // 00683C70 FUN_00683c70
-uint * fn_00683C70(LPCSTR lpFileName,RecoveredRecordView_00683C70_9F6EAF4E *param_2,
+uint * __stdcall fn_00683C70(LPCSTR lpFileName,RecoveredRecordView_00683C70_9F6EAF4E *param_2,
                    undefined4 *param_3,int *param_4,undefined *param_5);
 // 0068CDA0 FUN_0068cda0
 void __cdecl fn_0068CDA0(int *param_1,Global_sub_0068CDA0_param_2Enum param_2);
@@ -16538,12 +16538,12 @@ void __cdecl fn_00691540(int *param_1);
 // 00691570 FUN_00691570
 undefined4 * __fastcall fn_00691570(undefined4 *param_1);
 // 00691650 FUN_00691650
-char * fn_00691650(char *text,undefined4 param_2);
+char * __stdcall fn_00691650(char *text,undefined4 param_2);
 // 00691690 FUN_00691690
 void __thiscall
 fn_00691690(void *st_this,cMf32 *param_1,cMf32 *param_2,int param_3,undefined *param_4);
 // 00692390 FUN_00692390
-char * fn_00692390(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
+char * __stdcall fn_00692390(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 // 006923E0 FUN_006923e0
 undefined4 __thiscall
 fn_006923E0(void *st_this,int param_1,int param_2,int param_3,int param_4,int param_5);
@@ -16562,11 +16562,11 @@ undefined4 __thiscall fn_006925B0(void *st_this,ushort param_1,int param_2,int p
 void __fastcall fn_00692600(int *param_1);
 // 00692920 FUN_00692920
 RecoveredRecordView_006B4B20_F20E56A6 *
-fn_00692920(cMf32 *param_1,undefined4 *param_2,undefined4 *param_3,void *param_4,int param_5);
+__stdcall fn_00692920(cMf32 *param_1,undefined4 *param_2,undefined4 *param_3,void *param_4,int param_5);
 // 00692AE0 FUN_00692ae0
 undefined4 __thiscall fn_00692AE0(void *st_this,uint param_1,int param_2);
 // 00692BA0 FUN_00692ba0
-void fn_00692BA0(RecoveredRecord_00692BA0_C4D2C982 *param_1);
+void __stdcall fn_00692BA0(RecoveredRecord_00692BA0_C4D2C982 *param_1);
 // 00692C10 FUN_00692c10
 uint * __cdecl
 fn_00692C10(Global_sub_00692C10_param_1Enum param_1,int param_2,undefined4 *param_3,int param_4,
@@ -16585,9 +16585,9 @@ int __cdecl fn_006938C0(int param_1);
 RecoveredRecordView_00693910_0CDC4AE1 * __fastcall
 fn_00693910(RecoveredRecordView_00693910_0CDC4AE1 *param_1);
 // 006939D0 FUN_006939d0
-void fn_006939D0(void);
+void __stdcall fn_006939D0(void);
 // 006939F0 FUN_006939f0
-undefined4 fn_006939F0(void);
+undefined4 __stdcall fn_006939F0(void);
 // 00693AD0 FUN_00693ad0
 void __thiscall fn_00693AD0(void *st_this,undefined2 *param_1);
 // 00693B20 FUN_00693b20
@@ -16623,7 +16623,7 @@ int __fastcall fn_006941C0(void *param_1);
 // 00694200 FUN_00694200
 int __thiscall fn_00694200(void *st_this,uint param_1);
 // 006942A0 FUN_006942a0
-int fn_006942A0(void);
+int __stdcall fn_006942A0(void);
 // 00694390 FUN_00694390
 void __thiscall fn_00694390(void *st_this,int param_1,int param_2,int param_3);
 // 006943D0 FUN_006943d0
@@ -16665,11 +16665,11 @@ fn_00694CD0(CGenerate *st_this,RecoveredRecordView_00694CD0_244EA14D *param_1);
 undefined4 __thiscall
 fn_00695010(void *st_this,int param_1,int param_2,RecoveredRecord_00695010_96BA53C4 *param_3);
 // 006950F0 FUN_006950f0
-uint fn_006950F0(int param_1);
+uint __stdcall fn_006950F0(int param_1);
 // 00695140 FUN_00695140
-void fn_00695140(undefined4 *param_1,undefined4 *param_2);
+void __stdcall fn_00695140(undefined4 *param_1,undefined4 *param_2);
 // 00695180 FUN_00695180
-int fn_00695180(RecoveredRecordView_0052EFB0_569FB924 *param_1,
+int __stdcall fn_00695180(RecoveredRecordView_0052EFB0_569FB924 *param_1,
                 RecoveredRecord_CGenerate_00695180 *param_2,
                 RecoveredRecord_00695180_6DC76A4C *param_3,int param_4);
 // 006952B0 CGenerate::FUN_006952b0
@@ -16721,7 +16721,7 @@ int __thiscall fn_00696D00(void *st_this,AnonShape_00696D00_CB3CB395 *param_1,ui
 void __thiscall fn_00696DC0(CGenerate *st_this,int param_1,int param_2);
 // 00696EB0 FUN_00696eb0
 undefined4
-fn_00696EB0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
+__stdcall fn_00696EB0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
 // 00697160 FUN_00697160
 undefined4 __thiscall fn_00697160(void *st_this,int param_1,int param_2,int param_3);
 // 006971B0 CGenerate::sub_006971B0
@@ -16751,10 +16751,10 @@ fn_00698CA0
 uint __cdecl
 fn_00698DB0(RecoveredRecord_00698DB0_1CB5EC78 *param_1,RecoveredRecord_00698DB0_DA155C11 *param_2);
 // 00698DE0 FUN_00698de0
-int fn_00698DE0(undefined1 *param_1,uint param_2,int param_3,undefined4 param_4,int param_5,
+int __stdcall fn_00698DE0(undefined1 *param_1,uint param_2,int param_3,undefined4 param_4,int param_5,
                 void *param_6,int param_7);
 // 00698F90 FUN_00698f90
-undefined4 fn_00698F90(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6);
+undefined4 __stdcall fn_00698F90(int param_1,int param_2,int param_3,int param_4,int *param_5,int *param_6);
 // 006991C0 CGenerate::sub_006991C0
 int __thiscall
 fn_006991C0
@@ -16762,7 +16762,7 @@ fn_006991C0
           RecoveredRecordView_006991C0_C51A57AA *param_6,int param_7,
           RecoveredRecordView_006991C0_C443ACC2 *param_8);
 // 0069AC20 FUN_0069ac20
-int fn_0069AC20(int param_1,int param_2,int param_3,DArrayTy *param_4);
+int __stdcall fn_0069AC20(int param_1,int param_2,int param_3,DArrayTy *param_4);
 // 0069ACC0 FUN_0069acc0
 undefined4 __thiscall fn_0069ACC0(void *st_this,int param_1,int param_2,int param_3);
 // 0069ADA0 CGenerate::sub_0069ADA0
@@ -16780,7 +16780,7 @@ fn_0069B530(void *st_this,undefined4 param_1,int param_2,int param_3,int param_4
 uint __cdecl
 fn_0069B8D0(RecoveredRecord_0069B8D0_BA32C79B *param_1,RecoveredRecord_0069B8D0_D2DE3938 *param_2);
 // 0069B910 FUN_0069b910
-int fn_0069B910(int param_1,int param_2,int *param_3,int param_4,int param_5,int param_6);
+int __stdcall fn_0069B910(int param_1,int param_2,int *param_3,int param_4,int param_5,int param_6);
 // 0069BC10 FUN_0069bc10
 int __thiscall
 fn_0069BC10(void *st_this,int param_1,int *param_2,int param_3,int param_4,int *param_5,int *param_6);
@@ -16793,13 +16793,13 @@ fn_0069BDC0
 // 0069C360 FUN_0069c360
 undefined4 __thiscall fn_0069C360(void *st_this,int param_1,int *param_2,int param_3);
 // 0069C670 FUN_0069c670
-void fn_0069C670(DArrayTy *param_1,int param_2,uint param_3);
+void __stdcall fn_0069C670(DArrayTy *param_1,int param_2,uint param_3);
 // 0069C710 FUN_0069c710
-uint fn_0069C710(int param_1,int param_2,RecoveredRecord_0069C710_92A26D6D *param_3);
+uint __stdcall fn_0069C710(int param_1,int param_2,RecoveredRecord_0069C710_92A26D6D *param_3);
 // 0069C790 FUN_0069c790
-int fn_0069C790(DArrayTy *param_1,int param_2,uint param_3,uint param_4);
+int __stdcall fn_0069C790(DArrayTy *param_1,int param_2,uint param_3,uint param_4);
 // 0069C8B0 FUN_0069c8b0
-uint * fn_0069C8B0(int param_1,int param_2,int param_3);
+uint * __stdcall fn_0069C8B0(int param_1,int param_2,int param_3);
 // 0069CB50 CGenerate::sub_0069CB50
 uint __fastcall fn_0069CB50(CGenerate *param_1);
 // 0069E4D0 FUN_0069e4d0
@@ -16813,12 +16813,12 @@ int __thiscall fn_0069F160(void *st_this,int param_1,int param_2,int param_3,int
 // 0069F5C0 FUN_0069f5c0
 void __thiscall fn_0069F5C0(void *st_this,uint param_1,uint param_2,uint param_3);
 // 0069F660 FUN_0069f660
-void fn_0069F660(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,uint *param_6);
+void __stdcall fn_0069F660(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,uint *param_6);
 // 0069F7F0 FUN_0069f7f0
 int __cdecl fn_0069F7F0(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 0069F8D0 FUN_0069f8d0
 undefined2 *
-fn_0069F8D0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
+__stdcall fn_0069F8D0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
             int *param_8);
 // 0069FD70 FUN_0069fd70
 undefined4 __cdecl fn_0069FD70(AnonShape_0069FD70_008BB09C *param_1);
@@ -16852,7 +16852,7 @@ fn_006A0AE0(void *st_this,int param_1,int param_2,undefined4 param_3,int param_4
 // 006A0C00 FUN_006a0c00
 void __fastcall fn_006A0C00(int *param_1);
 // 006A0C90 FUN_006a0c90
-void fn_006A0C90(uint param_1,int param_2,int param_3,uint param_4,int param_5,int param_6,
+void __stdcall fn_006A0C90(uint param_1,int param_2,int param_3,uint param_4,int param_5,int param_6,
                  uint param_7);
 // 006A0DA0 FUN_006a0da0
 void __thiscall
@@ -16981,7 +16981,7 @@ uint __cdecl fn_006A3A00(int *param_1,int param_2,int param_3,int param_4,ushort
 // 006A3AE0 FUN_006a3ae0
 int __cdecl fn_006A3AE0(int param_1);
 // 006A3B20 FUN_006a3b20
-undefined * fn_006A3B20(int param_1);
+undefined * __stdcall fn_006A3B20(int param_1);
 // 006A3BE0 FUN_006a3be0
 int * __cdecl fn_006A3BE0(uint param_1);
 // 006A3C10 FUN_006a3c10
@@ -17027,7 +17027,7 @@ undefined * __cdecl fn_006A5100(undefined *param_1);
 // 006A5130 FUN_006a5130
 undefined4 __cdecl fn_006A5130(char *param_1,char param_2,int param_3);
 // 006A5210 FUN_006a5210
-int fn_006A5210(void);
+int __stdcall fn_006A5210(void);
 // 006A5530 FUN_006a5530
 int __cdecl fn_006A5530(int param_1);
 // 006A5560 FUN_006a5560
@@ -17052,41 +17052,41 @@ void __cdecl fn_006A5990(undefined4 *param_1);
 // 006A5BE0 FUN_006a5be0
 void __cdecl fn_006A5BE0(RecoveredRecord_006A5BE0_E638A786 *param_1);
 // 006A5CD0 FUN_006a5cd0
-undefined4 fn_006A5CD0(void);
+undefined4 __stdcall fn_006A5CD0(void);
 // 006A5D60 FUN_006a5d60
 void __cdecl fn_006A5D60(void *param_1);
 // 006A5E20 FUN_006a5e20
-int fn_006A5E20(int value);
+int __stdcall fn_006A5E20(int value);
 // 006A5E40 RaiseInternalException
-void fn_006A5E40(int exceptionCode,int overwriteContext,char *sourceFile,int sourceLine);
+void __stdcall fn_006A5E40(int exceptionCode,int overwriteContext,char *sourceFile,int sourceLine);
 // 006A5E90 FUN_006a5e90
-void fn_006A5E90(short *param_1);
+void __stdcall fn_006A5E90(short *param_1);
 // 006A5EB0 FUN_006a5eb0
-undefined4 fn_006A5EB0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+undefined4 __stdcall fn_006A5EB0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 // 006A5F20 FUN_006a5f20
-int fn_006A5F20(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall fn_006A5F20(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 int *param_7);
 // 006A6100 FUN_006a6100
-int fn_006A6100(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall fn_006A6100(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 int *param_7);
 // 006A62E0 FUN_006a62e0
-int fn_006A62E0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+int __stdcall fn_006A62E0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 // 006A6320 FUN_006a6320
-uint fn_006A6320(uint param_1);
+uint __stdcall fn_006A6320(uint param_1);
 // 006A6360 FUN_006a6360
-int fn_006A6360(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+int __stdcall fn_006A6360(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 // 006A64E0 FUN_006a64e0
 undefined4
-fn_006A64E0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
+__stdcall fn_006A64E0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7,
             int param_8,int param_9,int param_10);
 // 006A6F00 FUN_006a6f00
 undefined4
-fn_006A6F00(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6,int param_7);
+__stdcall fn_006A6F00(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6,int param_7);
 // 006A76D0 FUN_006a76d0
-int fn_006A76D0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
+int __stdcall fn_006A76D0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
                 ,int param_8,int param_9,int *param_10,int *param_11,int *param_12);
 // 006A7D50 FUN_006a7d50
-int fn_006A7D50(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
+int __stdcall fn_006A7D50(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
                 ,int param_8,int param_9,int param_10,undefined4 *param_11,int param_12,
                 uint param_13);
 // 006A8270 Library::DKW::WAY::FUN_006a8270 [statically linked library; implementation excluded]
@@ -17100,26 +17100,26 @@ void * __stdcall fn_006AAC10(uint size);
 // 006AAC70 Library::DKW::LIB::MemAlloc [statically linked library; implementation excluded]
 void * __stdcall fn_006AAC70(uint size);
 // 006AACB0 FUN_006aacb0
-void fn_006AACB0(void);
+void __stdcall fn_006AACB0(void);
 // 006AAD10 FUN_006aad10
-void fn_006AAD10(void);
+void __stdcall fn_006AAD10(void);
 // 006AADD0 FUN_006aadd0
-int fn_006AADD0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+int __stdcall fn_006AADD0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 // 006AAE60 FUN_006aae60
-int fn_006AAE60(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+int __stdcall fn_006AAE60(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 // 006AAEF0 FUN_006aaef0
-int fn_006AAEF0(int param_1,int param_2,uint param_3,int param_4,int param_5);
+int __stdcall fn_006AAEF0(int param_1,int param_2,uint param_3,int param_4,int param_5);
 // 006AB060 FreeAndNull
-void fn_006AB060(void *slotStorage);
+void __stdcall fn_006AB060(void *slotStorage);
 // 006AB090 FUN_006ab090
-int fn_006AB090(int param_1,int param_2,Global_sub_006C8EC0_param_3Enum param_3,int param_4,
+int __stdcall fn_006AB090(int param_1,int param_2,Global_sub_006C8EC0_param_3Enum param_3,int param_4,
                 int param_5,int param_6,int param_7,int param_8,int param_9,int param_10);
 // 006ACC70 DArrayGetElement
 int __fastcall fn_006ACC70(DArrayTy *array,uint index,void *outElement);
 // 006ACC95 FUN_006acc95
 void __fastcall fn_006ACC95(uint param_1);
 // 006ACCD0 FUN_006accd0
-void fn_006ACCD0(RuntimeRecord_007F4D3C_0014 *param_1,undefined4 *param_2,int param_3,
+void __stdcall fn_006ACCD0(RuntimeRecord_007F4D3C_0014 *param_1,undefined4 *param_2,int param_3,
                  callback_006ACCD0_p3 *param_4);
 // 006ACE70 FUN_006ace70
 int fn_006ACE70(uint lowWord,uint highWord);
@@ -17130,26 +17130,26 @@ int __cdecl fn_006ACF0D(int param_1,int param_2,int param_3,int param_4,int para
 // 006ACF50 Library::DKW::LIB::MemRealloc [statically linked library; implementation excluded]
 void * __stdcall fn_006ACF50(void * allocation, uint newSize);
 // 006ACF90 FUN_006acf90
-int fn_006ACF90(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_006ACF90(int param_1,int param_2,int param_3,int param_4);
 // 006ACFD0 FUN_006acfd0
-int fn_006ACFD0(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_006ACFD0(int param_1,int param_2,int param_3,int param_4);
 // 006AD020 FUN_006ad020
-int fn_006AD020(int param_1,int param_2,Global_sub_006AD020_param_3Enum param_3,int param_4,
+int __stdcall fn_006AD020(int param_1,int param_2,Global_sub_006AD020_param_3Enum param_3,int param_4,
                 int param_5);
 // 006AD0B0 FUN_006ad0b0
-int fn_006AD0B0(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_006AD0B0(int param_1,int param_2,int param_3,int param_4);
 // 006AD190 FUN_006ad190
-undefined4 fn_006AD190(undefined4 param_1,char *text,int param_3);
+undefined4 __stdcall fn_006AD190(undefined4 param_1,char *text,int param_3);
 // 006AD250 FUN_006ad250
-void fn_006AD250(void);
+void __stdcall fn_006AD250(void);
 // 006AD270 FUN_006ad270
-void fn_006AD270(DDXContext *param_1);
+void __stdcall fn_006AD270(DDXContext *param_1);
 // 006AD280 FUN_006ad280
-undefined4 fn_006AD280(undefined4 param_1);
+undefined4 __stdcall fn_006AD280(undefined4 param_1);
 // 006AD2A0 FUN_006ad2a0
 void __cdecl fn_006AD2A0(byte *param_1);
 // 006AD3A0 FUN_006ad3a0
-int fn_006AD3A0(LPCSTR lpText,LPCSTR lpCaption,uint param_3);
+int __stdcall fn_006AD3A0(LPCSTR lpText,LPCSTR lpCaption,uint param_3);
 // 006AD4D0 ReportDebugMessage
 int __cdecl
 fn_006AD4D0(char *sourceFile,int sourceLine,int isFatal,int errorCode,char *format,...);
@@ -17158,19 +17158,19 @@ int __cdecl fn_006ADB90(char *sourceFile,int sourceLine,int errorCode,byte *para
 // 006ADC30 FUN_006adc30
 undefined4 __cdecl fn_006ADC30(int *param_1);
 // 006AE110 DArrayDestroy
-void fn_006AE110(DArrayTy *array);
+void __stdcall fn_006AE110(DArrayTy *array);
 // 006AE140 Library::DKW::TBL::DArrayPut [statically linked library; implementation excluded]
 int __stdcall fn_006AE140(DArrayTy * array, uint index, void * element);
 // 006AE1C0 Library::DKW::TBL::DArrayAppend [statically linked library; implementation excluded]
 int __stdcall fn_006AE1C0(DArrayTy * array, void * element);
 // 006AE230 FUN_006ae230
-int fn_006AE230(uint *param_1);
+int __stdcall fn_006AE230(uint *param_1);
 // 006AE290 Library::DKW::TBL::DArrayCreate [statically linked library; implementation excluded]
 DArrayTy * __stdcall fn_006AE290(DArrayTy * array, uint initialCapacity, uint elementSize, uint growCapacity);
 // 006AE310 Library::DKW::TBL::DArrayCreateTracked [statically linked library; implementation excluded]
 DArrayTy * __stdcall fn_006AE310(DArrayTy * array, uint initialCapacity, uint elementSize, uint growCapacity, uint callerPc);
 // 006AE3B0 FUN_006ae3b0
-int fn_006AE3B0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
+int __stdcall fn_006AE3B0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
                 ,uint param_8,int param_9,int param_10,undefined4 *param_11,int param_12);
 // 006AE7D0 Library::DKW::WAY::FUN_006ae7d0 [statically linked library; implementation excluded]
 short * __stdcall fn_006AE7D0(int param_1, int param_2, short * param_3, short * param_4, short * param_5, short * param_6, short * param_7, short * param_8, short * param_9, short * param_10, int * param_11, undefined4 * param_12, short * param_13);
@@ -17183,51 +17183,51 @@ uint __cdecl fn_006AFF50(int param_1);
 // 006AFF5B FUN_006aff5b
 uint __cdecl fn_006AFF5B(int param_1);
 // 006AFF93 FUN_006aff93
-int fn_006AFF93(void);
+int __stdcall fn_006AFF93(void);
 // 006AFFC0 FUN_006affc0
-void fn_006AFFC0(uint *param_1,uint *param_2,int *param_3);
+void __stdcall fn_006AFFC0(uint *param_1,uint *param_2,int *param_3);
 // 006B0020 FUN_006b0020
-void * fn_006B0020(uint *param_1,int *param_2);
+void * __stdcall fn_006B0020(uint *param_1,int *param_2);
 // 006B0060 FUN_006b0060
-DArrayTy * fn_006B0060(uint *param_1,uint *param_2);
+DArrayTy * __stdcall fn_006B0060(uint *param_1,uint *param_2);
 // 006B00C0 FUN_006b00c0
-uint * fn_006B00C0(uint *param_1,uint *param_2,undefined *param_3);
+uint * __stdcall fn_006B00C0(uint *param_1,uint *param_2,undefined *param_3);
 // 006B0140 LoadResourceString
-char * fn_006B0140(UINT resourceId,HINSTANCE module);
+char * __stdcall fn_006B0140(UINT resourceId,HINSTANCE module);
 // 006B01D0 FUN_006b01d0
-void fn_006B01D0(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6,
+void __stdcall fn_006B01D0(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6,
                  byte param_7);
 // 006B0290 FUN_006b0290
-void fn_006B0290(int param_1,int param_2,int param_3,int param_4,int *param_5,int param_6,
+void __stdcall fn_006B0290(int param_1,int param_2,int param_3,int param_4,int *param_5,int param_6,
                  int param_7,int param_8,uint param_9,int param_10);
 // 006B0330 FUN_006b0330
-void fn_006B0330(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006B0330(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,int param_8,int param_9,int param_10,char param_11);
 // 006B03D0 FUN_006b03d0
-void fn_006B03D0(char *param_1,char *param_2,int param_3,int param_4,char param_5);
+void __stdcall fn_006B03D0(char *param_1,char *param_2,int param_3,int param_4,char param_5);
 // 006B0460 FUN_006b0460
 int __fastcall fn_006B0460(int *param_1,int *param_2,int *param_3);
 // 006B04D0 FUN_006b04d0
-undefined4 * fn_006B04D0(uint param_1);
+undefined4 * __stdcall fn_006B04D0(uint param_1);
 // 006B0520 FUN_006b0520
-int fn_006B0520(RecoveredGlobalRecordView_00854EB8 *param_1,int param_2,UINT param_3,int param_4);
+int __stdcall fn_006B0520(RecoveredGlobalRecordView_00854EB8 *param_1,int param_2,UINT param_3,int param_4);
 // 006B06A0 FUN_006b06a0
-bool fn_006B06A0(RecoveredGlobalRecordView_00854EB8 *param_1,LOGPALETTE *param_2,void *param_3,
+bool __stdcall fn_006B06A0(RecoveredGlobalRecordView_00854EB8 *param_1,LOGPALETTE *param_2,void *param_3,
                  UINT param_4,int param_5);
 // 006B08F0 FUN_006b08f0
-int fn_006B08F0(RecoveredGlobalRecordView_00854EB8 *param_1,int param_2,UINT param_3,int param_4);
+int __stdcall fn_006B08F0(RecoveredGlobalRecordView_00854EB8 *param_1,int param_2,UINT param_3,int param_4);
 // 006B0A20 FUN_006b0a20
-int fn_006B0A20(RecoveredGlobalRecordView_00854EB8 *param_1,int param_2,UINT iStart,UINT param_4,
+int __stdcall fn_006B0A20(RecoveredGlobalRecordView_00854EB8 *param_1,int param_2,UINT iStart,UINT param_4,
                 int param_5);
 // 006B0BA0 FUN_006b0ba0
 undefined4
-fn_006B0BA0(DDXContext *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
+__stdcall fn_006B0BA0(DDXContext *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 // 006B0BE0 FUN_006b0be0
-undefined4 fn_006B0BE0(int param_1,tagPALETTEENTRY *param_2,UINT iStart,UINT cEntries);
+undefined4 __stdcall fn_006B0BE0(int param_1,tagPALETTEENTRY *param_2,UINT iStart,UINT cEntries);
 // 006B0C70 DArrayRemoveAt
-int fn_006B0C70(DArrayTy *array,uint index);
+int __stdcall fn_006B0C70(DArrayTy *array,uint index);
 // 006B0CD0 FUN_006b0cd0
-undefined4 fn_006B0CD0(RecoveredRecordView_00413AF0_B98DB3AE *param_1,uint param_2,uint param_3);
+undefined4 __stdcall fn_006B0CD0(RecoveredRecordView_00413AF0_B98DB3AE *param_1,uint param_2,uint param_3);
 // 006B0D60 BuildBitSet128
 void __cdecl fn_006B0D60(uint *bits,...);
 // 006B0DC0 FUN_006b0dc0
@@ -17267,55 +17267,55 @@ int __cdecl fn_006B12DC(int param_1,int param_2);
 // 006B1300 Library::DKW::DDX::FUN_006b1300 [statically linked library; implementation excluded]
 int __stdcall fn_006B1300(int * param_1, DDXContext * param_2);
 // 006B13E0 FUN_006b13e0
-void fn_006B13E0(int *param_1);
+void __stdcall fn_006B13E0(int *param_1);
 // 006B1470 Library::DKW::DDX::FUN_006b1470 [statically linked library; implementation excluded]
 int __stdcall fn_006B1470(int * param_1);
 // 006B1680 Library::DKW::DDX::FUN_006b1680 [statically linked library; implementation excluded]
 int __stdcall fn_006B1680(int * param_1, DDXContext * param_2);
 // 006B1940 FUN_006b1940
-undefined4 fn_006B1940(RecoveredRecord_006B1940_D755D03E *param_1);
+undefined4 __stdcall fn_006B1940(RecoveredRecord_006B1940_D755D03E *param_1);
 // 006B1960 FUN_006b1960
-undefined4 fn_006B1960(RecoveredRecord_006B1960_252591BF *param_1);
+undefined4 __stdcall fn_006B1960(RecoveredRecord_006B1960_252591BF *param_1);
 // 006B1980 FUN_006b1980
-void fn_006B1980(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006B1980(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7);
 // 006B1A50 FUN_006b1a50
-void fn_006B1A50(DDXContext_008075A8 *param_1,int param_2,undefined4 *param_3,undefined4 *param_4);
+void __stdcall fn_006B1A50(DDXContext_008075A8 *param_1,int param_2,undefined4 *param_3,undefined4 *param_4);
 // 006B1AB0 FUN_006b1ab0
-int fn_006B1AB0(int *param_1,int param_2,int param_3);
+int __stdcall fn_006B1AB0(int *param_1,int param_2,int param_3);
 // 006B1B10 FUN_006b1b10
-uint fn_006B1B10(AnonShape_006B1B10_121F236C *param_1,uint param_2,uint param_3);
+uint __stdcall fn_006B1B10(AnonShape_006B1B10_121F236C *param_1,uint param_2,uint param_3);
 // 006B1BD0 FUN_006b1bd0
-uint fn_006B1BD0(AnonShape_006B1BD0_7C890E99 *param_1,uint param_2);
+uint __stdcall fn_006B1BD0(AnonShape_006B1BD0_7C890E99 *param_1,uint param_2);
 // 006B1C80 FUN_006b1c80
-uint fn_006B1C80(RecoveredRecord_006B1C80_53649120 *param_1,uint param_2);
+uint __stdcall fn_006B1C80(RecoveredRecord_006B1C80_53649120 *param_1,uint param_2);
 // 006B1CC0 FUN_006b1cc0
-void fn_006B1CC0(DDXContext_008075A8 *param_1,int param_2,undefined4 param_3,undefined4 param_4,
+void __stdcall fn_006B1CC0(DDXContext_008075A8 *param_1,int param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 *param_5);
 // 006B1D20 Library::DKW::DDX::FUN_006b1d20 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B1D20(int param_1, int param_2, undefined4 * param_3);
 // 006B1D50 Library::DKW::DDX::FUN_006b1d50 [statically linked library; implementation excluded]
 int __stdcall fn_006B1D50(uint param_1, uint * param_2, uint param_3, uint param_4, int * param_5, uint param_6, uint param_7, uint param_8, uint param_9, int param_10);
 // 006B2020 FUN_006b2020
-void fn_006B2020(RecoveredRecordView_006B2020_4DD6C4AD *param_1,uint param_2,uint param_3);
+void __stdcall fn_006B2020(RecoveredRecordView_006B2020_4DD6C4AD *param_1,uint param_2,uint param_3);
 // 006B21E0 FUN_006b21e0
-void fn_006B21E0(uint param_1,uint *param_2,uint param_3,uint param_4,int *param_5,uint param_6,
+void __stdcall fn_006B21E0(uint param_1,uint *param_2,uint param_3,uint param_4,int *param_5,uint param_6,
                  uint param_7,uint param_8,uint param_9);
 // 006B2220 Library::DKW::DDX::FUN_006b2220 [statically linked library; implementation excluded]
 int __stdcall fn_006B2220(int * param_1, uint * param_2, uint param_3, uint param_4, undefined4 * param_5, int * param_6, uint param_7, uint param_8);
 // 006B2300 FUN_006b2300
-int fn_006B2300(uint param_1,uint *param_2,uint param_3,int *param_4,uint param_5,uint param_6);
+int __stdcall fn_006B2300(uint param_1,uint *param_2,uint param_3,int *param_4,uint param_5,uint param_6);
 // 006B2330 FUN_006b2330
-int fn_006B2330(DDXContext_008075A8 *param_1,uint *param_2,uint param_3,uint param_4,uint param_5,
+int __stdcall fn_006B2330(DDXContext_008075A8 *param_1,uint *param_2,uint param_3,uint param_4,uint param_5,
                 uint param_6,ushort *param_7);
 // 006B23A0 FUN_006b23a0
-void fn_006B23A0(RecoveredRecord_006B23A0_6D204B14 *param_1,uint param_2,uint param_3);
+void __stdcall fn_006B23A0(RecoveredRecord_006B23A0_6D204B14 *param_1,uint param_2,uint param_3);
 // 006B23E0 FUN_006b23e0
-void fn_006B23E0(RecoveredRecord_006B23E0_5A2050A1 *param_1,uint *param_2);
+void __stdcall fn_006B23E0(RecoveredRecord_006B23E0_5A2050A1 *param_1,uint *param_2);
 // 006B2410 FUN_006b2410
-void fn_006B2410(DDXContext_008075A8 *param_1,uint param_2,uint param_3);
+void __stdcall fn_006B2410(DDXContext_008075A8 *param_1,uint param_2,uint param_3);
 // 006B2450 FUN_006b2450
-int fn_006B2450(int *param_1,int param_2);
+int __stdcall fn_006B2450(int *param_1,int param_2);
 // 006B2480 Library::DKW::DDX::FUN_006b2480 [statically linked library; implementation excluded]
 uint __stdcall fn_006B2480(int * param_1, uint param_2, int param_3, uint param_4, uint param_5, uint param_6);
 // 006B2560 Library::DKW::DDX::FUN_006b2560 [statically linked library; implementation excluded]
@@ -17327,35 +17327,35 @@ uint __stdcall fn_006B2660(int param_1, uint param_2, int param_3);
 // 006B2710 Library::DKW::DDX::FUN_006b2710 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B2710(int param_1, uint param_2, uint param_3, uint param_4);
 // 006B27B0 FUN_006b27b0
-void fn_006B27B0(RecoveredRecord_006B27B0_FDD8E181 *param_1,uint param_2,uint *param_3,
+void __stdcall fn_006B27B0(RecoveredRecord_006B27B0_FDD8E181 *param_1,uint param_2,uint *param_3,
                  uint *param_4);
 // 006B2800 FUN_006b2800
-void fn_006B2800(DDXContext_008075A8 *param_1,uint param_2,uint param_3,uint param_4);
+void __stdcall fn_006B2800(DDXContext_008075A8 *param_1,uint param_2,uint param_3,uint param_4);
 // 006B2850 FUN_006b2850
-uint fn_006B2850(RecoveredRecord_006B2850_44647229 *param_1,uint param_2,int param_3);
+uint __stdcall fn_006B2850(RecoveredRecord_006B2850_44647229 *param_1,uint param_2,int param_3);
 // 006B28C0 FUN_006b28c0
-bool fn_006B28C0(DDXContext_008075A8 *param_1,uint param_2,int param_3);
+bool __stdcall fn_006B28C0(DDXContext_008075A8 *param_1,uint param_2,int param_3);
 // 006B2930 Library::DKW::DDX::FUN_006b2930 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006B2930(int * param_1, uint param_2, uint param_3, undefined4 * param_4, int * param_5, uint param_6, uint param_7, uint param_8);
 // 006B3020 FUN_006b3020
-void fn_006B3020(int param_1,uint param_2,uint param_3);
+void __stdcall fn_006B3020(int param_1,uint param_2,uint param_3);
 // 006B3040 Library::DKW::DDX::FUN_006b3040 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B3040(int param_1, uint param_2);
 // 006B3070 FUN_006b3070
-void fn_006B3070(RecoveredRecordView_006B2020_4DD6C4AD *param_1,uint param_2,int param_3,
+void __stdcall fn_006B3070(RecoveredRecordView_006B2020_4DD6C4AD *param_1,uint param_2,int param_3,
                  int param_4);
 // 006B30D0 FUN_006b30d0
-undefined4 fn_006B30D0(RecoveredRecord_006B30D0_CB79E1A3 *param_1,uint param_2,int param_3);
+undefined4 __stdcall fn_006B30D0(RecoveredRecord_006B30D0_CB79E1A3 *param_1,uint param_2,int param_3);
 // 006B3120 Library::DKW::DDX::FUN_006b3120 [statically linked library; implementation excluded]
 int __stdcall fn_006B3120(uint * param_1, uint * param_2);
 // 006B33F0 FUN_006b33f0
-int fn_006B33F0(DDXContext_008075A8 *param_1,uint param_2);
+int __stdcall fn_006B33F0(DDXContext_008075A8 *param_1,uint param_2);
 // 006B3430 Library::DKW::DDX::FUN_006b3430 [statically linked library; implementation excluded]
 int __stdcall fn_006B3430(int * param_1, uint param_2);
 // 006B34D0 Library::DKW::DDX::FUN_006b34d0 [statically linked library; implementation excluded]
 int __stdcall fn_006B34D0(uint * param_1, uint param_2, uint param_3, uint param_4, uint param_5);
 // 006B35D0 FUN_006b35d0
-undefined4 fn_006B35D0(int *param_1,uint param_2);
+undefined4 __stdcall fn_006B35D0(int *param_1,uint param_2);
 // 006B3640 Library::DKW::DDX::FUN_006b3640 [statically linked library; implementation excluded]
 int __stdcall fn_006B3640(int * param_1, uint param_2, uint param_3, uint param_4, uint param_5);
 // 006B3730 Library::DKW::DDX::FUN_006b3730 [statically linked library; implementation excluded]
@@ -17363,35 +17363,35 @@ int __stdcall fn_006B3730(uint * param_1, uint param_2, uint param_3, uint param
 // 006B3840 Library::DKW::DDX::FUN_006b3840 [statically linked library; implementation excluded]
 int __stdcall fn_006B3840(uint * param_1, uint param_2, uint param_3);
 // 006B3930 FUN_006b3930
-bool fn_006B3930(RecoveredRecord_006B3930_A2828000 *param_1,uint param_2,int *param_3);
+bool __stdcall fn_006B3930(RecoveredRecord_006B3930_A2828000 *param_1,uint param_2,int *param_3);
 // 006B3A40 FUN_006b3a40
-void fn_006B3A40(RecoveredRecord_006B3A40_EC4AA6D4 *param_1,uint param_2,uint *param_3);
+void __stdcall fn_006B3A40(RecoveredRecord_006B3A40_EC4AA6D4 *param_1,uint param_2,uint *param_3);
 // 006B3AB0 FUN_006b3ab0
-uint fn_006B3AB0(RecoveredRecord_006B3AB0_5288AE95 *param_1,uint param_2);
+uint __stdcall fn_006B3AB0(RecoveredRecord_006B3AB0_5288AE95 *param_1,uint param_2);
 // 006B3AF0 FUN_006b3af0
-void fn_006B3AF0(int *param_1,uint param_2);
+void __stdcall fn_006B3AF0(int *param_1,uint param_2);
 // 006B3BB0 FUN_006b3bb0
-void fn_006B3BB0(int *param_1,uint param_2);
+void __stdcall fn_006B3BB0(int *param_1,uint param_2);
 // 006B3CA0 FUN_006b3ca0
-void fn_006B3CA0(undefined4 param_1,int *param_2);
+void __stdcall fn_006B3CA0(undefined4 param_1,int *param_2);
 // 006B3CC0 Library::DKW::DDX::FUN_006b3cc0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B3CC0(int * param_1);
 // 006B3DD0 Library::DKW::DDX::FUN_006b3dd0 [statically linked library; implementation excluded]
 int __stdcall fn_006B3DD0(uint param_1, undefined4 param_2, undefined4 param_3, uint param_4, uint param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9, undefined4 param_10, undefined4 param_11, uint param_12, uint param_13);
 // 006B3F40 FUN_006b3f40
-void fn_006B3F40(AnonShape_006B3F40_BF05F5FE *param_1,int param_2,int param_3);
+void __stdcall fn_006B3F40(AnonShape_006B3F40_BF05F5FE *param_1,int param_2,int param_3);
 // 006B3F80 FUN_006b3f80
-void fn_006B3F80(AnonShape_006B3F80_E1B76DFD *param_1,uint param_2,int param_3);
+void __stdcall fn_006B3F80(AnonShape_006B3F80_E1B76DFD *param_1,uint param_2,int param_3);
 // 006B4030 FUN_006b4030
-void fn_006B4030(AnonShape_006B4030_B7868C9A *param_1,uint param_2,int param_3);
+void __stdcall fn_006B4030(AnonShape_006B4030_B7868C9A *param_1,uint param_2,int param_3);
 // 006B40E0 FUN_006b40e0
-void fn_006B40E0(AnonShape_006B40E0_1B946617 *param_1,int param_2);
+void __stdcall fn_006B40E0(AnonShape_006B40E0_1B946617 *param_1,int param_2);
 // 006B4110 FUN_006b4110
-undefined4 fn_006B4110(RecoveredRecord_006B4110_3C800FB2 *param_1);
+undefined4 __stdcall fn_006B4110(RecoveredRecord_006B4110_3C800FB2 *param_1);
 // 006B4120 FUN_006b4120
-void fn_006B4120(int *param_1);
+void __stdcall fn_006B4120(int *param_1);
 // 006B4170 FUN_006b4170
-void fn_006B4170(RecoveredSourceFamily_dibcopy *param_1,int param_2,int lprcSrc2,int param_4,
+void __stdcall fn_006B4170(RecoveredSourceFamily_dibcopy *param_1,int param_2,int lprcSrc2,int param_4,
                  int param_5,int param_6,byte param_7);
 // 006B42D0 Library::DKW::DDX::FUN_006b42d0 [statically linked library; implementation excluded]
 int __stdcall fn_006B42D0(DDXContext * param_1, int param_2, int param_3, BITMAPINFO * param_4, uint * param_5, int param_6, int param_7, DWORD param_8, DWORD param_9);
@@ -17402,42 +17402,42 @@ undefined4 fn_006B449D(...);
 // 006B4563 Library::DKW::DDX::FUN_006b4563 [statically linked library; implementation excluded]
 undefined4 fn_006B4563(...);
 // 006B4640 FUN_006b4640
-int fn_006B4640(DDXContext *param_1,int param_2,int param_3,BITMAPINFO *param_4,uint *param_5);
+int __stdcall fn_006B4640(DDXContext *param_1,int param_2,int param_3,BITMAPINFO *param_4,uint *param_5);
 // 006B4680 Library::DKW::DDX::FUN_006b4680 [statically linked library; implementation excluded]
 int __stdcall fn_006B4680(int * param_1, int param_2, int param_3, BITMAPINFO * param_4, uint * param_5, int param_6, int param_7, DWORD param_8, DWORD param_9, uint param_10);
 // 006B48A0 FUN_006b48a0
-int fn_006B48A0(int *param_1,int param_2,int param_3,BITMAPINFO *param_4,uint *param_5,uint param_6
+int __stdcall fn_006B48A0(int *param_1,int param_2,int param_3,BITMAPINFO *param_4,uint *param_5,uint param_6
                 );
 // 006B48E0 Library::DKW::DDX::FUN_006b48e0 [statically linked library; implementation excluded]
 int __stdcall fn_006B48E0(int param_1, int param_2, int param_3, AnonPointee_MReportTy_0073 * param_4, int param_5, int param_6, int param_7, uint param_8, int param_9, ushort * param_10, byte param_11, uint param_12);
 // 006B4B20 FUN_006b4b20
 undefined4
-fn_006B4B20(int *param_1,RecoveredRecordView_006B4B20_F20E56A6 *param_2,int param_3,byte param_4);
+__stdcall fn_006B4B20(int *param_1,RecoveredRecordView_006B4B20_F20E56A6 *param_2,int param_3,byte param_4);
 // 006B4FA0 FUN_006b4fa0
-int fn_006B4FA0(RecoveredRecord_006B4FA0_DAC3A217 *param_1);
+int __stdcall fn_006B4FA0(RecoveredRecord_006B4FA0_DAC3A217 *param_1);
 // 006B4FE0 FUN_006b4fe0
-int fn_006B4FE0(ushort *param_1);
+int __stdcall fn_006B4FE0(ushort *param_1);
 // 006B5010 FUN_006b5010
-int fn_006B5010(AnonShape_006B5010_308EC787 *param_1);
+int __stdcall fn_006B5010(AnonShape_006B5010_308EC787 *param_1);
 // 006B5050 FUN_006b5050
-int fn_006B5050(AnonShape_006B5050_99986F91 *param_1);
+int __stdcall fn_006B5050(AnonShape_006B5050_99986F91 *param_1);
 // 006B5090 FUN_006b5090
-int fn_006B5090(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_006B5090(int param_1,int param_2,int param_3,int param_4);
 // 006B50C0 FUN_006b50c0
-int fn_006B50C0(int param_1,int param_2,int param_3,uint param_4,undefined4 *param_5,int param_6);
+int __stdcall fn_006B50C0(int param_1,int param_2,int param_3,uint param_4,undefined4 *param_5,int param_6);
 // 006B5110 Library::DKW::WGR::FUN_006b5110 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B5110(int * param_1, int param_2, int param_3, int param_4, BITMAPINFO * param_5, int param_6, int param_7, int param_8, int param_9, int param_10, byte param_11);
 // 006B5440 FUN_006b5440
-void fn_006B5440(ushort *local_8,int param_2,int param_3,int param_4,tagBITMAPINFO *tOBJImage,
+void __stdcall fn_006B5440(ushort *local_8,int param_2,int param_3,int param_4,tagBITMAPINFO *tOBJImage,
                  int param_6,byte param_7);
 // 006B5480 FUN_006b5480
-int fn_006B5480(AnonShape_006B5480_2C1D4FBF *param_1);
+int __stdcall fn_006B5480(AnonShape_006B5480_2C1D4FBF *param_1);
 // 006B54F0 Library::DKW::TBL::SArrayCreate [statically linked library; implementation excluded]
 DArrayTy * __stdcall fn_006B54F0(DArrayTy * array, uint initialCapacity, uint growCapacity);
 // 006B5570 FUN_006b5570
-void fn_006B5570(DArrayTy *param_1);
+void __stdcall fn_006B5570(DArrayTy *param_1);
 // 006B55C0 FUN_006b55c0
-int fn_006B55C0(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_006B55C0(int param_1,int param_2,int param_3,int param_4);
 // 006B55F0 Library::DKW::WGR::FUN_006b55f0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006B55F0(RecoveredSourceFamily_dibcopy * param_1, int param_2, int param_3, int param_4, RecoveredRecordView_006B84D0_87AF9D9B * param_5, int param_6, int param_7, int param_8, int param_9, int param_10);
 // 006B5A50 FUN_006b5a50
@@ -17445,28 +17445,28 @@ uint __fastcall fn_006B5A50(DArrayTy *param_1,AnonShape_006B5A50_BD82F60D *param
 // 006B5AA0 Library::DKW::TBL::FUN_006b5aa0 [statically linked library; implementation excluded]
 int __stdcall fn_006B5AA0(DArrayTy * param_1, char * text);
 // 006B5B10 FUN_006b5b10
-void fn_006B5B10(AnonShape_006E6FB0_BC494FEA *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006B5B10(AnonShape_006E6FB0_BC494FEA *param_1,int param_2,int param_3,int param_4,
                  int param_5,int param_6,byte param_7,int param_8);
 // 006B5EE0 FUN_006b5ee0
-void fn_006B5EE0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006B5EE0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
                  int param_5,int param_6,byte param_7,int param_8);
 // 006B5F80 FUN_006b5f80
-void fn_006B5F80(int *param_1,int param_2,int param_3,int param_4,int param_5);
+void __stdcall fn_006B5F80(int *param_1,int param_2,int param_3,int param_4,int param_5);
 // 006B6020 Library::DKW::TBL::FUN_006b6020 [statically linked library; implementation excluded]
 uint __stdcall fn_006B6020(DArrayTy * param_1, uint param_2, char * param_3);
 // 006B60B0 FUN_006b60b0
-char * fn_006B60B0(char *param_1,char *param_2);
+char * __stdcall fn_006B60B0(char *param_1,char *param_2);
 // 006B6110 FUN_006b6110
-void fn_006B6110(undefined4 *param_1);
+void __stdcall fn_006B6110(undefined4 *param_1);
 // 006B6150 FUN_006b6150
-void fn_006B6150(uint param_1);
+void __stdcall fn_006B6150(uint param_1);
 // 006B6160 FUN_006b6160
-void fn_006B6160(char *param_1,int param_2);
+void __stdcall fn_006B6160(char *param_1,int param_2);
 // 006B61A0 FUN_006b61a0
-void fn_006B61A0(undefined4 *param_1,byte *param_2);
+void __stdcall fn_006B61A0(undefined4 *param_1,byte *param_2);
 // 006B6230 FUN_006b6230
 undefined4
-fn_006B6230(int *param_1,char *param_2,undefined4 param_3,undefined4 param_4,undefined4 *param_5);
+__stdcall fn_006B6230(int *param_1,char *param_2,undefined4 param_3,undefined4 param_4,undefined4 *param_5);
 // 006B62D0 Library::DKW::DDX::FUN_006b62d0 [statically linked library; implementation excluded]
 int __stdcall fn_006B62D0(undefined4 * param_1);
 // 006B6350 Library::DKW::DDX::FUN_006b6350 [statically linked library; implementation excluded]
@@ -17474,20 +17474,20 @@ int __stdcall fn_006B6350(int * param_1, char * param_2, int * param_3);
 // 006B64B0 Library::DKW::DDX::FUN_006b64b0 [statically linked library; implementation excluded]
 void __stdcall fn_006B64B0(undefined4 * param_1);
 // 006B6500 FUN_006b6500
-uint fn_006B6500(int *param_1,int param_2);
+uint __stdcall fn_006B6500(int *param_1,int param_2);
 // 006B6530 Library::DKW::DDX::FUN_006b6530 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B6530(AnonShape_006B6530_C4BC1053 * param_1, undefined4 param_2, byte param_3, undefined4 * param_4);
 // 006B65F0 Library::DKW::DDX::FUN_006b65f0 [statically linked library; implementation excluded]
 int __stdcall fn_006B65F0(int * param_1, undefined4 * param_2);
 // 006B66A0 FUN_006b66a0
-int fn_006B66A0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+int __stdcall fn_006B66A0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                 char *param_5);
 // 006B6750 Library::DKW::DDX::FUN_006b6750 [statically linked library; implementation excluded]
 int __stdcall fn_006B6750(int * param_1, uint param_2, undefined4 param_3, undefined4 param_4);
 // 006B6830 Library::DKW::DDX::FUN_006b6830 [statically linked library; implementation excluded]
 int __stdcall fn_006B6830(undefined4 * param_1);
 // 006B68C0 FUN_006b68c0
-void fn_006B68C0(undefined4 *param_1);
+void __stdcall fn_006B68C0(undefined4 *param_1);
 // 006B68E0 Library::DKW::DDX::FUN_006b68e0 [statically linked library; implementation excluded]
 int __stdcall fn_006B68E0(int * param_1, undefined4 * param_2);
 // 006B6970 Library::DKW::DDX::FUN_006b6970 [statically linked library; implementation excluded]
@@ -17499,9 +17499,9 @@ int __stdcall fn_006B6A50(int * param_1, undefined4 * param_2, in_addr param_3, 
 // 006B6D50 Library::DKW::DDX::FUN_006b6d50 [statically linked library; implementation excluded]
 int __stdcall fn_006B6D50(int * param_1, int param_2);
 // 006B7070 FUN_006b7070
-void fn_006B7070(int *param_1);
+void __stdcall fn_006B7070(int *param_1);
 // 006B7140 FUN_006b7140
-int fn_006B7140(int *param_1);
+int __stdcall fn_006B7140(int *param_1);
 // 006B7170 Library::DKW::DDX::FUN_006b7170 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B7170(undefined4 param_1, int param_2, undefined4 param_3, undefined4 param_4, int * param_5);
 // 006B7190 Library::DKW::DDX::FUN_006b7190 [statically linked library; implementation excluded]
@@ -17513,21 +17513,21 @@ int __stdcall fn_006B7400(int * param_1, int param_2, int * param_3, int * param
 // 006B7510 Library::DKW::DDX::FUN_006b7510 [statically linked library; implementation excluded]
 int __stdcall fn_006B7510(int * param_1, int param_2, int * param_3, int param_4, int param_5);
 // 006B75C0 FUN_006b75c0
-int fn_006B75C0(int *param_1,int param_2,uint param_3);
+int __stdcall fn_006B75C0(int *param_1,int param_2,uint param_3);
 // 006B7650 Library::DKW::DDX::FUN_006b7650 [statically linked library; implementation excluded]
 int __stdcall fn_006B7650(int * param_1, int param_2, undefined4 param_3, undefined4 param_4);
 // 006B76D0 FUN_006b76d0
-void fn_006B76D0(int *param_1);
+void __stdcall fn_006B76D0(int *param_1);
 // 006B7740 FUN_006b7740
-void fn_006B7740(int *param_1);
+void __stdcall fn_006B7740(int *param_1);
 // 006B7780 FUN_006b7780
-char * fn_006B7780(char *param_1,char *param_2);
+char * __stdcall fn_006B7780(char *param_1,char *param_2);
 // 006B77E0 FUN_006b77e0
-char * fn_006B77E0(char *param_1,byte *param_2);
+char * __stdcall fn_006B77E0(char *param_1,byte *param_2);
 // 006B7830 FUN_006b7830
-undefined4 fn_006B7830(AnonShape_006B7830_769CA2DF *param_1,uint param_2);
+undefined4 __stdcall fn_006B7830(AnonShape_006B7830_769CA2DF *param_1,uint param_2);
 // 006B78C0 FUN_006b78c0
-void fn_006B78C0(char *param_1,char *param_2);
+void __stdcall fn_006B78C0(char *param_1,char *param_2);
 // 006B7920 Library::DKW::SND::FUN_006b7920 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B7920(undefined4 * param_1, DWORD_PTR param_2);
 // 006B7E00 Library::DKW::SND::FUN_006b7e00 [statically linked library; implementation excluded]
@@ -17539,59 +17539,59 @@ undefined4 __stdcall fn_006B7FF0(int param_1, uint param_2, undefined4 * param_3
 // 006B80E0 Library::DKW::SND::FUN_006b80e0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B80E0(int param_1, uint param_2, undefined4 param_3);
 // 006B81D0 FUN_006b81d0
-void fn_006B81D0(undefined4 *param_1);
+void __stdcall fn_006B81D0(undefined4 *param_1);
 // 006B8200 FUN_006b8200
-undefined4 fn_006B8200(AnonShape_006B8200_800652FF *param_1,uint param_2,uint param_3);
+undefined4 __stdcall fn_006B8200(AnonShape_006B8200_800652FF *param_1,uint param_2,uint param_3);
 // 006B8240 FUN_006b8240
-char * fn_006B8240(char *param_1,int param_2);
+char * __stdcall fn_006B8240(char *param_1,int param_2);
 // 006B8280 FUN_006b8280
-void fn_006B8280(char *param_1,char *param_2);
+void __stdcall fn_006B8280(char *param_1,char *param_2);
 // 006B82E0 Library::DKW::DDX::FUN_006b82e0 [statically linked library; implementation excluded]
 int __stdcall fn_006B82E0(DDXContext * param_1, int param_2, int param_3, byte * param_4, int param_5, int param_6, uint param_7, byte * param_8);
 // 006B84D0 FUN_006b84d0
-void fn_006B84D0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006B84D0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_006B84D0_87AF9D9B *param_5);
 // 006B85D0 Library::DKW::DDX::FUN_006b85d0 [statically linked library; implementation excluded]
 int __stdcall fn_006B85D0(uint * param_1, uint param_2, BITMAPINFO * param_3, uint param_4, int param_5, BITMAPINFO * param_6, uint param_7);
 // 006B8850 FUN_006b8850
-void fn_006B8850(AnonShape_006B8850_E5DFE1E1 *param_1);
+void __stdcall fn_006B8850(AnonShape_006B8850_E5DFE1E1 *param_1);
 // 006B88D0 Library::DKW::DDX::FUN_006b88d0 [statically linked library; implementation excluded]
 int __stdcall fn_006B88D0(undefined4 * param_1, DDXContext * param_2, uint param_3, BITMAPINFO * param_4, uint param_5, int param_6, BITMAPINFO * param_7, uint param_8);
 // 006B89B0 Library::DKW::DDX::FUN_006b89b0 [statically linked library; implementation excluded]
 int __stdcall fn_006B89B0(byte * param_1, int param_2);
 // 006B8A30 FUN_006b8a30
-void fn_006B8A30(int *param_1);
+void __stdcall fn_006B8A30(int *param_1);
 // 006B8A60 Library::DKW::DDX::FUN_006b8a60 [statically linked library; implementation excluded]
 int __stdcall fn_006B8A60(byte * param_1);
 // 006B8B10 Library::DKW::DDX::FUN_006b8b10 [statically linked library; implementation excluded]
 int __stdcall fn_006B8B10(int * param_1);
 // 006B8BC0 FUN_006b8bc0
-void fn_006B8BC0(int *param_1,int param_2,int param_3,int param_4);
+void __stdcall fn_006B8BC0(int *param_1,int param_2,int param_3,int param_4);
 // 006B8C60 Library::DKW::DDX::FUN_006b8c60 [statically linked library; implementation excluded]
 int __stdcall fn_006B8C60(byte * param_1, int param_2, int param_3, int param_4);
 // 006B8D50 Library::DKW::DDX::FUN_006b8d50 [statically linked library; implementation excluded]
 int __stdcall fn_006B8D50(int * param_1, int param_2, int param_3, int param_4, int param_5);
 // 006B8E30 FUN_006b8e30
-int fn_006B8E30(int *param_1);
+int __stdcall fn_006B8E30(int *param_1);
 // 006B8F10 FUN_006b8f10
-int fn_006B8F10(AnonShape_006B8F10_41B61BA9 *param_1,int *param_2);
+int __stdcall fn_006B8F10(AnonShape_006B8F10_41B61BA9 *param_1,int *param_2);
 // 006B91A0 FUN_006b91a0
-int fn_006B91A0(int *param_1,int *param_2);
+int __stdcall fn_006B91A0(int *param_1,int *param_2);
 // 006B92B0 FUN_006b92b0
-int fn_006B92B0(int *param_1,int *param_2);
+int __stdcall fn_006B92B0(int *param_1,int *param_2);
 // 006B94E0 FUN_006b94e0
-void fn_006B94E0(RecoveredRecordView_006B94E0_92E1E144 *param_1,undefined4 param_2,int param_3,
+void __stdcall fn_006B94E0(RecoveredRecordView_006B94E0_92E1E144 *param_1,undefined4 param_2,int param_3,
                  int param_4,int param_5,int param_6,int param_7,int param_8);
 // 006B96F0 FUN_006b96f0
-int fn_006B96F0(int *param_1,uint *param_2,uint param_3,int param_4,uint param_5);
+int __stdcall fn_006B96F0(int *param_1,uint *param_2,uint param_3,int param_4,uint param_5);
 // 006B9770 Library::DKW::STR::FUN_006b9770 [statically linked library; implementation excluded]
 uint __stdcall fn_006B9770(byte * param_1, int * param_2, int param_3);
 // 006B9890 FUN_006b9890
-void fn_006B9890(int *param_1);
+void __stdcall fn_006B9890(int *param_1);
 // 006B98C0 FUN_006b98c0
-undefined4 fn_006B98C0(int *param_1,int *param_2);
+undefined4 __stdcall fn_006B98C0(int *param_1,int *param_2);
 // 006B9910 FUN_006b9910
-void fn_006B9910(undefined4 *param_1,int param_2);
+void __stdcall fn_006B9910(undefined4 *param_1,int param_2);
 // 006B9940 Library::DKW::DDX::FUN_006b9940 [statically linked library; implementation excluded]
 int __stdcall fn_006B9940(undefined4 * param_1, undefined4 param_2, undefined4 param_3, int * param_4);
 // 006B9A40 Library::DKW::DDX::FUN_006b9a40 [statically linked library; implementation excluded]
@@ -17599,19 +17599,19 @@ int __stdcall fn_006B9A40(int param_1, int * param_2);
 // 006B9AA0 Library::DKW::DDX::FUN_006b9aa0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006B9AA0(AnonShape_006B9AA0_FC1882B5 * param_1, undefined4 * param_2);
 // 006B9B20 FUN_006b9b20
-int fn_006B9B20(undefined4 *param_1,HWND param_2,int *param_3);
+int __stdcall fn_006B9B20(undefined4 *param_1,HWND param_2,int *param_3);
 // 006B9B40 Library::DKW::DDX::FUN_006b9b40 [statically linked library; implementation excluded]
 DWORD __stdcall fn_006B9B40(DDXContext * param_1, uint param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, byte param_9, int param_10);
 // 006BA530 Library::DKW::DDX::FUN_006ba530 [statically linked library; implementation excluded]
 int __stdcall fn_006BA530(undefined4 * param_1, undefined4 param_2, uint param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, byte param_10, int param_11);
 // 006BA600 FUN_006ba600
-void fn_006BA600(undefined4 *param_1);
+void __stdcall fn_006BA600(undefined4 *param_1);
 // 006BA740 FUN_006ba740
-void fn_006BA740(RecoveredRecord_006BA740_A0A3FDA8 *param_1);
+void __stdcall fn_006BA740(RecoveredRecord_006BA740_A0A3FDA8 *param_1);
 // 006BA760 FUN_006ba760
-void fn_006BA760(RecoveredRecord_006BA760_C6EE148F *param_1);
+void __stdcall fn_006BA760(RecoveredRecord_006BA760_C6EE148F *param_1);
 // 006BA780 FUN_006ba780
-void fn_006BA780(DDXContext *param_1,int param_2);
+void __stdcall fn_006BA780(DDXContext *param_1,int param_2);
 // 006BA7B0 Library::DKW::DDX::FUN_006ba7b0 [statically linked library; implementation excluded]
 void __stdcall fn_006BA7B0(AnonShape_006BA7B0_E82BD3A2 * param_1, undefined4 param_2, undefined4 param_3, undefined4 * param_4);
 // 006BA7E0 Library::DKW::DDX::FUN_006ba7e0 [statically linked library; implementation excluded]
@@ -17625,62 +17625,62 @@ int __stdcall fn_006BAC60(int param_1, int param_2, int param_3, int param_4, in
 // 006BB370 Library::DKW::DDX::FUN_006bb370 [statically linked library; implementation excluded]
 int __stdcall fn_006BB370(DDXContext * param_1, int param_2, int param_3);
 // 006BB690 FUN_006bb690
-undefined4 fn_006BB690(AnonShape_006BB690_EB7315D1 *param_1);
+undefined4 __stdcall fn_006BB690(AnonShape_006BB690_EB7315D1 *param_1);
 // 006BB6C0 FUN_006bb6c0
-int fn_006BB6C0(RecoveredRecord_006BB6C0_6F39CDC5 *param_1,undefined4 *param_2,undefined4 param_3,
+int __stdcall fn_006BB6C0(RecoveredRecord_006BB6C0_6F39CDC5 *param_1,undefined4 *param_2,undefined4 param_3,
                 undefined4 param_4,int param_5,uint param_6);
 // 006BB780 FUN_006bb780
-int fn_006BB780(RecoveredRecord_006BB780_43119500 *param_1,undefined4 *param_2,undefined4 param_3,
+int __stdcall fn_006BB780(RecoveredRecord_006BB780_43119500 *param_1,undefined4 *param_2,undefined4 param_3,
                 undefined4 param_4,int param_5,int param_6,undefined4 *param_7,int param_8);
 // 006BB8B0 FUN_006bb8b0
-int fn_006BB8B0(RecoveredRecordView_006BB8B0_05970482 *param_1);
+int __stdcall fn_006BB8B0(RecoveredRecordView_006BB8B0_05970482 *param_1);
 // 006BB980 FUN_006bb980
-void fn_006BB980(AnonShape_006BB980_E41494A1 *param_1);
+void __stdcall fn_006BB980(AnonShape_006BB980_E41494A1 *param_1);
 // 006BB9D0 FUN_006bb9d0
-int fn_006BB9D0(AnonShape_006BB9D0_BD42D958 *param_1,int param_2,int param_3,int param_4,
+int __stdcall fn_006BB9D0(AnonShape_006BB9D0_BD42D958 *param_1,int param_2,int param_3,int param_4,
                 int param_5,int *param_6,undefined4 param_7,undefined4 param_8,uint param_9);
 // 006BBB00 FUN_006bbb00
-undefined4 fn_006BBB00(RecoveredRecordView_006B94E0_92E1E144 *param_1,undefined4 param_2);
+undefined4 __stdcall fn_006BBB00(RecoveredRecordView_006B94E0_92E1E144 *param_1,undefined4 param_2);
 // 006BBB20 FUN_006bbb20
-int fn_006BBB20(DDXContext *param_1,int param_2);
+int __stdcall fn_006BBB20(DDXContext *param_1,int param_2);
 // 006BBE40 FUN_006bbe40
-undefined4 fn_006BBE40(int *param_1,uint *param_2,int *param_3,uint param_4);
+undefined4 __stdcall fn_006BBE40(int *param_1,uint *param_2,int *param_3,uint param_4);
 // 006BBED0 FUN_006bbed0
-undefined4 fn_006BBED0(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4);
+undefined4 __stdcall fn_006BBED0(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4);
 // 006BBF50 FUN_006bbf50
-void fn_006BBF50(int *param_1,undefined4 param_2);
+void __stdcall fn_006BBF50(int *param_1,undefined4 param_2);
 // 006BBFA0 Library::DKW::WGR::FUN_006bbfa0 [statically linked library; implementation excluded]
 BITMAPINFO * __stdcall fn_006BBFA0(BITMAPINFO * param_1, undefined4 * param_2, HPALETTE param_3);
 // 006BC260 Library::DKW::WGR::FUN_006bc260 [statically linked library; implementation excluded]
 int * __stdcall fn_006BC260(char * iconFilename);
 // 006BC360 FUN_006bc360
-int fn_006BC360(ushort *param_1,undefined4 *param_2,int *param_3);
+int __stdcall fn_006BC360(ushort *param_1,undefined4 *param_2,int *param_3);
 // 006BC3E0 FUN_006bc3e0
-undefined2 * fn_006BC3E0(ushort *param_1,undefined2 *param_2,undefined4 *param_3);
+undefined2 * __stdcall fn_006BC3E0(ushort *param_1,undefined2 *param_2,undefined4 *param_3);
 // 006BC440 FUN_006bc440
 undefined4
-fn_006BC440(AnonShape_006BC440_9548EA86 *param_1,int param_2,int param_3,int param_4,int param_5,
+__stdcall fn_006BC440(AnonShape_006BC440_9548EA86 *param_1,int param_2,int param_3,int param_4,int param_5,
             int param_6);
 // 006BC580 FUN_006bc580
-int fn_006BC580(AnonShape_006BC580_F6F161A5 *param_1,int *param_2);
+int __stdcall fn_006BC580(AnonShape_006BC580_F6F161A5 *param_1,int *param_2);
 // 006BC630 FUN_006bc630
-void fn_006BC630(void);
+void __stdcall fn_006BC630(void);
 // 006BC8F0 FUN_006bc8f0
-void fn_006BC8F0(void);
+void __stdcall fn_006BC8F0(void);
 // 006BC970 FUN_006bc970
-uint fn_006BC970(int *param_1,int param_2,int *param_3,int param_4);
+uint __stdcall fn_006BC970(int *param_1,int param_2,int *param_3,int param_4);
 // 006BCB30 FUN_006bcb30
-void fn_006BCB30(int *param_1,int param_2,int param_3,int param_4,int param_5);
+void __stdcall fn_006BCB30(int *param_1,int param_2,int param_3,int param_4,int param_5);
 // 006BCD10 FUN_006bcd10
-void fn_006BCD10(void);
+void __stdcall fn_006BCD10(void);
 // 006BD0C0 FUN_006bd0c0
-undefined4 fn_006BD0C0(int *param_1,int param_2,int param_3,int param_4,int param_5);
+undefined4 __stdcall fn_006BD0C0(int *param_1,int param_2,int param_3,int param_4,int param_5);
 // 006BD230 FUN_006bd230
-void fn_006BD230(void);
+void __stdcall fn_006BD230(void);
 // 006BD260 FUN_006bd260
-void fn_006BD260(void);
+void __stdcall fn_006BD260(void);
 // 006BD4B0 FUN_006bd4b0
-void fn_006BD4B0(void);
+void __stdcall fn_006BD4B0(void);
 // 006BD740 Library::DKW::DDX::FUN_006bd740 [statically linked library; implementation excluded]
 int __stdcall fn_006BD740(int * param_1);
 // 006BEA40 Library::DKW::DDX::FUN_006bea40 [statically linked library; implementation excluded]
@@ -17690,29 +17690,29 @@ undefined4 __stdcall fn_006BF710(AnonShape_006BF710_259ECA93 * param_1, int para
 // 006BF9F0 Library::DKW::DDX::FUN_006bf9f0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006BF9F0(int * param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5);
 // 006BFB30 FUN_006bfb30
-void fn_006BFB30(int *param_1);
+void __stdcall fn_006BFB30(int *param_1);
 // 006BFB50 FUN_006bfb50
-int * fn_006BFB50(int *param_1,uint param_2);
+int * __stdcall fn_006BFB50(int *param_1,uint param_2);
 // 006BFB70 FUN_006bfb70
-int * fn_006BFB70(int param_1);
+int * __stdcall fn_006BFB70(int param_1);
 // 006BFB90 FUN_006bfb90
-int fn_006BFB90(HANDLE hFile,LPDWORD lpNumberOfBytesRead,LPVOID lpBuffer,DWORD nNumberOfBytesToRead
+int __stdcall fn_006BFB90(HANDLE hFile,LPDWORD lpNumberOfBytesRead,LPVOID lpBuffer,DWORD nNumberOfBytesToRead
                 );
 // 006BFBF0 FUN_006bfbf0
-int fn_006BFBF0(RecoveredRecordView_006BFBF0_7F78587C *param_1);
+int __stdcall fn_006BFBF0(RecoveredRecordView_006BFBF0_7F78587C *param_1);
 // 006BFE70 FUN_006bfe70
-DWORD fn_006BFE70(RecoveredRecord_006BFE70_3123BCE8 *param_1,AnonShape_006BFE70_9EDC24A5 *param_2,
+DWORD __stdcall fn_006BFE70(RecoveredRecord_006BFE70_3123BCE8 *param_1,AnonShape_006BFE70_9EDC24A5 *param_2,
                   int param_3);
 // 006C0800 FUN_006c0800
-void fn_006C0800(short *param_1,byte param_2,undefined4 param_3,undefined4 param_4,
+void __stdcall fn_006C0800(short *param_1,byte param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
                  undefined4 param_9,undefined4 param_10,int param_11);
 // 006C08E0 FUN_006c08e0
-void fn_006C08E0(void);
+void __stdcall fn_006C08E0(void);
 // 006C0FB0 Library::DKW::SND::FUN_006c0fb0 [statically linked library; implementation excluded]
 int __stdcall fn_006C0FB0(uint * param_1, byte param_2, uint param_3, uint param_4, uint param_5, uint param_6, uint param_7, uint param_8, uint param_9, uint param_10, int param_11, int param_12);
 // 006C1390 FUN_006c1390
-int fn_006C1390(uint *param_1,byte param_2,uint param_3,uint param_4,uint param_5,int param_6,
+int __stdcall fn_006C1390(uint *param_1,byte param_2,uint param_3,uint param_4,uint param_5,int param_6,
                 int param_7);
 // 006C13D0 Library::DKW::SND::FUN_006c13d0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C13D0(undefined4 * param_1, char * param_2, undefined4 param_3, undefined4 * param_4);
@@ -17723,61 +17723,61 @@ undefined4 __stdcall fn_006C14F0(int * param_1);
 // 006C1530 Library::DKW::SND::FUN_006c1530 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C1530(undefined4 param_1, int param_2);
 // 006C18B0 FUN_006c18b0
-void fn_006C18B0(uint param_1);
+void __stdcall fn_006C18B0(uint param_1);
 // 006C18D0 FUN_006c18d0
-undefined4 fn_006C18D0(int param_1);
+undefined4 __stdcall fn_006C18D0(int param_1);
 // 006C1950 FUN_006c1950
-undefined4 fn_006C1950(int param_1,byte param_2);
+undefined4 __stdcall fn_006C1950(int param_1,byte param_2);
 // 006C19D0 Library::DKW::SND::FUN_006c19d0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C19D0(int param_1, uint param_2);
 // 006C1AD0 Library::DKW::SND::FUN_006c1ad0 [statically linked library; implementation excluded]
 int __stdcall fn_006C1AD0(uint param_1, int param_2);
 // 006C1BA0 FUN_006c1ba0
-void fn_006C1BA0(int param_1);
+void __stdcall fn_006C1BA0(int param_1);
 // 006C1C90 FUN_006c1c90
-void fn_006C1C90(int param_1);
+void __stdcall fn_006C1C90(int param_1);
 // 006C1CE0 Library::DKW::SND::FUN_006c1ce0 [statically linked library; implementation excluded]
 int __stdcall fn_006C1CE0(int param_1, undefined4 param_2);
 // 006C1D80 Library::DKW::SND::FUN_006c1d80 [statically linked library; implementation excluded]
 int __stdcall fn_006C1D80(int param_1, undefined4 param_2);
 // 006C1E20 FUN_006c1e20
-void fn_006C1E20(void);
+void __stdcall fn_006C1E20(void);
 // 006C1F00 FUN_006c1f00
-undefined4 fn_006C1F00(int param_1,uint *param_2,uint *param_3);
+undefined4 __stdcall fn_006C1F00(int param_1,uint *param_2,uint *param_3);
 // 006C1F90 FUN_006c1f90
-undefined4 fn_006C1F90(int param_1);
+undefined4 __stdcall fn_006C1F90(int param_1);
 // 006C2050 FUN_006c2050
-void fn_006C2050(void);
+void __stdcall fn_006C2050(void);
 // 006C2140 FUN_006c2140
-void fn_006C2140(undefined4 param_1);
+void __stdcall fn_006C2140(undefined4 param_1);
 // 006C2160 Library::DKW::SND::FUN_006c2160 [statically linked library; implementation excluded]
 int __stdcall fn_006C2160(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9);
 // 006C21E0 FUN_006c21e0
-int fn_006C21E0(uint *param_1,byte param_2,uint param_3,uint param_4,uint param_5,uint param_6,
+int __stdcall fn_006C21E0(uint *param_1,byte param_2,uint param_3,uint param_4,uint param_5,uint param_6,
                 uint param_7,uint param_8,uint param_9,int param_10,int param_11);
 // 006C2220 Library::DKW::SND::FUN_006c2220 [statically linked library; implementation excluded]
 int __stdcall fn_006C2220(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, float param_5, float param_6);
 // 006C2390 FUN_006c2390
-void fn_006C2390(AnonShape_006C2390_A203A467 *param_1);
+void __stdcall fn_006C2390(AnonShape_006C2390_A203A467 *param_1);
 // 006C23F0 FUN_006c23f0
-undefined4 fn_006C23F0(short *param_1);
+undefined4 __stdcall fn_006C23F0(short *param_1);
 // 006C2460 FUN_006c2460
-void fn_006C2460(RecoveredRecord_006C2460_ADD01A02 *param_1,DWORD param_2,byte param_3,uint param_4
+void __stdcall fn_006C2460(RecoveredRecord_006C2460_ADD01A02 *param_1,DWORD param_2,byte param_3,uint param_4
                  ,undefined4 param_5,undefined4 param_6,int param_7);
 // 006C2530 Library::DKW::SND::FUN_006c2530 [statically linked library; implementation excluded]
 int __stdcall fn_006C2530(uint param_1, DWORD param_2, byte param_3, uint param_4, uint param_5, uint param_6, int param_7, int param_8);
 // 006C2980 FUN_006c2980
-char * fn_006C2980(char *param_1,char *param_2);
+char * __stdcall fn_006C2980(char *param_1,char *param_2);
 // 006C2A00 FUN_006c2a00
-undefined4 fn_006C2A00(LPVOID lpBuffer);
+undefined4 __stdcall fn_006C2A00(LPVOID lpBuffer);
 // 006C2A80 FUN_006c2a80
-uint fn_006C2A80(int *param_1,DDXContext *param_2);
+uint __stdcall fn_006C2A80(int *param_1,DDXContext *param_2);
 // 006C2AC0 FUN_006c2ac0
-void fn_006C2AC0(int *param_1);
+void __stdcall fn_006C2AC0(int *param_1);
 // 006C2AE0 Library::DKW::DV::FUN_006c2ae0 [statically linked library; implementation excluded]
 int __stdcall fn_006C2AE0(int * param_1, undefined4 param_2, uint param_3);
 // 006C2C80 FUN_006c2c80
-void fn_006C2C80(int *param_1);
+void __stdcall fn_006C2C80(int *param_1);
 // 006C2CC0 Library::DKW::DV::FUN_006c2cc0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C2CC0(int * param_1, int * param_2, int * param_3);
 // 006C2D30 Library::DKW::DV::FUN_006c2d30 [statically linked library; implementation excluded]
@@ -17785,17 +17785,17 @@ undefined4 __stdcall fn_006C2D30(int * param_1, int param_2, int param_3, int pa
 // 006C2D90 Library::DKW::DV::FUN_006c2d90 [statically linked library; implementation excluded]
 int __stdcall fn_006C2D90(int * param_1);
 // 006C3340 FUN_006c3340
-void fn_006C3340(int param_1);
+void __stdcall fn_006C3340(int param_1);
 // 006C3480 FUN_006c3480
-LRESULT fn_006C3480(HWND hWnd,uint param_2,uint param_3,LPARAM lParam);
+LRESULT __stdcall fn_006C3480(HWND hWnd,uint param_2,uint param_3,LPARAM lParam);
 // 006C3500 FUN_006c3500
-void fn_006C3500(AnonShape_006C3500_19C01617 *param_1);
+void __stdcall fn_006C3500(AnonShape_006C3500_19C01617 *param_1);
 // 006C3570 FUN_006c3570
-void fn_006C3570(AnonShape_006C3570_37024033 *param_1);
+void __stdcall fn_006C3570(AnonShape_006C3570_37024033 *param_1);
 // 006C3630 FUN_006c3630
-DWORD fn_006C3630(LPDWORD lpThreadId);
+DWORD __stdcall fn_006C3630(LPDWORD lpThreadId);
 // 006C3720 FUN_006c3720
-undefined4 fn_006C3720(WPARAM param_1);
+undefined4 __stdcall fn_006C3720(WPARAM param_1);
 // 006C3800 Library::DKW::DV::FUN_006c3800 [statically linked library; implementation excluded]
 HRESULT __stdcall fn_006C3800(undefined4 * param_1, DDXContext * param_2, HWND param_3, undefined4 param_4);
 // 006C38D0 Library::DKW::DV::FUN_006c38d0 [statically linked library; implementation excluded]
@@ -17803,18 +17803,18 @@ undefined4 __stdcall fn_006C38D0(undefined4 * param_1, int param_2);
 // 006C38F0 Library::DKW::DV::FUN_006c38f0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C38F0(int param_1, int param_2, int param_3, undefined4 param_4);
 // 006C3AA0 FUN_006c3aa0
-void fn_006C3AA0(int *param_1);
+void __stdcall fn_006C3AA0(int *param_1);
 // 006C3B00 Library::DKW::DV::FUN_006c3b00 [statically linked library; implementation excluded]
 DWORD __stdcall fn_006C3B00(LPVOID param_1, LPCSTR param_2, uint param_3);
 // 006C3D80 Library::DKW::DV::FUN_006c3d80 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C3D80(AnonShape_006C3D80_5E5410BE * param_1);
 // 006C3F00 FUN_006c3f00
-undefined4 fn_006C3F00(void *param_1);
+undefined4 __stdcall fn_006C3F00(void *param_1);
 // 006C3F80 FUN_006c3f80
-void fn_006C3F80(AnonShape_006C3F80_1EACF9F3 *param_1,undefined4 param_2,undefined4 param_3,
+void __stdcall fn_006C3F80(AnonShape_006C3F80_1EACF9F3 *param_1,undefined4 param_2,undefined4 param_3,
                  undefined4 param_4,undefined4 param_5);
 // 006C3FC0 FUN_006c3fc0
-void fn_006C3FC0(RecoveredSourceFamily_dvideo *param_1,undefined4 param_2,undefined4 param_3,
+void __stdcall fn_006C3FC0(RecoveredSourceFamily_dvideo *param_1,undefined4 param_2,undefined4 param_3,
                  undefined4 param_4,undefined4 param_5);
 // 006C4000 Library::DKW::DV::FUN_006c4000 [statically linked library; implementation excluded]
 int __stdcall fn_006C4000(RecoveredSourceFamily_dvideo * param_1);
@@ -17827,7 +17827,7 @@ int __stdcall fn_006C4350(int param_1, undefined4 * param_2, undefined4 param_3,
 // 006C43B0 Library::DKW::DDX::FUN_006c43b0 [statically linked library; implementation excluded]
 int __stdcall fn_006C43B0(int param_1, int param_2, int param_3, int param_4, int param_5, int * param_6);
 // 006C4480 FUN_006c4480
-void fn_006C4480(AnonShape_006C4480_8B824940 *param_1,undefined4 *param_2);
+void __stdcall fn_006C4480(AnonShape_006C4480_8B824940 *param_1,undefined4 *param_2);
 // 006C44E0 Library::DKW::DDX::FUN_006c44e0 [statically linked library; implementation excluded]
 int __stdcall fn_006C44E0(DDXContext * param_1, undefined4 * param_2);
 // 006C4630 Library::DKW::DDX::FUN_006c4630 [statically linked library; implementation excluded]
@@ -17835,24 +17835,24 @@ int __stdcall fn_006C4630(DDXContext * param_1, int * param_2, undefined4 * para
 // 006C4880 Library::DKW::DDX::FUN_006c4880 [statically linked library; implementation excluded]
 LPBITMAPINFO __stdcall fn_006C4880(DDXContext * param_1, int param_2, int param_3, int param_4, UINT param_5, uint param_6);
 // 006C49B0 FUN_006c49b0
-char * fn_006C49B0(char *param_1);
+char * __stdcall fn_006C49B0(char *param_1);
 // 006C4A00 FUN_006c4a00
-void fn_006C4A00(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
+void __stdcall fn_006C4A00(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 // 006C4A20 Library::DKW::FLC::FUN_006c4a20 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006C4A20(undefined4 param_1);
 // 006C4A70 FUN_006c4a70
-void fn_006C4A70(undefined4 *param_1);
+void __stdcall fn_006C4A70(undefined4 *param_1);
 // 006C4AA0 FUN_006c4aa0
-void fn_006C4AA0(AnonShape_006C4AA0_6E9A3AA4 *param_1);
+void __stdcall fn_006C4AA0(AnonShape_006C4AA0_6E9A3AA4 *param_1);
 // 006C4AC0 Library::DKW::FLC::FUN_006c4ac0 [statically linked library; implementation excluded]
 int __stdcall fn_006C4AC0(int * param_1);
 // 006C5000 Library::DKW::DDX::FUN_006c5000 [statically linked library; implementation excluded]
 int __stdcall fn_006C5000(DDXContext * param_1, int param_2, int param_3, int * param_4, int param_5, int param_6, int param_7, uint param_8, int param_9, int param_10, byte param_11);
 // 006C5210 FUN_006c5210
-int fn_006C5210(AnonShape_006C5210_E9B30C00 *param_1,undefined4 param_2,int param_3,int param_4,
+int __stdcall fn_006C5210(AnonShape_006C5210_E9B30C00 *param_1,undefined4 param_2,int param_3,int param_4,
                 undefined4 param_5);
 // 006C52E0 FUN_006c52e0
-int fn_006C52E0(AnonShape_006C52E0_B18BC6D0 *param_1,int param_2,undefined4 param_3,int param_4,
+int __stdcall fn_006C52E0(AnonShape_006C52E0_B18BC6D0 *param_1,int param_2,undefined4 param_3,int param_4,
                 undefined4 param_5);
 // 006C53B0 Library::DKW::DDX::FUN_006c53b0 [statically linked library; implementation excluded]
 int __stdcall fn_006C53B0(int param_1, int param_2, int param_3, int param_4, int param_5, undefined4 param_6);
@@ -17865,124 +17865,124 @@ undefined4 fn_006C5951(...);
 // 006C59E0 FUN_006c59e0
 uint __cdecl fn_006C59E0(uint param_1);
 // 006C5A10 FUN_006c5a10
-void fn_006C5A10(AnonShape_006C5A10_DB2339A4 *param_1,ushort *param_2,uint param_3,uint param_4,
+void __stdcall fn_006C5A10(AnonShape_006C5A10_DB2339A4 *param_1,ushort *param_2,uint param_3,uint param_4,
                  uint param_5,ushort param_6,int param_7);
 // 006C5B00 FUN_006c5b00
-void fn_006C5B00(AnonShape_006C5B00_75F2A72F *param_1,byte *param_2,uint param_3,uint param_4,
+void __stdcall fn_006C5B00(AnonShape_006C5B00_75F2A72F *param_1,byte *param_2,uint param_3,uint param_4,
                  uint param_5,byte param_6,int param_7);
 // 006C5BF0 FUN_006c5bf0
-void fn_006C5BF0(AnonShape_006C5BF0_474F0272 *param_1,ushort *param_2,int param_3,int param_4,
+void __stdcall fn_006C5BF0(AnonShape_006C5BF0_474F0272 *param_1,ushort *param_2,int param_3,int param_4,
                  uint param_5,uint param_6,ushort param_7,int param_8);
 // 006C5D00 FUN_006c5d00
-void fn_006C5D00(AnonShape_006C5D00_C5C8A2E6 *param_1,byte *param_2,int param_3,int param_4,
+void __stdcall fn_006C5D00(AnonShape_006C5D00_C5C8A2E6 *param_1,byte *param_2,int param_3,int param_4,
                  uint param_5,uint param_6,byte param_7,int param_8);
 // 006C5E00 FUN_006c5e00
-void fn_006C5E00(AnonShape_006C5E00_04F0C4FF *param_1,ushort *param_2,int param_3,int param_4,
+void __stdcall fn_006C5E00(AnonShape_006C5E00_04F0C4FF *param_1,ushort *param_2,int param_3,int param_4,
                  int param_5,int param_6,int param_7,int param_8,int param_9,int param_10,
                  uint param_11,uint param_12,ushort param_13,uint param_14);
 // 006C5F90 FUN_006c5f90
-void fn_006C5F90(AnonShape_006C5F90_8AFC020B *param_1,byte *param_2,int param_3,int param_4,
+void __stdcall fn_006C5F90(AnonShape_006C5F90_8AFC020B *param_1,byte *param_2,int param_3,int param_4,
                  int param_5,int param_6,int param_7,int param_8,int param_9,int param_10,
                  uint param_11,uint param_12,byte param_13,uint param_14);
 // 006C6100 FUN_006c6100
-void fn_006C6100(AnonShape_006C6100_D1CCA835 *param_1,ushort *param_2,int param_3,int param_4,
+void __stdcall fn_006C6100(AnonShape_006C6100_D1CCA835 *param_1,ushort *param_2,int param_3,int param_4,
                  int param_5,int param_6,int param_7,int param_8,int param_9,int param_10,
                  uint param_11,uint param_12,ushort param_13,uint param_14);
 // 006C6290 FUN_006c6290
-void fn_006C6290(AnonShape_006C6290_2B502C58 *param_1,byte *param_2,int param_3,int param_4,
+void __stdcall fn_006C6290(AnonShape_006C6290_2B502C58 *param_1,byte *param_2,int param_3,int param_4,
                  int param_5,int param_6,int param_7,int param_8,int param_9,int param_10,
                  uint param_11,uint param_12,byte param_13,uint param_14);
 // 006C6410 FUN_006c6410
-int fn_006C6410(RecoveredRecordView_006B94E0_92E1E144 *param_1,int param_2);
+int __stdcall fn_006C6410(RecoveredRecordView_006B94E0_92E1E144 *param_1,int param_2);
 // 006C6450 FUN_006c6450
-undefined4 fn_006C6450(RecoveredRecordView_006B94E0_92E1E144 *param_1,undefined4 param_2);
+undefined4 __stdcall fn_006C6450(RecoveredRecordView_006B94E0_92E1E144 *param_1,undefined4 param_2);
 // 006C6470 Library::DKW::DDX::FUN_006c6470 [statically linked library; implementation excluded]
 int __stdcall fn_006C6470(int param_1, int param_2, int param_3, undefined4 * param_4, int param_5, int param_6, undefined4 param_7);
 // 006C6660 Library::DKW::DDX::FUN_006c6660 [statically linked library; implementation excluded]
 int __stdcall fn_006C6660(DDXContext * param_1, int param_2, int param_3, uint param_4, uint param_5, int param_6, undefined4 param_7);
 // 006C6850 FUN_006c6850
-void fn_006C6850(int param_1,int param_2,int param_3,int local_8,int param_5,undefined4 param_6);
+void __stdcall fn_006C6850(int param_1,int param_2,int param_3,int local_8,int param_5,undefined4 param_6);
 // 006C68F0 Library::DKW::DDX::FUN_006c68f0 [statically linked library; implementation excluded]
 int __stdcall fn_006C68F0(RecoveredGlobalRecordView_00854EB8 * param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 // 006C6A60 FUN_006c6a60
-HPALETTE fn_006C6A60(ushort *param_1);
+HPALETTE __stdcall fn_006C6A60(ushort *param_1);
 // 006C6A90 FUN_006c6a90
-void fn_006C6A90(int *param_1,int param_2,int param_3);
+void __stdcall fn_006C6A90(int *param_1,int param_2,int param_3);
 // 006C6AE0 FUN_006c6ae0
-int fn_006C6AE0(AnonShape_006C6AE0_9C4F43C2 *param_1);
+int __stdcall fn_006C6AE0(AnonShape_006C6AE0_9C4F43C2 *param_1);
 // 006C6BE0 FUN_006c6be0
-uint fn_006C6BE0(AnonShape_006C6BE0_5C8BBC13 *param_1);
+uint __stdcall fn_006C6BE0(AnonShape_006C6BE0_5C8BBC13 *param_1);
 // 006C6C80 FUN_006c6c80
-uint fn_006C6C80(RecoveredRecord_006C6C80_604E9FE0 *param_1);
+uint __stdcall fn_006C6C80(RecoveredRecord_006C6C80_604E9FE0 *param_1);
 // 006C6E30 FUN_006c6e30
-int fn_006C6E30(AnonShape_006C6E30_3C2F0429 *param_1);
+int __stdcall fn_006C6E30(AnonShape_006C6E30_3C2F0429 *param_1);
 // 006C6F10 FUN_006c6f10
-uint fn_006C6F10(AnonShape_006C6F10_68E82598 *param_1,undefined *param_2,undefined *param_3);
+uint __stdcall fn_006C6F10(AnonShape_006C6F10_68E82598 *param_1,undefined *param_2,undefined *param_3);
 // 006C6FC0 FUN_006c6fc0
-void fn_006C6FC0(AnonShape_006C6FC0_B2C34C14 *param_1);
+void __stdcall fn_006C6FC0(AnonShape_006C6FC0_B2C34C14 *param_1);
 // 006C7000 FUN_006c7000
-int fn_006C7000(AnonShape_006C7000_4A8D1200 *param_1);
+int __stdcall fn_006C7000(AnonShape_006C7000_4A8D1200 *param_1);
 // 006C7030 FUN_006c7030
-void fn_006C7030(AnonShape_006C7030_23487746 *param_1);
+void __stdcall fn_006C7030(AnonShape_006C7030_23487746 *param_1);
 // 006C7070 Library::DKW::GPC::FUN_006c7070 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006C7070(int * param_1, undefined4 * param_2, int param_3);
 // 006C7240 Library::DKW::GPC::FUN_006c7240 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C7240(AnonShape_006C7240_F2C56622 * param_1, int param_2, int param_3);
 // 006C72F0 FUN_006c72f0
-void fn_006C72F0(AnonShape_006C72F0_54F06289 *param_1);
+void __stdcall fn_006C72F0(AnonShape_006C72F0_54F06289 *param_1);
 // 006C7430 FUN_006c7430
-void fn_006C7430(AnonShape_006C7430_D1D36538 *param_1);
+void __stdcall fn_006C7430(AnonShape_006C7430_D1D36538 *param_1);
 // 006C7570 FUN_006c7570
-void fn_006C7570(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006C7570(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
                  undefined4 *param_5,int param_6,int param_7,byte param_8);
 // 006C7610 FUN_006c7610
-void fn_006C7610(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006C7610(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,int param_4,
                  uint param_5,uint param_6,int param_7,byte param_8);
 // 006C76B0 FUN_006c76b0
-void fn_006C76B0(int *param_1,int param_2,int param_3);
+void __stdcall fn_006C76B0(int *param_1,int param_2,int param_3);
 // 006C7700 FUN_006c7700
-DWORD fn_006C7700(AnonShape_006C7700_7DDC3CA1 *param_1,uint param_2);
+DWORD __stdcall fn_006C7700(AnonShape_006C7700_7DDC3CA1 *param_1,uint param_2);
 // 006C7980 FUN_006c7980
-void fn_006C7980(RecoveredRecord_006C7980_0CF2A53F *param_1);
+void __stdcall fn_006C7980(RecoveredRecord_006C7980_0CF2A53F *param_1);
 // 006C79A0 Library::DKW::GPC::FUN_006c79a0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006C79A0(int * param_1, undefined4 * param_2, int param_3);
 // 006C7B20 Library::DKW::GPC::FUN_006c7b20 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C7B20(AnonShape_006C7B20_5A99C851 * param_1, int param_2, int param_3);
 // 006C7B90 FUN_006c7b90
-void fn_006C7B90(int *param_1,int param_2,int param_3);
+void __stdcall fn_006C7B90(int *param_1,int param_2,int param_3);
 // 006C7BB0 FUN_006c7bb0
 undefined1 *
-fn_006C7BB0(RecoveredRecord_006C7BB0_7D90AE39 *param_1,undefined1 *param_2,int *param_3);
+__stdcall fn_006C7BB0(RecoveredRecord_006C7BB0_7D90AE39 *param_1,undefined1 *param_2,int *param_3);
 // 006C7C50 Library::DKW::GPC::FUN_006c7c50 [statically linked library; implementation excluded]
 int * __stdcall fn_006C7C50(undefined4 param_1, uint param_2);
 // 006C7CB0 Library::DKW::GPC::FUN_006c7cb0 [statically linked library; implementation excluded]
 uint __stdcall fn_006C7CB0(int param_1, undefined4 * param_2, uint param_3);
 // 006C7D00 FUN_006c7d00
-void fn_006C7D00(undefined4 *param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_006C7D00(undefined4 *param_1,undefined4 param_2,undefined4 param_3);
 // 006C7D20 FUN_006c7d20
-int fn_006C7D20(RecoveredRecord_FSGSTy_006C7D20 *param_1,int param_2,int *param_3);
+int __stdcall fn_006C7D20(RecoveredRecord_FSGSTy_006C7D20 *param_1,int param_2,int *param_3);
 // 006C7DC0 Library::DKW::GPC::FUN_006c7dc0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006C7DC0(undefined4 param_1);
 // 006C7E30 FUN_006c7e30
-uint fn_006C7E30(RecoveredRecord_006C7E30_5B8C824D *param_1,undefined4 *param_2,UINT_PTR ucb);
+uint __stdcall fn_006C7E30(RecoveredRecord_006C7E30_5B8C824D *param_1,undefined4 *param_2,UINT_PTR ucb);
 // 006C7E80 FUN_006c7e80
-undefined4 fn_006C7E80(RecoveredRecord_006C7E80_DAB57774 *param_1);
+undefined4 __stdcall fn_006C7E80(RecoveredRecord_006C7E80_DAB57774 *param_1);
 // 006C7E90 FUN_006c7e90
-void fn_006C7E90(RecoveredRecord_006C7E90_88CA822C *param_1,undefined4 param_2);
+void __stdcall fn_006C7E90(RecoveredRecord_006C7E90_88CA822C *param_1,undefined4 param_2);
 // 006C7EA0 FUN_006c7ea0
-void fn_006C7EA0(AnonPointee_MReportTy_0073 *param_1,undefined4 param_2,undefined4 *param_3,
+void __stdcall fn_006C7EA0(AnonPointee_MReportTy_0073 *param_1,undefined4 param_2,undefined4 *param_3,
                  uint param_4,byte param_5);
 // 006C7EE0 FUN_006c7ee0
-uint fn_006C7EE0(int *param_1,int param_2,int param_3,int param_4,int param_5);
+uint __stdcall fn_006C7EE0(int *param_1,int param_2,int param_3,int param_4,int param_5);
 // 006C7F10 FUN_006c7f10
-void fn_006C7F10(RecoveredSourceFamily_dibcopy *param_1,int param_2,int *param_3,int param_4,
+void __stdcall fn_006C7F10(RecoveredSourceFamily_dibcopy *param_1,int param_2,int *param_3,int param_4,
                  byte param_5);
 // 006C7F90 FUN_006c7f90
-void fn_006C7F90(ushort *param_1,byte *param_2,HPALETTE param_3,int param_4);
+void __stdcall fn_006C7F90(ushort *param_1,byte *param_2,HPALETTE param_3,int param_4);
 // 006C8170 FUN_006c8170
-char * fn_006C8170(char *resourceString);
+char * __stdcall fn_006C8170(char *resourceString);
 // 006C81C0 FUN_006c81c0
-int * fn_006C81C0(int param_1,int param_2,int param_3,int param_4,int param_5);
+int * __stdcall fn_006C81C0(int param_1,int param_2,int param_3,int param_4,int param_5);
 // 006C8290 FUN_006c8290
 uint __thiscall fn_006C8290(void *st_this,uint param_1);
 // 006C82A3 FUN_006c82a3
@@ -17996,52 +17996,52 @@ int __stdcall fn_006C83B0(int * param_1, int param_2, int param_3, int * param_4
 // 006C8680 Library::DKW::TBL::FUN_006c8680 [statically linked library; implementation excluded]
 uint * __stdcall fn_006C8680(uint * param_1, uint * param_2);
 // 006C87C0 FUN_006c87c0
-uint fn_006C87C0(DArrayTy *param_1,uint param_2);
+uint __stdcall fn_006C87C0(DArrayTy *param_1,uint param_2);
 // 006C87F0 FUN_006c87f0
-int fn_006C87F0(DArrayTy *param_1);
+int __stdcall fn_006C87F0(DArrayTy *param_1);
 // 006C8840 FUN_006c8840
-uint * fn_006C8840(uint *param_1,uint *param_2,int *param_3);
+uint * __stdcall fn_006C8840(uint *param_1,uint *param_2,int *param_3);
 // 006C8910 FUN_006c8910
-void fn_006C8910(uint *param_1,int *param_2);
+void __stdcall fn_006C8910(uint *param_1,int *param_2);
 // 006C8950 FUN_006c8950
-uint fn_006C8950(uint param_1,uint param_2,byte param_3);
+uint __stdcall fn_006C8950(uint param_1,uint param_2,byte param_3);
 // 006C8990 FUN_006c8990
-float10 fn_006C8990(byte *param_1,int *param_2,undefined4 *param_3);
+float10 __stdcall fn_006C8990(byte *param_1,int *param_2,undefined4 *param_3);
 // 006C8D80 Library::DKW::FIO::FUN_006c8d80 [statically linked library; implementation excluded]
 int __stdcall fn_006C8D80(int * param_1, char * param_2, int param_3);
 // 006C8E20 Library::DKW::FIO::FUN_006c8e20 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_006C8E20(int * param_1);
 // 006C8E60 FUN_006c8e60
-void fn_006C8E60(RecoveredRecord_006C8E60_3F75B164 *param_1,byte param_2,byte param_3);
+void __stdcall fn_006C8E60(RecoveredRecord_006C8E60_3F75B164 *param_1,byte param_2,byte param_3);
 // 006C8EC0 FUN_006c8ec0
-int fn_006C8EC0(int param_1,int param_2,Global_sub_006C8EC0_param_3Enum param_3,int param_4,
+int __stdcall fn_006C8EC0(int param_1,int param_2,Global_sub_006C8EC0_param_3Enum param_3,int param_4,
                 int param_5,int param_6,int param_7,short *param_8,int param_9,int param_10);
 // 006CE6C0 FUN_006ce6c0
-undefined4 * fn_006CE6C0(ushort *param_1,uint param_2,ushort param_3);
+undefined4 * __stdcall fn_006CE6C0(ushort *param_1,uint param_2,ushort param_3);
 // 006CE700 FUN_006ce700
-void fn_006CE700(byte *param_1,byte *param_2,int param_3);
+void __stdcall fn_006CE700(byte *param_1,byte *param_2,int param_3);
 // 006CE770 Library::DKW::DDX::FUN_006ce770 [statically linked library; implementation excluded]
 int __stdcall fn_006CE770(uint param_1, undefined4 * param_2);
 // 006CE8C0 Library::DKW::DDX::FUN_006ce8c0 [statically linked library; implementation excluded]
 int __stdcall fn_006CE8C0(int param_1, HDC param_2);
 // 006CEA60 CopyRows
-void fn_006CEA60(byte *destination,int destinationPitch,byte *source,int sourcePitch,uint rowBytes,
+void __stdcall fn_006CEA60(byte *destination,int destinationPitch,byte *source,int sourcePitch,uint rowBytes,
              int rowCount);
 // 006CEBE0 FUN_006cebe0
-void fn_006CEBE0(char *param_1,int param_2,char *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006CEBE0(char *param_1,int param_2,char *param_3,int param_4,int param_5,int param_6,
                  char param_7);
 // 006CEC40 FUN_006cec40
-void fn_006CEC40(AnonShape_006CEC40_BB23E716 *param_1);
+void __stdcall fn_006CEC40(AnonShape_006CEC40_BB23E716 *param_1);
 // 006CECB0 FUN_006cecb0
-int fn_006CECB0(AnonShape_006CECB0_97249119 *param_1,int param_2);
+int __stdcall fn_006CECB0(AnonShape_006CECB0_97249119 *param_1,int param_2);
 // 006CEE10 FUN_006cee10
-int fn_006CEE10(int param_1,RecoveredRecord_006CEE10_585981DD *param_2);
+int __stdcall fn_006CEE10(int param_1,RecoveredRecord_006CEE10_585981DD *param_2);
 // 006CEE60 FUN_006cee60
-void fn_006CEE60(int param_1);
+void __stdcall fn_006CEE60(int param_1);
 // 006CEEE0 FUN_006ceee0
-int fn_006CEEE0(AnonShape_006CEEE0_CDA60BFB *param_1,int *param_2,int param_3);
+int __stdcall fn_006CEEE0(AnonShape_006CEEE0_CDA60BFB *param_1,int *param_2,int param_3);
 // 006CEF60 FUN_006cef60
-int fn_006CEF60(int *param_1,RecoveredGlobalRecordView_00854F00 *param_2,
+int __stdcall fn_006CEF60(int *param_1,RecoveredGlobalRecordView_00854F00 *param_2,
                 RecoveredSourceFamily_dibcopy *param_3,RecoveredRecord_006CEF60_5CD59663 *param_4,
                 RecoveredGlobalRecordView_00854F68 *param_5,char *param_6,int param_7,int param_8,
                 int *param_9,int param_10,int param_11,uint param_12,undefined1 *param_13);
@@ -18058,139 +18058,139 @@ undefined4 fn_006CF84E(...);
 // 006CF8E4 FUN_006cf8e4
 int fn_006CF8E4(void);
 // 006CF950 FUN_006cf950
-void fn_006CF950(uint *param_1);
+void __stdcall fn_006CF950(uint *param_1);
 // 006CFBE0 FUN_006cfbe0
-void fn_006CFBE0(uint *param_1);
+void __stdcall fn_006CFBE0(uint *param_1);
 // 006CFD90 FUN_006cfd90
-undefined4 fn_006CFD90(byte *param_1,int param_2,int param_3);
+undefined4 __stdcall fn_006CFD90(byte *param_1,int param_2,int param_3);
 // 006CFE10 FUN_006cfe10
-byte * fn_006CFE10(RecoveredRecord_006CFE10_B59F6D2D *param_1,int param_2);
+byte * __stdcall fn_006CFE10(RecoveredRecord_006CFE10_B59F6D2D *param_1,int param_2);
 // 006CFEB0 FUN_006cfeb0
 int __cdecl fn_006CFEB0(int *param_1,int *param_2,int *param_3);
 // 006CFF10 Library::DKW::DDX::FUN_006cff10 [statically linked library; implementation excluded]
 int __stdcall fn_006CFF10(int * param_1, uint * param_2, uint param_3, uint param_4, uint param_5, uint param_6, uint param_7, uint param_8, uint param_9);
 // 006D0020 FUN_006d0020
-void fn_006D0020(HDC hdc,undefined4 param_2,undefined4 param_3,LPRECT lprc,int param_5,int param_6,
+void __stdcall fn_006D0020(HDC hdc,undefined4 param_2,undefined4 param_3,LPRECT lprc,int param_5,int param_6,
                  int param_7,RecoveredRecord_006D0020_8F58320F *param_8);
 // 006D00D0 FUN_006d00d0
-void fn_006D00D0(int *param_1,uint param_2);
+void __stdcall fn_006D00D0(int *param_1,uint param_2);
 // 006D0150 FUN_006d0150
-void fn_006D0150(int *param_1,uint param_2,char *source);
+void __stdcall fn_006D0150(int *param_1,uint param_2,char *source);
 // 006D0200 FUN_006d0200
 void __cdecl fn_006D0200(int *param_1,uint param_2,byte *param_3);
 // 006D02E0 FUN_006d02e0
-void fn_006D02E0(int *param_1,uint param_2,uint param_3,uint param_4);
+void __stdcall fn_006D02E0(int *param_1,uint param_2,uint param_3,uint param_4);
 // 006D0330 FUN_006d0330
-void fn_006D0330(int *param_1,uint param_2,uint param_3,uint param_4);
+void __stdcall fn_006D0330(int *param_1,uint param_2,uint param_3,uint param_4);
 // 006D0390 FUN_006d0390
-void fn_006D0390(HDC hdc,int xDest,int yDest,BITMAPINFO *param_4,void *param_5);
+void __stdcall fn_006D0390(HDC hdc,int xDest,int yDest,BITMAPINFO *param_4,void *param_5);
 // 006D03E0 FUN_006d03e0
-void fn_006D03E0(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
+void __stdcall fn_006D03E0(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
                  int param_7,DWORD param_8,DWORD param_9);
 // 006D0460 FUN_006d0460
-void fn_006D0460(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
+void __stdcall fn_006D0460(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5,int param_6,
                  int param_7,DWORD param_8,DWORD param_9);
 // 006D0570 FUN_006d0570
-void fn_006D0570(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5);
+void __stdcall fn_006D0570(HDC param_1,int param_2,int param_3,BITMAPINFO *param_4,void *param_5);
 // 006D05B0 FUN_006d05b0
-void fn_006D05B0(undefined4 *param_1,int param_2,uint *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006D05B0(undefined4 *param_1,int param_2,uint *param_3,int param_4,int param_5,int param_6,
                  void *param_7);
 // 006D0680 FUN_006d0680
-int fn_006D0680(RecoveredSourceFamily_dibcopy *param_1,int *param_2,uint *param_3,
+int __stdcall fn_006D0680(RecoveredSourceFamily_dibcopy *param_1,int *param_2,uint *param_3,
                 RecoveredSourceFamily_dibcopy *param_4,int *param_5,uint *param_6);
 // 006D07D0 FUN_006d07d0
-byte fn_006D07D0(int param_1,HPALETTE h,int param_3);
+byte __stdcall fn_006D07D0(int param_1,HPALETTE h,int param_3);
 // 006D0820 FUN_006d0820
-void fn_006D0820(int param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006D0820(int param_1,int param_2,int param_3,int param_4,
                  AnonShape_006D0820_E08F8169 *param_5,int param_6,uint param_7,int param_8,
                  int param_9,int param_10,int param_11,HPALETTE param_12);
 // 006D0A20 Library::DKW::DDX::FUN_006d0a20 [statically linked library; implementation excluded]
 int __stdcall fn_006D0A20(uint param_1, int * param_2, int param_3, int param_4, BITMAPINFO * param_5, uint * param_6, int param_7, int param_8, DWORD param_9, DWORD param_10);
 // 006D0CC0 FUN_006d0cc0
-int fn_006D0CC0(uint param_1,int *param_2,BITMAPINFO *param_3,uint *param_4);
+int __stdcall fn_006D0CC0(uint param_1,int *param_2,BITMAPINFO *param_3,uint *param_4);
 // 006D0CF0 FUN_006d0cf0
 undefined4
-fn_006D0CF0(AnonShape_006D0CF0_F5F86399 *param_1,int param_2,int param_3,
+__stdcall fn_006D0CF0(AnonShape_006D0CF0_F5F86399 *param_1,int param_2,int param_3,
             RecoveredSourceFamily_dibcopy *param_4,char *param_5,int param_6,int param_7,int param_8
             ,int param_9,byte param_10);
 // 006D0F50 FUN_006d0f50
-void fn_006D0F50(byte *param_1,int param_2,uint *param_3,int param_4,uint param_5,int param_6,
+void __stdcall fn_006D0F50(byte *param_1,int param_2,uint *param_3,int param_4,uint param_5,int param_6,
                  void *param_7,byte param_8,uint param_9);
 // 006D10F0 FUN_006d10f0
-int fn_006D10F0(int param_1,int param_2,int param_3,uint param_4,int param_5);
+int __stdcall fn_006D10F0(int param_1,int param_2,int param_3,uint param_4,int param_5);
 // 006D11F0 FUN_006d11f0
-void fn_006D11F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006D11F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7,byte param_8);
 // 006D1250 FUN_006d1250
-void fn_006D1250(uint *param_1,void *param_2,int param_3,uint *param_4);
+void __stdcall fn_006D1250(uint *param_1,void *param_2,int param_3,uint *param_4);
 // 006D1350 FUN_006d1350
 void __cdecl
 fn_006D1350(undefined2 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
             int param_7,byte param_8);
 // 006D13C0 FUN_006d13c0
-void fn_006D13C0(uint *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006D13C0(uint *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  void *param_7,byte param_8);
 // 006D14C0 FUN_006d14c0
-void fn_006D14C0(ushort *param_1,int param_2,int param_3,uint *param_4);
+void __stdcall fn_006D14C0(ushort *param_1,int param_2,int param_3,uint *param_4);
 // 006D1610 FUN_006d1610
-void fn_006D1610(undefined8 *param_1,undefined8 *param_2,RecoveredSourceFamily_dibcopy *param_3,
+void __stdcall fn_006D1610(undefined8 *param_1,undefined8 *param_2,RecoveredSourceFamily_dibcopy *param_3,
                  uint param_4,int param_5);
 // 006D16A0 Library::DKW::WGR::FUN_006d16a0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006D16A0(undefined4 * param_1, int param_2, int param_3, int param_4, uint param_5, RecoveredRecordView_0070B770_23BC3DC8 * param_6, int param_7, int param_8, int param_9, uint param_10, int param_11, int param_12);
 // 006D1A10 FUN_006d1a10
-void fn_006D1A10(undefined4 *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006D1A10(undefined4 *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_0070B770_23BC3DC8 *param_5,int param_6,int param_7,int param_8,
                  int param_9,int param_10);
 // 006D1A50 FUN_006d1a50
-void fn_006D1A50(undefined4 *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006D1A50(undefined4 *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_0070B770_23BC3DC8 *param_5,int param_6,int param_7,int param_8,
                  int param_9,int param_10);
 // 006D1A90 FUN_006d1a90
-void fn_006D1A90(undefined4 *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006D1A90(undefined4 *param_1,int param_2,int param_3,int param_4,
                  RecoveredRecordView_0070B770_23BC3DC8 *param_5,int param_6,int param_7,int param_8,
                  int param_9,int param_10);
 // 006D1AD0 FUN_006d1ad0
-int fn_006D1AD0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall fn_006D1AD0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 int param_7,int param_8,int param_9);
 // 006D1EC0 FUN_006d1ec0
-int fn_006D1EC0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+int __stdcall fn_006D1EC0(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                 undefined4 param_7,undefined4 param_8);
 // 006D2510 FUN_006d2510
-void fn_006D2510(undefined4 *param_1);
+void __stdcall fn_006D2510(undefined4 *param_1);
 // 006D2530 FUN_006d2530
-void fn_006D2530(int *param_1,undefined4 *param_2);
+void __stdcall fn_006D2530(int *param_1,undefined4 *param_2);
 // 006D2560 FUN_006d2560
-void fn_006D2560(int *param_1,int *param_2);
+void __stdcall fn_006D2560(int *param_1,int *param_2);
 // 006D25A0 FUN_006d25a0
-void fn_006D25A0(undefined4 *param_1);
+void __stdcall fn_006D25A0(undefined4 *param_1);
 // 006D25E0 FUN_006d25e0
-void fn_006D25E0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5);
+void __stdcall fn_006D25E0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5);
 // 006D26D0 FUN_006d26d0
-void fn_006D26D0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6,
+void __stdcall fn_006D26D0(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6,
                  int param_7);
 // 006D2820 FUN_006d2820
-void fn_006D2820(byte *param_1,RecoveredSourceFamily_dibcopy *param_2,
+void __stdcall fn_006D2820(byte *param_1,RecoveredSourceFamily_dibcopy *param_2,
                  RecoveredRecord_006D2820_5C2BCC8C *param_3,int param_4,uint param_5,uint param_6,
                  uint param_7,int param_8,byte *param_9,int param_10,uint param_11,byte *param_12);
 // 006D3300 FUN_006d3300
-void fn_006D3300(uint *param_1,int param_2,RecoveredRecord_006D3300_0D49F2B9 *param_3,int param_4,
+void __stdcall fn_006D3300(uint *param_1,int param_2,RecoveredRecord_006D3300_0D49F2B9 *param_3,int param_4,
                  int param_5,int param_6,byte *param_7,int param_8,byte *param_9,int param_10,
                  int param_11,int param_12);
 // 006D3730 Library::DKW::DDX::FUN_006d3730 [statically linked library; implementation excluded]
 int __stdcall fn_006D3730(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 // 006D39F0 FUN_006d39f0
-void fn_006D39F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006D39F0(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7);
 // 006D3A50 FUN_006d3a50
-void fn_006D3A50(undefined2 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006D3A50(undefined2 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7);
 // 006D3AC0 Library::DKW::WGR::FUN_006d3ac0 [statically linked library; implementation excluded]
 int * __stdcall fn_006D3AC0(HANDLE param_1);
 // 006D3C30 FUN_006d3c30
-void fn_006D3C30(AnonShape_006D3C30_0FAA5DE6 *param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006D3C30(AnonShape_006D3C30_0FAA5DE6 *param_1,int param_2,int param_3,int param_4,
                  int param_5,AnonShape_006D3C30_B7073A5B *param_6);
 // 006D3D80 FUN_006d3d80
-void fn_006D3D80(int param_1,int param_2,int param_3,byte *param_4,int param_5,int param_6,
+void __stdcall fn_006D3D80(int param_1,int param_2,int param_3,byte *param_4,int param_5,int param_6,
                  int param_7,int param_8,byte *param_9,int param_10,int param_11,int param_12,
                  int param_13,int param_14,int param_15,int param_16,int param_17,int param_18,
                  int param_19,byte *param_20,byte *param_21);
@@ -18201,13 +18201,13 @@ undefined4 * __stdcall fn_006D4380(undefined4 * param_1, LPCSTR param_2, uint pa
 // 006D4510 Library::DKW::FMM::FUN_006d4510 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_006D4510(undefined4 * param_1, LPCSTR param_2, int param_3);
 // 006D46A0 FUN_006d46a0
-void fn_006D46A0(undefined4 *param_1,DWORD param_2);
+void __stdcall fn_006D46A0(undefined4 *param_1,DWORD param_2);
 // 006D4740 Library::DKW::FMM::FUN_006d4740 [statically linked library; implementation excluded]
 DWORD __stdcall fn_006D4740(int param_1, int param_2);
 // 006D4860 Library::DKW::FMM::FUN_006d4860 [statically linked library; implementation excluded]
 DWORD __stdcall fn_006D4860(int param_1, int param_2, undefined4 * param_3, uint param_4);
 // 006D4930 FUN_006d4930
-int fn_006D4930(AnonShape_006D4930_676532DD *param_1,LPDWORD lpNumberOfBytesRead,
+int __stdcall fn_006D4930(AnonShape_006D4930_676532DD *param_1,LPDWORD lpNumberOfBytesRead,
                 undefined4 *param_3,DWORD nNumberOfBytesToRead);
 // 006D49F0 Library::DKW::FMM::FUN_006d49f0 [statically linked library; implementation excluded]
 DWORD __stdcall fn_006D49F0(int param_1, DWORD param_2, undefined4 * param_3, uint param_4);
@@ -18224,13 +18224,13 @@ DWORD __stdcall fn_006D4C50(AnonNested_00757670_0008_104EC36D * param_1, int par
 // 006D4CF0 FUN_006d4cf0
 undefined4 __cdecl fn_006D4CF0(AnonShape_006D4CF0_8A8947BE *param_1,int *param_2);
 // 006D4EF0 FUN_006d4ef0
-int fn_006D4EF0(undefined4 *param_1,undefined4 param_2,int param_3);
+int __stdcall fn_006D4EF0(undefined4 *param_1,undefined4 param_2,int param_3);
 // 006D4F50 FUN_006d4f50
-void fn_006D4F50(int *param_1);
+void __stdcall fn_006D4F50(int *param_1);
 // 006D4F70 FUN_006d4f70
-int fn_006D4F70(undefined4 *param_1,undefined4 param_2,undefined4 param_3);
+int __stdcall fn_006D4F70(undefined4 *param_1,undefined4 param_2,undefined4 param_3);
 // 006D4FD0 FUN_006d4fd0
-void fn_006D4FD0(int *param_1);
+void __stdcall fn_006D4FD0(int *param_1);
 // 006D4FF0 FUN_006d4ff0
 undefined4 * __thiscall
 fn_006D4FF0(void *st_this,undefined4 param_1,int param_2,undefined4 *param_3,
@@ -18242,11 +18242,11 @@ void fn_006D50F0(void);
 // 006D5100 FUN_006d5100
 void fn_006D5100(void);
 // 006D5110 FUN_006d5110
-void fn_006D5110(int param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_006D5110(int param_1,undefined4 param_2,undefined4 param_3);
 // 006D5130 FUN_006d5130
-void fn_006D5130(int param_1);
+void __stdcall fn_006D5130(int param_1);
 // 006D5150 FUN_006d5150
-void fn_006D5150(int param_1);
+void __stdcall fn_006D5150(int param_1);
 // 006D5170 FUN_006d5170
 int * __thiscall fn_006D5170(void *st_this,byte param_1);
 // 006D51A0 FUN_006d51a0
@@ -18266,34 +18266,34 @@ fn_006D5720(void *st_this,undefined4 param_1,int param_2,undefined4 param_3,unde
 // 006D5780 FUN_006d5780
 undefined4 fn_006D5780(void);
 // 006D5790 FUN_006d5790
-void fn_006D5790(int param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_006D5790(int param_1,undefined4 param_2,undefined4 param_3);
 // 006D57B0 FUN_006d57b0
-void fn_006D57B0(int param_1);
+void __stdcall fn_006D57B0(int param_1);
 // 006D57D0 FUN_006d57d0
-void fn_006D57D0(int param_1);
+void __stdcall fn_006D57D0(int param_1);
 // 006D57F0 FUN_006d57f0
 undefined4 * __thiscall fn_006D57F0(void *st_this,byte param_1);
 // 006D5820 FUN_006d5820
-int fn_006D5820(AnonShape_006D5820_330472AB *param_1,undefined4 *param_2);
+int __stdcall fn_006D5820(AnonShape_006D5820_330472AB *param_1,undefined4 *param_2);
 // 006D58C0 FUN_006d58c0
 undefined4 __thiscall fn_006D58C0(void *st_this,int param_1,undefined4 *param_2);
 // 006D5CD0 FUN_006d5cd0
 undefined4 * __thiscall
 fn_006D5CD0(void *st_this,undefined4 param_1,undefined4 param_2,undefined4 *param_3);
 // 006D5D20 FUN_006d5d20
-void fn_006D5D20(int param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_006D5D20(int param_1,undefined4 param_2,undefined4 param_3);
 // 006D5D40 FUN_006d5d40
-void fn_006D5D40(int param_1);
+void __stdcall fn_006D5D40(int param_1);
 // 006D5D60 FUN_006d5d60
-void fn_006D5D60(int param_1);
+void __stdcall fn_006D5D60(int param_1);
 // 006D5D80 FUN_006d5d80
 undefined4 * __thiscall fn_006D5D80(void *st_this,byte param_1);
 // 006D5DB0 FUN_006d5db0
 void __fastcall fn_006D5DB0(undefined4 *param_1);
 // 006D5DF0 FUN_006d5df0
-int fn_006D5DF0(RecoveredRecord_006D5DF0_C161F94B *param_1,AnonShape_006D5DF0_C24DE923 *param_2);
+int __stdcall fn_006D5DF0(RecoveredRecord_006D5DF0_C161F94B *param_1,AnonShape_006D5DF0_C24DE923 *param_2);
 // 006D5E50 FUN_006d5e50
-int fn_006D5E50(int param_1,undefined4 *param_2,undefined4 *param_3);
+int __stdcall fn_006D5E50(int param_1,undefined4 *param_2,undefined4 *param_3);
 // 006D5ED0 FUN_006d5ed0
 uint __fastcall fn_006D5ED0(AnonShape_006D5ED0_5EF510E8 *param_1);
 // 006D6090 FUN_006d6090
@@ -18301,9 +18301,9 @@ void __fastcall fn_006D6090(AnonShape_006D6090_8F63898D *param_1);
 // 006D6110 FUN_006d6110
 void __thiscall fn_006D6110(void *st_this,undefined4 param_1);
 // 006D6120 FUN_006d6120
-void fn_006D6120(RecoveredRecord_006D6120_E7E74722 *param_1);
+void __stdcall fn_006D6120(RecoveredRecord_006D6120_E7E74722 *param_1);
 // 006D6140 FUN_006d6140
-void fn_006D6140(RecoveredRecord_006D6140_106215B5 *param_1);
+void __stdcall fn_006D6140(RecoveredRecord_006D6140_106215B5 *param_1);
 // 006D6160 FUN_006d6160
 undefined4 * __thiscall
 fn_006D6160(void *st_this,undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
@@ -18311,15 +18311,15 @@ fn_006D6160(void *st_this,undefined4 param_1,undefined4 param_2,undefined4 param
 // 006D6190 FUN_006d6190
 undefined4 * __thiscall fn_006D6190(void *st_this,byte param_1);
 // 006D61C0 FUN_006d61c0
-LONG fn_006D61C0(RecoveredRecord_006D61C0_FF7D95EC *param_1);
+LONG __stdcall fn_006D61C0(RecoveredRecord_006D61C0_FF7D95EC *param_1);
 // 006D61E0 FUN_006d61e0
-void fn_006D61E0(int *param_1);
+void __stdcall fn_006D61E0(int *param_1);
 // 006D6250 FUN_006d6250
-int fn_006D6250(int param_1,undefined4 *param_2);
+int __stdcall fn_006D6250(int param_1,undefined4 *param_2);
 // 006D6270 FUN_006d6270
-void fn_006D6270(RecoveredRecordView_00748DE3_80EF0EA1 *param_1,undefined4 *param_2);
+void __stdcall fn_006D6270(RecoveredRecordView_00748DE3_80EF0EA1 *param_1,undefined4 *param_2);
 // 006D6290 FUN_006d6290
-int fn_006D6290(AnonShape_006D6290_6C97E0B2 *param_1,int *param_2);
+int __stdcall fn_006D6290(AnonShape_006D6290_6C97E0B2 *param_1,int *param_2);
 // 006D63E0 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_006CEC40::FUN_006d63e0
 int __thiscall
 fn_006D63E0
@@ -18334,11 +18334,11 @@ void __thiscall fn_006D7060(void *st_this,undefined4 param_1);
 undefined4 * __thiscall
 fn_006D70B0(void *st_this,undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4);
 // 006D7100 FUN_006d7100
-void fn_006D7100(int param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_006D7100(int param_1,undefined4 param_2,undefined4 param_3);
 // 006D7120 FUN_006d7120
-void fn_006D7120(int param_1);
+void __stdcall fn_006D7120(int param_1);
 // 006D7140 FUN_006d7140
-void fn_006D7140(int param_1);
+void __stdcall fn_006D7140(int param_1);
 // 006D7160 FUN_006d7160
 undefined4 fn_006D7160(void);
 // 006D7170 FUN_006d7170
@@ -18352,9 +18352,9 @@ undefined4 * __thiscall fn_006D71A0(void *st_this,byte param_1);
 // 006D71D0 FUN_006d71d0
 undefined4 __thiscall fn_006D71D0(void *st_this,int param_1);
 // 006D7310 FUN_006d7310
-void fn_006D7310(undefined4 param_1,undefined4 *param_2);
+void __stdcall fn_006D7310(undefined4 param_1,undefined4 *param_2);
 // 006D7330 FUN_006d7330
-int fn_006D7330(RecoveredRecordView_0074CEB2_37336361 *param_1,int *param_2);
+int __stdcall fn_006D7330(RecoveredRecordView_0074CEB2_37336361 *param_1,int *param_2);
 // 006D7350 FUN_006d7350
 undefined4 * __thiscall fn_006D7350(void *st_this,byte param_1);
 // 006D7380 FUN_006d7380
@@ -18398,109 +18398,109 @@ void fn_006D7540(int param_1);
 // 006D7550 Library::DKW::WGR::FUN_006d7550 [statically linked library; implementation excluded]
 LPBITMAPINFO __stdcall fn_006D7550(HDC param_1, int param_2, int param_3, int param_4, UINT param_5, uint param_6, HPALETTE param_7);
 // 006D7770 FUN_006d7770
-int fn_006D7770(AnonShape_006D7770_4ECBDE32 *param_1);
+int __stdcall fn_006D7770(AnonShape_006D7770_4ECBDE32 *param_1);
 // 006D7830 FUN_006d7830
-void fn_006D7830(undefined1 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void __stdcall fn_006D7830(undefined1 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                  undefined1 param_6);
 // 006D7A30 FUN_006d7a30
-void fn_006D7A30(int param_1,int param_2,uint param_3,uint param_4,int param_5,byte param_6);
+void __stdcall fn_006D7A30(int param_1,int param_2,uint param_3,uint param_4,int param_5,byte param_6);
 // 006D7CA0 FUN_006d7ca0
-void fn_006D7CA0(byte *param_1,int param_2,int param_3,int param_4,int param_5);
+void __stdcall fn_006D7CA0(byte *param_1,int param_2,int param_3,int param_4,int param_5);
 // 006D7CF0 Library::DKW::WGR::FUN_006d7cf0 [statically linked library; implementation excluded]
 HPALETTE __stdcall fn_006D7CF0(LOGPALETTE * param_1);
 // 006D7D9A FUN_006d7d9a
 uint __cdecl fn_006D7D9A(AnonShape_006D7D9A_A5401417 *param_1);
 // 006D7FDA FUN_006d7fda
-uint fn_006D7FDA(void);
+uint __stdcall fn_006D7FDA(void);
 // 006D8036 FUN_006d8036
-uint fn_006D8036(void);
+uint __stdcall fn_006D8036(void);
 // 006D80C0 Library::DKW::GPC::FUN_006d80c0 [statically linked library; implementation excluded]
 uint __stdcall fn_006D80C0(RecoveredRecord_FSGSTy_006C7D20 * param_1);
 // 006D8120 FUN_006d8120
 uint __cdecl fn_006D8120(AnonShape_006D8120_534053F7 *param_1);
 // 006D822B FUN_006d822b
-int fn_006D822B(void);
+int __stdcall fn_006D822B(void);
 // 006D8260 Library::DKW::DDX::FUN_006d8260 [statically linked library; implementation excluded]
 int __stdcall fn_006D8260(undefined4 * param_1, uint param_2, undefined * param_3, undefined4 param_4);
 // 006D86E0 FUN_006d86e0
-void fn_006D86E0(RecoveredGlobalRecordView_00854F00 *param_1,int param_2,
+void __stdcall fn_006D86E0(RecoveredGlobalRecordView_00854F00 *param_1,int param_2,
                  RecoveredGlobalRecordView_00854F68 *param_3,int param_4,int param_5,int param_6,
                  uint param_7,byte param_8,char param_9);
 // 006D8A60 FUN_006d8a60
-void fn_006D8A60(byte *param_1,int param_2,RecoveredRecord_006D8A60_0D169E12 *param_3,int param_4,
+void __stdcall fn_006D8A60(byte *param_1,int param_2,RecoveredRecord_006D8A60_0D169E12 *param_3,int param_4,
                  uint param_5,uint param_6,int param_7,undefined *param_8,uint param_9,int param_10,
                  undefined *param_11,byte *param_12,int param_13,int param_14,uint param_15);
 // 006D9F30 FUN_006d9f30
-int fn_006D9F30(int *param_1,int param_2,int param_3,int param_4,int param_5);
+int __stdcall fn_006D9F30(int *param_1,int param_2,int param_3,int param_4,int param_5);
 // 006DA080 FUN_006da080
-int fn_006DA080(int *param_1,uint *param_2,int param_3,int param_4,int param_5,byte *param_6,
+int __stdcall fn_006DA080(int *param_1,uint *param_2,int param_3,int param_4,int param_5,byte *param_6,
                 int param_7,int param_8,int param_9,byte *param_10,undefined1 *param_11);
 // 006DA1A0 FUN_006da1a0
-void fn_006DA1A0(int param_1,int param_2,int param_3,int param_4,
+void __stdcall fn_006DA1A0(int param_1,int param_2,int param_3,int param_4,
                  RecoveredRecord_006DA1A0_A15A54BB *param_5,int param_6,int param_7,int param_8,
                  byte *param_9,undefined1 *param_10);
 // 006DA4F0 FUN_006da4f0
-void fn_006DA4F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006DA4F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  uint *param_7);
 // 006DA660 FUN_006da660
 void __cdecl
 fn_006DA660(undefined4 param_1,undefined4 param_2,char *param_3,byte *param_4,int param_5,
             uint param_6,int param_7,int param_8);
 // 006DAC70 FUN_006dac70
-void fn_006DAC70(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte param_5,int param_6
+void __stdcall fn_006DAC70(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte param_5,int param_6
                  ,int param_7,byte param_8);
 // 006DAD00 Library::DKW::DDX::FUN_006dad00 [statically linked library; implementation excluded]
 int __stdcall fn_006DAD00(int param_1, int param_2, int param_3, int param_4, int param_5, undefined4 param_6, int param_7, int param_8, int param_9, int param_10, undefined1 param_11);
 // 006DAEA0 FUN_006daea0
-int fn_006DAEA0(int param_1,int param_2,int param_3,int param_4,int param_5,undefined4 param_6,
+int __stdcall fn_006DAEA0(int param_1,int param_2,int param_3,int param_4,int param_5,undefined4 param_6,
                 undefined1 param_7);
 // 006DAED0 FUN_006daed0
-void fn_006DAED0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006DAED0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,uint param_8);
 // 006DAFD0 FUN_006dafd0
-void fn_006DAFD0(ushort *param_1,int param_2,ushort *param_3,int param_4,int param_5,int param_6);
+void __stdcall fn_006DAFD0(ushort *param_1,int param_2,ushort *param_3,int param_4,int param_5,int param_6);
 // 006DB0D0 FUN_006db0d0
-void fn_006DB0D0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006DB0D0(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,uint param_8,void *param_9);
 // 006DB1F0 FUN_006db1f0
-void fn_006DB1F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006DB1F0(ushort *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  void *param_7);
 // 006DB310 FUN_006db310
-void fn_006DB310(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_006DB310(undefined4 *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                  int param_7,uint param_8);
 // 006DB450 FUN_006db450
-void fn_006DB450(undefined4 *param_1,int param_2,RecoveredRecord_006DB450_97F2DDBC *param_3,
+void __stdcall fn_006DB450(undefined4 *param_1,int param_2,RecoveredRecord_006DB450_97F2DDBC *param_3,
                  int param_4,int param_5,int param_6);
 // 006DB5F0 FUN_006db5f0
-int fn_006DB5F0(int param_1,int param_2);
+int __stdcall fn_006DB5F0(int param_1,int param_2);
 // 006DB610 FUN_006db610
-int fn_006DB610(int param_1,int param_2);
+int __stdcall fn_006DB610(int param_1,int param_2);
 // 006DB630 FUN_006db630
-int fn_006DB630(int param_1,int param_2,int param_3);
+int __stdcall fn_006DB630(int param_1,int param_2,int param_3);
 // 006DB640 Library::DKW::STR::FUN_006db640 [statically linked library; implementation excluded]
 int __stdcall fn_006DB640(int param_1);
 // 006DB6D0 FUN_006db6d0
-int fn_006DB6D0(int param_1);
+int __stdcall fn_006DB6D0(int param_1);
 // 006DB6F0 FUN_006db6f0
-int fn_006DB6F0(int param_1);
+int __stdcall fn_006DB6F0(int param_1);
 // 006DB740 FUN_006db740
-int fn_006DB740(int param_1);
+int __stdcall fn_006DB740(int param_1);
 // 006DB760 FUN_006db760
-int fn_006DB760(int param_1);
+int __stdcall fn_006DB760(int param_1);
 // 006DB7F0 FUN_006db7f0
-int fn_006DB7F0(int param_1);
+int __stdcall fn_006DB7F0(int param_1);
 // 006DB820 FUN_006db820
-int fn_006DB820(int param_1);
+int __stdcall fn_006DB820(int param_1);
 // 006DB8A0 FUN_006db8a0
-int fn_006DB8A0(int param_1);
+int __stdcall fn_006DB8A0(int param_1);
 // 006DB8C0 FUN_006db8c0
-longlong fn_006DB8C0(float param_1,float param_2,float param_3,float param_4);
+longlong __stdcall fn_006DB8C0(float param_1,float param_2,float param_3,float param_4);
 // 006DB910 FUN_006db910
-int fn_006DB910(int param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_006DB910(int param_1,int param_2,int param_3,int param_4);
 // 006DB990 FUN_006db990
-int fn_006DB990(uint param_1,int param_2);
+int __stdcall fn_006DB990(uint param_1,int param_2);
 // 006DBA20 FUN_006dba20
-uint fn_006DBA20(uint param_1,int param_2);
+uint __stdcall fn_006DBA20(uint param_1,int param_2);
 // 006DBAB0 ST3DSMAPContext::sub_006DBAB0
 void __thiscall fn_006DBAB0(ST3DSMAPContext *st_this);
 // 006DBCA0 FUN_006dbca0
@@ -18521,7 +18521,7 @@ fn_006DC050
 // 006DC300 FUN_006dc300
 void __fastcall fn_006DC300(RecoveredRecord_006DC300_711D9253 *param_1);
 // 006DC310 FUN_006dc310
-void fn_006DC310(void);
+void __stdcall fn_006DC310(void);
 // 006DC320 FUN_006dc320
 void __fastcall fn_006DC320(AnonShape_006DC320_0C876EFA *param_1);
 // 006DCD60 FUN_006dcd60
@@ -18557,7 +18557,7 @@ void __thiscall fn_006DDB70(ST3DSMAPContext *st_this);
 // 006DDBB0 ST3DSMAPContext::sub_006DDBB0
 void __thiscall fn_006DDBB0(ST3DSMAPContext *st_this);
 // 006DDBD0 FUN_006ddbd0
-undefined4 fn_006DDBD0(void);
+undefined4 __stdcall fn_006DDBD0(void);
 // 006DDBE0 ST3DSMAPContext::sub_006DDBE0
 void __thiscall fn_006DDBE0(ST3DSMAPContext *st_this);
 // 006DDD50 ST3DSMAPContext::sub_006DDD50
@@ -18607,7 +18607,7 @@ undefined4 __thiscall fn_006E2C30(void * st_this, int * param_1);
 // 006E2D00 ST3DSMAPContext::sub_006E2D00
 int __thiscall fn_006E2D00(ST3DSMAPContext *st_this,int param_1,int param_2);
 // 006E2D50 FUN_006e2d50
-void fn_006E2D50(int *param_1,int *param_2,int param_3,int param_4,int param_5,int param_6);
+void __stdcall fn_006E2D50(int *param_1,int *param_2,int param_3,int param_4,int param_5,int param_6);
 // 006E2F90 Library::Ourlib::STREND::FUN_006e2f90 [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E2F90(void * st_this, int param_1, int param_2, int param_3, int param_4, uint param_5, int param_6, int param_7);
 // 006E3100 Library::Ourlib::STREND::FUN_006e3100 [statically linked library; implementation excluded]
@@ -18626,7 +18626,7 @@ fn_006E34C0(AppClassTy *st_this,undefined4 param_1,undefined4 param_2);
 // 006E3510 AppClassTy::InitApp [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E3510(AppClassTy * st_this, undefined4 param_1);
 // 006E3680 FUN_006e3680
-void fn_006E3680(DArrayTy *param_1);
+void __stdcall fn_006E3680(DArrayTy *param_1);
 // 006E36E0 AppClassTy::DoneApp [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E36E0(AppClassTy * st_this);
 // 006E3810 AppClassTy::CreateObject [statically linked library; implementation excluded]
@@ -18644,7 +18644,7 @@ int __thiscall fn_006E3B50(AppClassTy * st_this, undefined4 * param_1);
 // 006E3BF0 AppClassTy::SendMessageToAllSystemsInArr [statically linked library; implementation excluded]
 int __thiscall fn_006E3BF0(AppClassTy * st_this, int param_1, int param_2);
 // 006E3DB0 FUN_006e3db0
-int fn_006E3DB0(AppClassTy *context,RecoveredRecord_006E3DB0_0F66DDCF *param_2);
+int __stdcall fn_006E3DB0(AppClassTy *context,RecoveredRecord_006E3DB0_0F66DDCF *param_2);
 // 006E3DD0 AppClassTy::SendMessage [statically linked library; implementation excluded]
 int __thiscall fn_006E3DD0(AppClassTy * st_this, uint param_1, int param_2, RecoveredRecord_006E3DB0_0F66DDCF * param_3);
 // 006E40E0 AppClassTy::SendMessageToAllChild [statically linked library; implementation excluded]
@@ -18652,7 +18652,7 @@ int __thiscall fn_006E40E0(AppClassTy * st_this, int param_1, int param_2);
 // 006E41D0 AppClassTy::AddDecodeMessage [statically linked library; implementation excluded]
 int __thiscall fn_006E41D0(AppClassTy * st_this, undefined4 * param_1);
 // 006E4290 FUN_006e4290
-int fn_006E4290(AppClassTy *context,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+int __stdcall fn_006E4290(AppClassTy *context,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                 undefined4 param_5);
 // 006E42C0 Library::Ourlib::SAPP::FUN_006e42c0 [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E42C0(void * st_this, int * param_1);
@@ -18696,7 +18696,7 @@ int __thiscall fn_006E4D70(AppClassTy * st_this, int param_1);
 // 006E4EE0 Library::Ourlib::SAPP::FUN_006e4ee0 [statically linked library; implementation excluded]
 int __fastcall fn_006E4EE0(int * param_1);
 // 006E4FA0 FUN_006e4fa0
-void fn_006E4FA0(DWORD dwMilliseconds);
+void __stdcall fn_006E4FA0(DWORD dwMilliseconds);
 // 006E4FC0 AppClassTy::RunApp [statically linked library; implementation excluded]
 WPARAM __thiscall fn_006E4FC0(AppClassTy * st_this);
 // 006E5150 AppClassTy::vfunc_18
@@ -18799,7 +18799,7 @@ fn_006E6460(void *st_this,undefined4 param_1,int param_2,undefined2 param_3,unde
 // 006E6500 ST3DSMAPContext::sub_006E6500
 void __thiscall fn_006E6500(ST3DSMAPContext *st_this,undefined4 *param_1);
 // 006E6540 FUN_006e6540
-void fn_006E6540(RecoveredRecordView_006E6540_42B9D3AB *param_1,undefined4 param_2,
+void __stdcall fn_006E6540(RecoveredRecordView_006E6540_42B9D3AB *param_1,undefined4 param_2,
                  undefined4 param_3,int param_4);
 // 006E6580 ST3DSMAPContext::sub_006E6580
 void __thiscall
@@ -18858,7 +18858,7 @@ fn_006E8660
           (ST3DSMAPContext *st_this,int *param_1,uint param_2,uint param_3,uint param_4,uint param_5,
           uint param_6,uint param_7,uint param_8);
 // 006E8840 FUN_006e8840
-void fn_006E8840(AnonShape_006E8840_CF3FA5BA *param_1);
+void __stdcall fn_006E8840(AnonShape_006E8840_CF3FA5BA *param_1);
 // 006E88C0 ST3DSMAPContext::sub_006E88C0
 int __thiscall
 fn_006E88C0
@@ -18878,7 +18878,7 @@ undefined4 __thiscall fn_006E8B00(void * st_this, uint param_1, uint param_2);
 // 006E8BA0 Library::Ourlib::ST3DSMAP::SprClose [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E8BA0(void * st_this, uint param_1);
 // 006E8C50 FUN_006e8c50
-void fn_006E8C50(char *diagnosticName);
+void __stdcall fn_006E8C50(char *diagnosticName);
 // 006E8C80 Library::Ourlib::ST3DSMAP::SprGlowLineMove [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E8C80(void * st_this, uint param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7);
 // 006E8D20 Library::Ourlib::ST3DSMAP::SprGlowLineSetColors [statically linked library; implementation excluded]
@@ -18897,7 +18897,7 @@ fn_006E9000
 // 006E9080 FUN_006e9080
 undefined4 * __thiscall fn_006E9080(void *st_this,uint param_1,uint param_2,uint param_3);
 // 006E91A0 FUN_006e91a0
-void fn_006E91A0(char *diagnosticName);
+void __stdcall fn_006E91A0(char *diagnosticName);
 // 006E91D0 ST3DSMAPContext::sub_006E91D0
 void __thiscall fn_006E91D0(ST3DSMAPContext *st_this,int *param_1);
 // 006E9210 Library::Ourlib::ST3DSMAP::SprSetSplit [statically linked library; implementation excluded]
@@ -18927,7 +18927,7 @@ undefined4 __thiscall
 fn_006E98E0
           (ST3DSMAPContext *st_this,uint param_1,uint param_2,int param_3,int param_4,int param_5);
 // 006E9A10 FUN_006e9a10
-void fn_006E9A10(uint *param_1,int param_2,uint param_3);
+void __stdcall fn_006E9A10(uint *param_1,int param_2,uint param_3);
 // 006E9AF0 Library::Ourlib::ST3DSMAP::SprSetIms [statically linked library; implementation excluded]
 undefined4 __thiscall fn_006E9AF0(void * st_this, uint param_1, uint param_2, uint param_3, uint param_4, uint param_5, uint param_6, uint param_7, int param_8);
 // 006E9CB0 ST3DSMAPContext::sub_006E9CB0
@@ -19005,11 +19005,11 @@ uint __thiscall fn_006EB310(ST3DSMAPContext *st_this,uint param_1);
 int __thiscall
 fn_006EB350(ST3DSMAPContext *st_this,int param_1,int param_2,int param_3,int param_4);
 // 006EB4B0 FUN_006eb4b0
-int fn_006EB4B0(int param_1,int param_2);
+int __stdcall fn_006EB4B0(int param_1,int param_2);
 // 006EB540 FUN_006eb540
-uint fn_006EB540(RecoveredRecord_006EB540_A3400F06 *param_1);
+uint __stdcall fn_006EB540(RecoveredRecord_006EB540_A3400F06 *param_1);
 // 006EB570 FUN_006eb570
-undefined4 fn_006EB570(int *param_1,AnonShape_006EB570_80B255F3 *param_2);
+undefined4 __stdcall fn_006EB570(int *param_1,AnonShape_006EB570_80B255F3 *param_2);
 // 006EBE40 Library::Ourlib::ST3DSPR::FUN_006ebe40 [statically linked library; implementation excluded]
 undefined4 __fastcall fn_006EBE40(AnonShape_006EBE40_77FE2AA7 * param_1);
 // 006EC010 Library::Ourlib::ST3DSPR::FUN_006ec010 [statically linked library; implementation excluded]
@@ -19068,7 +19068,7 @@ int __cdecl fn_006F0D70(undefined4 param_1, char * param_2, undefined2 * param_3
 int __cdecl
 fn_006F0E30(RecoveredRecord_006F0E30_F311FECB *param_1,RecoveredRecord_006F0E30_E46FC23B *param_2);
 // 006F0EA0 FUN_006f0ea0
-int fn_006F0EA0(RecoveredRecord_006F0EA0_D55EB521 *param_1);
+int __stdcall fn_006F0EA0(RecoveredRecord_006F0EA0_D55EB521 *param_1);
 // 006F0EC0 Library::Ourlib::MF32INT::FUN_006f0ec0 [statically linked library; implementation excluded]
 undefined4 * __cdecl fn_006F0EC0(uint param_1, byte * param_2, int param_3, uint param_4, uint param_5);
 // 006F1170 cMf32::delete [statically linked library; implementation excluded]
@@ -19138,223 +19138,223 @@ void __thiscall
 fn_006F31D0
           (RecoveredReceiver_006F31D0 *st_this,uint param_1,int param_2,uint param_3,uint param_4);
 // 006F4E70 FUN_006f4e70
-void fn_006F4E70(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+void __stdcall fn_006F4E70(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                  byte *param_7,int param_8);
 // 006F4FE0 FUN_006f4fe0
-byte * fn_006F4FE0(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+byte * __stdcall fn_006F4FE0(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                    int param_7,int param_8,byte *param_9,int param_10,int param_11);
 // 006F5240 FUN_006f5240
-void fn_006F5240(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+void __stdcall fn_006F5240(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                  int param_7,int param_8,byte *param_9,int param_10);
 // 006F5430 FUN_006f5430
-byte * fn_006F5430(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+byte * __stdcall fn_006F5430(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                    int param_7,int param_8,uint param_9,int param_10,byte *param_11,int param_12,
                    int param_13);
 // 006F5760 FUN_006f5760
-void fn_006F5760(undefined1 *param_1,int param_2,uint *param_3,int param_4,int param_5,
+void __stdcall fn_006F5760(undefined1 *param_1,int param_2,uint *param_3,int param_4,int param_5,
                  byte *param_6,int param_7,int param_8,int param_9);
 // 006F5920 FUN_006f5920
-uint fn_006F5920(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
+uint __stdcall fn_006F5920(byte *param_1,int param_2,uint *param_3,int param_4,int param_5,byte *param_6,
                  int param_7,int param_8,uint param_9,byte *param_10,int param_11,int param_12);
 // 006F5BD0 FUN_006f5bd0
 undefined1
-fn_006F5BD0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6);
+__stdcall fn_006F5BD0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6);
 // 006F5C60 FUN_006f5c60
-void fn_006F5C60(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_006F5C60(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11);
 // 006F5D80 FUN_006f5d80
-void fn_006F5D80(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006F5D80(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11);
 // 006F6020 FUN_006f6020
-void fn_006F6020(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006F6020(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  byte *param_12,int param_13,int param_14);
 // 006F6330 FUN_006f6330
-void fn_006F6330(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F6330(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13);
 // 006F66C0 FUN_006f66c0
-void fn_006F66C0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F66C0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,byte *param_14,int param_15,int param_16);
 // 006F6AE0 FUN_006f6ae0
-void fn_006F6AE0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006F6AE0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,byte *param_13,int param_14);
 // 006F6EA0 FUN_006f6ea0
-void fn_006F6EA0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F6EA0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,int param_14,byte *param_15,int param_16,int param_17);
 // 006F72F0 FUN_006f72f0
-void fn_006F72F0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F72F0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,byte *param_11,uint param_12,
                  int param_13);
 // 006F77E0 FUN_006f77e0
-void fn_006F77E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F77E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,byte *param_11,uint param_12,
                  int param_13,int param_14);
 // 006F7D10 FUN_006f7d10
-void fn_006F7D10(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_006F7D10(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13);
 // 006F7FC0 FUN_006f7fc0
-void fn_006F7FC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006F7FC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11);
 // 006F81D0 FUN_006f81d0
-void fn_006F81D0(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_006F81D0(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,byte *param_16);
 // 006F85A0 FUN_006f85a0
-void fn_006F85A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
+void __stdcall fn_006F85A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
                  int param_6,int param_7,int param_8);
 // 006F8660 FUN_006f8660
-void fn_006F8660(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6
+void __stdcall fn_006F8660(undefined4 *param_1,int param_2,byte *param_3,int param_4,int param_5,uint param_6
                  ,uint param_7,int param_8);
 // 006F88A0 FUN_006f88a0
-void fn_006F88A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
+void __stdcall fn_006F88A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
                  int param_6,int param_7,int param_8,int param_9,int param_10);
 // 006F8AB0 FUN_006f8ab0
-void fn_006F8AB0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F8AB0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12);
 // 006F8F00 FUN_006f8f00
-void fn_006F8F00(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F8F00(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,int param_14,int param_15);
 // 006F94D0 FUN_006f94d0
-void fn_006F94D0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006F94D0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12);
 // 006F9AD0 FUN_006f9ad0
-void fn_006F9AD0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,ushort *param_6
+void __stdcall fn_006F9AD0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,ushort *param_6
                  ,int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  byte *param_13,int param_14,int param_15);
 // 006FA280 FUN_006fa280
-void fn_006FA280(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FA280(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13);
 // 006FA7A0 FUN_006fa7a0
-void fn_006FA7A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FA7A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,byte *param_14,int param_15,int param_16);
 // 006FADC0 FUN_006fadc0
-void fn_006FADC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FADC0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  ushort *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13);
 // 006FB4A0 FUN_006fb4a0
-void fn_006FB4A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FB4A0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13,byte *param_14,int param_15,int param_16);
 // 006FBD40 FUN_006fbd40
-void fn_006FBD40(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006FBD40(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  int param_13,int param_14,int param_15);
 // 006FC3E0 FUN_006fc3e0
-void fn_006FC3E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006FC3E0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  int param_13,int param_14,int param_15,byte *param_16,int param_17,int param_18);
 // 006FCB30 FUN_006fcb30
-void fn_006FCB30(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006FCB30(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  int param_13,int param_14,int param_15);
 // 006FD430 FUN_006fd430
-void fn_006FD430(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_006FD430(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  int param_13,int param_14,int param_15,byte *param_16,int param_17,int param_18);
 // 006FDEA0 FUN_006fdea0
-void fn_006FDEA0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FDEA0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,int param_16);
 // 006FE570 FUN_006fe570
-void fn_006FE570(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FE570(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,int param_16,byte *param_17,
                  int param_18,int param_19);
 // 006FED50 FUN_006fed50
-void fn_006FED50(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FED50(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13,int param_14,int param_15,int param_16);
 // 006FF690 FUN_006ff690
-void fn_006FF690(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_006FF690(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13,int param_14,int param_15,int param_16,byte *param_17,
                  int param_18,int param_19);
 // 00700190 FUN_00700190
-void fn_00700190(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_00700190(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,int param_12,
                  byte *param_13,int param_14,int param_15);
 // 00700920 FUN_00700920
-void fn_00700920(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_00700920(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  int param_7,int param_8,int param_9,int param_10,int param_11,uint param_12,
                  byte *param_13,int param_14,int param_15);
 // 007012F0 FUN_007012f0
-void fn_007012F0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_007012F0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,byte *param_13,int param_14,int param_15,int param_16);
 // 00701AD0 FUN_00701ad0
-void fn_00701AD0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_00701AD0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,byte *param_13,int param_14,int param_15,int param_16);
 // 00702510 FUN_00702510
-void fn_00702510(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_00702510(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15);
 // 00702A30 FUN_00702a30
-void fn_00702A30(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_00702A30(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,uint param_14,int param_15);
 // 00703160 FUN_00703160
-void fn_00703160(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_00703160(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13);
 // 00703650 FUN_00703650
-void fn_00703650(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_00703650(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  uint param_12,int param_13);
 // 00703D40 FUN_00703d40
-void fn_00703D40(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_00703D40(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,int param_16,int param_17,
                  int param_18);
 // 00704460 FUN_00704460
-void fn_00704460(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
+void __stdcall fn_00704460(undefined1 *param_1,int param_2,byte *param_3,int param_4,ushort *param_5,
                  int param_6,uint param_7,byte *param_8,int param_9,int param_10,int param_11,
                  int param_12,int param_13,uint param_14,int param_15,int param_16,int param_17,
                  int param_18);
 // 00704E70 FUN_00704e70
-void fn_00704E70(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_00704E70(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7,int param_8,int param_9);
 // 00705180 FUN_00705180
-void fn_00705180(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_00705180(byte *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7,int param_8,uint param_9);
 // 007055D0 FUN_007055d0
-void fn_007055D0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_007055D0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7,int param_8,int param_9,int param_10);
 // 007059A0 FUN_007059a0
-void fn_007059A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_007059A0(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  int param_7,int param_8,uint param_9,int param_10);
 // 00705ED0 FUN_00705ed0
-void fn_00705ED0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
+void __stdcall fn_00705ED0(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
                  int param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12);
 // 00706340 FUN_00706340
-void fn_00706340(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
+void __stdcall fn_00706340(undefined1 *param_1,int param_2,byte *param_3,int param_4,byte *param_5,
                  int param_6,int param_7,int param_8,int param_9,int param_10,uint param_11,
                  int param_12);
 // 007068D0 FUN_007068d0
-void fn_007068D0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_007068D0(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,int param_9,int param_10,int param_11,
                  int param_12);
 // 00706E30 FUN_00706e30
-void fn_00706E30(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_00706E30(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,uint param_9,int param_10,int param_11,
                  int param_12,int param_13,int param_14,int param_15,uint param_16);
 // 00707810 FUN_00707810
-void fn_00707810(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
+void __stdcall fn_00707810(undefined1 *param_1,int param_2,ushort *param_3,int param_4,uint param_5,
                  byte *param_6,int param_7,int param_8,uint param_9,int param_10,int param_11,
                  int param_12,int param_13,uint param_14,int param_15,uint param_16);
 // 00708650 FUN_00708650
 int __fastcall fn_00708650(undefined4 *param_1);
 // 00708CA0 FUN_00708ca0
-void fn_00708CA0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
+void __stdcall fn_00708CA0(byte *param_1,int param_2,ushort *param_3,int param_4,uint param_5,byte *param_6,
                  undefined4 param_7,uint param_8,int param_9,int param_10);
 // 00708D10 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_00702510::FUN_00708d10
 void __thiscall
@@ -19675,11 +19675,11 @@ short * __cdecl fn_007171C0(int param_1, char * param_2, byte param_3, int param
 // 00717380 FUN_00717380
 void __fastcall fn_00717380(AnonShape_00717380_FEFD061B *param_1);
 // 007175D0 FUN_007175d0
-byte * fn_007175D0(byte *param_1,int param_2,int param_3,byte param_4);
+byte * __stdcall fn_007175D0(byte *param_1,int param_2,int param_3,byte param_4);
 // 00717620 FUN_00717620
-byte * fn_00717620(byte *param_1,int param_2,int param_3,byte param_4,byte param_5);
+byte * __stdcall fn_00717620(byte *param_1,int param_2,int param_3,byte param_4,byte param_5);
 // 00717680 FUN_00717680
-byte * fn_00717680(int param_1,byte *param_2,int param_3,int param_4,byte param_5,byte param_6);
+byte * __stdcall fn_00717680(int param_1,byte *param_2,int param_3,int param_4,byte param_5,byte param_6);
 // 007176F0 Library::Ourlib::STDARK::FUN_007176f0 [statically linked library; implementation excluded]
 undefined4 __thiscall fn_007176F0(void * st_this, undefined4 * param_1, int param_2, int param_3, int param_4, int param_5, undefined4 param_6, undefined4 param_7, int param_8, undefined4 param_9, undefined4 param_10, undefined4 param_11, undefined4 param_12);
 // 00717870 ST3DSMAPContext::sub_00717870
@@ -19723,7 +19723,7 @@ int __cdecl fn_00719190(undefined4 * param_1, undefined4 * param_2, uint param_3
 // 007192D0 Library::Ourlib::PALETTE::FUN_007192d0 [statically linked library; implementation excluded]
 int __cdecl fn_007192D0(undefined4 * param_1, undefined4 * param_2, uint param_3, UINT param_4, int param_5, int param_6);
 // 007193F0 FUN_007193f0
-void fn_007193F0(void);
+void __stdcall fn_007193F0(void);
 // 00719410 FUN_00719410
 int __cdecl
 fn_00719410(undefined4 param_1,Global_sub_00719410_param_2Enum param_2,undefined4 param_3);
@@ -20004,14 +20004,14 @@ void __thiscall fn_00726CE0(void *st_this,RecoveredRecord_00726CE0_B9FB2C5D *par
 // 00726D80 FUN_00726d80
 void __cdecl fn_00726D80(int *param_1,int param_2);
 // 00727230 FUN_00727230
-void fn_00727230(int *param_1);
+void __stdcall fn_00727230(int *param_1);
 // 007279B0 FUN_007279b0
 void __thiscall
 fn_007279B0(void *st_this,RecoveredRecord_007279B0_99D820F0 *param_1,int param_2,int param_3);
 // 00727C80 FUN_00727c80
-int fn_00727C80(int *param_1,int param_2);
+int __stdcall fn_00727C80(int *param_1,int param_2);
 // 00727D50 FUN_00727d50
-int fn_00727D50(int *param_1);
+int __stdcall fn_00727D50(int *param_1);
 // 00727DA0 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_00727C80::FUN_00727da0
 void __thiscall
 fn_00727DA0
@@ -20030,7 +20030,7 @@ fn_007285D0(RecoveredRecord_007285D0_B1C1C37A *param_1,RecoveredRecord_007285D0_
 // 00728640 FUN_00728640
 void __thiscall fn_00728640(void *st_this,int param_1,int param_2,void *param_3);
 // 007287E0 FUN_007287e0
-int fn_007287E0(int *param_1,int param_2);
+int __stdcall fn_007287E0(int *param_1,int param_2);
 // 007288A0 FUN_007288a0
 void __thiscall fn_007288A0(void *st_this,int param_1,int param_2,void *param_3);
 // 00728A80 SubmarineTitans::Recovered::HiddenThis::RecoveredReceiver_00728640::FUN_00728a80
@@ -20087,15 +20087,15 @@ fn_0072AC20(void *st_this,byte *param_1,byte *param_2,uint *param_3,int param_4,
 // 0072ACA0 Library::Ourlib::DDSPRCUR::FUN_0072aca0 [statically linked library; implementation excluded]
 DWORD __stdcall fn_0072ACA0(int * param_1, uint * param_2, int param_3, int param_4, int param_5);
 // 0072AE80 FUN_0072ae80
-void fn_0072AE80(void);
+void __stdcall fn_0072AE80(void);
 // 0072AFC0 FUN_0072afc0
-void fn_0072AFC0(void);
+void __stdcall fn_0072AFC0(void);
 // 0072B070 FUN_0072b070
-void fn_0072B070(undefined4 param_1,undefined4 param_2);
+void __stdcall fn_0072B070(undefined4 param_1,undefined4 param_2);
 // 0072B090 FUN_0072b090
-void fn_0072B090(undefined4 param_1,undefined4 param_2);
+void __stdcall fn_0072B090(undefined4 param_1,undefined4 param_2);
 // 0072B0B0 FUN_0072b0b0
-void fn_0072B0B0(void);
+void __stdcall fn_0072B0B0(void);
 // 0072B700 FUN_0072b700
 undefined4 * __fastcall fn_0072B700(undefined4 *param_1);
 // 0072B780 ControlClassTy::GetMessage [statically linked library; implementation excluded]
@@ -20501,7 +20501,7 @@ UINT __cdecl fn_00736630(UINT param_1);
 // 00736690 Library::MSVCRT::FUN_00736690 [statically linked library; implementation excluded]
 undefined4 __cdecl fn_00736690(undefined4 param_1);
 // 00736710 Library::MSVCRT::setSBCS [statically linked library; implementation excluded]
-undefined4 fn_00736710(...);
+undefined4 __cdecl fn_00736710(...);
 // 00736790 Library::MSVCRT::FUN_00736790 [statically linked library; implementation excluded]
 undefined4 fn_00736790(...);
 // 00736AA0 Library::MSVCRT::FUN_00736aa0 [statically linked library; implementation excluded]
@@ -21937,38 +21937,38 @@ void fn_0075056F(void);
 // 00750579 FUN_00750579
 void fn_00750579(void);
 // 00750590 FUN_00750590
-void fn_00750590(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
+void __stdcall fn_00750590(undefined1 *param_1,int param_2,byte *param_3,int param_4,int param_5,int param_6,
                  void *param_7);
 // 00750660 FUN_00750660
-void fn_00750660(undefined1 *param_1,int param_2,undefined1 *param_3,int param_4,
+void __stdcall fn_00750660(undefined1 *param_1,int param_2,undefined1 *param_3,int param_4,
                  undefined1 *param_5,int param_6,int param_7,int param_8,int param_9);
 // 007506F0 Library::DKW::DDX::FUN_007506f0 [statically linked library; implementation excluded]
 int __stdcall fn_007506F0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9);
 // 007508F0 FUN_007508f0
-undefined4 fn_007508F0(undefined4 *param_1);
+undefined4 __stdcall fn_007508F0(undefined4 *param_1);
 // 00750920 FUN_00750920
-void fn_00750920(byte *param_1,undefined4 *param_2,undefined2 param_3,undefined4 param_4);
+void __stdcall fn_00750920(byte *param_1,undefined4 *param_2,undefined2 param_3,undefined4 param_4);
 // 00750940 FUN_00750940
-void fn_00750940(byte *param_1,undefined4 *param_2,undefined2 param_3,undefined4 param_4);
+void __stdcall fn_00750940(byte *param_1,undefined4 *param_2,undefined2 param_3,undefined4 param_4);
 // 00750970 FUN_00750970
-void fn_00750970(byte *param_1,undefined4 *param_2,uint param_3);
+void __stdcall fn_00750970(byte *param_1,undefined4 *param_2,uint param_3);
 // 00750990 Library::DKW::DB::FUN_00750990 [statically linked library; implementation excluded]
 int __stdcall fn_00750990(byte * param_1, undefined4 * param_2);
 // 00750BA0 Library::DKW::DB::FUN_00750ba0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00750BA0(int param_1, int param_2);
 // 00750F10 FUN_00750f10
-undefined4 fn_00750F10(void);
+undefined4 __stdcall fn_00750F10(void);
 // 00750F20 FUN_00750f20
-void fn_00750F20(RecoveredRecordView_00750F20_49A60217 *param_1,undefined4 param_2,
+void __stdcall fn_00750F20(RecoveredRecordView_00750F20_49A60217 *param_1,undefined4 param_2,
                  undefined4 param_3);
 // 00750FB0 FUN_00750fb0
-void fn_00750FB0(AnonShape_00750FB0_15A3AC3E *param_1,undefined4 param_2,undefined4 param_3);
+void __stdcall fn_00750FB0(AnonShape_00750FB0_15A3AC3E *param_1,undefined4 param_2,undefined4 param_3);
 // 00751050 Library::DKW::DB::FUN_00751050 [statically linked library; implementation excluded]
 uint __stdcall fn_00751050(uint * param_1, ushort * param_2, undefined4 * param_3, uint param_4);
 // 00751100 FUN_00751100
-int fn_00751100(uint *param_1,ushort *param_2);
+int __stdcall fn_00751100(uint *param_1,ushort *param_2);
 // 00751140 FUN_00751140
-int fn_00751140(char *param_1,int param_2,undefined4 param_3,undefined4 param_4);
+int __stdcall fn_00751140(char *param_1,int param_2,undefined4 param_3,undefined4 param_4);
 // 00751170 Library::DKW::PK::FUN_00751170 [statically linked library; implementation excluded]
 int __stdcall fn_00751170(byte * param_1, int param_2, undefined1 * param_3, int param_4);
 // 007514F0 Library::DKW::PK::FUN_007514f0 [statically linked library; implementation excluded]
@@ -21976,21 +21976,21 @@ undefined4 __stdcall fn_007514F0(int * param_1, byte param_2);
 // 007515E0 Library::DKW::PK::FUN_007515e0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_007515E0(int * param_1, byte * param_2, int param_3);
 // 007516F0 FUN_007516f0
-int fn_007516F0(RecoveredRecord_007516F0_6354DBDD *param_1,byte *param_2);
+int __stdcall fn_007516F0(RecoveredRecord_007516F0_6354DBDD *param_1,byte *param_2);
 // 00751980 FUN_00751980
-DWORD fn_00751980(int *param_1,ushort *param_2,undefined4 *param_3,uint param_4);
+DWORD __stdcall fn_00751980(int *param_1,ushort *param_2,undefined4 *param_3,uint param_4);
 // 007519D0 FUN_007519d0
 int __cdecl fn_007519D0(ushort *param_1,byte *param_2);
 // 00751B10 FUN_00751b10
-undefined4 fn_00751B10(int *param_1,uint param_2);
+undefined4 __stdcall fn_00751B10(int *param_1,uint param_2);
 // 00751B60 Library::DKW::DB::FUN_00751b60 [statically linked library; implementation excluded]
 int __stdcall fn_00751B60(int param_1, ushort * param_2, DWORD * param_3);
 // 00751BA0 FUN_00751ba0
-DWORD fn_00751BA0(int *param_1,DWORD param_2,undefined4 *param_3,uint param_4);
+DWORD __stdcall fn_00751BA0(int *param_1,DWORD param_2,undefined4 *param_3,uint param_4);
 // 00751BF0 FUN_00751bf0
-DWORD fn_00751BF0(int *param_1,DWORD param_2,undefined4 *param_3,uint param_4);
+DWORD __stdcall fn_00751BF0(int *param_1,DWORD param_2,undefined4 *param_3,uint param_4);
 // 00751C40 FUN_00751c40
-int fn_00751C40(undefined4 param_1,uint param_2,int param_3,uint *param_4,int param_5);
+int __stdcall fn_00751C40(undefined4 param_1,uint param_2,int param_3,uint *param_4,int param_5);
 // 00751CB0 Library::DKW::WGR::FUN_00751cb0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_00751CB0(undefined4 * param_1, ushort * param_2, undefined4 * param_3, ushort * param_4, int param_5, int param_6);
 // 00751E70 Library::DKW::JPG::FUN_00751e70 [statically linked library; implementation excluded]
@@ -22002,73 +22002,73 @@ UINT __stdcall fn_00751F90(int param_1, LPVOID lpBuffer, UINT uBytes);
 // 00751FC0 Library::DKW::GPC::FUN_00751fc0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_00751FC0(undefined4 param_1);
 // 00752030 FUN_00752030
-UINT fn_00752030(RecoveredRecord_00752030_828E6372 *param_1,LPVOID lpBuffer,UINT uBytes);
+UINT __stdcall fn_00752030(RecoveredRecord_00752030_828E6372 *param_1,LPVOID lpBuffer,UINT uBytes);
 // 00752060 FUN_00752060
-LONG fn_00752060(RecoveredRecord_00752060_B3F98700 *param_1);
+LONG __stdcall fn_00752060(RecoveredRecord_00752060_B3F98700 *param_1);
 // 00752080 FUN_00752080
-LONG fn_00752080(RecoveredRecord_00752080_C15D4E0F *param_1,LONG lOffset);
+LONG __stdcall fn_00752080(RecoveredRecord_00752080_C15D4E0F *param_1,LONG lOffset);
 // 007520A0 Library::DKW::WGR::FUN_007520a0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_007520A0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5);
 // 007521B0 FUN_007521b0
 undefined4
-fn_007521B0(int *param_1,RecoveredRecordView_006B4B20_F20E56A6 *param_2,uint param_3,int param_4,
+__stdcall fn_007521B0(int *param_1,RecoveredRecordView_006B4B20_F20E56A6 *param_2,uint param_3,int param_4,
             int param_5,byte param_6);
 // 007527A0 FUN_007527a0
 undefined4 *
-fn_007527A0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,char param_4,
+__stdcall fn_007527A0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,char param_4,
             uint *param_5);
 // 00752A60 FUN_00752a60
-byte * fn_00752A60(int param_1,int param_2,int param_3,int param_4,int param_5,char param_6,
+byte * __stdcall fn_00752A60(int param_1,int param_2,int param_3,int param_4,int param_5,char param_6,
                    uint *param_7);
 // 00752CF0 FUN_00752cf0
-void fn_00752CF0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,char param_4,
+void __stdcall fn_00752CF0(RecoveredSourceFamily_dibcopy *param_1,int param_2,int param_3,char param_4,
                  uint *param_5);
 // 00752D50 Library::DKW::TBL::FUN_00752d50 [statically linked library; implementation excluded]
 uint __stdcall fn_00752D50(int param_1, uint param_2, char * param_3);
 // 00752E10 FUN_00752e10
-int fn_00752E10(int param_1);
+int __stdcall fn_00752E10(int param_1);
 // 00752E40 Library::DKW::SND::FUN_00752e40 [statically linked library; implementation excluded]
 int * __stdcall fn_00752E40(int * param_1, int * param_2);
 // 00753020 FUN_00753020
-void fn_00753020(int param_1,int param_2);
+void __stdcall fn_00753020(int param_1,int param_2);
 // 00753050 FUN_00753050
-void fn_00753050(int param_1,int param_2,char param_3);
+void __stdcall fn_00753050(int param_1,int param_2,char param_3);
 // 00753090 FUN_00753090
-int fn_00753090(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
+int __stdcall fn_00753090(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7
                 ,int param_8);
 // 007530F0 FUN_007530f0
-undefined4 * fn_007530F0(undefined4 *param_1,LPCSTR param_2,DWORD param_3,undefined4 param_4);
+undefined4 * __stdcall fn_007530F0(undefined4 *param_1,LPCSTR param_2,DWORD param_3,undefined4 param_4);
 // 00753170 Library::DKW::FMM::FUN_00753170 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_00753170(undefined4 * param_1, LPCSTR param_2);
 // 007531E0 Library::DKW::FMM::FUN_007531e0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_007531E0(undefined4 * param_1, LPCSTR param_2, int param_3);
 // 00753260 FUN_00753260
-void fn_00753260(undefined4 *param_1);
+void __stdcall fn_00753260(undefined4 *param_1);
 // 007532A0 FUN_007532a0
-void fn_007532A0(undefined4 *param_1);
+void __stdcall fn_007532A0(undefined4 *param_1);
 // 00753300 Library::DKW::DB::FUN_00753300 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_00753300(byte * param_1, undefined4 * param_2, undefined2 param_3, int param_4, undefined4 param_5, uint param_6);
 // 007535F0 FUN_007535f0
-int fn_007535F0(char *_Drive);
+int __stdcall fn_007535F0(char *_Drive);
 // 007537C0 Library::DKW::DB::FUN_007537c0 [statically linked library; implementation excluded]
 undefined4 * __stdcall fn_007537C0(LPCSTR param_1, undefined4 * param_2, undefined2 param_3);
 // 00753920 Library::DKW::DB::FUN_00753920 [statically linked library; implementation excluded]
 int * __stdcall fn_00753920(LPCSTR param_1, undefined4 * param_2, int param_3);
 // 00753AE0 FUN_00753ae0
-int * fn_00753AE0(LPCSTR param_1,undefined4 *param_2);
+int * __stdcall fn_00753AE0(LPCSTR param_1,undefined4 *param_2);
 // 00753B00 FUN_00753b00
-void fn_00753B00(LPCSTR param_1,undefined4 *param_2,undefined2 param_3);
+void __stdcall fn_00753B00(LPCSTR param_1,undefined4 *param_2,undefined2 param_3);
 // 00753B40 FUN_00753b40
-int fn_00753B40(RecoveredRecordView_00753C80_637B4E8C *param_1);
+int __stdcall fn_00753B40(RecoveredRecordView_00753C80_637B4E8C *param_1);
 // 00753B80 FUN_00753b80
 RecoveredRecord_00755D40_97E6B3C8 *
-fn_00753B80(RecoveredRecordView_00750F20_49A60217 *param_1,undefined4 param_2,int param_3);
+__stdcall fn_00753B80(RecoveredRecordView_00750F20_49A60217 *param_1,undefined4 param_2,int param_3);
 // 00753BC0 Library::DKW::DB::FUN_00753bc0 [statically linked library; implementation excluded]
 int __stdcall fn_00753BC0(int param_1, undefined4 * param_2, undefined4 * param_3);
 // 00753C80 FUN_00753c80
-int fn_00753C80(RecoveredRecordView_00753C80_637B4E8C *param_1,int param_2);
+int __stdcall fn_00753C80(RecoveredRecordView_00753C80_637B4E8C *param_1,int param_2);
 // 00753CE0 FUN_00753ce0
-void fn_00753CE0(AnonShape_00753CE0_1943F9C2 *param_1,uint param_2);
+void __stdcall fn_00753CE0(AnonShape_00753CE0_1943F9C2 *param_1,uint param_2);
 // 00753D90 Library::DKW::DB::FUN_00753d90 [statically linked library; implementation excluded]
 uint __stdcall fn_00753D90(uint param_1, ushort * param_2, undefined4 param_3);
 // 00753DF0 Library::DKW::FMM::FUN_00753df0 [statically linked library; implementation excluded]
@@ -22080,82 +22080,82 @@ int __cdecl
 fn_00753F10(undefined4 param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5,
             undefined4 param_6);
 // 00753FA7 FUN_00753fa7
-void fn_00753FA7(void);
+void __stdcall fn_00753FA7(void);
 // 00753FD0 FUN_00753fd0
 int fn_00753FD0(AnonShape_00753FD0_4E1BB8DD *context);
 // 00753FF7 FUN_00753ff7
-void fn_00753FF7(void);
+void __stdcall fn_00753FF7(void);
 // 00754047 FUN_00754047
-void fn_00754047(void);
+void __stdcall fn_00754047(void);
 // 0075405F FUN_0075405f
-void fn_0075405F(void);
+void __stdcall fn_0075405F(void);
 // 00754068 FUN_00754068
-void fn_00754068(void);
+void __stdcall fn_00754068(void);
 // 007540AC FUN_007540ac
-void fn_007540AC(void);
+void __stdcall fn_007540AC(void);
 // 0075415C FUN_0075415c
-void fn_0075415C(void);
+void __stdcall fn_0075415C(void);
 // 00754185 FUN_00754185
 void fn_00754185(AnonShape_00754185_34BF31BE *context);
 // 00754360 FUN_00754360
-int fn_00754360(int param_1,DWORD param_2,undefined4 *param_3,uint param_4);
+int __stdcall fn_00754360(int param_1,DWORD param_2,undefined4 *param_3,uint param_4);
 // 00754390 FUN_00754390
-int fn_00754390(RecoveredRecordView_00753C80_637B4E8C *param_1,ushort *param_2,undefined4 *param_3,
+int __stdcall fn_00754390(RecoveredRecordView_00753C80_637B4E8C *param_1,ushort *param_2,undefined4 *param_3,
                 undefined4 *param_4);
 // 007543F0 FUN_007543f0
-int fn_007543F0(AnonShape_007543F0_E9DD5DAA *param_1,undefined4 *param_2,undefined4 *param_3);
+int __stdcall fn_007543F0(AnonShape_007543F0_E9DD5DAA *param_1,undefined4 *param_2,undefined4 *param_3);
 // 00754530 Library::DKW::JPG::FUN_00754530 [statically linked library; implementation excluded]
 int __stdcall fn_00754530(int param_1, uint * param_2, int param_3, uint param_4, undefined4 param_5, uint param_6);
 // 00754AF0 FUN_00754af0
-void fn_00754AF0(AnonShape_00754AF0_86EFDBFA *param_1,AnonShape_00754AF0_163A950B *param_2,
+void __stdcall fn_00754AF0(AnonShape_00754AF0_86EFDBFA *param_1,AnonShape_00754AF0_163A950B *param_2,
                  uint param_3);
 // 00754B80 FUN_00754b80
-void fn_00754B80(AnonShape_00754B80_75BFDB7A *param_1,ushort *param_2,int param_3,int *param_4,
+void __stdcall fn_00754B80(AnonShape_00754B80_75BFDB7A *param_1,ushort *param_2,int param_3,int *param_4,
                  undefined4 param_5,int param_6,uint *param_7);
 // 00754EC0 Library::DKW::DB::FUN_00754ec0 [statically linked library; implementation excluded]
 DWORD __stdcall fn_00754EC0(int param_1);
 // 00754F40 FUN_00754f40
-int fn_00754F40(LPCSTR lpFileName);
+int __stdcall fn_00754F40(LPCSTR lpFileName);
 // 00754FD0 FUN_00754fd0
-uint fn_00754FD0(AnonShape_00754FD0_6B521B56 *param_1,undefined4 param_2,ushort param_3);
+uint __stdcall fn_00754FD0(AnonShape_00754FD0_6B521B56 *param_1,undefined4 param_2,ushort param_3);
 // 007550C0 FUN_007550c0
-void fn_007550C0(AnonShape_007550C0_25940DF4 *param_1,undefined4 *param_2);
+void __stdcall fn_007550C0(AnonShape_007550C0_25940DF4 *param_1,undefined4 *param_2);
 // 00755180 FUN_00755180
-int fn_00755180(AnonShape_00755180_CB9F7747 *param_1,LPCSTR param_2,undefined4 *param_3,int param_4
+int __stdcall fn_00755180(AnonShape_00755180_CB9F7747 *param_1,LPCSTR param_2,undefined4 *param_3,int param_4
                 );
 // 007552D0 Library::DKW::FMM::FUN_007552d0 [statically linked library; implementation excluded]
 int __stdcall fn_007552D0(int param_1, int param_2, int param_3);
 // 00755330 Library::DKW::FMM::FUN_00755330 [statically linked library; implementation excluded]
 int __stdcall fn_00755330(int param_1, int param_2, int param_3);
 // 007553F0 FUN_007553f0
-int fn_007553F0(AnonShape_007553F0_ACB112C2 *param_1,int *param_2,undefined4 *param_3,
+int __stdcall fn_007553F0(AnonShape_007553F0_ACB112C2 *param_1,int *param_2,undefined4 *param_3,
                 undefined4 *param_4);
 // 00755560 FUN_00755560
-int fn_00755560(RecoveredRecordView_00753C80_637B4E8C *param_1,ushort *param_2,int param_3,
+int __stdcall fn_00755560(RecoveredRecordView_00753C80_637B4E8C *param_1,ushort *param_2,int param_3,
                 undefined4 param_4);
 // 00755830 FUN_00755830
-uint fn_00755830(RecoveredRecordView_00753C80_637B4E8C *param_1,uint *param_2,int param_3);
+uint __stdcall fn_00755830(RecoveredRecordView_00753C80_637B4E8C *param_1,uint *param_2,int param_3);
 // 00755970 FUN_00755970
-int fn_00755970(RecoveredRecordView_00753C80_637B4E8C *param_1,ushort *param_2,int param_3);
+int __stdcall fn_00755970(RecoveredRecordView_00753C80_637B4E8C *param_1,ushort *param_2,int param_3);
 // 00755A80 Library::DKW::FMM::FUN_00755a80 [statically linked library; implementation excluded]
 int __stdcall fn_00755A80(int param_1, uint param_2);
 // 00755BC0 FUN_00755bc0
-int fn_00755BC0(AnonShape_00755BC0_D59C64DD *param_1,int param_2);
+int __stdcall fn_00755BC0(AnonShape_00755BC0_D59C64DD *param_1,int param_2);
 // 00755D40 FUN_00755d40
-void fn_00755D40(RecoveredRecordView_00753C80_637B4E8C *param_1,
+void __stdcall fn_00755D40(RecoveredRecordView_00753C80_637B4E8C *param_1,
                  RecoveredRecord_00755D40_97E6B3C8 *param_2,int param_3);
 // 00755DA0 FUN_00755da0
-uint fn_00755DA0(RecoveredRecordView_00753C80_637B4E8C *param_1,undefined4 *param_2);
+uint __stdcall fn_00755DA0(RecoveredRecordView_00753C80_637B4E8C *param_1,undefined4 *param_2);
 // 00755E10 FUN_00755e10
-int fn_00755E10(RecoveredRecordView_00755E10_DA2F2616 *param_1,int param_2,undefined4 param_3);
+int __stdcall fn_00755E10(RecoveredRecordView_00755E10_DA2F2616 *param_1,int param_2,undefined4 param_3);
 // 007561D0 FUN_007561d0
-void fn_007561D0(RecoveredRecordView_00753C80_637B4E8C *param_1,int param_2);
+void __stdcall fn_007561D0(RecoveredRecordView_00753C80_637B4E8C *param_1,int param_2);
 // 00756200 Library::DKW::JPG::FUN_00756200 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00756200(undefined4 * param_1, int param_2, int param_3);
 // 007562C0 Library::DKW::JPG::FUN_007562c0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_007562C0(int * param_1);
 // 007562D0 FUN_007562d0
-void fn_007562D0(int *param_1);
+void __stdcall fn_007562D0(int *param_1);
 // 007562E0 Library::DKW::JPG::FUN_007562e0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_007562E0(int param_1, int param_2, undefined4 param_3);
 // 00756340 Library::DKW::JPG::FUN_00756340 [statically linked library; implementation excluded]
@@ -22199,7 +22199,7 @@ undefined4 __stdcall fn_007570F0(int param_1);
 // 00757250 Library::DKW::JPG::FUN_00757250 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00757250(AnonShape_00757250_D85D8BF6 * param_1);
 // 00757280 FUN_00757280
-void fn_00757280(undefined4 *param_1,undefined4 param_2);
+void __stdcall fn_00757280(undefined4 *param_1,undefined4 param_2);
 // 007572F0 Library::DKW::JPG::FUN_007572f0 [statically linked library; implementation excluded]
 void fn_007572F0(void);
 // 00757300 Library::DKW::JPG::FUN_00757300 [statically linked library; implementation excluded]
@@ -22209,22 +22209,22 @@ undefined4 __stdcall fn_00757330(int param_1, int param_2);
 // 00757350 Library::DKW::JPG::FUN_00757350 [statically linked library; implementation excluded]
 void fn_00757350(void);
 // 00757360 FUN_00757360
-int fn_00757360(AnonShape_00757360_9C23D284 *param_1,AnonShape_00757360_9B4621C9 *param_2);
+int __stdcall fn_00757360(AnonShape_00757360_9C23D284 *param_1,AnonShape_00757360_9B4621C9 *param_2);
 // 00757430 FUN_00757430
-uint fn_00757430(char *param_1);
+uint __stdcall fn_00757430(char *param_1);
 // 00757450 FUN_00757450
-int fn_00757450(RecoveredRecordView_00755E10_DA2F2616 *param_1,int param_2);
+int __stdcall fn_00757450(RecoveredRecordView_00755E10_DA2F2616 *param_1,int param_2);
 // 007574C0 FUN_007574c0
-void fn_007574C0(RecoveredRecordView_00753C80_637B4E8C *param_1,
+void __stdcall fn_007574C0(RecoveredRecordView_00753C80_637B4E8C *param_1,
                  RecoveredRecord_007574C0_96B4D703 *param_2,uint *param_3,int param_4);
 // 00757530 FUN_00757530
-int fn_00757530(AnonShape_00757530_EEED7D69 *param_1,int param_2,undefined4 *param_3);
+int __stdcall fn_00757530(AnonShape_00757530_EEED7D69 *param_1,int param_2,undefined4 *param_3);
 // 007575B0 FUN_007575b0
-uint fn_007575B0(AnonShape_007575B0_A94973CA *param_1,ushort *param_2,ushort *param_3);
+uint __stdcall fn_007575B0(AnonShape_007575B0_A94973CA *param_1,ushort *param_2,ushort *param_3);
 // 00757670 FUN_00757670
-DWORD fn_00757670(AnonShape_00757670_86D3B9A7 *param_1,int param_2);
+DWORD __stdcall fn_00757670(AnonShape_00757670_86D3B9A7 *param_1,int param_2);
 // 007576C0 FUN_007576c0
-void fn_007576C0(RecoveredRecord_007576C0_30DE796E *param_1);
+void __stdcall fn_007576C0(RecoveredRecord_007576C0_30DE796E *param_1);
 // 00757710 Library::DKW::JPG::FUN_00757710 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00757710(AnonShape_00757710_B64D966B * param_1);
 // 00757750 Library::DKW::JPG::FUN_00757750 [statically linked library; implementation excluded]
@@ -22242,9 +22242,9 @@ undefined4 __stdcall fn_00757C90(AnonShape_00757C90_A505B8DD * param_1);
 // 00757CD0 Library::DKW::JPG::FUN_00757cd0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00757CD0(RecoveredRecordView_00757D90_DCA96F11 * param_1, int param_2);
 // 00757D90 FUN_00757d90
-int fn_00757D90(RecoveredRecordView_00757D90_DCA96F11 *param_1);
+int __stdcall fn_00757D90(RecoveredRecordView_00757D90_DCA96F11 *param_1);
 // 00757E60 FUN_00757e60
-void fn_00757E60(RecoveredRecordView_00759190_ED2A1782 *param_1);
+void __stdcall fn_00757E60(RecoveredRecordView_00759190_ED2A1782 *param_1);
 // 00757EF0 Library::DKW::JPG::FUN_00757ef0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00757EF0(AnonShape_00757EF0_9651DBEA * param_1);
 // 00758010 Library::DKW::JPG::FUN_00758010 [statically linked library; implementation excluded]
@@ -22304,23 +22304,23 @@ undefined4 __stdcall fn_00759CA0(int * param_1, int param_2);
 // 00759D90 Library::DKW::JPG::FUN_00759d90 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00759D90(int * param_1);
 // 00759DD0 FUN_00759dd0
-void fn_00759DD0(int *param_1);
+void __stdcall fn_00759DD0(int *param_1);
 // 00759E00 FUN_00759e00
-void fn_00759E00(int *param_1);
+void __stdcall fn_00759E00(int *param_1);
 // 00759E30 FUN_00759e30
-void fn_00759E30(undefined4 *param_1);
+void __stdcall fn_00759E30(undefined4 *param_1);
 // 00759E50 FUN_00759e50
-void fn_00759E50(undefined4 *param_1);
+void __stdcall fn_00759E50(undefined4 *param_1);
 // 00759E70 FUN_00759e70
-int fn_00759E70(int param_1,int param_2);
+int __stdcall fn_00759E70(int param_1,int param_2);
 // 00759E90 FUN_00759e90
-int fn_00759E90(int param_1,int param_2);
+int __stdcall fn_00759E90(int param_1,int param_2);
 // 00759EB0 FUN_00759eb0
-void fn_00759EB0(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6);
+void __stdcall fn_00759EB0(int param_1,int param_2,int param_3,int param_4,int param_5,uint param_6);
 // 00759F00 FUN_00759f00
-void fn_00759F00(undefined4 *param_1,undefined4 *param_2,uint param_3);
+void __stdcall fn_00759F00(undefined4 *param_1,undefined4 *param_2,uint param_3);
 // 00759F30 FUN_00759f30
-void fn_00759F30(undefined4 *param_1,RecoveredRecordView_0075FEE0_2D7647F4 *param_2);
+void __stdcall fn_00759F30(undefined4 *param_1,RecoveredRecordView_0075FEE0_2D7647F4 *param_2);
 // 00759F50 Library::DKW::JPG::FUN_00759f50 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_00759F50(int * param_1, int param_2);
 // 0075A040 Library::DKW::JPG::FUN_0075a040 [statically linked library; implementation excluded]
@@ -22328,23 +22328,23 @@ undefined4 __stdcall fn_0075A040(AnonShape_0075A040_811C231E * param_1);
 // 0075A0F0 Library::DKW::JPG::FUN_0075a0f0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075A0F0(int param_1, int param_2);
 // 0075A180 FUN_0075a180
-void fn_0075A180(RecoveredRecordView_0075A180_BEDF2FCE *param_1);
+void __stdcall fn_0075A180(RecoveredRecordView_0075A180_BEDF2FCE *param_1);
 // 0075A2D0 Library::DKW::JPG::FUN_0075a2d0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075A2D0(AnonShape_0075A2D0_C70BF9F5 * param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4);
 // 0075A350 Library::DKW::JPG::FUN_0075a350 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075A350(AnonShape_0075A350_15A0BA61 * param_1, undefined4 param_2, uint * param_3, uint param_4);
 // 0075A490 FUN_0075a490
-void fn_0075A490(RecoveredRecordView_0075A180_BEDF2FCE *param_1);
+void __stdcall fn_0075A490(RecoveredRecordView_0075A180_BEDF2FCE *param_1);
 // 0075A590 FUN_0075a590
-void fn_0075A590(RecoveredRecordView_0075A180_BEDF2FCE *param_1);
+void __stdcall fn_0075A590(RecoveredRecordView_0075A180_BEDF2FCE *param_1);
 // 0075A640 Library::DKW::JPG::FUN_0075a640 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075A640(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4);
 // 0075A670 FUN_0075a670
-void fn_0075A670(RecoveredRecord_0075A670_EE0D550C *param_1,undefined4 *param_2);
+void __stdcall fn_0075A670(RecoveredRecord_0075A670_EE0D550C *param_1,undefined4 *param_2);
 // 0075A780 Library::DKW::JPG::FUN_0075a780 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075A780(RecoveredRecordView_0075A7A0_BC3CD775 * param_1);
 // 0075A7A0 FUN_0075a7a0
-void fn_0075A7A0(RecoveredRecordView_0075A7A0_BC3CD775 *param_1);
+void __stdcall fn_0075A7A0(RecoveredRecordView_0075A7A0_BC3CD775 *param_1);
 // 0075A800 Library::DKW::JPG::FUN_0075a800 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075A800(AnonShape_0075A800_65F17FFC * param_1);
 // 0075A860 Library::DKW::JPG::FUN_0075a860 [statically linked library; implementation excluded]
@@ -22356,33 +22356,33 @@ undefined4 __stdcall fn_0075AAB0(AnonShape_0075AAB0_12234AD6 * param_1);
 // 0075ACB0 Library::DKW::JPG::FUN_0075acb0 [statically linked library; implementation excluded]
 int __stdcall fn_0075ACB0(AnonShape_0075ACB0_25ECA7C9 * param_1, int * param_2);
 // 0075AE60 FUN_0075ae60
-undefined4 fn_0075AE60(RecoveredRecord_0075AE60_40844552 *param_1);
+undefined4 __stdcall fn_0075AE60(RecoveredRecord_0075AE60_40844552 *param_1);
 // 0075AF80 Library::DKW::JPG::FUN_0075af80 [statically linked library; implementation excluded]
 int __stdcall fn_0075AF80(AnonShape_0075AF80_4192DD78 * param_1, int * param_2);
 // 0075B540 FUN_0075b540
-void fn_0075B540(undefined4 *param_1,int param_2,int *param_3);
+void __stdcall fn_0075B540(undefined4 *param_1,int param_2,int *param_3);
 // 0075B720 FUN_0075b720
-int fn_0075B720(undefined4 *param_1,RecoveredRecordView_0075C180_C6DA97FC *param_2,int param_3,
+int __stdcall fn_0075B720(undefined4 *param_1,RecoveredRecordView_0075C180_C6DA97FC *param_2,int param_3,
                 int param_4);
 // 0075B800 FUN_0075b800
-uint fn_0075B800(undefined4 *param_1,RecoveredRecordView_0075C180_C6DA97FC *param_2,int param_3,
+uint __stdcall fn_0075B800(undefined4 *param_1,RecoveredRecordView_0075C180_C6DA97FC *param_2,int param_3,
                  RecoveredRecord_0075B800_A23E79EB *param_4,int param_5);
 // 0075B8E0 FUN_0075b8e0
-void fn_0075B8E0(RecoveredRecord_0075B8E0_0BFBB4AB *param_1);
+void __stdcall fn_0075B8E0(RecoveredRecord_0075B8E0_0BFBB4AB *param_1);
 // 0075B920 Library::DKW::JPG::FUN_0075b920 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075B920(int * param_1);
 // 0075BA30 Library::DKW::JPG::FUN_0075ba30 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075BA30(AnonShape_0075BA30_FEA40A39 * param_1, undefined4 * param_2);
 // 0075BE40 FUN_0075be40
-undefined4 fn_0075BE40(RecoveredRecordView_0075BE40_98313CE4 *param_1);
+undefined4 __stdcall fn_0075BE40(RecoveredRecordView_0075BE40_98313CE4 *param_1);
 // 0075BED0 FUN_0075bed0
-void fn_0075BED0(RecoveredRecord_0075BED0_B3917790 *param_1);
+void __stdcall fn_0075BED0(RecoveredRecord_0075BED0_B3917790 *param_1);
 // 0075BF40 Library::DKW::JPG::FUN_0075bf40 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075BF40(undefined4 * param_1);
 // 0075C180 Library::DKW::JPG::FUN_0075c180 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075C180(RecoveredRecordView_0075C180_C6DA97FC * param_1, undefined4 * param_2);
 // 0075C3B0 FUN_0075c3b0
-undefined4 fn_0075C3B0(RecoveredRecordView_0075BE40_98313CE4 *param_1);
+undefined4 __stdcall fn_0075C3B0(RecoveredRecordView_0075BE40_98313CE4 *param_1);
 // 0075C440 Library::DKW::JPG::FUN_0075c440 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075C440(AnonShape_0075C440_EFE38C9F * param_1, int * param_2);
 // 0075C680 Library::DKW::JPG::FUN_0075c680 [statically linked library; implementation excluded]
@@ -22390,11 +22390,11 @@ undefined4 __stdcall fn_0075C680(AnonShape_0075C680_AC52F0A7 * param_1, undefine
 // 0075C790 Library::DKW::JPG::FUN_0075c790 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075C790(AnonShape_0075C790_3F1CCBA9 * param_1, int * param_2);
 // 0075CB40 FUN_0075cb40
-void fn_0075CB40(RecoveredRecord_0075CB40_F517851C *param_1);
+void __stdcall fn_0075CB40(RecoveredRecord_0075CB40_F517851C *param_1);
 // 0075CBC0 Library::DKW::JPG::FUN_0075cbc0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075CBC0(int param_1);
 // 0075CDF0 FUN_0075cdf0
-void fn_0075CDF0(RecoveredRecord_0075CDF0_76EF4ECD *param_1,int param_2);
+void __stdcall fn_0075CDF0(RecoveredRecord_0075CDF0_76EF4ECD *param_1,int param_2);
 // 0075CE80 Library::DKW::JPG::FUN_0075ce80 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075CE80(int * param_1, int param_2);
 // 0075CF90 Library::DKW::JPG::FUN_0075cf90 [statically linked library; implementation excluded]
@@ -22426,7 +22426,7 @@ undefined4 __stdcall fn_0075D740(int param_1, int param_2, int param_3, int * pa
 // 0075D890 Library::DKW::JPG::FUN_0075d890 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075D890(undefined4 * param_1);
 // 0075DA80 FUN_0075da80
-void fn_0075DA80(AnonShape_0075DA80_57A0CDEF *param_1);
+void __stdcall fn_0075DA80(AnonShape_0075DA80_57A0CDEF *param_1);
 // 0075DB50 Library::DKW::JPG::FUN_0075db50 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075DB50(RecoveredRecordView_0075DB50_50176411 * param_1, int * param_2, int param_3, undefined4 * param_4, int param_5);
 // 0075DC70 Library::DKW::JPG::FUN_0075dc70 [statically linked library; implementation excluded]
@@ -22438,9 +22438,9 @@ undefined4 __stdcall fn_0075DD30(RecoveredRecordView_0075DB50_50176411 * param_1
 // 0075DE80 Library::DKW::JPG::FUN_0075de80 [statically linked library; implementation excluded]
 void fn_0075DE80(void);
 // 0075DE90 FUN_0075de90
-void fn_0075DE90(RecoveredRecordView_0075DF10_5D45A386 *param_1);
+void __stdcall fn_0075DE90(RecoveredRecordView_0075DF10_5D45A386 *param_1);
 // 0075DF10 FUN_0075df10
-void fn_0075DF10(RecoveredRecordView_0075DF10_5D45A386 *param_1);
+void __stdcall fn_0075DF10(RecoveredRecordView_0075DF10_5D45A386 *param_1);
 // 0075DFE0 Library::DKW::JPG::FUN_0075dfe0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075DFE0(AnonShape_0075DFE0_9F2D3E56 * param_1);
 // 0075E000 Library::DKW::JPG::FUN_0075e000 [statically linked library; implementation excluded]
@@ -22462,30 +22462,30 @@ undefined4 __stdcall fn_0075E750(AnonShape_0075E750_D250320C * param_1, undefine
 // 0075E7D0 Library::DKW::JPG::FUN_0075e7d0 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075E7D0(AnonShape_0075E7D0_08EF6D02 * param_1, int param_2, int * param_3, int param_4);
 // 0075E890 FUN_0075e890
-void fn_0075E890(RecoveredRecordView_0075E890_53B4743B *param_1,int param_2,int param_3,int param_4
+void __stdcall fn_0075E890(RecoveredRecordView_0075E890_53B4743B *param_1,int param_2,int param_3,int param_4
                  );
 // 0075E980 FUN_0075e980
-uint fn_0075E980(RecoveredRecordView_0075E890_53B4743B *param_1,int param_2,int *param_3,
+uint __stdcall fn_0075E980(RecoveredRecordView_0075E890_53B4743B *param_1,int param_2,int *param_3,
                  int param_4,int param_5);
 // 0075EB40 FUN_0075eb40
-void fn_0075EB40(RecoveredRecordView_0075E890_53B4743B *param_1,int param_2,int param_3,int param_4
+void __stdcall fn_0075EB40(RecoveredRecordView_0075E890_53B4743B *param_1,int param_2,int param_3,int param_4
                  ,int param_5,int param_6,byte *param_7);
 // 0075EC80 Library::DKW::JPG::FUN_0075ec80 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075EC80(AnonShape_0075EC80_53406127 * param_1, int param_2, int * param_3, byte * param_4);
 // 0075EF30 Library::DKW::JPG::FUN_0075ef30 [statically linked library; implementation excluded]
 undefined4 __stdcall fn_0075EF30(AnonShape_0075EF30_9859F226 * param_1);
 // 0075EF60 FUN_0075ef60
-void fn_0075EF60(int *param_1,int param_2);
+void __stdcall fn_0075EF60(int *param_1,int param_2);
 // 0075EFE0 FUN_0075efe0
-void fn_0075EFE0(RecoveredRecord_0075EFE0_EBB05E23 *param_1,int *param_2);
+void __stdcall fn_0075EFE0(RecoveredRecord_0075EFE0_EBB05E23 *param_1,int *param_2);
 // 0075F3F0 FUN_0075f3f0
-int fn_0075F3F0(int *param_1,int param_2,int param_3,int param_4);
+int __stdcall fn_0075F3F0(int *param_1,int param_2,int param_3,int param_4);
 // 0075F520 FUN_0075f520
-int * fn_0075F520(int param_1,int param_2);
+int * __stdcall fn_0075F520(int param_1,int param_2);
 // 0075F560 FUN_0075f560
-int * fn_0075F560(int param_1,int param_2);
+int * __stdcall fn_0075F560(int param_1,int param_2);
 // 0075F590 FUN_0075f590
-void fn_0075F590(AnonShape_0075F590_570A7014 *param_1,int *param_2,int param_3);
+void __stdcall fn_0075F590(AnonShape_0075F590_570A7014 *param_1,int *param_2,int param_3);
 // 0075F710 Library::DKW::JPG::FUN_0075f710 [statically linked library; implementation excluded]
 void fn_0075F710(void);
 // 0075F720 Library::DKW::JPG::FUN_0075f720 [statically linked library; implementation excluded]
@@ -22525,38 +22525,38 @@ void fn_007602B0(void);
 // 007602C0 Library::DKW::JPG::FUN_007602c0 [statically linked library; implementation excluded]
 undefined4 fn_007602C0(...);
 // 007602E0 FUN_007602e0
-int * fn_007602E0(undefined4 param_1,uint param_2);
+int * __stdcall fn_007602E0(undefined4 param_1,uint param_2);
 // 00760300 FUN_00760300
-void fn_00760300(undefined4 param_1,int *param_2);
+void __stdcall fn_00760300(undefined4 param_1,int *param_2);
 // 00760320 FUN_00760320
-int * fn_00760320(undefined4 param_1,uint param_2);
+int * __stdcall fn_00760320(undefined4 param_1,uint param_2);
 // 00760340 FUN_00760340
-void fn_00760340(undefined4 param_1,int *param_2);
+void __stdcall fn_00760340(undefined4 param_1,int *param_2);
 // 00760360 FUN_00760360
-undefined4 fn_00760360(undefined4 param_1,undefined4 param_2,undefined4 param_3);
+undefined4 __stdcall fn_00760360(undefined4 param_1,undefined4 param_2,undefined4 param_3);
 // 00760370 Library::DKW::JPG::FUN_00760370 [statically linked library; implementation excluded]
 undefined4 fn_00760370(...);
 // 00760390 FUN_00760390
-undefined4 fn_00760390(void);
+undefined4 __stdcall fn_00760390(void);
 // 007603A0 FUN_007603a0
-void fn_007603A0(void);
+void __stdcall fn_007603A0(void);
 // 007603B0 FUN_007603b0
-void fn_007603B0(RecoveredRecord_007603B0_A9712D31 *param_1,AnonShape_007603B0_DAA8AD99 *param_2,
+void __stdcall fn_007603B0(RecoveredRecord_007603B0_A9712D31 *param_1,AnonShape_007603B0_DAA8AD99 *param_2,
                  int *param_3,int *param_4,int param_5);
 // 00760970 FUN_00760970
-void fn_00760970(int param_1,AnonShape_00760970_DF0E462C *param_2,int *param_3,int *param_4,
+void __stdcall fn_00760970(int param_1,AnonShape_00760970_DF0E462C *param_2,int *param_3,int *param_4,
                  int param_5);
 // 00760DF0 FUN_00760df0
-void fn_00760DF0(int param_1,AnonShape_00760DF0_41372EAE *param_2,int *param_3,int *param_4,
+void __stdcall fn_00760DF0(int param_1,AnonShape_00760DF0_41372EAE *param_2,int *param_3,int *param_4,
                  int param_5);
 // 007611C0 FUN_007611c0
-void fn_007611C0(int param_1,AnonShape_007611C0_0B5C7A2E *param_2,int *param_3,int *param_4,
+void __stdcall fn_007611C0(int param_1,AnonShape_007611C0_0B5C7A2E *param_2,int *param_3,int *param_4,
                  int param_5);
 // 00761550 FUN_00761550
-void fn_00761550(RecoveredRecord_00761550_95FF8642 *param_1,int param_2,int param_3,int *param_4,
+void __stdcall fn_00761550(RecoveredRecord_00761550_95FF8642 *param_1,int param_2,int param_3,int *param_4,
                  int param_5);
 // 00761770 FUN_00761770
-void fn_00761770(RecoveredRecord_00761770_BECA703F *param_1,
+void __stdcall fn_00761770(RecoveredRecord_00761770_BECA703F *param_1,
                  RecoveredRecord_00761770_EA1E009F *param_2,int *param_3,int *param_4,int param_5);
 // 007617B0 KERNEL32.DLL::RtlUnwind
 void __stdcall fn_007617B0(PVOID TargetFrame, PVOID TargetIp, PEXCEPTION_RECORD ExceptionRecord, PVOID ReturnValue);

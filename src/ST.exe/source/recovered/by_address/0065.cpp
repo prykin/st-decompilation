@@ -3689,7 +3689,7 @@ LAB_0065f095:
 /* [STTypeFamilyApplier] EXACT_ANONYMOUS_LAYOUT.
    Evidence: exact anonymous structure fingerprint shared across functions */
 
-uint * st::fn_0065F840(DArrayTy *param_1,uint param_2,int param_3)
+uint * __stdcall st::fn_0065F840(DArrayTy *param_1,uint param_2,int param_3)
 
 {
   int iVar1;

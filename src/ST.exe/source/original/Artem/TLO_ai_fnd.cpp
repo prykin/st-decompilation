@@ -18,7 +18,7 @@
    Evidence: direct call return copied through registers into this script-owned anonymous stack
    local */
 
-int st::fn_004B33D0(uint param_1,int *param_2)
+int __stdcall st::fn_004B33D0(uint param_1,int *param_2)
 
 {
   alignas(4) byte st_stack_frame[900];

@@ -38,8 +38,8 @@
     },
     {
       "path": "include/st/recovered_functions.hpp",
-      "sha256": "681d687c72b3c7ad70e4321c3d6bc694f4f86b884f175110ab2d78d38906bf6b",
-      "size": 6643
+      "sha256": "948011d1497d42b61f5f008c3b4ab629ba86fbf7fd75046e396160762afd5940",
+      "size": 6683
     },
     {
       "path": "include/st/recovered_globals.hpp",
@@ -103,8 +103,8 @@
     },
     {
       "path": "source/006E4480.cpp",
-      "sha256": "1ba658cdca6a472b8be1f02fd68bc6b63ba8626978572b7ce8397cc57da1ea4d",
-      "size": 1228
+      "sha256": "e71a1af5ecb89354c294fec05cd1188b91b34ea818e5c5ccdcdb11b766854213",
+      "size": 1238
     },
     {
       "path": "source/006E44E0.cpp",
@@ -113,13 +113,13 @@
     },
     {
       "path": "source/006E4540.cpp",
-      "sha256": "1d3ae26d53564d20cce99e956e9962a50eb8d263c56bb820e2c3479e8ba29a2a",
-      "size": 1187
+      "sha256": "e9ca04d067cccb8208485d9ea57c1316976b4a4a65f995c4d8c3d8b1411b168f",
+      "size": 1197
     },
     {
       "path": "source/006E45C0.cpp",
-      "sha256": "e2904b5a3ca788547342c2453c9acba72ba813e661f72428cc942e7ae502df9e",
-      "size": 1055
+      "sha256": "c01030171803f414f191aea4dd7be787d4bc3c0ff691b8ef5fef988988280ec2",
+      "size": 1065
     },
     {
       "path": "source/006E4650.cpp",
@@ -158,8 +158,8 @@
     },
     {
       "path": "source/006E5950.cpp",
-      "sha256": "97b0609c6db358cc83d1fbe47c3726753c528aec0006235e8d6d008d2ac557ce",
-      "size": 676
+      "sha256": "9081d9fd633cfbead2c0e7f4de8f0c354222b882106d610441b40277cde9f5e3",
+      "size": 686
     },
     {
       "path": "source/006E5970.cpp",
@@ -183,16 +183,16 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "fc4647114d848b252cc22a6670e1813922acfe899db604bfea78fcc555e1b44b",
+  "generator_sha256": "ac658ff0fa2267a30ed89bc84121891fffc399f4e40901b0a8eb19f1ebe899eb",
   "input_files": {
     "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/reference-views.hpp": "43dcf1d50c613af2a14c869d562a20cda55ee96289a759fa93db798cffc699e6",
-    "library/reference_manifest.json": "1ae557e2025cb95c83c34e065f7b700bcaacc694bb9f60ad1bd8ae80a284d5d1",
-    "library/scope_manifest.json": "512dcdce2e19032052c647d77f2da31914c826a1c9146621f0a458f3e45e69e8",
-    "library/source_views/manifest.json": "39a8150c1549c1cea1c4fba436b6990c40857c4ae544052be27fab844381f893",
+    "library/reference_manifest.json": "383e0df5ec06a5cd47236b3033e55a1393bc4b278457560a196f9239e3dca143",
+    "library/scope_manifest.json": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886",
+    "library/source_views/manifest.json": "be354c1b5b36cfbc1e70b0c5aefa05a15a8d75786c019fc7092a13cb25390b68",
     "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
@@ -202,11 +202,11 @@
   "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
   "library_declaration_probe": false,
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "1ae557e2025cb95c83c34e065f7b700bcaacc694bb9f60ad1bd8ae80a284d5d1",
-  "library_views_sha256": "39a8150c1549c1cea1c4fba436b6990c40857c4ae544052be27fab844381f893",
+  "library_reference_sha256": "383e0df5ec06a5cd47236b3033e55a1393bc4b278457560a196f9239e3dca143",
+  "library_views_sha256": "be354c1b5b36cfbc1e70b0c5aefa05a15a8d75786c019fc7092a13cb25390b68",
   "mode": "reference_only",
   "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "512dcdce2e19032052c647d77f2da31914c826a1c9146621f0a458f3e45e69e8"
+  "scope_manifest_sha256": "daa8e651b2cc52ea1882f22ff442228763ef677040f013150edf15cf0a2d7886"
 }

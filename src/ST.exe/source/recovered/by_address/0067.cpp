@@ -3,7 +3,7 @@
 
 // 006728F0 FUN_006728f0
 #line 4 "decomp/ST.exe/functions/006728F0/decomp.c"
-undefined4 st::fn_006728F0(undefined4 *param_1)
+undefined4 __stdcall st::fn_006728F0(undefined4 *param_1)
 
 {
   uint uVar1;
@@ -18,7 +18,7 @@ undefined4 st::fn_006728F0(undefined4 *param_1)
 
 // 00672930 FUN_00672930
 #line 4 "decomp/ST.exe/functions/00672930/decomp.c"
-undefined4 st::fn_00672930(int param_1)
+undefined4 __stdcall st::fn_00672930(int param_1)
 
 {
   uint uVar1;
@@ -139,7 +139,7 @@ void __thiscall st::fn_00672AF0(void *this,byte param_1)
 
 // 00672B30 FUN_00672b30
 #line 4 "decomp/ST.exe/functions/00672B30/decomp.c"
-undefined1 st::fn_00672B30(void)
+undefined1 __stdcall st::fn_00672B30(void)
 
 {
   byte uVar1;
@@ -160,7 +160,7 @@ undefined1 st::fn_00672B30(void)
    EAX,EAX | 0068CEC0 @ 0068D6DD -> TEST TEST EAX,EAX | 0068CEC0 @ 0068D7D5 -> TEST TEST EAX,EAX |
    0068CEC0 @ 0068D7E2 -> TEST TEST EAX,EAX */
 
-int st::fn_00672F00(void)
+int __stdcall st::fn_00672F00(void)
 
 {
   char cVar1;
@@ -312,7 +312,7 @@ int __cdecl st::fn_00673160(char *str1,char *str2)
 #line 4 "decomp/ST.exe/functions/00673190/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_00673190(undefined4 param_1)
+void __stdcall st::fn_00673190(undefined4 param_1)
 
 {
   if (0 < DAT_00811914) {
@@ -329,7 +329,7 @@ void st::fn_00673190(undefined4 param_1)
 #line 4 "decomp/ST.exe/functions/00673210/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int st::fn_00673210(int param_1)
+int __stdcall st::fn_00673210(int param_1)
 
 {
   uint uVar1;
@@ -452,7 +452,7 @@ LAB_0067339a:
 
 // 006734C0 FUN_006734c0
 #line 4 "decomp/ST.exe/functions/006734C0/decomp.c"
-int st::fn_006734C0(void)
+int __stdcall st::fn_006734C0(void)
 
 {
   char cVar1;
@@ -524,7 +524,7 @@ int st::fn_006734C0(void)
 
 // 00673690 FUN_00673690
 #line 4 "decomp/ST.exe/functions/00673690/decomp.c"
-void st::fn_00673690(undefined4 param_1)
+void __stdcall st::fn_00673690(undefined4 param_1)
 
 {
   DAT_007d2d20 = param_1;
@@ -534,7 +534,7 @@ void st::fn_00673690(undefined4 param_1)
 // 006736B0 FUN_006736b0
 #line 1 "decomp/ST.exe/functions/006736B0/decomp.c"
 
-void st::fn_006736B0(void)
+void __stdcall st::fn_006736B0(void)
 
 {
   DAT_00811914 = 1;
@@ -545,7 +545,7 @@ void st::fn_006736B0(void)
 
 // 006736F0 FUN_006736f0
 #line 4 "decomp/ST.exe/functions/006736F0/decomp.c"
-int st::fn_006736F0(void)
+int __stdcall st::fn_006736F0(void)
 
 {
   byte bVar1;
@@ -829,7 +829,7 @@ cf_common_exit_00673BB3:
 #line 4 "decomp/ST.exe/functions/00673D20/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int st::fn_00673D20(void)
+int __stdcall st::fn_00673D20(void)
 
 {
   ushort *puVar1;
@@ -1224,7 +1224,7 @@ cf_common_exit_00674540:
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_006747E0(AnonShape_006747E0_C06E010E *param_1,int param_2)
+void __stdcall st::fn_006747E0(AnonShape_006747E0_C06E010E *param_1,int param_2)
 
 {
   char cVar1;
@@ -1271,7 +1271,7 @@ void st::fn_006747E0(AnonShape_006747E0_C06E010E *param_1,int param_2)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_006748D0(void)
+int __stdcall st::fn_006748D0(void)
 
 {
   uint uVar1;
@@ -1347,7 +1347,7 @@ int st::fn_006748D0(void)
 // 00674AF0 FUN_00674af0
 #line 1 "decomp/ST.exe/functions/00674AF0/decomp.c"
 
-char * st::fn_00674AF0(int param_1)
+char * __stdcall st::fn_00674AF0(int param_1)
 
 {
   char *pcVar1;
@@ -1469,7 +1469,7 @@ void __cdecl st::fn_00674C40(byte *_Drive)
 // 00674CE0 FUN_00674ce0
 #line 1 "decomp/ST.exe/functions/00674CE0/decomp.c"
 
-void st::fn_00674CE0(void)
+void __stdcall st::fn_00674CE0(void)
 
 {
   if ((DAT_0081196c != 0) && (DAT_00811970 != 0)) {
@@ -1581,7 +1581,7 @@ void __cdecl st::fn_00674E10(byte *_Drive)
 // 00674EB0 FUN_00674eb0
 #line 1 "decomp/ST.exe/functions/00674EB0/decomp.c"
 
-void st::fn_00674EB0(void)
+void __stdcall st::fn_00674EB0(void)
 
 {
   if ((DAT_00811974 != 0) && (DAT_00811978 != 0)) {
@@ -2273,7 +2273,7 @@ LAB_00675dfe:
 
 // 006765B0 FUN_006765b0
 #line 4 "decomp/ST.exe/functions/006765B0/decomp.c"
-void st::fn_006765B0(void)
+void __stdcall st::fn_006765B0(void)
 
 {
   int iVar1;
@@ -2304,7 +2304,7 @@ void st::fn_006765B0(void)
 
 // 006766C0 FUN_006766c0
 #line 4 "decomp/ST.exe/functions/006766C0/decomp.c"
-void st::fn_006766C0(void)
+void __stdcall st::fn_006766C0(void)
 
 {
   int iVar1;
@@ -2335,7 +2335,7 @@ void st::fn_006766C0(void)
 
 // 006767D0 FUN_006767d0
 #line 4 "decomp/ST.exe/functions/006767D0/decomp.c"
-int st::fn_006767D0(void)
+int __stdcall st::fn_006767D0(void)
 
 {
   int iVar1;
@@ -2604,7 +2604,7 @@ undefined4 __cdecl st::fn_00677200(undefined4 param_1,undefined4 param_2,STFishC
 /* [STPrototypeApplier] Propagated return.
    Evidence: 00677220 returns zeroed full register at 00677234 @ 00677237 */
 
-uint st::fn_00677220(void)
+uint __stdcall st::fn_00677220(void)
 
 {
   alignas(4) byte st_stack_frame[16];
@@ -4875,7 +4875,7 @@ undefined * __cdecl st::fn_0067EC60(undefined4 param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 0067ECA0 returns used as parameter 0 of FUN_0067f180 @ 00682514 */
 
-byte * st::fn_0067ECA0(void)
+byte * __stdcall st::fn_0067ECA0(void)
 
 {
   DAT_00848a20 = DAT_00848a20 + 1;
@@ -5036,7 +5036,7 @@ undefined4 __cdecl st::fn_0067EE70(int param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 0067EEA0 returns used as parameter 1 of FUN_0067f030 @ 0067F3A4 */
 
-char * st::fn_0067EEA0(byte *param_1)
+char * __stdcall st::fn_0067EEA0(byte *param_1)
 
 {
   int iVar1;
@@ -5055,7 +5055,7 @@ char * st::fn_0067EEA0(byte *param_1)
 // 0067EEE0 FUN_0067eee0
 #line 1 "decomp/ST.exe/functions/0067EEE0/decomp.c"
 
-void st::fn_0067EEE0(byte *param_1)
+void __stdcall st::fn_0067EEE0(byte *param_1)
 
 {
   int iVar1;
@@ -5074,7 +5074,7 @@ void st::fn_0067EEE0(byte *param_1)
 
 // 0067EF20 FUN_0067ef20
 #line 4 "decomp/ST.exe/functions/0067EF20/decomp.c"
-undefined4 st::fn_0067EF20(byte *param_1,int *param_2)
+undefined4 __stdcall st::fn_0067EF20(byte *param_1,int *param_2)
 
 {
   int iVar1;
@@ -5220,7 +5220,7 @@ int __cdecl st::fn_0067F180(byte *param_1,char *param_2)
 // 0067F1D0 FUN_0067f1d0
 #line 1 "decomp/ST.exe/functions/0067F1D0/decomp.c"
 
-void st::fn_0067F1D0(void)
+void __stdcall st::fn_0067F1D0(void)
 
 {
   int iVar1;
@@ -5239,7 +5239,7 @@ void st::fn_0067F1D0(void)
 // 0067F260 FUN_0067f260
 #line 1 "decomp/ST.exe/functions/0067F260/decomp.c"
 
-void st::fn_0067F260(void)
+void __stdcall st::fn_0067F260(void)
 
 {
   if (g_dArray_00848A1C != nullptr) {
@@ -5259,7 +5259,7 @@ void st::fn_0067F260(void)
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 0067F2B0 -> EXTERNAL:0000001F @ 0067F2CE */
 
-void st::fn_0067F2B0(LPCSTR lpFileName,int param_2)
+void __stdcall st::fn_0067F2B0(LPCSTR lpFileName,int param_2)
 
 {
   int iVar1;
@@ -5310,7 +5310,7 @@ void st::fn_0067F2B0(LPCSTR lpFileName,int param_2)
 // 0067F420 FUN_0067f420
 #line 1 "decomp/ST.exe/functions/0067F420/decomp.c"
 
-void st::fn_0067F420(void)
+void __stdcall st::fn_0067F420(void)
 
 {
   g_array_00848A28 = st::fn_006AE290(nullptr,10,4,10);
@@ -5321,7 +5321,7 @@ void st::fn_0067F420(void)
 // 0067F460 FUN_0067f460
 #line 1 "decomp/ST.exe/functions/0067F460/decomp.c"
 
-void st::fn_0067F460(void)
+void __stdcall st::fn_0067F460(void)
 
 {
   if (g_array_00848A28 != nullptr) {
@@ -5551,7 +5551,7 @@ int __cdecl st::fn_0067F740(char *text,undefined4 param_2)
 // 0067F790 FUN_0067f790
 #line 1 "decomp/ST.exe/functions/0067F790/decomp.c"
 
-void st::fn_0067F790(void)
+void __stdcall st::fn_0067F790(void)
 
 {
   g_array_00848A30 = st::fn_006AE290(nullptr,10,4,10);
@@ -5562,7 +5562,7 @@ void st::fn_0067F790(void)
 // 0067F7D0 FUN_0067f7d0
 #line 1 "decomp/ST.exe/functions/0067F7D0/decomp.c"
 
-void st::fn_0067F7D0(void)
+void __stdcall st::fn_0067F7D0(void)
 
 {
   if (g_array_00848A30 != nullptr) {
@@ -5770,7 +5770,7 @@ int __cdecl st::fn_0067FAB0(byte *param_1,undefined4 param_2)
 // 0067FB00 FUN_0067fb00
 #line 1 "decomp/ST.exe/functions/0067FB00/decomp.c"
 
-void st::fn_0067FB00(void)
+void __stdcall st::fn_0067FB00(void)
 
 {
   g_array_00848A38 = st::fn_006AE290(nullptr,0x14,4,10);
@@ -5780,7 +5780,7 @@ void st::fn_0067FB00(void)
 
 // 0067FB40 FUN_0067fb40
 #line 4 "decomp/ST.exe/functions/0067FB40/decomp.c"
-void st::fn_0067FB40(void)
+void __stdcall st::fn_0067FB40(void)
 
 {
   int *piVar1;
@@ -5820,7 +5820,7 @@ void st::fn_0067FB40(void)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 0067FBD0 returns used as parameter 1 of FUN_0067fd20 @ 0068A4D6 */
 
-char * st::fn_0067FBD0(void)
+char * __stdcall st::fn_0067FBD0(void)
 
 {
   DAT_00848a40 = DAT_00848a40 + 1;

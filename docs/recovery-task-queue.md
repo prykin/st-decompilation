@@ -1366,7 +1366,7 @@ warning-free build. The accepted result is zero errors and no new warnings.
 The current linker/library projections have been rebuilt through their owning
 writers. `accepted_return_epoch.json` retains the original frozen compiler
 controls byte-for-byte and permits only the exact accepted return transition.
-The current source manifest is
+The tooling-only source manifest at that checkpoint was
 `a136f8a4c930a4048281da6d5d2531d81e270462d3678947e6dbfcd50b1df494`;
 the tooling-only replay changes metadata, not the 339-file game payload.
 See `docs/library-accepted-epochs.md`; never rehash a baseline manually.
@@ -1485,6 +1485,24 @@ addresses. Before typing slot 8, independently revalidate the physical slot-4
 ABI and all applicable table/consumer coverage: copying its current generic
 return or a manually protected function-pointer declaration is not proof.
 Do not replace the runtime dispatch with a hard-coded direct call.
+
+The source-ABI transport checkpoint fixes a separate Windows-build defect:
+Ghidra elides its default `__stdcall`, and source assembly previously copied
+that omission into 1,165 game definitions and their header declarations. It
+also dropped one cdecl declaration. The shared game/library writer now retains
+the exact metadata convention and refuses explicit disagreements. No Program,
+physical type, expression or ownership changes are inferred from this fix.
+The exact-delta gate covers 339 files (63 TUs receive attribute insertions);
+all 328 TUs compile with zero errors and no increase over 1,477 warnings.
+The current source manifest is
+`039372cd86cee3692fcf3c0268b242f9aba18b25d7a193b5dae06b492f928a72`.
+The dedicated source audit has 14,786 matching rows and 656 review rows:
+105 unsized callee-cleaned varargs declarations and the declaration/body
+representations of 405 unknown Listing ABIs. None is silently made cdecl or
+declared ABI-complete. Native i386 COFF tests reject the syntax-valid missing-
+stdcall negative control by symbol decoration and `RET` cleanup. See
+`docs/source-abi-transport.md`; the frozen library debt remains unchanged and
+the private link-slot and other Q-066 compiler blockers are still open.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

@@ -67,7 +67,7 @@ void __thiscall st::fn_005501D0(void *this,void *command)
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 00550380 -> 00533A10 @ 005503A7 */
 
-void st::fn_00550380(byte param_1)
+void __stdcall st::fn_00550380(byte param_1)
 
 {
   DAT_0080c50a = 0;
@@ -106,7 +106,7 @@ void __thiscall st::fn_005503C0(void *this,int param_1)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_00550830(RecoveredRecord_00550830_31BFDEFC *param_1)
+void __stdcall st::fn_00550830(RecoveredRecord_00550830_31BFDEFC *param_1)
 
 {
   uint uVar1;
@@ -398,7 +398,7 @@ byte * __cdecl st::fn_005530E0(int param_1)
 // 005531F0 FUN_005531f0
 #line 1 "decomp/ST.exe/functions/005531F0/decomp.c"
 
-void st::fn_005531F0(void)
+void __stdcall st::fn_005531F0(void)
 
 {
   int iVar1;
@@ -420,7 +420,7 @@ void st::fn_005531F0(void)
 
 // 00553270 FUN_00553270
 #line 4 "decomp/ST.exe/functions/00553270/decomp.c"
-void st::fn_00553270(void)
+void __stdcall st::fn_00553270(void)
 
 {
   void *pvVar1;
@@ -1172,7 +1172,7 @@ int * __fastcall st::fn_005545C0(int *param_1)
 // 005547D0 FUN_005547d0
 #line 1 "decomp/ST.exe/functions/005547D0/decomp.c"
 
-void st::fn_005547D0(int param_1,int param_2)
+void __stdcall st::fn_005547D0(int param_1,int param_2)
 
 {
   /* ST_CALLSITE[005547E2]: CALL 0x00401d43; direct=00401D43 DarkScreen */
@@ -1182,7 +1182,7 @@ void st::fn_005547D0(int param_1,int param_2)
 
 // 00555600 FUN_00555600
 #line 4 "decomp/ST.exe/functions/00555600/decomp.c"
-void st::fn_00555600(undefined4 param_1)
+void __stdcall st::fn_00555600(undefined4 param_1)
 
 {
   CHAR local_108 [260];
@@ -1252,7 +1252,7 @@ char * __cdecl st::fn_00555840(undefined4 param_1)
 
 // 00555880 FUN_00555880
 #line 4 "decomp/ST.exe/functions/00555880/decomp.c"
-undefined4 st::fn_00555880(RecoveredRecord_TraksClassTy_00555880 *param_1)
+undefined4 __stdcall st::fn_00555880(RecoveredRecord_TraksClassTy_00555880 *param_1)
 
 {
   short sVar1;
@@ -1616,7 +1616,7 @@ char * __thiscall st::fn_0055BA90(void *this,char param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void st::fn_0055BCB0(void)
+void __stdcall st::fn_0055BCB0(void)
 
 {
   /* ST_CALLSITE[0055BCB5]: CALL dword ptr [0x0085c050] */
@@ -1659,7 +1659,7 @@ CFsgsConnection * __thiscall st::fn_0055BD40(void *this,byte param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 0055BD80 returns return of Library::MSVCRT::FUN_0072ece0 @ 0055BD8B */
 
-int st::fn_0055BD80(void)
+int __stdcall st::fn_0055BD80(void)
 
 {
   int iVar1;
@@ -1675,7 +1675,7 @@ int st::fn_0055BD80(void)
    0055BDD0 @ 0055C8DB | 0055C830 -> 0055BDD0 @ 0055CA31 | 0055C830 -> 0055BDD0 @ 0055CAE4 |
    0055C830 -> 0055BDD0 @ 0055CC62 | 0055C830 -> 0055BDD0 @ 0055CD2A */
 
-void st::fn_0055BDD0(char *param_1,char *source)
+void __stdcall st::fn_0055BDD0(char *param_1,char *source)
 
 {
   char cVar1;
@@ -2005,7 +2005,7 @@ void __fastcall st::fn_0055C550(int param_1)
    [STPrototypeApplier] Propagated parameter 1.
    Evidence: 0055C590 -> EXTERNAL:00000059 @ 0055C63C */
 
-void st::fn_0055C590(undefined4 param_1,LPCVOID lpBuffer,LPCVOID nNumberOfBytesToWrite)
+void __stdcall st::fn_0055C590(undefined4 param_1,LPCVOID lpBuffer,LPCVOID nNumberOfBytesToWrite)
 
 {
   bool bVar1;
@@ -2609,7 +2609,7 @@ void __thiscall st::fn_0055D550(void *this,byte *param_1,uint param_2,byte *para
    Evidence: 005A3AB0 -> 0055D590 @ 005A3BA6 | 005A3AB0 -> 0055D590 @ 005A3BF1 | 005A3AB0 ->
    0055D590 @ 005A3C39 | 005A3AB0 -> 0055D590 @ 005A3C81 | 005A3AB0 -> 0055D590 @ 005A3DC7 */
 
-byte * st::fn_0055D590(char *text,uint param_2,byte *param_3)
+byte * __stdcall st::fn_0055D590(char *text,uint param_2,byte *param_3)
 
 {
   byte bVar1;
@@ -2718,7 +2718,7 @@ void __cdecl st::fn_0055D6F0(int param_1,int param_2,int param_3)
    Evidence: all observed direct callers ignore the return register (ignored=3, used=0), and
    decompilation contains no value return */
 
-void st::fn_0055D910(void)
+void __stdcall st::fn_0055D910(void)
 
 {
   /* ST_PSEUDO[unresolved_register_input]: candidate live-in register: verify boundary, SEH/setjmp ABI, or convention */
@@ -2773,7 +2773,7 @@ void st::fn_0055D910(void)
    Evidence: all observed direct callers ignore the return register (ignored=2, used=0), and
    decompilation contains no value return */
 
-void st::fn_0055DB70(void)
+void __stdcall st::fn_0055DB70(void)
 
 {
   /* ST_PSEUDO[unresolved_register_input]: candidate live-in register: verify boundary, SEH/setjmp ABI, or convention */
@@ -2816,7 +2816,7 @@ void __cdecl st::fn_0055DDF0(undefined4 *param_1,int *param_2,ushort *param_3,in
 // 0055DE60 FUN_0055de60
 #line 1 "decomp/ST.exe/functions/0055DE60/decomp.c"
 
-int st::fn_0055DE60(int param_1,int param_2,int param_3,int param_4)
+int __stdcall st::fn_0055DE60(int param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -2835,7 +2835,7 @@ int st::fn_0055DE60(int param_1,int param_2,int param_3,int param_4)
 
 // 0055DEE0 FUN_0055dee0
 #line 4 "decomp/ST.exe/functions/0055DEE0/decomp.c"
-void st::fn_0055DEE0(byte *param_1)
+void __stdcall st::fn_0055DEE0(byte *param_1)
 
 {
   int scalar_puVar13;
@@ -3391,7 +3391,7 @@ LAB_0055eb08:
 /* [STPrototypeApplier] Propagated parameter 0.
    Evidence: 0055DEE0 -> 0055EE70 @ 0055DF1B */
 
-int st::fn_0055EE70(byte *param_1,int param_2,int param_3)
+int __stdcall st::fn_0055EE70(byte *param_1,int param_2,int param_3)
 
 {
   alignas(4) byte st_stack_frame[100];
@@ -3521,7 +3521,7 @@ int st::fn_0055EE70(byte *param_1,int param_2,int param_3)
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Unable to track spacebase fully for stack */
 
-int * st::fn_0055F0C0(int *param_1,uint param_2,uint param_3,int param_4,uint param_5,
+int * __stdcall st::fn_0055F0C0(int *param_1,uint param_2,uint param_3,int param_4,uint param_5,
                   callback_0055F0C0_p5 *param_6,callback_0055F0C0_p6 *param_7)
 
 {

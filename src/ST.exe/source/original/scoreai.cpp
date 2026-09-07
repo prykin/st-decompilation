@@ -25,7 +25,7 @@
    EDX,dword ptr [EAX + 0x10] | 00560159 dereference: MOV EDX,dword ptr [EAX + 0x10] | 00560171
    dereference: MOV EAX,dword ptr [EAX] */
 
-void st::fn_0055F410
+void __stdcall st::fn_0055F410
                (uint param_1,int param_2,int param_3,void *param_4,int param_5,void *param_6,
                int param_7,int param_8,int param_9,uint param_10)
 
@@ -1347,7 +1347,7 @@ LAB_00561bff:
    [ECX],EBX | 005630A0 dereference: MOV dword ptr [ECX + 0x4],EBX | 005632AC dereference: MOV
    EAX,dword ptr [EAX] */
 
-void st::fn_00562F50(uint param_1,int param_2,int param_3,void *param_4,int param_5,int param_6,
+void __stdcall st::fn_00562F50(uint param_1,int param_2,int param_3,void *param_4,int param_5,int param_6,
                         int param_7,int param_8,int param_9,uint param_10)
 
 {
@@ -2392,7 +2392,7 @@ LAB_005637bc:
    Diagnostic line evidence: 3839 | 3855 (metadata/report site, not the function definition)
    [STSourceProvenanceApplier end] */
 
-uint * st::fn_00565820(uint param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+uint * __stdcall st::fn_00565820(uint param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
                          uint param_7)
 
 {

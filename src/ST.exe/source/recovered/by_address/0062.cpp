@@ -442,7 +442,7 @@ STMineSetC * __cdecl st::fn_006225D0(void)
    [STTypeFamilyApplier] EXACT_NAMED_LAYOUT.
    Evidence: anonymous structure has an exact full-layout match to one unique named type */
 
-int st::fn_00623040(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall st::fn_00623040(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 AnonShape_00623040_D312340A *param_4)
 
 {
@@ -762,7 +762,7 @@ LAB_00624457:
 // 006253B0 FUN_006253b0
 #line 4 "decomp/ST.exe/functions/006253B0/decomp.c"
 undefined4
-st::fn_006253B0(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
+__stdcall st::fn_006253B0(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
             int param_7,int param_8)
 
 {
@@ -887,7 +887,7 @@ st::fn_006255B0(void *this,int param_1,undefined4 param_2,int param_3,int param_
    CASE_1=1;CASE_2=2;CASE_3=3;CASE_4=4;CASE_5=5;CASE_6=6;CASE_9=9;CASE_A=10;CASE_B=11;CASE_D=13;CASE_E=14;CASE_F=15;CASE_10=16;CASE_11=17;CASE_12=18;CASE_15=21;CASE_16=22;CASE_17=23;CASE_1C=28;CASE_1E=30;CASE_1F=31;CASE_20=32;CASE_21=33;CASE_22=34;CASE_23=35;CASE_24=36;CASE_25=37;CASE_36=54;CASE_3E=62;CASE_3F=63;CASE_42=66;CASE_46=70;CASE_47=71;CASE_4A=74;CASE_4B=75;CASE_6B=107
     */
 
-undefined4 st::fn_006263B0(Global_sub_006263B0_param_1Enum param_1)
+undefined4 __stdcall st::fn_006263B0(Global_sub_006263B0_param_1Enum param_1)
 
 {
   switch(param_1) {
@@ -1194,7 +1194,7 @@ undefined4 __fastcall st::fn_00626EC0(int param_1)
    /SubmarineTitans/Recovered/Enums/Global_sub_00626F10_param_1Enum. Cases:
    CASE_A6=166;CASE_A7=167;CASE_AF=175;CASE_BD=189 */
 
-undefined4 st::fn_00626F10(Global_sub_00626F10_param_1Enum param_1)
+undefined4 __stdcall st::fn_00626F10(Global_sub_00626F10_param_1Enum param_1)
 
 {
   uint uVar1;
@@ -1517,7 +1517,7 @@ st::fn_00627850(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefin
 
 // 00627D90 FUN_00627d90
 #line 4 "decomp/ST.exe/functions/00627D90/decomp.c"
-undefined4 st::fn_00627D90(undefined4 param_1)
+undefined4 __stdcall st::fn_00627D90(undefined4 param_1)
 
 {
   return param_1;
@@ -1565,7 +1565,7 @@ void __thiscall st::fn_00627DB0(void *this,int param_1,int param_2,int soundId)
    callers; width=4, sites=006041A0 @ 006041EA MOV dword ptr [EAX + 0xce],EBX | 00604EE0 @ 00604F2E
    MOV dword ptr [EAX + 0xce],EBX */
 
-uint * st::fn_00629010(void)
+uint * __stdcall st::fn_00629010(void)
 
 {
   RecoveredRecord_00629040_09AFDC96 *pRVar1;
@@ -1607,7 +1607,7 @@ st::fn_00629040(RecoveredRecord_00629040_09AFDC96 *param_1)
 // 0062A8B0 FUN_0062a8b0
 #line 4 "decomp/ST.exe/functions/0062A8B0/decomp.c"
 undefined4
-st::fn_0062A8B0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,int param_4,int param_5,
+__stdcall st::fn_0062A8B0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,int param_4,int param_5,
             int param_6)
 
 {
@@ -1890,7 +1890,7 @@ undefined4 __fastcall st::fn_0062B300(RecoveredRecordView_0062B300_D23B876C *par
    Evidence: 0062B420 parameter used as this of
    SubmarineTitans::Recovered::HiddenThis::AnonReceiver_00424E10::FUN_00424e10 @ 0062B46A */
 
-int st::fn_0062B420(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
+int __stdcall st::fn_0062B420(RecoveredReceiver_004248D0 *param_1,undefined4 param_2,int *param_3,
                 RecoveredRecordView_0062B420_AD9C86C8 *param_4)
 
 {
@@ -2539,7 +2539,7 @@ st::fn_0062C2D0(RecoveredRecordView_0062C2D0_7D89257C *param_1,int param_2,int p
    void/unsized transport requires at least two callers; sites=0060D390 @ 0060D40E -> read as EAX on
    every CFG path | 0060D660 @ 0060D692 -> read as EAX on every CFG path */
 
-int st::fn_0062CA00(void)
+int __stdcall st::fn_0062CA00(void)
 
 {
   return 0x6d;
@@ -2908,7 +2908,7 @@ st::fn_0062D2D0(void *this,int param_1,int param_2,int param_3,undefined4 param_
 
 // 0062D550 FUN_0062d550
 #line 4 "decomp/ST.exe/functions/0062D550/decomp.c"
-uint * st::fn_0062D550(int *param_1,int *param_2)
+uint * __stdcall st::fn_0062D550(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -2977,7 +2977,7 @@ uint * st::fn_0062D550(int *param_1,int *param_2)
 // 0062D7D0 FUN_0062d7d0
 #line 1 "decomp/ST.exe/functions/0062D7D0/decomp.c"
 
-int st::fn_0062D7D0(int *param_1,int *param_2)
+int __stdcall st::fn_0062D7D0(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -3006,7 +3006,7 @@ int st::fn_0062D7D0(int *param_1,int *param_2)
 // 0062DB10 FUN_0062db10
 #line 1 "decomp/ST.exe/functions/0062DB10/decomp.c"
 
-void st::fn_0062DB10(int *param_1)
+void __stdcall st::fn_0062DB10(int *param_1)
 
 {
   int iVar1;
@@ -3178,7 +3178,7 @@ uint __thiscall st::fn_0062DF30(void *this,int param_1,int param_2)
 /* [STReturnSemanticsApplier] leaf_void.
    Evidence: leaf function has RET and never writes EAX/AX/AL/AH */
 
-void st::fn_0062DFB0(void)
+void __stdcall st::fn_0062DFB0(void)
 
 {
   return;
@@ -3249,7 +3249,7 @@ void __thiscall st::fn_0062E0F0(void *this,int param_1)
 
 // 0062E170 FUN_0062e170
 #line 4 "decomp/ST.exe/functions/0062E170/decomp.c"
-void st::fn_0062E170(undefined4 param_1,int param_2,int param_3,int param_4,undefined4 param_5,
+void __stdcall st::fn_0062E170(undefined4 param_1,int param_2,int param_3,int param_4,undefined4 param_5,
                  undefined4 param_6,undefined4 param_7)
 
 {
@@ -3370,7 +3370,7 @@ void __thiscall st::fn_0062E3A0(void *this,int *param_1,uint param_2,int param_3
    lifetime */
 
 undefined4
-st::fn_0062E440(int param_1,ushort param_2,ushort param_3,ushort param_4,int param_5,uint param_6)
+__stdcall st::fn_0062E440(int param_1,ushort param_2,ushort param_3,ushort param_4,int param_5,uint param_6)
 
 {
   uint uVar1;
@@ -4020,7 +4020,7 @@ void __fastcall st::fn_0062FE00(STJellyGunC *param_1)
 // 0062FFD0 FUN_0062ffd0
 #line 1 "decomp/ST.exe/functions/0062FFD0/decomp.c"
 
-int st::fn_0062FFD0(int param_1,int param_2)
+int __stdcall st::fn_0062FFD0(int param_1,int param_2)
 
 {
   int iVar1;

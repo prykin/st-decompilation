@@ -1871,7 +1871,7 @@ undefined4 __thiscall st::fn_004B6E30(void *this,int param_1,Global_sub_004B6E30
 
 // 004B6FC0 FUN_004b6fc0
 #line 4 "decomp/ST.exe/functions/004B6FC0/decomp.c"
-undefined4 st::fn_004B6FC0(char param_1)
+undefined4 __stdcall st::fn_004B6FC0(char param_1)
 
 {
   DArrayTy *pDVar1;
@@ -1888,7 +1888,7 @@ undefined4 st::fn_004B6FC0(char param_1)
 /* [STPrototypeApplier] Propagated return.
    Evidence: 004B7030 returns zeroed full register at 004B7064 @ 004B7068 */
 
-uint st::fn_004B7030(char param_1)
+uint __stdcall st::fn_004B7030(char param_1)
 
 {
   if (g_packedRecords_A62x8[param_1].field1948_0x992 != nullptr) {
@@ -1909,7 +1909,7 @@ uint st::fn_004B7030(char param_1)
    receiver_calls=1; exact RET purge=8 matches declared stack bytes=8; sites=004B70B3 ->
    STAllPlayersC::sub_004B7750 receiver=/STAllPlayersC */
 
-int st::fn_004B7080(STAllPlayersC *context,uint param_2,int param_3)
+int __stdcall st::fn_004B7080(STAllPlayersC *context,uint param_2,int param_3)
 
 {
   g_packedRecords_A62x8[(char)param_2].field1940_0x972 =
@@ -1932,7 +1932,7 @@ int st::fn_004B7080(STAllPlayersC *context,uint param_2,int param_3)
    receiver_calls=1; exact RET purge=8 matches declared stack bytes=8; sites=004B710B ->
    STAllPlayersC::sub_004B7750 receiver=/STAllPlayersC */
 
-int st::fn_004B70D0(STAllPlayersC *context,uint param_2,int param_3)
+int __stdcall st::fn_004B70D0(STAllPlayersC *context,uint param_2,int param_3)
 
 {
   uint *puVar1;
@@ -1960,7 +1960,7 @@ int st::fn_004B70D0(STAllPlayersC *context,uint param_2,int param_3)
    STAllPlayersC::sub_004B7750 receiver=/STAllPlayersC | 004B7186 -> STAllPlayersC::sub_004D8B70
    receiver=/STAllPlayersC */
 
-int st::fn_004B7140(STAllPlayersC *context,uint param_2,int param_3)
+int __stdcall st::fn_004B7140(STAllPlayersC *context,uint param_2,int param_3)
 
 {
   char cVar1;
@@ -1989,7 +1989,7 @@ int st::fn_004B7140(STAllPlayersC *context,uint param_2,int param_3)
    004B79D9 -> read as EAX on every CFG path | 00677700 @ 00677766 -> read as EAX on every CFG path
    | 0067A390 @ 0067A3F1 -> read as EAX on every CFG path */
 
-int st::fn_004B71C0(char param_1)
+int __stdcall st::fn_004B71C0(char param_1)
 
 {
   return g_packedRecords_A62x8[param_1].field1940_0x972;
@@ -2006,7 +2006,7 @@ int st::fn_004B71C0(char param_1)
    [STPrototypeApplier] Propagated parameter 1.
    Evidence: 004B76D0 -> 004B71F0 @ 004B76E8; STAllPlayersC::sub_004B76D0 parameter param_1 */
 
-int st::fn_004B71F0(STAllPlayersC *context,uint param_2,int param_3)
+int __stdcall st::fn_004B71F0(STAllPlayersC *context,uint param_2,int param_3)
 
 {
   g_packedRecords_A62x8[(char)param_2].field1941_0x976 =
@@ -2029,7 +2029,7 @@ int st::fn_004B71F0(STAllPlayersC *context,uint param_2,int param_3)
    [STPrototypeApplier] Propagated parameter 1.
    Evidence: 004B7710 -> 004B7240 @ 004B7728; STAllPlayersC::sub_004B7710 parameter param_1 */
 
-int st::fn_004B7240(STAllPlayersC *context,uint param_2,int param_3)
+int __stdcall st::fn_004B7240(STAllPlayersC *context,uint param_2,int param_3)
 
 {
   uint *puVar1;
@@ -2057,7 +2057,7 @@ int st::fn_004B7240(STAllPlayersC *context,uint param_2,int param_3)
    every CFG path | 004B79C0 @ 004B79CF -> read as EAX on every CFG path | 00677700 @ 00677758 ->
    read as EAX on every CFG path | 0067A390 @ 0067A405 -> read as EAX on every CFG path */
 
-int st::fn_004B72B0(char param_1)
+int __stdcall st::fn_004B72B0(char param_1)
 
 {
   return g_packedRecords_A62x8[param_1].field1941_0x976;
@@ -2074,7 +2074,7 @@ int st::fn_004B72B0(char param_1)
    004DDE49 -> read as EAX on every CFG path | 004E2340 @ 004E23B3 -> read as EAX on every CFG path
    | 004E2340 @ 004E2436 -> read as EAX on every CFG path */
 
-int st::fn_004B72E0(char param_1,int param_2)
+int __stdcall st::fn_004B72E0(char param_1,int param_2)
 
 {
   byte bVar1;
@@ -2101,7 +2101,7 @@ int st::fn_004B72E0(char param_1,int param_2)
    [STPrototypeApplier] Propagated parameter 0.
    Evidence: 004B7750 -> 004B7350 @ 004B7836; FUN_004b7750 parameter param_1 */
 
-undefined4 st::fn_004B7350(uint param_1,Global_sub_004B7350_param_2Enum param_2)
+undefined4 __stdcall st::fn_004B7350(uint param_1,Global_sub_004B7350_param_2Enum param_2)
 
 {
   uint uVar1;
@@ -2201,7 +2201,7 @@ undefined4 st::fn_004B7350(uint param_1,Global_sub_004B7350_param_2Enum param_2)
    and at least two resolved callers consume the machine word; machine CFG audit: used=5, ignored=0,
    unknown=0 */
 
-int st::fn_004B7520(uint param_1,Global_sub_004B7520_param_2Enum param_2)
+int __stdcall st::fn_004B7520(uint param_1,Global_sub_004B7520_param_2Enum param_2)
 
 {
   switch(param_2) {
@@ -2290,7 +2290,7 @@ void __fastcall st::fn_004B7A60(RecoveredRecord_004B7A60_1232A2D3 *param_1)
 
 // 004B7A80 FUN_004b7a80
 #line 4 "decomp/ST.exe/functions/004B7A80/decomp.c"
-undefined4 st::fn_004B7A80(void)
+undefined4 __stdcall st::fn_004B7A80(void)
 
 {
   return 0;
@@ -3207,7 +3207,7 @@ undefined4 __fastcall st::fn_004BE1A0(int *param_1)
 // 004BE200 FUN_004be200
 #line 1 "decomp/ST.exe/functions/004BE200/decomp.c"
 
-void st::fn_004BE200(void)
+void __stdcall st::fn_004BE200(void)
 
 {
   st::fn_00403C9C();

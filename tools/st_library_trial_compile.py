@@ -70,6 +70,13 @@ def diagnostic_key(d):
     return d["address"], d["severity"], d["kind"], d["message"]
 
 
+def diagnostic_row(repo, address, diagnostic):
+    return dict(address=address, severity=diagnostic.severity, kind=diagnostic.kind,
+                message=diagnostic.message.replace(str(repo), "<repo>"),
+                line=diagnostic.line, column=diagnostic.column,
+                location=diagnostic.location.replace(str(repo), "<repo>"))
+
+
 def compiler_gate(before, after, old_diagnostics, new_diagnostics):
     old = {r["address"]: r for r in before}
     if len(old) != len(before) or len(after) != len(before) or {r["address"] for r in after} != set(old):
@@ -138,14 +145,14 @@ def run(repo, parent, plan, trial, jobs):
             for d in result.diagnostics:
                 if d.kind == "compiler_driver_failure":
                     raise link.InventoryError("trial compiler infrastructure failed")
-                diagnostics.append(dict(address=address, severity=d.severity, kind=d.kind, message=d.message.replace(str(repo), "<repo>")))
+                diagnostics.append(diagnostic_row(repo, address, d))
         results[phase] = members, diagnostics
         manifests[phase] = link.sha(generator.output / "source_manifest.json")
     report = trial.parent / "compiler-gate"
     report.mkdir(exist_ok=True)
     for phase, (members, diagnostics) in results.items():
         link.write_tsv(report / (phase + "_members.tsv"), ["address", "compiled", "errors", "warnings"], members)
-        link.write_tsv(report / (phase + "_diagnostics.tsv"), ["address", "severity", "kind", "message"], diagnostics)
+        link.write_tsv(report / (phase + "_diagnostics.tsv"), ["address", "severity", "kind", "message", "line", "column", "location"], diagnostics)
     failure = ""
     try:
         for members, diagnostics in results.values():

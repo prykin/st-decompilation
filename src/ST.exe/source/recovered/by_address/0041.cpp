@@ -4,7 +4,7 @@
 // 00411CF0 FUN_00411cf0
 #line 1 "decomp/ST.exe/functions/00411CF0/decomp.c"
 
-int st::fn_00411CF0(char *param_1,int param_2)
+int __stdcall st::fn_00411CF0(char *param_1,int param_2)
 
 {
   int scalar_pcVar7;
@@ -109,7 +109,7 @@ int st::fn_00411CF0(char *param_1,int param_2)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_00412B80(int param_1,int param_2,int param_3)
+int __stdcall st::fn_00412B80(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -173,7 +173,7 @@ int st::fn_00412B80(int param_1,int param_2,int param_3)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_00412DE0(int param_1,int param_2,int param_3)
+int __stdcall st::fn_00412DE0(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -238,7 +238,7 @@ int st::fn_00412DE0(int param_1,int param_2,int param_3)
    returns establish signed int while zero is a signedness-neutral member of that same domain;
    machine CFG audit: used=1, ignored=0, unknown=0 */
 
-int st::fn_00413170(int param_1,int param_2,int param_3,int param_4,undefined4 *param_5,int param_6)
+int __stdcall st::fn_00413170(int param_1,int param_2,int param_3,int param_4,undefined4 *param_5,int param_6)
 
 {
   char *pcVar1;
@@ -471,7 +471,7 @@ LAB_00413496:
 // 004137F0 FUN_004137f0
 #line 4 "decomp/ST.exe/functions/004137F0/decomp.c"
 undefined4
-st::fn_004137F0(RecoveredRecordView_004137F0_0E69B2C0 *param_1,int param_2,uint param_3,int param_4)
+__stdcall st::fn_004137F0(RecoveredRecordView_004137F0_0E69B2C0 *param_1,int param_2,uint param_3,int param_4)
 
 {
   int param_4_after_write;
@@ -585,7 +585,7 @@ st::fn_004137F0(RecoveredRecordView_004137F0_0E69B2C0 *param_1,int param_2,uint 
 /* WARNING: Unable to track spacebase fully for stack */
 /* WARNING: Unable to use type for symbol piVar16_mg0 */
 
-void st::fn_00413AF0(STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,int param_5)
+void __stdcall st::fn_00413AF0(STGroupBoatC *param_1,DArrayTy *param_2,int param_3,int param_4,int param_5)
 
 {
   alignas(4) byte st_stack_frame[152];
@@ -1126,7 +1126,7 @@ LAB_0041463f:
 
 // 00414A70 FUN_00414a70
 #line 4 "decomp/ST.exe/functions/00414A70/decomp.c"
-void st::fn_00414A70(int param_1,int param_2)
+void __stdcall st::fn_00414A70(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1346,7 +1346,7 @@ cf_break_loop_00414E8A:
    Evidence: all observed direct callers ignore the return register (ignored=6, used=0), and
    decompilation contains no value return */
 
-void st::fn_00415050(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5,
+void __stdcall st::fn_00415050(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5,
                  undefined4 param_6)
 
 {
@@ -1815,7 +1815,7 @@ void __fastcall st::fn_004168B0(RecoveredRecord_004168B0_1FFF2915 *param_1)
 #line 4 "decomp/ST.exe/functions/004168D0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined2 st::fn_004168D0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5)
+undefined2 __stdcall st::fn_004168D0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5)
 
 {
   alignas(4) byte st_stack_frame[84];
@@ -1947,7 +1947,7 @@ undefined2 st::fn_004168D0(short param_1,short param_2,undefined4 param_3,short 
 #line 4 "decomp/ST.exe/functions/00416DB0/decomp.c"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined2 st::fn_00416DB0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5)
+undefined2 __stdcall st::fn_00416DB0(short param_1,short param_2,undefined4 param_3,short param_4,short param_5)
 
 {
   alignas(4) byte st_stack_frame[84];
@@ -2504,7 +2504,7 @@ void st::fn_00418D00(void)
 
 // 00418D20 FUN_00418d20
 #line 4 "decomp/ST.exe/functions/00418D20/decomp.c"
-uint st::fn_00418D20(short param_1,short param_2,short param_3,short param_4,short param_5,
+uint __stdcall st::fn_00418D20(short param_1,short param_2,short param_3,short param_4,short param_5,
                  short param_6)
 
 {
@@ -2990,7 +2990,7 @@ undefined4 st::fn_00419DD0(void)
 
 // 0041AB60 FUN_0041ab60
 #line 4 "decomp/ST.exe/functions/0041AB60/decomp.c"
-void st::fn_0041AB60(undefined4 *param_1)
+void __stdcall st::fn_0041AB60(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3005,7 +3005,7 @@ void st::fn_0041AB60(undefined4 *param_1)
 
 // 0041AB90 FUN_0041ab90
 #line 4 "decomp/ST.exe/functions/0041AB90/decomp.c"
-void st::fn_0041AB90(undefined4 *param_1)
+void __stdcall st::fn_0041AB90(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3019,7 +3019,7 @@ void st::fn_0041AB90(undefined4 *param_1)
 
 // 0041ABC0 FUN_0041abc0
 #line 4 "decomp/ST.exe/functions/0041ABC0/decomp.c"
-void st::fn_0041ABC0(int *param_1)
+void __stdcall st::fn_0041ABC0(int *param_1)
 
 {
   if (*param_1 != 0) {
@@ -3033,7 +3033,7 @@ void st::fn_0041ABC0(int *param_1)
 
 // 0041ABF0 FUN_0041abf0
 #line 4 "decomp/ST.exe/functions/0041ABF0/decomp.c"
-void st::fn_0041ABF0(int *param_1)
+void __stdcall st::fn_0041ABF0(int *param_1)
 
 {
   if (*param_1 != 0) {
@@ -3053,7 +3053,7 @@ void st::fn_0041ABF0(int *param_1)
 
 // 0041AC40 FUN_0041ac40
 #line 4 "decomp/ST.exe/functions/0041AC40/decomp.c"
-void st::fn_0041AC40(int *param_1)
+void __stdcall st::fn_0041AC40(int *param_1)
 
 {
   if (*param_1 != 0) {
@@ -3076,7 +3076,7 @@ void st::fn_0041AC40(int *param_1)
 
 // 0041AC90 FUN_0041ac90
 #line 4 "decomp/ST.exe/functions/0041AC90/decomp.c"
-void st::fn_0041AC90(undefined4 *param_1)
+void __stdcall st::fn_0041AC90(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3091,7 +3091,7 @@ void st::fn_0041AC90(undefined4 *param_1)
 
 // 0041ACC0 FUN_0041acc0
 #line 4 "decomp/ST.exe/functions/0041ACC0/decomp.c"
-void st::fn_0041ACC0(undefined4 *param_1)
+void __stdcall st::fn_0041ACC0(undefined4 *param_1)
 
 {
   *param_1 = 0;
@@ -3103,7 +3103,7 @@ void st::fn_0041ACC0(undefined4 *param_1)
 
 // 0041ACF0 FUN_0041acf0
 #line 4 "decomp/ST.exe/functions/0041ACF0/decomp.c"
-void st::fn_0041ACF0(undefined4 *param_1)
+void __stdcall st::fn_0041ACF0(undefined4 *param_1)
 
 {
   *param_1 = 0;
@@ -3117,7 +3117,7 @@ void st::fn_0041ACF0(undefined4 *param_1)
 
 // 0041AD20 FUN_0041ad20
 #line 4 "decomp/ST.exe/functions/0041AD20/decomp.c"
-void st::fn_0041AD20(int *param_1)
+void __stdcall st::fn_0041AD20(int *param_1)
 
 {
   if (*param_1 != 0) {
@@ -3128,7 +3128,7 @@ void st::fn_0041AD20(int *param_1)
 
 // 0041AD50 FUN_0041ad50
 #line 4 "decomp/ST.exe/functions/0041AD50/decomp.c"
-void st::fn_0041AD50(undefined4 *param_1)
+void __stdcall st::fn_0041AD50(undefined4 *param_1)
 
 {
   *param_1 = 0;
@@ -3139,7 +3139,7 @@ void st::fn_0041AD50(undefined4 *param_1)
 
 // 0041AD80 FUN_0041ad80
 #line 4 "decomp/ST.exe/functions/0041AD80/decomp.c"
-void st::fn_0041AD80(undefined4 *param_1)
+void __stdcall st::fn_0041AD80(undefined4 *param_1)
 
 {
   *param_1 = 0;
@@ -3151,7 +3151,7 @@ void st::fn_0041AD80(undefined4 *param_1)
 
 // 0041ADB0 FUN_0041adb0
 #line 4 "decomp/ST.exe/functions/0041ADB0/decomp.c"
-void st::fn_0041ADB0(undefined4 *param_1)
+void __stdcall st::fn_0041ADB0(undefined4 *param_1)
 
 {
   *param_1 = 0;
@@ -3163,7 +3163,7 @@ void st::fn_0041ADB0(undefined4 *param_1)
 
 // 0041ADE0 FUN_0041ade0
 #line 4 "decomp/ST.exe/functions/0041ADE0/decomp.c"
-void st::fn_0041ADE0(undefined4 *param_1)
+void __stdcall st::fn_0041ADE0(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3177,7 +3177,7 @@ void st::fn_0041ADE0(undefined4 *param_1)
 
 // 0041AE10 FUN_0041ae10
 #line 4 "decomp/ST.exe/functions/0041AE10/decomp.c"
-void st::fn_0041AE10(undefined4 *param_1)
+void __stdcall st::fn_0041AE10(undefined4 *param_1)
 
 {
   *param_1 = 0;
@@ -3208,7 +3208,7 @@ undefined4 __fastcall st::fn_0041AE80(int param_1)
 
 // 0041AEA0 FUN_0041aea0
 #line 4 "decomp/ST.exe/functions/0041AEA0/decomp.c"
-void st::fn_0041AEA0(undefined1 *param_1)
+void __stdcall st::fn_0041AEA0(undefined1 *param_1)
 
 {
   *param_1 = 0;
@@ -3231,7 +3231,7 @@ void st::fn_0041AEC0(void)
 // 0041AEE0 FUN_0041aee0
 #line 1 "decomp/ST.exe/functions/0041AEE0/decomp.c"
 
-void st::fn_0041AEE0(void)
+void __stdcall st::fn_0041AEE0(void)
 
 {
   st::fn_00404C55(CASE_1,0);
@@ -3242,7 +3242,7 @@ void st::fn_0041AEE0(void)
 // 0041AF10 FUN_0041af10
 #line 1 "decomp/ST.exe/functions/0041AF10/decomp.c"
 
-void st::fn_0041AF10(void)
+void __stdcall st::fn_0041AF10(void)
 
 {
   st::fn_00404C55(CASE_4,0);
@@ -4089,7 +4089,7 @@ undefined4 st::fn_0041DBC0(void)
 // 0041DBE0 FUN_0041dbe0
 #line 4 "decomp/ST.exe/functions/0041DBE0/decomp.c"
 undefined4
-st::fn_0041DBE0(undefined4 param_1,undefined2 *param_2,undefined2 *param_3,undefined2 *param_4,
+__stdcall st::fn_0041DBE0(undefined4 param_1,undefined2 *param_2,undefined2 *param_3,undefined2 *param_4,
             undefined4 *param_5)
 
 {
@@ -4132,7 +4132,7 @@ void st::fn_0041DC20(void)
    Evidence: the complete machine CFG returns incoming pointer parameter param_1 (ordinal=0);
    restore its exact formal pointer type after the obsolete void-pointer normalization */
 
-uint * st::fn_0041DC40(undefined4 *param_1,short param_2,ushort param_3,short param_4)
+uint * __stdcall st::fn_0041DC40(undefined4 *param_1,short param_2,ushort param_3,short param_4)
 
 {
   uint uVar1;
@@ -4354,7 +4354,7 @@ uint __fastcall st::fn_0041F330(TLOBaseTy *param_1)
 
 // 0041F350 FUN_0041f350
 #line 4 "decomp/ST.exe/functions/0041F350/decomp.c"
-undefined4 st::fn_0041F350(void)
+undefined4 __stdcall st::fn_0041F350(void)
 
 {
   return 1;

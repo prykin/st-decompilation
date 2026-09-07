@@ -1,9 +1,24 @@
 {
   "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "a136f8a4c930a4048281da6d5d2531d81e270462d3678947e6dbfcd50b1df494",
+  "accepted_source_sha256": "039372cd86cee3692fcf3c0268b242f9aba18b25d7a193b5dae06b492f928a72",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+  "compiler_control_extent_transitions": [
+    {
+      "address": "006E5D90",
+      "after_count": 8,
+      "after_line": 71,
+      "after_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[8]' (aka 'unsigned int[8]')",
+      "anchor": "006E5E37",
+      "before_count": 4,
+      "before_line": 71,
+      "before_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')",
+      "reason": "same surviving argument error and machine anchor; only the independently proved neutral carrier extent changed",
+      "span_anchor": "006E5E32",
+      "storage": "local_2c"
+    }
+  ],
   "frozen_controls": {
     "breakpoint_view": {
       "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
@@ -29,7 +44,7 @@
   "game_compile_controls": {
     "after": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "15666334fbdf497440f6913dc73b7baeee09affec5d6b5ca62f8e338e3794516"
+      "summary.json": "4b43cc627ac40bfbac7162595a518f04886fc5a541cf7e4c848f3ee46f586e0f"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -43,7 +58,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "9f589bade38e0d7445e14ce35e574721e5ea24711701b38eb242dfb0d105c0c9",
+  "producer_sha256": "d7700dd0ce195b86a98a54537cc033dd63b9826c8341d7db94def0d6a0984282",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {
@@ -83,6 +98,6 @@
   "status": "accepted_return_only",
   "trial_compiler_gate_sha256": "1c82bcf9c39b3d097e4ee804d1ecbe48a2d268f6ecd9c42534df0935f461da55",
   "trial_manifest_sha256": "46cad5ac9e34d7fc77a2471daa55afe61f3f9fd1e6ace0e6e4ec00e48a917640",
-  "validation_sha256": "fc4647114d848b252cc22a6670e1813922acfe899db604bfea78fcc555e1b44b",
+  "validation_sha256": "ac658ff0fa2267a30ed89bc84121891fffc399f4e40901b0a8eb19f1ebe899eb",
   "warning_inclusive_game_tus": 328
 }
