@@ -51,6 +51,32 @@ have been checked.
 
 ## Current authoritative state
 
+The latest **full export** test rejects the coupled private candidate which
+passed the narrower raw-source structural test below. Use
+`library-private-source-trial` for the complete game control. Before retains
+the accepted corpus; after refreshes 31 function records / 22 game bodies and
+fails one hard per-address readability gate: `006C1BA0` and `006C1F90` each
+gain one raw pointer offset. They are in the original 54-function trial, but
+its raw readability metric did not recognize the new spelling. A neighboring
+`006A5E90(short *)` declaration now dominates their list cursor and turns
+four-byte accesses into short-scaled raw arithmetic. Do not weaken the gate
+or persist the candidate. The exact accepted Program fingerprint and project
+bytes are restored; no candidate C++ generation/compile acceptance occurred.
+The existing SAPP 19-error baseline is unchanged.
+
+`library-trial-frontier` derives a read-only inspection from the failed quality
+delta, adjacent scalar-pointer declarations, recorded callers and bounded
+outgoing/thunk edges. It preserves the original library selection and uses the
+existing machine exporter; diagnostics and nominal types never become proof.
+This is the next machine inspection, not a parameter applier. All negative
+controls remain ignored. See `docs/library-parameter-trial.md` before replay.
+Its actual read-only replay now covers 1,763 functions from five quality roots,
+keeping the original 26 SAPP selections. All machine files and the deterministic
+derived plan verify; Program/project bytes do not change. This larger caller
+read scope does not license blanket propagation. The adjacent narrow wrapper
+does no short-width access and only forwards the entry word through debug
+allocation cleanup; a replacement still needs independent domain/prefix proof.
+
 The coupled `library-private-parameter-trial` now passes its complete structural
 and per-address readability control: four opaque entry parameters, three
 byte-copy cursors, two word-cell traversal cursors and four independently proved

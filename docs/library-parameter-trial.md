@@ -1,5 +1,90 @@
 # Shared pointer-storage parameter trials
 
+## Full game compiler control
+
+After the coupled private-local proof, run the separate rollback-only control:
+
+```sh
+caffeinate -dims docker/run.sh library-private-source-trial \
+  LIBRARY_OURLIB_SAPP .st-local/library-parameter-trial.CONTROL
+```
+
+This is not a persistent applier. It seals the complete accepted corpus, takes
+real isolated copies, and invokes the ordinary exporter and export regression
+gate before and after the exact candidate inside the same rollback transaction.
+Each phase has its own genuine semantic Program/export receipt. The original
+corpus is rehashed after both exports; the enclosing trial also checks the
+restored Program fingerprint and unchanged project-file bytes.
+
+The existing sole source writer then generates both complete game trees.
+The before payload must reproduce every accepted game file exactly. The after
+tree uses that complete before tree as its ordinary readability baseline.
+Every manifest TU is compiled in both controls, with the same compiler and
+unlimited warning-inclusive diagnostics. Errors must remain zero; no diagnostic
+may grow at any address, including unaddressed header/driver failures.
+No type repair, source cast, fabricated receipt or baseline hash migration is
+performed by this adapter. Extra, missing, changed and symlinked files refuse
+the control. Independent library projections are not game payloads.
+
+`game_controls_passed` still does **not** mean ABI/provider acceptance or grant
+persistence: every affected quarantined library body needs its own complete
+compiler control as well. The 54-function boundary includes library callers
+outside the original 26 SAPP members, so testing only those 26 members is not
+complete coverage. All controls and failures remain in ignored local staging.
+
+The first full-corpus control rejects the previously structurally passing
+private candidate. The before export reuses all 10,407 function records and
+exactly retains the accepted manifest. The candidate refreshes 31 records / 22
+game bodies, then fails one hard export gate: `raw_pointer_offset` grows from
+0 to 1 at each of `006C1BA0` and `006C1F90`. Both functions were already in
+the 54-function trial; the narrower raw-source metrics had missed this spelling.
+The cause is a `short *` view inherited from the adjacent `006A5E90` call after
+the list-helper parameter becomes opaque. Four-byte field accesses then use
+short-scaled raw arithmetic. A lower generic-declaration total does not offset
+this per-address loss. The candidate also retains two aggregate warnings:
+raw offsets 1,103 -> 1,105, undefined occurrences 14,577 -> 14,582.
+
+The rejected candidate's semantic fingerprint is
+`0ad2254f9399b52f7701dd2870108e6209f3329df23a83075667b1bfe4d81f6a`;
+it is **not** the accepted Program. The trial restores the accepted fingerprint
+and project bytes. No candidate source generation or compile acceptance follows
+a failed export receipt. Neither the accepted corpus nor the 19-error SAPP
+baseline changes.
+
+To inspect this class of propagation failure without applying anything:
+
+```sh
+caffeinate -dims docker/run.sh library-trial-frontier \
+  LIBRARY_OURLIB_SAPP .st-local/library-private-source-trial.REJECTED
+```
+
+The discovery tool derives every increased nonincreasing quality family from
+the rejected export against the current accepted corpus. Adjacent scalar-pointer
+declarations, their recorded callers and two ordinary outgoing call hops
+(with exact recorded thunk identities) become read-only inspection requirements.
+Every remaining outgoing edge is an explicit frontier, not a closure claim.
+The existing machine exporter checks the current Program and original library
+selection; no scope entry, nominal type or compiler message grants mutation.
+Even an old failed trial may serve as a discovery queue, but every subsequent
+proof must use newly bound machine facts from the accepted Program.
+
+The current replay finds five regressed diagnostic roots and inspects 1,763
+functions without decompilation or Program changes. It retains exactly the
+original 26 selected SAPP members. The large caller set is inspection only,
+not permission for mass type propagation or a new library export selection.
+In particular, the new machine facts show the adjacent narrow-pointer wrapper
+forwarding its incoming word unchanged through a debug-allocation cleanup
+chain; the wrapper itself performs no short-width access. This is a lead for
+an independent opaque/prefix proof, not automatic acceptance of `void *` or
+any inferred node structure.
+
+Validation for this control layer: 506 public tests, compilation of all 128
+Java sources and actual provider loading of 114 scripts / 14 helpers. The
+full rollback experiment exercises the real export refusal; the subsequent
+read-only frontier independently replays its complete plan/machine bindings.
+The accepted game still passes its exact 339-file reuse check. No successful
+candidate compile or new Program/snapshot publication is claimed.
+
 Run the diagnostic-rooted, **rollback-only** Q-066 probe:
 
 ```sh

@@ -839,8 +839,12 @@ library_return_trial() {
     case "$mode" in
         return) driver=st_library_return_trial.py; script=STLibraryReturnTrial.java ;;
         parameter) driver=st_library_parameter_trial.py; script=STLibraryParameterTrial.java ;;
-        private-parameter)
-            driver=st_library_private_parameter_trial.py; script=STLibraryPrivateParameterTrial.java
+        private-parameter|private-source)
+            if [[ "$mode" == private-source ]]; then
+                driver=st_library_private_source_trial.py; script=STLibraryPrivateSourceTrial.java
+            else
+                driver=st_library_private_parameter_trial.py; script=STLibraryPrivateParameterTrial.java
+            fi
             [[ -n "$neutral_control" ]] || fail "private trial requires the sealed opaque control"
             [[ "$neutral_control" = /* ]] || neutral_control="$repo/$neutral_control"
             plan_args=(--neutral-control "$neutral_control")
@@ -864,7 +868,7 @@ library_return_trial() {
     after=$(project_tree_sha256)
     [[ "$before" == "$after" ]] || fail "project changed during rollback-only $mode trial"
     if (( status != 0 )) || grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|PrivateParameter)Trial' "$diagnostic"; then
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|PrivateParameter|PrivateSource)Trial' "$diagnostic"; then
         tail -n 80 -- "$diagnostic"
         return 1
     fi
@@ -874,6 +878,34 @@ library_return_trial() {
     fi
     echo "$mode trial staged at $staging; no persistent application"
     [[ "$mode" == return ]] || echo "Parameter trial is NOT compiler/provider/ABI acceptance; full affected game/library source controls are still required"
+}
+
+library_trial_frontier() {
+    local family=$1 rejected=$2 scope_dir staging diagnostic before after status
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    [[ "$rejected" = /* ]] || rejected="$repo/$rejected"
+    staging=$(mktemp -d "$repo/.st-local/library-trial-frontier.XXXXXX") || return
+    diagnostic="$staging/headless.log"
+    python3 "$repo/tools/st_library_trial_frontier.py" plan --repo "$repo" --scope "$scope_dir" \
+        --rejected "$rejected" --plan "$staging/plan" || return
+    before=$(project_tree_sha256) || return
+    set +e
+    "$headless" "$project_root" "$project_name" -process "$program" -noanalysis -readOnly \
+        -scriptPath "$repo/scripts" -postScript STLibraryEvidenceAnalyzer.java "$staging/plan" "$staging/machine" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project changed during read-only trial-frontier inspection"
+    if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibraryEvidenceAnalyzer' "$diagnostic"; then
+        tail -n 60 -- "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_trial_frontier.py" verify --repo "$repo" --scope "$scope_dir" \
+        --rejected "$rejected" --plan "$staging/plan" --machine "$staging/machine" || return
+    echo "Read-only trial frontier staged at $staging; original library selection and Program unchanged"
 }
 
 library_return_apply_trial() {
@@ -1133,6 +1165,14 @@ case "$command" in
     library-private-parameter-trial)
         (( $# == 2 )) || fail "library-private-parameter-trial requires an audited tag and a sealed opaque control"
         with_project_read_lock run_logged library-private-parameter-trial library_return_trial "$1" private-parameter "$2"
+        ;;
+    library-private-source-trial)
+        (( $# == 2 )) || fail "library-private-source-trial requires an audited tag and a sealed opaque control"
+        with_project_read_lock run_logged library-private-source-trial library_return_trial "$1" private-source "$2"
+        ;;
+    library-trial-frontier)
+        (( $# == 2 )) || fail "library-trial-frontier requires an audited tag and a rejected full-source trial"
+        with_project_read_lock run_logged library-trial-frontier library_trial_frontier "$1" "$2"
         ;;
     library-return-apply-trial)
         (( $# == 2 )) || fail "library-return-apply-trial requires one LIBRARY_* tag and a passed trial staging directory"

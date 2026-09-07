@@ -1541,6 +1541,18 @@ controls, then exact guarded promotion only if those controls also pass.
 See `docs/library-parameter-trial.md`; 492 public tests and all 127 Java sources
 pass, including an actual fresh-decompile/rollback run.
 
+The full-game export control rejects that structural candidate before source
+generation: `006C1BA0` and `006C1F90` each gain one raw pointer-offset expression.
+Both were already in the 54-function raw trial; its narrower readability metric
+had missed the propagated `short *` view from adjacent `006A5E90`. The ordinary
+whole-corpus gate catches it without any policy change. Program semantics and
+project bytes are restored; accepted corpus/source/SAPP debt remain unchanged.
+Do not promote the private candidate or relabel its failed receipt. The next
+bounded inspection follows the regressed value's adjacent declarations and
+recorded callers using `library-trial-frontier`, then requires an independently
+proved private/neutral view before repeating all shared controls. Details and
+commands are in `docs/library-parameter-trial.md`.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

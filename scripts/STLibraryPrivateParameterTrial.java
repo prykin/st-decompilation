@@ -11,7 +11,7 @@ import ghidra.program.model.address.AddressSpace;
 import ghidra.program.model.pcode.*;
 import ghidra.program.model.symbol.SourceType;
 
-public final class STLibraryPrivateParameterTrial extends STLibraryParameterTrial {
+public class STLibraryPrivateParameterTrial extends STLibraryParameterTrial {
     @Override protected void run() throws Exception {
         try { super.run(); }
         catch (Exception failure) {
