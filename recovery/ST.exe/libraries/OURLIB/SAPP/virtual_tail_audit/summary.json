@@ -1,0 +1,13 @@
+{
+  "abi_accepted": false,
+  "automatically_applicable": 0,
+  "delegated_families": 2,
+  "dispatch_sites": 1,
+  "mode": "audit_only",
+  "mutation_enabled": false,
+  "physical_tables": 2,
+  "schema": "st-library-virtual-tails-v1",
+  "status": "passed",
+  "table_cells": 14,
+  "virtual_tails": 1
+}

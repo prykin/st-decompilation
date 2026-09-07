@@ -1,0 +1,2 @@
+"function"	"load"	"transfer"	"receiver"	"vptr_offset"	"slot_offset"	"clobbers"	"stack_delta"	"status"	"abi_accepted"	"reason"
+"0056A820"	"0056A820"	"0056A822"	"ECX:4"	"0"	"4"	"EAX:4"	"0"	"proved_virtual_tail"	"False"	"exact unadjusted ECX vptr load and terminal slot jump; arguments, return domain and target preservation remain delegated obligations"

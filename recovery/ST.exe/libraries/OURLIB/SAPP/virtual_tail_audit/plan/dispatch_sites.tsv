@@ -1,0 +1,2 @@
+"function"	"line"	"callsite"	"owner_type"	"table_type"	"slot_offset"	"tables"	"reason"
+"006E4FC0"	"36"	"006E512D"	"/AppClassTy"	"/SubmarineTitans/Recovered/VTables/AppClassTyVTable"	"8"	"0079E16C"	"current nominal member path selects image-table candidates only; fresh cell, transfer and ABI proofs remain required"

@@ -51,6 +51,16 @@ have been checked.
 
 ## Current authoritative state
 
+The read-only `library-virtual-tails` follow-up now binds the physical SAPP
+callable frontier: 14 actual image cells in two tables, 123 inspected functions,
+one exact receiver-preserving bridge and two independently validated alias
+chains. It distinguishes raw direct-JMP p-code from a Listing CALL_RETURN
+override. Both delegated target CFGs still require INT3-aware return validation,
+and runtime receiver-table provenance remains open. No prototype, game source,
+Program or compiler-debt count changed. Two independent headless captures have
+identical full manifests; all 562 tests and Java contracts pass. See
+`docs/library-virtual-tails.md`.
+
 The exact neutral pointer-word store layer now passes the SAPP reference and
 resumable-breakpoint compiler gates: **20/26 TUs compile, 14 errors and 64
 warnings remain**, down from 18/26 and 19 errors. Five independent CALL-to-MOV

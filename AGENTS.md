@@ -200,6 +200,12 @@ Original binaries are local under ignored `bin/` and must not be committed.
   return ABI: preserve the neutral declaration and its review obligation. The
   helper rejects wider pointers, scalar inputs and out-of-bounds spans; never
   generalize it into a compiler-directed pointer/integer cast.
+- `library-virtual-tails` is a read-only physical-cell/transfer audit, not an
+  ABI applier. A complete `MOV volatile,[ECX]; JMP [volatile+slot]` body proves
+  only unadjusted receiver forwarding with its explicit volatile clobber.
+  Recheck actual image words and every direct alias; adjusted thunks do not
+  preserve that contract. Return, incoming-register and receiver/table-family
+  obligations stay separate. See `docs/library-virtual-tails.md`.
 - A quarantined library source may widen an existing `undefinedN[]` carrier
   to an exact REP-STOS footprint only when machine count/root/width and the
   forward High cursor agree, the footprint ends at a distinct stack object,

@@ -833,6 +833,33 @@ library_output_effects() {
     python3 "$repo/tools/st_library_output_effects.py" verify --repo "$repo" --scope "$scope_dir"
 }
 
+library_virtual_tails() {
+    local family=$1 scope_dir staging diagnostic status before after
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    staging=$(mktemp -d "$repo/.st-local/library-virtual-tails.XXXXXX") || return
+    diagnostic="$staging/headless.log"
+    python3 "$repo/tools/st_library_virtual_tails.py" plan --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" || return
+    before=$(project_tree_sha256) || return
+    set +e
+    "$headless" "$project_root" "$project_name" -process "$program" -noanalysis -readOnly \
+        -scriptPath "$repo/scripts" \
+        -postScript STLibraryEvidenceAnalyzer.java "$staging/plan" "$staging/machine" \
+        -postScript STLibraryTableCells.java "$staging/plan" "$staging/machine" \
+        >"$diagnostic" 2>&1
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "project changed during virtual-tail inspection"
+    if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(TableCells|EvidenceAnalyzer)' "$diagnostic"; then
+        tail -n 80 -- "$diagnostic"
+        return 1
+    fi
+    python3 "$repo/tools/st_library_virtual_tails.py" publish --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --machine "$staging/machine" || return
+    python3 "$repo/tools/st_library_virtual_tails.py" verify --repo "$repo" --scope "$scope_dir"
+}
+
 library_return_trial() {
     local family=$1 mode=${2:-return} neutral_control=${3:-} rejected=${4:-} scope_dir staging diagnostic status before after driver script
     local -a plan_args=()
@@ -1164,6 +1191,10 @@ case "$command" in
         (( $# == 1 )) || fail "library-output-effects requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-output-effects library_output_effects "$1"
         ;;
+    library-virtual-tails)
+        (( $# == 1 )) || fail "library-virtual-tails requires one audited LIBRARY_* tag"
+        with_project_read_lock run_logged library-virtual-tails library_virtual_tails "$1"
+        ;;
     library-return-trial)
         (( $# == 1 )) || fail "library-return-trial requires one audited LIBRARY_* tag"
         with_project_read_lock run_logged library-return-trial library_return_trial "$1"
@@ -1249,7 +1280,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-parameter-trial, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-virtual-tails, library-parameter-trial, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

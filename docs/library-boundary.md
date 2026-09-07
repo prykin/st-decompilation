@@ -205,9 +205,12 @@ the complete independently proved physical slot family. Inspect fresh machine
 facts for the bridge, both physical target families, caller result consumption
 and cleanup before proposing a slot type. Do not copy a weak neighbor signature,
 invent a `void` return from this single discarded result, or replace the bridge
-with a named direct call. The existing full-scope captures do not yet include
-the five-byte bridge, so accepted C/assembly is currently discovery evidence
-only. No callable mutation is authorized by this note itself.
+with a named direct call. The new [physical virtual-tail audit](library-virtual-tails.md)
+independently captures the bridge, 14 actual table words and both destination/alias
+chains. It inspects 123 functions without expanding the selected library bodies.
+Raw BRANCH p-code confirms a JMP alias despite its Listing CALL_RETURN override.
+The remaining INT3/return and runtime receiver-table obligations still refuse
+an ABI proposal; no callable mutation is authorized by this inspection.
 
 The next machine-effect layer is documented in
 [library-output-effects.md](library-output-effects.md). Its exact writes and

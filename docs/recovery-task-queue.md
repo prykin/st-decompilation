@@ -1618,6 +1618,14 @@ Its pure inventory guard no longer imports the optional source adapters;
 historical adapter proofs must reproduce exactly before new candidates can be
 checked through their separate ordinary gates. Q-066 and Q-067 remain open.
 
+The bounded physical-table follow-up now reads 14 image cells across two
+tables, with 123 functions / 31,619 instructions inspected read-only. One exact
+virtual tail and both raw-JMP alias chains are independently reproduced; a
+Listing CALL_RETURN override no longer obscures the raw transfer. Both target
+CFGs retain resumable-INT3 and return-contract obligations. No slot type or
+prototype has been applied, and the current 14-error SAPP debt is unchanged.
+See `library-virtual-tails.md`; this is proof infrastructure, not Q-066 closure.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker
