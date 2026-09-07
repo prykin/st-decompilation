@@ -189,6 +189,20 @@ def register_slice(function, rows, anchor, target, continuation, register, *, ca
                 null = full and len(args) == 2 and (args[0] == args[1] and op == "TEST" or
                         op == "CMP" and re.fullmatch(NUMBER, args[1]) and int(args[1], 0) == 0)
                 equal = full and op == "CMP" and len(args) == 2 and all(a in REGS for a in args)
+                # A full word compared with a memory word by an adjacent
+                # equality branch is not a scalar/narrow consumer. It also
+                # does not type that memory word or prove a pointer domain.
+                if full and op == "CMP" and len(args) == 2 and not equal:
+                    for index, operand in enumerate(args):
+                        memory = MEMORY.fullmatch(operand)
+                        following = by_at.get(row["fallthrough"], {})
+                        branch_args = operands(following) if following else []
+                        if (memory and args[1-index] in roots and access_width(args, index, memory[1]) == 4 and
+                                following.get("mnemonic") in {"JZ", "JE", "JNZ", "JNE"} and
+                                len(branch_args) == 1 and re.fullmatch(r"0x[0-9a-fA-F]+", branch_args[0]) and
+                                re.fullmatch(r"[0-9A-F]{8}", following.get("targets", "")) and
+                                int(branch_args[0], 16) == int(following["targets"], 16) and following.get("fallthrough")):
+                            equal = True
                 if null or equal:
                     tests.add((at, "null" if null else "equality"))
                     next_zero_test = bool(null)

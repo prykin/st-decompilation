@@ -51,6 +51,17 @@ have been checked.
 
 ## Current authoritative state
 
+The guarded-output follow-up adds seven exact reload witnesses in six of eight
+stack-output contexts, retaining eleven call/escape frontiers. These are not
+whole-local type proofs. One root output (the object word) additionally has a
+proved terminal store with zero-return discriminator and only private epilogue
+afterward; four exact wrappers forward it. The index output is refused because
+memory reads follow its store. No source adapter or Program change has yet
+been applied; SAPP remains at 14 errors. Implement the exact terminal-output
+representation adapter next, with caller binding and executable alias/order
+controls; do not erase output width or retype a mixed local. See
+`docs/library-output-effects.md`.
+
 The output-cell layer now proves two exact four-byte write-only outputs in
 `006E3450`, six one-to-one forwarded cells and 18 caller argument witnesses
 (eight stack addresses, six forwarded stack words, two nulls, two unresolved).

@@ -34,6 +34,21 @@ class ResultUseTests(unittest.TestCase):
         self.assertEqual((r["null_tests"], r["equality_tests"], r["dereferences"]), (1, 1, 0))
         self.assertEqual(r["status"], "closed_register_slice")
 
+    def test_full_memory_equality_is_not_a_scalar_use_or_pointer_proof(self):
+        for compare in ("CMP dword ptr [ECX],EAX", "CMP EAX,dword ptr [ECX + 0x4]"):
+            rows = fixture([compare, "JNZ 0x1004", "NOP", "XOR EAX,EAX", "RET"])
+            rows[2].update(flow="CONDITIONAL_JUMP", targets="00001004")
+            result = analyze(rows)
+            self.assertEqual((result["equality_tests"], result["scalar_uses"], result["dereferences"]), (1, 0, 0))
+            self.assertEqual(result["status"], "closed_register_slice")
+        for branch in ("JGE 0x1004", "JNZ 0x1005", "NOP"):
+            rows = fixture(["CMP EAX,dword ptr [ECX]", branch, "NOP", "XOR EAX,EAX", "RET"])
+            rows[2].update(flow="CONDITIONAL_JUMP", targets="00001004")
+            self.assertEqual(analyze(rows)["equality_tests"], 0, branch)
+        rows = fixture(["CMP AX,word ptr [ECX]", "JNZ 0x1004", "NOP", "XOR EAX,EAX", "RET"])
+        rows[2].update(flow="CONDITIONAL_JUMP", targets="00001004")
+        self.assertEqual(analyze(rows)["scalar_uses"], 1)
+
     def test_every_branch_retains_its_own_exact_root(self):
         rows = fixture(["TEST EAX,EAX", "JZ 0x1005", "MOV ECX,EAX", "JMP 0x1006",
                         "MOV ECX,EDX", "MOV EAX,0x0", "MOV EDX,dword ptr [ECX + 0x4]",

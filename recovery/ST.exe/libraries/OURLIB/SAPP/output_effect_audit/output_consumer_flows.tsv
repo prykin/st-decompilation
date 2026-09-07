@@ -1,0 +1,5 @@
+"function"	"callsite"	"target"	"anchor"	"kind"	"consumer"	"storage"	"push"	"output_callsite"	"load"	"stack_offset"
+"006E3DD0"	"006E3E76"	"006E3A70"	"006E3E7C"	"register_argument"	""	"ECX:4"	""	"006E3E49"	"006E3E76"	"-12"
+"006E56B0"	"006E56D8"	"006E5360"	"006E56E8"	"register_argument"	""	"ECX:4"	""	"006E56CF"	"006E56D8"	"-4"
+"006E56B0"	"006E56FE"	"006E5360"	"006E5706"	"argument"	"006B0C70"	"stack:8"	"006E5704"	"006E56F5"	"006E56FE"	"8"
+"006E5970"	"006E5A2E"	"006E5360"	"006E5A34"	"register_argument"	""	"ECX:4"	""	"006E5A06"	"006E5A2E"	"-12"

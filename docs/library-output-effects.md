@@ -134,6 +134,32 @@ tables are byte-identical. The game source cache independently verifies the
 same receipt/producer/inputs and all 339 files, so no source generation,
 Program/snapshot mutation or redundant whole-game compilation is claimed.
 
+### Guarded reloads and terminal output ordering
+
+`output_consumers.tsv` and its reload/access/flow/frontier tables retain eight
+exact stack-output contexts. Six yield seven path-local, full-word reloads
+after the independently proved zero-status guard. Four reloads are used as
+memory bases; none supplies a semantic pointee. Eleven frontiers remain:
+four calls before a reload, five later call boundaries and two storage escapes.
+These witnesses do not prove dominance against foreign incoming paths or
+whole-local lifetime separation. Full-word memory equality is recorded as
+equality, not scalar use or pointer-type evidence.
+
+`terminal_outputs.tsv` independently proves a stricter ordering prerequisite:
+the selected output address has only null tests, exactly one four-byte store,
+an exact zero-return write discriminator and only a private frame epilogue
+after that store. The object-word output qualifies; the index output does not,
+because further memory reads follow its store. Four exact one-to-one wrappers
+carry the qualifying terminal contract. Delaying the latter write across
+observable work is explicitly refused. This is not yet a source adapter or
+permission to erase the existing `undefined4 *` boundary.
+
+The next bounded implementation is a representation-preserving terminal-output
+adapter: a private word passed to the real callee once, followed by an exact
+four-byte copy back only on its proved success discriminator. It additionally
+requires exact machine/High/markup caller binding and executable alias/order,
+failure and null controls. No public type is inferred from compiler errors.
+
 `return_consumers.tsv` slices each exact direct call result through full GPR
 copies. `return_accesses.tsv` records first-level byte offsets/widths;
 `return_flows.tsv` records exact outgoing PUSH slots and unchanged return

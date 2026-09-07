@@ -24,6 +24,8 @@ import st_x86_parameter_uses as parameter_uses
 import st_x86_frame_contracts as frame_contracts
 import st_x86_entry_registers as entry_registers
 import st_x86_output_buffers as output_buffers
+import st_x86_output_consumers as output_consumers
+import st_x86_terminal_outputs as terminal_outputs
 from st_x86_pointer_calls import PointerCalls
 from sttool.producers import producer_digest
 from sttool.snapshot import VerificationContext, file_digest
@@ -60,6 +62,13 @@ TABLES = {
     "word_outputs.tsv": ("function", "stack_offset", "status", "offset", "width", "loads", "stores", "returns", "write_guarantee", "stored_domains", "nonnull_write_returns", "return_write_cases", "conditional_reason", "reason"),
     "forwarded_word_outputs.tsv": ("function", "stack_offset", "root", "root_stack_offset", "callsite", "target", "width", "write_guarantee", "nonnull_write_returns", "reason"),
     "word_output_arguments.tsv": ("caller", "callsite", "target", "stack_offset", "kind", "offset", "anchor", "expression", "reason"),
+    "output_consumers.tsv": ("function", "callsite", "target", "incoming_storage", "status", "stack_offset", "guard", "success", "reloads", "pointer_reads", "scalar_reads", "frontier_count", "reason"),
+    "output_reloads.tsv": ("function", "callsite", "target", "incoming_storage", "output_guard", "stack_offset", "load", "register", "status", "dereferences", "scalar_uses", "equality_tests", "null_tests", "frontiers", "cycles", "reason"),
+    "output_consumer_accesses.tsv": ("function", "callsite", "target", "anchor", "offset", "width", "access", "register", "output_callsite", "load", "stack_offset"),
+    "output_consumer_flows.tsv": ("function", "callsite", "target", "anchor", "kind", "consumer", "storage", "push", "output_callsite", "load", "stack_offset"),
+    "output_consumer_frontiers.tsv": ("function", "callsite", "target", "incoming_storage", "anchor", "kind", "reason"),
+    "terminal_outputs.tsv": ("function", "stack_offset", "status", "store", "width", "suffix", "returns", "commit_return", "reason"),
+    "forwarded_terminal_outputs.tsv": ("function", "stack_offset", "root", "root_stack_offset", "callsite", "target", "width", "write_guarantee", "nonnull_write_returns", "reason"),
 }
 
 
@@ -261,6 +270,9 @@ def infer(instructions, queue, recorded=None, references=None):
     cells = [output_buffers.prove(a, by_function[a], s) for a, s in
              sorted({(e["function"], e["stack_offset"]) for e in stores})]
     data["word_outputs.tsv"] = cells
+    terminal = [terminal_outputs.prove(r["function"], by_function[r["function"]], r["stack_offset"])
+                for r in cells if r["status"] == "proved_word_output_extent"]
+    data["terminal_outputs.tsv"] = terminal
     proved = {(r["function"], r["stack_offset"]): dict(r, root=r["function"], root_stack_offset=r["stack_offset"])
               for r in cells if r["status"] == "proved_word_output_extent"}
     forwarded = []
@@ -294,7 +306,12 @@ def infer(instructions, queue, recorded=None, references=None):
             break
         proved.update(additions)
     data["forwarded_word_outputs.tsv"] = sorted(forwarded, key=lambda r: (r["function"], r["stack_offset"]))
+    terminal_roots = {(r["function"], r["stack_offset"]) for r in terminal if r["status"] == "proved_terminal_word_output"}
+    data["forwarded_terminal_outputs.tsv"] = [dict(r, reason=
+        "exact one-to-one stack forwarding and private epilogue; terminal-store root independently proved; caller adapter, alias/order control and public types remain separate")
+        for r in data["forwarded_word_outputs.tsv"] if (r["root"], r["root_stack_offset"]) in terminal_roots]
     data["word_output_arguments.tsv"] = []
+    guarded_consumers = []
     for ins in sorted(instructions, key=lambda r: (r["function"], r["address"])):
         target = ins["targets"]
         if not result_uses.direct_call(ins, target):
@@ -305,6 +322,13 @@ def infer(instructions, queue, recorded=None, references=None):
                                           disjoint_frame_writes=True)
                 data["word_output_arguments.tsv"].append(dict(caller=ins["function"], callsite=ins["address"],
                     target=target, stack_offset=s, **fact))
+                if fact["kind"] == "stack_address":
+                    guarded_consumers.append(output_consumers.analyze(ins["function"], by_function[ins["function"]],
+                                             ins["address"], target, proved[a, s]))
+    data["output_consumers.tsv"] = [{k: r[k] for k in TABLES["output_consumers.tsv"]} for r in guarded_consumers]
+    for table, key in (("output_reloads.tsv", "reads"), ("output_consumer_accesses.tsv", "accesses"),
+                       ("output_consumer_flows.tsv", "flows"), ("output_consumer_frontiers.tsv", "frontiers")):
+        data[table] = [a for r in guarded_consumers for a in r[key]]
     return data
 
 
@@ -351,6 +375,11 @@ def render(repo, parent, out):
     summary["word_outputs"] = dict(sorted(Counter(r["status"] for r in data["word_outputs.tsv"]).items()))
     summary["forwarded_word_outputs"] = len(data["forwarded_word_outputs.tsv"])
     summary["word_output_argument_kinds"] = dict(sorted(Counter(r["kind"] for r in data["word_output_arguments.tsv"]).items()))
+    summary["output_consumers"] = dict(sorted(Counter(r["status"] for r in data["output_consumers.tsv"]).items()))
+    summary["output_reloads"] = len(data["output_reloads.tsv"])
+    summary["output_consumer_frontiers"] = dict(sorted(Counter(r["kind"] for r in data["output_consumer_frontiers.tsv"]).items()))
+    summary["terminal_outputs"] = dict(sorted(Counter(r["status"] for r in data["terminal_outputs.tsv"]).items()))
+    summary["forwarded_terminal_outputs"] = len(data["forwarded_terminal_outputs.tsv"])
     link.write_json(out / "summary.json", summary)
     # These files are newly produced output, not input artifacts. Do not seal
     # the incomplete directory before its manifest has been written.

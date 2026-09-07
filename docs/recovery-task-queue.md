@@ -1689,6 +1689,15 @@ All 607 tests / Java neutral contracts, independent report replay and the exact
 339-file game-source reuse check pass; existing effect/return tables and all
 accepted Program/corpus/source/snapshot identities remain unchanged.
 
+The next output-layer proof distinguishes seven guarded reloads from a complete
+caller lifetime: eleven call/escape frontiers remain. One terminal object-word
+output and four wrappers satisfy null-only identity, exact zero-status write
+and private-epilogue ordering; the index output correctly refuses because work
+follows its store. The next bounded implementation is a proof-bound scratch
+word/copy-back adapter, with exact caller markup and alias/order controls.
+No public type, Program change or compiler-error reduction follows from these
+audit facts alone.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

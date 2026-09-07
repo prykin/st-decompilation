@@ -1,0 +1,5 @@
+"function"	"callsite"	"target"	"anchor"	"offset"	"width"	"access"	"register"	"output_callsite"	"load"	"stack_offset"
+"006E3DD0"	"006E3E5F"	"006E3A70"	"006E3E62"	"12"	"4"	"read"	"ECX"	"006E3E49"	"006E3E5F"	"-12"
+"006E3DD0"	"006E3E76"	"006E3A70"	"006E3E7A"	"0"	"4"	"read"	"ECX"	"006E3E49"	"006E3E76"	"-12"
+"006E56B0"	"006E56D8"	"006E5360"	"006E56E5"	"0"	"4"	"read"	"ECX"	"006E56CF"	"006E56D8"	"-4"
+"006E5970"	"006E5A2E"	"006E5360"	"006E5A32"	"0"	"4"	"read"	"ECX"	"006E5A06"	"006E5A2E"	"-12"

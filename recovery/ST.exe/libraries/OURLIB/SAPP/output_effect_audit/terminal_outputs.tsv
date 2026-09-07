@@ -1,0 +1,3 @@
+"function"	"stack_offset"	"status"	"store"	"width"	"suffix"	"returns"	"commit_return"	"reason"
+"006E3450"	"12"	"review"	"006E3497"	""	"006E3499"	""	""	"observable/unknown work follows the output store; delayed writeback is not proved equivalent"
+"006E3450"	"16"	"proved_terminal_word_output"	"006E34A3"	"4"	"006E34A5|006E34A6|006E34A7|006E34A9|006E34AA|006E34AB"	"006E34AB"	"0x00000000"	"one exact write-only output store, null-only address tests and zero-return discriminator; all following instructions only restore the independently proved private frame or define volatile constants; eligible proof prerequisite, not a caller adapter or public output type"

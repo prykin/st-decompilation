@@ -16,7 +16,7 @@ from st_x86_result_uses import GPRS, NUMBER, access_width, mentioned
 def analyze(function, rows, stack_offset, budget=20000, *, isolated_frame=False):
     result = dict(function=function, storage=f"stack:{stack_offset}", status="review",
                   loads=[], accesses=[], transfers=[], conflicts=[], returns=[], forwarded_returns=[], states=0,
-                  domain="unknown", reason="")
+                  domain="unknown", comparisons=[], reason="")
     # Opt-in only: the independent saved-frame proof excludes private frame
     # escape and explicit incoming-slot writes. It does not equate two heap
     # reloads across a store, or prove any pointee / output value domain.
@@ -38,7 +38,7 @@ def analyze(function, rows, stack_offset, budget=20000, *, isolated_frame=False)
     # Child identities only establish that a transported word is an address;
     # they never propagate a recursive type or equate successive heap reloads.
     todo = deque([(function, frozenset(), frozenset(), True, False)])
-    seen, loads, accesses, transfers, failures, returns, forwards = set(), set(), set(), set(), set(), set(), set()
+    seen, loads, accesses, transfers, failures, returns, forwards, comparisons = (set() for _ in range(8))
     while todo:
         key = todo.popleft()
         if key in seen:
@@ -137,6 +137,7 @@ def analyze(function, rows, stack_offset, budget=20000, *, isolated_frame=False)
                     elif not (copied or copied_child or overwrite or zero or equal or null or op == "POP" and args[0] in GPRS):
                         raise ValueError("scalar/partial/arithmetic/stack escape of incoming pointer word")
                     if equal or null:
+                        comparisons.add((at, "null" if null else "equality"))
                         follow = code.get(row["fallthrough"], {})
                         if follow.get("mnemonic") not in {"JZ", "JNZ", "JE", "JNE"}:
                             raise ValueError("incoming address comparison has no exact adjacent equality consumer")
@@ -168,6 +169,7 @@ def analyze(function, rows, stack_offset, budget=20000, *, isolated_frame=False)
                   for a, l, o, w, k in sorted(accesses)],
                   transfers=[dict(anchor=a, source=s, destination=d) for a, s, d in sorted(transfers)],
                   conflicts=[dict(anchor=a, reason=r) for a, r in sorted(failures)],
+                  comparisons=[dict(anchor=a, kind=k) for a, k in sorted(comparisons)],
                   returns=sorted(returns), forwarded_returns=sorted(forwards), states=len(seen))
     if not failures and loads and returns and any(a[1] == 1 for a in accesses):
         result.update(status="proved_opaque_pointer_domain", domain="address_of_pointer_storage" if

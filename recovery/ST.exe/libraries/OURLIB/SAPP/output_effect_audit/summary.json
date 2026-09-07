@@ -32,6 +32,7 @@
   "diagnostic_rows": 14,
   "entry_register_contracts": 12,
   "forwarded_pointer_returns": 1,
+  "forwarded_terminal_outputs": 4,
   "forwarded_word_outputs": 6,
   "frame_contracts": {
     "proved_frame_contract": 3,
@@ -45,6 +46,16 @@
   "missing_callers": 0,
   "mode": "machine_effect_audit",
   "mutation_enabled": false,
+  "output_consumer_frontiers": {
+    "call_before_reload": 4,
+    "call_boundary": 5,
+    "storage_escape": 2
+  },
+  "output_consumers": {
+    "guarded_reload_witnesses": 6,
+    "review": 2
+  },
+  "output_reloads": 7,
   "return_accesses": 12,
   "return_consumers": {
     "closed_register_slice": 6,
@@ -66,6 +77,10 @@
     "zero_word": 1
   },
   "stores": 5,
+  "terminal_outputs": {
+    "proved_terminal_word_output": 1,
+    "review": 1
+  },
   "volatile_entry_kills": 1,
   "word_output_argument_kinds": {
     "null": 2,
