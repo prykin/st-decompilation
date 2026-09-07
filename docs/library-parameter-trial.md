@@ -141,8 +141,9 @@ not a semantic array or containing record.
 
 Candidate names derive from machine anchor/register/kind. Machine definitions
 and Ghidra symbol-mapping points are recorded separately: a branch-associated
-SSA copy is not itself a register definition. Protected or pre-existing Listing
-locals are never replaced. Every attempted local must reappear with the exact
+SSA copy is not itself a register definition. Register/hash probes never
+replace pre-existing Listing locals. The separate stack-cell proof below may
+refine only one exact DEFAULT undefined word. Every attempted local must reappear with the exact
 type at the required anchor in a fresh decompile; merely persisting its name
 does not count. Failure aborts the coupled transaction and compares the
 restored semantic fingerprint, in addition to the runner's project-byte guard.
@@ -173,6 +174,54 @@ pass, but address-only stack cells still become generic arrays. No private
 candidate is persisted and no new compiler acceptance is claimed. The next
 proof must separate exact stack-cell contents/extent from neighboring count
 and payload storage, and resolve every actual call/escape at that root.
+
+## Complete private stack-cell control
+
+The coupled probe now includes `stack_cells.tsv` and `stack_switches.tsv`.
+Four address-only DEFAULT stack objects are independently proved as one
+pointer-bearing machine word each, not as pointer arrays or public records.
+Every High address root must match a physical `LEA`, and every use must be an
+exact argument to a closed first-word pointer-cell or zero-word helper. Direct
+scalar/partial accesses, adjusted addresses, unknown escapes, ambiguous joins,
+ESP-indexed aliases and all concrete/protected/overlapping locals refuse the
+whole proposal. Neighboring count and payload words remain unchanged.
+
+The outgoing-argument proof distinguishes exact fixed-address image cells
+from stack storage using the accepted Program memory map. Intervening local
+stores are transparent only when complete machine stack coordinates put their
+full span outside the outgoing argument range. Closed recursive frame contracts
+prove only balanced stack/EBP preservation if the call returns; they do not
+recursively infer a return type. Unknown calls or conflicting joins destroy the
+coordinates.
+
+Two byte-remapped switches previously prevented a complete stack-coordinate
+proof. Their unsigned bound, unique predecessor slice, zero-extended selector,
+all selector bytes and every selected target word now establish the complete
+in-function edge set. Existing jump references are checked against that set,
+not used as completeness evidence. The exact used corpus byte files are bound
+in the plan, and Java independently rereads their immutable Program spans
+before mutating anything. No switch override is installed.
+
+Ghidra preserves the DEFAULT source of an existing local's name when its type
+changes. The gate therefore requires that unchanged name provenance, the exact
+four-byte stack storage, and the fresh `void *` declaration/complete PTRSUB
+name family. It does not invent an ANALYSIS name merely to label a type change.
+
+The complete four-parameter/nine-private-local control now passes structural,
+whole-declaration, physical-type, ABI-fixture, call/return-anchor and per-address
+readability checks over the 54-function boundary. The four former stack-array
+regressions are gone. The trial still rolls back and explicitly reports
+`abi_accepted=false`, `compiler_checked=false`: full shared game/library source
+controls remain mandatory before any persistent promotion. Accepted SAPP debt
+is still 19 errors / 64 warnings, and no `.lib` archive is claimed.
+
+This checkpoint passes 492 public tests, all 127 Java sources, and actual
+Ghidra provider execution. A confirming run reproduces all 122 before/after
+payloads and the exact candidate semantic fingerprint
+`0ad2254f9399b52f7701dd2870108e6209f3329df23a83075667b1bfe4d81f6a`;
+both runs restore the accepted Program and exact project bytes. This candidate
+fingerprint is not a published checkpoint. The accepted 339-file source inventory remains
+byte-identical and reusable; no accepted Program/corpus/source was regenerated.
 
 Validation for this tooling checkpoint: 467 public tests, compilation of all
 127 Java sources, actual Ghidra execution, exact semantic/project-byte rollback,

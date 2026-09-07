@@ -32,7 +32,7 @@ public final class STLibraryPrivateParameterTrial extends STLibraryParameterTria
     }
     @Override protected String schema() { return "st-library-private-parameter-trial-v1"; }
     @Override protected List<String> planFiles() {
-        return List.of("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv", "private_locals.tsv");
+        return List.of("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv", "private_locals.tsv", "stack_cells.tsv", "stack_switches.tsv");
     }
     private static String key(Varnode node) {
         PcodeOp def = node.getDef();
@@ -80,6 +80,7 @@ public final class STLibraryPrivateParameterTrial extends STLibraryParameterTria
         return found;
     }
     @Override protected void applyProposals(List<Map<String, String>> proposals) throws Exception {
+        verifyStackSwitches();
         super.applyProposals(proposals);
         List<Map<String, String>> rows = STLibraryScope.rows(Path.of(getScriptArgs()[0]).resolve("private_locals.tsv"));
         Map<String, List<Map<String, String>>> byFunction = new TreeMap<>();
@@ -194,5 +195,98 @@ public final class STLibraryPrivateParameterTrial extends STLibraryParameterTria
             }
         }
         Files.writeString(Path.of(getScriptArgs()[1]).getParent().resolve("private_attachments.tsv"), String.join("\n", report) + "\n");
+        applyStackCells();
+    }
+    private void verifyStackSwitches() throws Exception {
+        Set<String> selected = new HashSet<>();
+        for (var row : STLibraryScope.rows(Path.of(getScriptArgs()[0]).resolve("stack_cells.tsv"))) selected.add(row.get("function"));
+        for (var row : STLibraryScope.rows(Path.of(getScriptArgs()[0]).resolve("stack_switches.tsv"))) {
+            Function function = getFunctionAt(toAddr(row.get("function")));
+            if (!selected.contains(row.get("function")) || function == null || !"trial_only".equals(row.get("status")))
+                throw new IllegalStateException("Finite table proof leaves the selected stack-cell surface");
+            for (String anchor : row.get("machine_anchors").split("\\|"))
+                if (!function.getBody().contains(toAddr(anchor)) || getInstructionAt(toAddr(anchor)) == null)
+                    throw new IllegalStateException("Finite switch lost an exact containing instruction");
+            for (String prefix : List.of("selector", "table")) {
+                var start = toAddr(row.get(prefix + "_address"));
+                byte[] expected = HexFormat.of().parseHex(row.get(prefix + "_hex"));
+                if (expected.length == 0 || expected.length > 4096) throw new IllegalStateException("Unbounded table bytes");
+                var block = currentProgram.getMemory().getBlock(start);
+                if (block == null || !block.isInitialized() || !block.isRead() || block.isWrite() ||
+                        !block.contains(start.addNoWrap(expected.length - 1)))
+                    throw new IllegalStateException("Finite selector/target table is not one immutable image span");
+                byte[] actual = new byte[expected.length];
+                if (currentProgram.getMemory().getBytes(start, actual) != actual.length || !Arrays.equals(actual, expected))
+                    throw new IllegalStateException("Corpus table bytes differ from authoritative Program");
+            }
+        }
+    }
+    private void applyStackCells() throws Exception {
+        Map<String, List<Map<String, String>>> grouped = new TreeMap<>();
+        for (var row : STLibraryScope.rows(Path.of(getScriptArgs()[0]).resolve("stack_cells.tsv"))) {
+            if (!"trial_only".equals(row.get("status")) || !"/void *".equals(row.get("proposed_type")) ||
+                    !"DEFAULT".equals(row.get("expected_source")) || !"0".equals(row.get("expected_first_use")) ||
+                    !Set.of("/undefined", "/undefined4").contains(row.get("expected_type")))
+                throw new IllegalStateException("Stack view is not one proved default word");
+            grouped.computeIfAbsent(row.get("function"), k -> new ArrayList<>()).add(row);
+        }
+        DataType pointer = currentProgram.getDataTypeManager().getDataType("/void *");
+        if (!grouped.isEmpty() && (pointer == null || pointer.getLength() != 4))
+            throw new IllegalStateException("Missing neutral machine pointer type");
+        List<String> report = new ArrayList<>();
+        report.add(STLibraryViewFacts.row("function", "name", "type", "storage", "status"));
+        for (var entry : grouped.entrySet()) {
+            Function function = getFunctionAt(toAddr(entry.getKey()));
+            if (function == null) throw new IllegalStateException("Missing stack-cell owner");
+            Set<Integer> offsets = new HashSet<>();
+            for (var row : entry.getValue()) {
+                int offset = Integer.parseInt(row.get("stack_offset"));
+                if (offset >= 0 || !offsets.add(offset)) throw new IllegalStateException("Invalid/duplicate stack cell");
+                Variable selected = null;
+                for (Variable local : function.getAllVariables()) {
+                    if (local.getName().equals(row.get("name"))) {
+                        if (selected != null) throw new IllegalStateException("Duplicate Listing stack name");
+                        selected = local;
+                    }
+                    if (local.isStackVariable() && local.getStackOffset() < offset + 4 &&
+                            offset < local.getStackOffset() + local.getLength() && !local.getName().equals(row.get("name")))
+                        throw new IllegalStateException("Proved stack word overlaps another Listing object");
+                }
+                if (selected == null || selected instanceof Parameter || !selected.isStackVariable() ||
+                        selected.getStackOffset() != offset || selected.getFirstUseOffset() != 0 ||
+                        selected.getSource() != SourceType.DEFAULT ||
+                        !selected.getVariableStorage().toString().equals(row.get("expected_storage")) ||
+                        !selected.getDataType().getPathName().equals(row.get("expected_type")))
+                    throw new IllegalStateException("Stale/protected stack-cell baseline");
+                for (String anchor : row.get("anchors").split("\\|")) {
+                    Instruction instruction = getInstructionAt(toAddr(anchor));
+                    if (instruction == null || !function.getBody().contains(instruction.getAddress()) ||
+                            !"LEA".equals(instruction.getMnemonicString()))
+                        throw new IllegalStateException("Missing machine stack-address anchor");
+                }
+                selected.setDataType(pointer, SourceType.ANALYSIS);
+            }
+            currentProgram.flushEvents();
+            DecompileResults result = fresh(function);
+            HighFunction high = result.getHighFunction();
+            Path diagnostic = Path.of(getScriptArgs()[1]).getParent().resolve("private-stack-cells").resolve(entry.getKey());
+            Files.createDirectories(diagnostic);
+            Files.writeString(diagnostic.resolve("decomp.c"), result.getDecompiledFunction().getC());
+            for (var row : entry.getValue()) {
+                List<HighSymbol> attached = new ArrayList<>();
+                Iterator<HighSymbol> symbols = high.getLocalSymbolMap().getSymbols();
+                while (symbols.hasNext()) {
+                    HighSymbol symbol = symbols.next();
+                    if (symbol.getName().equals(row.get("name"))) attached.add(symbol);
+                }
+                String storage = "Stack[-0x" + Integer.toHexString(-Integer.parseInt(row.get("stack_offset"))) + "]:4";
+                if (attached.size() != 1 || attached.get(0).isParameter() || attached.get(0).isGlobal() ||
+                        !attached.get(0).getDataType().getPathName().equals("/void *") ||
+                        !attached.get(0).getStorage().toString().equals(storage))
+                    throw new IllegalStateException("Stack cell did not retain its exact fresh type/storage");
+                report.add(STLibraryViewFacts.row(entry.getKey(), row.get("name"), "/void *", storage, "reattached"));
+            }
+        }
+        Files.writeString(Path.of(getScriptArgs()[1]).getParent().resolve("stack_cell_attachments.tsv"), String.join("\n", report) + "\n");
     }
 }

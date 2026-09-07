@@ -75,6 +75,47 @@ class PrivateParameterGateTests(unittest.TestCase):
             with self.assertRaises(link.InventoryError):
                 trial.local_delta(old, new, proposals)
 
+    def stack_fixture(self):
+        old = [dict(function="00001000", locals=trial.encode_variables([
+            ["local_8", "/undefined", "Stack[-0x8]:1", "DEFAULT", "0"],
+            ["neighbor", "/uint", "Stack[-0x4]:4", "USER_DEFINED", "0"]]))]
+        new = [dict(old[0], locals=trial.encode_variables([
+            ["local_8", "/void *", "Stack[-0x8]:4", "DEFAULT", "0"],
+            ["neighbor", "/uint", "Stack[-0x4]:4", "USER_DEFINED", "0"]]))]
+        cells = [dict(function="00001000", name="local_8", expected_type="/undefined",
+            expected_storage="Stack[-0x8]:1", expected_source="DEFAULT", expected_first_use="0",
+            stack_offset=-8, proposed_type="/void *", status="trial_only")]
+        return old, new, cells
+
+    def test_only_exact_default_stack_cell_is_normalized(self):
+        old, new, cells = self.stack_fixture()
+        normalized, changes = trial.stack_delta(old, new, cells)
+        self.assertEqual(normalized, old)
+        self.assertEqual(changes[0]["storage"], "Stack[-0x8]:4")
+
+    def test_stack_cell_source_storage_width_name_or_type_drift_refused(self):
+        for i, value in ((0, "renamed"), (1, "/uint *"), (2, "Stack[-0x8]:8"),
+                         (2, "Stack[-0xc]:4"), (3, "USER_DEFINED"), (4, "1")):
+            old, new, cells = self.stack_fixture()
+            rows = trial.parameters.parameter_rows(new[0]["locals"])
+            rows[0][i] = value
+            new[0]["locals"] = trial.encode_variables(rows)
+            with self.assertRaises(link.InventoryError):
+                trial.stack_delta(old, new, cells)
+        old, new, cells = self.stack_fixture()
+        cells[0]["expected_source"] = "USER_DEFINED"
+        with self.assertRaises(link.InventoryError):
+            trial.stack_delta(old, new, cells)
+
+    def test_stack_normalization_does_not_hide_unrelated_neighbor_change(self):
+        old, new, cells = self.stack_fixture()
+        rows = trial.parameters.parameter_rows(new[0]["locals"])
+        rows[1][1] = "/int"
+        new[0]["locals"] = trial.encode_variables(rows)
+        normalized, _ = trial.stack_delta(old, new, cells)
+        with self.assertRaises(link.InventoryError):
+            trial.parameters.gate(old, normalized, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,7 @@ import re
 import tempfile
 
 import st_library_private_lifetimes as private
+import st_library_stack_cells as stack_cells
 import st_library_parameter_trial as parameters
 import st_library_return_trial as trials
 import st_library_scope as scope
@@ -22,8 +23,9 @@ from sttool.snapshot import verified
 
 SCHEMA = "st-library-private-parameter-trial-v1"
 TOOLS = parameters.TOOLS + ("tools/st_library_private_parameter_trial.py",
-    "tools/st_library_private_lifetimes.py", "scripts/STLibraryPrivateParameterTrial.java")
-FILES = ("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv", "private_locals.tsv", "binding.tsv")
+    "tools/st_library_private_lifetimes.py", "tools/st_library_stack_cells.py", "tools/st_x86_stack_locations.py", "tools/st_x86_finite_tables.py",
+    "scripts/STLibraryPrivateParameterTrial.java")
+FILES = ("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv", "private_locals.tsv", "stack_cells.tsv", "stack_switches.tsv", "binding.tsv")
 
 
 def local_stage(repo, path):
@@ -37,19 +39,34 @@ def plan(repo, parent, output, neutral_control):
     scope.require_safe_output(repo, output)
     neutral_control = local_stage(repo, neutral_control)
     locals_ = private.control_candidates(repo, parent, neutral_control)
+    instructions = link.read_tsv(parent / "boundary_audit/machine/instructions.tsv")
+    high_ops = link.read_tsv(neutral_control / "trial/after/high_ops.tsv")
+    image_blocks = link.read_json(repo / "decomp/ST.exe/memory_map.json")
+    functions = {r["function"] for r in high_ops}
+    switches, _ = stack_cells.switch_evidence(repo, [r for r in instructions if r["function"] in functions], image_blocks)
+    cells = stack_cells.derive(instructions, link.read_json(neutral_control / "plan/proofs.json"), high_ops,
+        link.read_tsv(neutral_control / "trial/after/abi.tsv"),
+        link.read_tsv(neutral_control / "trial/after/breakpoints.tsv"), image_blocks, switches)
+    needed = {r["function"] for r in cells}
+    switches, switch_files = stack_cells.switch_evidence(repo, [r for r in instructions if r["function"] in needed], image_blocks)
     if not locals_:
         raise link.InventoryError("no closed private lifetime candidates")
     proposals = parameters.plan(repo, parent, output)
     selected = {r["address"] for r in link.read_tsv(output / "functions.tsv")}
     affected = {r["function"] for r in proposals} | {c.split(":")[0] for r in proposals for c in r["consumers"].split("|")}
-    if any(r["function"] not in selected & affected for r in locals_):
+    if any(r["function"] not in selected & affected for r in locals_ + cells):
         raise link.InventoryError("private lifetime expands the proved shared boundary")
     link.write_tsv(output / "private_locals.tsv", list(locals_[0]), locals_)
+    link.write_tsv(output / "stack_cells.tsv", list(cells[0]) if cells else ["function", "status"], cells)
+    link.write_tsv(output / "stack_switches.tsv", list(switches[0]) if switches else ["function", "status"], switches)
     binding = {r["key"]: r["value"] for r in link.read_tsv(output / "binding.tsv")}
     binding.update(schema=SCHEMA, neutral_control=neutral_control.relative_to(repo).as_posix(),
                    neutral_control_sha256=link.sha(neutral_control / "trial/manifest.tsv"))
     binding.update(trials.tool_bindings(repo, TOOLS))
     binding["private_locals.tsv"] = link.sha(output / "private_locals.tsv")
+    binding["stack_cells.tsv"] = link.sha(output / "stack_cells.tsv")
+    binding["stack_switches.tsv"] = link.sha(output / "stack_switches.tsv")
+    binding.update({path.relative_to(repo).as_posix(): link.sha(path) for path in switch_files})
     link.write_tsv(output / "binding.tsv", ["key", "value"], [dict(key=k, value=v) for k, v in sorted(binding.items())])
     return proposals, locals_
 
@@ -122,18 +139,56 @@ def local_delta(before, after, locals_):
     return normalized, changed
 
 
+def stack_delta(before, after, cells):
+    """Replace only the exact DEFAULT undefined stack word, not its neighbors."""
+    selected = defaultdict(dict)
+    for p in cells:
+        if p["name"] in selected[p["function"]]:
+            raise link.InventoryError("duplicate private stack cell")
+        selected[p["function"]][p["name"]] = p
+    old = {r["function"]: r for r in before}
+    normalized, changes = [], []
+    for row in after:
+        ps = selected.get(row["function"], {})
+        if not ps:
+            normalized.append(dict(row))
+            continue
+        prior = parameters.parameter_rows(old[row["function"]]["locals"])
+        current = parameters.parameter_rows(row["locals"])
+        for name, p in ps.items():
+            baseline = [name, p["expected_type"], p["expected_storage"], p["expected_source"], p["expected_first_use"]]
+            offset = int(p["stack_offset"])
+            # Variable.getSource() is the name's provenance, not an independent
+            # datatype-source field. setDataType must not rename the symbol.
+            expected = [name, "/void *", f"Stack[-0x{-offset:x}]:4", "DEFAULT", "0"]
+            if (p["status"] != "trial_only" or p["proposed_type"] != "/void *" or offset >= 0 or
+                    baseline[1] not in {"/undefined", "/undefined4"} or baseline[3:] != ["DEFAULT", "0"] or
+                    prior.count(baseline) != 1 or current.count(expected) != 1 or
+                    sum(r[0] == name for r in prior) != 1 or sum(r[0] == name for r in current) != 1):
+                raise link.InventoryError("private stack cell changed outside its exact baseline: " + row["function"] + ":" + name)
+            current[current.index(expected)] = baseline
+            changes.append(dict(function=row["function"], name=name, type="/void *", storage=expected[2]))
+        normalized.append(dict(row, locals=encode_variables(current)))
+    if set(selected) - {r["function"] for r in after}:
+        raise link.InventoryError("missing private stack function")
+    return normalized, changes
+
+
 class Contract:
     SCHEMA = SCHEMA
     machine_scope = staticmethod(parameters.machine_scope)
 
     def verify_plan(self, repo, parent, output):
         proposals, self.locals = verify_plan(repo, parent, output)
+        self.cells = link.read_tsv(output / "stack_cells.tsv")
         return proposals
 
     def gate(self, before, after, proposals):
-        normalized, changed = local_delta(before, after, self.locals)
+        stack_normalized, cells = stack_delta(before, after, self.cells)
+        normalized, changed = local_delta(before, stack_normalized, self.locals)
         result = parameters.gate(before, normalized, proposals)
-        return dict(result, private_locals=changed, policy="exact opaque entry domains plus new machine-defined private local anchors; every prior Listing local, return and physical type retained")
+        return dict(result, private_locals=changed, private_stack_cells=cells,
+            policy="exact opaque entry domains and private machine views; only individually proved DEFAULT stack cells may change; every other Listing local, return and physical type retained")
 
 
 def verify_trial(repo, parent, plan_root, candidate):
@@ -174,6 +229,30 @@ def verify_trial(repo, parent, plan_root, candidate):
                 p["kind"], family)) is not None and found[:2] == (p["binding_anchor"], p["storage"].split(":")[0])
                 for family in families if family):
                 raise link.InventoryError("fresh byte cursor lost its exact machine source/destination role")
+    stack_machine = {a: list(rows.values()) for a, rows in machine.items()}
+    stack_contracts = stack_cells.cell_contracts(link.read_json(plan_root / "proofs.json"), stack_machine)
+    traps = defaultdict(dict)
+    for row in link.read_tsv(candidate / "after/breakpoints.tsv"):
+        traps[row["function"]][row["address"].upper()] = row["continuation"].upper()
+    image_blocks = link.read_json(repo / "decomp/ST.exe/memory_map.json")
+    jumps = defaultdict(dict)
+    for row in link.read_tsv(plan_root / "stack_switches.tsv"):
+        jumps[row["function"]][row["jump"]] = row["targets"].split("|")
+    for p in contract.cells:
+        function = p["function"]
+        proof = stack_cells.family(function, private.Graph(operations[function]), stack_machine,
+            int(p["stack_offset"]), stack_contracts, traps[function], image_blocks, jumps[function])
+        # Address-only stack symbols have no Clang Varnode/HighVariable token;
+        # Ghidra renders their name on the exact PTRSUB instead. Require the
+        # complete anchored name family plus its concrete raw-C declaration,
+        # in addition to the exact Listing/Java HighSymbol attachment checks.
+        uses = [r for r in tokens if r["function"] == function and r["kind"] == "ClangVariableToken" and r["text"] == p["name"]]
+        source = (candidate / "after/functions" / function / "decomp.c").read_text()
+        if (not proof or any(proof[k] != p[k] for k in ("anchors", "calls", "transparent_stores")) or
+                {r["anchor"] for r in uses if r["anchor"]} != set(p["anchors"].split("|")) or
+                any(r["anchor"] and r["opcode"] != "PTRSUB" for r in uses) or
+                len(re.findall(r"(?m)^\s*void\s*\*\s*" + re.escape(p["name"]) + r"\s*;\s*$", source)) != 1):
+            raise link.InventoryError("private stack word lost its complete exact-address helper-use family: " + function + ":" + p["name"])
     if rejected is not None:
         raise rejected
     return result

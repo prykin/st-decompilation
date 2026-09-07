@@ -51,17 +51,22 @@ have been checked.
 
 ## Current authoritative state
 
-The new coupled `library-private-parameter-trial` derives five machine-bound
-private locals from a sealed opaque control: three byte-copy cursors and two
-word-cell traversal cursors. All five now survive fresh Ghidra decompilation;
-the complete candidate remains **rejected**, with the four address-only stack
-cell callers still worsening. Nothing is persisted; SAPP remains at 19 errors.
+The coupled `library-private-parameter-trial` now passes its complete structural
+and per-address readability control: four opaque entry parameters, three
+byte-copy cursors, two word-cell traversal cursors and four independently proved
+pointer-bearing stack words. All nine private locals survive fresh Ghidra
+decompilation. Nothing is persisted; SAPP remains at 19 errors / 64 warnings.
+This is explicitly NOT compiler/provider acceptance: shared game/library source
+controls are the next obligation before exact persistent promotion.
 Late dynamic hashes can attach only a name, and raw register definitions can
 be normalized away. The private-word probe instead uses a unique normalized
 LOAD hash before type recovery, then checks the actual final type/anchor.
-Do not count this as compiler/ABI acceptance or repeat a parameter-only pass.
-Next: exact stack-cell extent/content and full call/escape proof, including
-outgoing-stack alias checks for spills between argument PUSHes and CALL.
+The stack proof closes every address-only helper use, protects all neighboring
+and concrete/manual locals, and proves nonalias outgoing stores. Two bounded
+byte-remapped switches use complete selector/table bytes independently checked
+against immutable Program memory; no override is installed. Recursive frame
+proof proves only stack/EBP preservation, never a return type. Do not count
+this as compiler/ABI acceptance or repeat a parameter-only pass.
 See `docs/library-parameter-trial.md` for the runnable command and restrictions.
 
 The calling-convention checkpoint is committed as `ab884edbde`.

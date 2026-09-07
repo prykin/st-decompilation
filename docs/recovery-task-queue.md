@@ -1528,6 +1528,19 @@ are unchanged. Next: exact stack-cell/argument-alias proof, then complete shared
 compiler controls. A successful private attachment alone is not ABI/provider
 acceptance and does not close Q-066.
 
+The following stack-cell layer closes that structural/readability rejection.
+All four address-only locals now have complete physical-LEA/helper-use proofs
+for one pointer-bearing word; adjacent count/payload storage and protected
+locals are unchanged. Exact image-vs-stack separation, bounded stack-coordinate
+proofs and two independently byte-verified finite switches close the former
+argument-alias gaps. The coupled control passes with four opaque parameters
+and nine private local views over 54 functions. It still rolls back and has
+no compiler/provider acceptance. The accepted Program, source and 19-error
+SAPP baseline remain unchanged. Next: complete shared game/library compiler
+controls, then exact guarded promotion only if those controls also pass.
+See `docs/library-parameter-trial.md`; 492 public tests and all 127 Java sources
+pass, including an actual fresh-decompile/rollback run.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

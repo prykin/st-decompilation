@@ -124,8 +124,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
 - `library-private-parameter-trial` adds only machine-proved private lifetimes
   to that rollback control. A late High hash can retain a name while ignoring
   its type; normalized LOAD hashes must be unique and every final private
-  variable must reattach at its exact anchor with the expected type. Existing
-  Listing locals, public records and physical types remain untouched. Private
+  variable must reattach at its exact anchor with the expected type. Register
+  probes never replace existing Listing locals. A separate complete address-
+  only LEA/helper-use proof may refine one DEFAULT undefined stack word to a
+  private pointer cell, preserving its name source and all neighboring or
+  protected storage. Bounded switch bytes must be reread from immutable Program
+  memory; recursive stack-frame preservation is not return-type inference.
+  Public records and physical types remain untouched. Private
   attachment is not compiler/ABI acceptance; coupled caller regressions still
   reject the whole candidate.
 - `windows-toolchain-check --coff-only` is an SDK-free compiler fixture, not a
