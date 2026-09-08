@@ -1,6 +1,68 @@
 # Shared pointer-storage parameter trials
 
+## Domain-bounded control
+
+```sh
+caffeinate -dims docker/run.sh library-parameter-trial \
+  LIBRARY_OURLIB_SAPP pointer-cells
+```
+
+The optional `pointer-cells` mode selects only already proposed, independently
+proved `address_of_pointer_storage` arguments whose complete first-level
+accesses are offset-zero dwords. It does not select addresses, nominal types,
+or compiler diagnostics. Every ordinary protection, complete callee proof and
+recorded-caller requirement still runs before selection. `all` remains the
+default.
+
+The mode is sealed in the plan and independently replayed. Other safe domain
+proposals become `deferred_domain` rows, not accepted declarations or rejected
+evidence. All proofs, transports and the **full original caller inspection**
+remain in the control. A subsequent private-local trial inherits the exact
+sealed domain; it cannot silently reintroduce deferred parameter changes.
+This partitions an experiment, not Q-066's completion criteria: the other
+proved contradictions still require their own coupled acceptance.
+
+The first pointer-cell preflight changes only the first parameter of
+`006B98C0` and `006B9910` to the independently proved opaque address domain.
+Both node-address parameters remain visible as deferred proposals. The same
+54-function boundary passes declaration/type, ABI-fixture, exact-anchor and
+per-address readability controls **without any private-local changes**.
+Its candidate fingerprint is
+`77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2`;
+this is a rollback-only experiment, not the accepted Program.
+
+Compilation must cover both parts of that boundary: 22 game bodies and 32
+library bodies. The latter include the original 26-member SAPP selection plus
+six affected callers outside it (one SAPP, two DDX and three SND bodies).
+Those callers are inspection/acceptance controls, not expanded mutation or
+startup-library membership. A successful whole-game compile alone cannot
+accept this parameter change.
+
+`affected_compiler_coverage.tsv` partitions the complete sealed inspection
+against both genuine phase corpora. It rejects missing/duplicate functions,
+changed or ambiguous `LIBRARY_*` ownership and omitted selection members.
+The associated JSON binds the plan, selection, trial and phase manifests; its
+status is explicitly `partitioned_not_compiled` until separate compiler controls
+cover every retained library body. Current signatures cannot supply ownership.
+
 ## Full game compiler control
+
+When the **parameter-only** preflight already passes, use its actual sealed
+staging directory with:
+
+```sh
+caffeinate -dims docker/run.sh library-parameter-source-trial \
+  LIBRARY_OURLIB_SAPP .st-local/library-parameter-trial.CONTROL
+```
+
+This control independently replays the preflight, keeps its exact domain and
+proposal set, and requires the full-source candidate Program fingerprint to
+match that same passing experiment. It does not run the private-local planner
+or generate empty substitute private proofs. Both source-control facades share
+`STLibrarySourceControl` for isolated exports and exact failure-time High/CFG
+capture, while retaining their distinct parameter/private mutation paths.
+The underlying corpus-seal schema retains its historical private-source name;
+it binds the actual parameter plan and controller, not a claim of private types.
 
 After the coupled private-local proof, run the separate rollback-only control:
 
@@ -27,10 +89,21 @@ performed by this adapter. Extra, missing, changed and symlinked files refuse
 the control. Independent library projections are not game payloads.
 
 `game_controls_passed` still does **not** mean ABI/provider acceptance or grant
-persistence: every affected quarantined library body needs its own complete
-compiler control as well. The 54-function boundary includes library callers
-outside the original 26 SAPP members, so testing only those 26 members is not
-complete coverage. All controls and failures remain in ignored local staging.
+persistence. The runner then invokes `st_library_parameter_compile.py` for
+every affected library body, preserving its actual `LIBRARY_*` family. The
+ordinary source writer receives each genuine phase's declarations and exact
+raw/High inputs, not the original selection relabelled as a wider export.
+Its original 26-member reference manifest remains intact; a separate
+`shared_boundary_control` manifest records all 32 library inputs and their
+owners. The game compiler's complete source and diagnostic artifacts are sealed
+and rechecked before this stage starts.
+
+The original selection must reproduce its accepted diagnostic multiset;
+all affected bodies must have nonincreasing per-address errors, warnings and
+readability, with unchanged physical/global/runtime declarations. The extra
+caller TUs get explicit before/after controls rather than being omitted.
+No provider, public ABI or persistent application is accepted by this gate.
+All controls and failures remain in ignored local staging.
 
 The first full-corpus control rejects the previously structurally passing
 private candidate. The before export reuses all 10,407 function records and

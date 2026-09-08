@@ -33,7 +33,7 @@ info	quality:raw_pointer_offset	1103	1103	0	ok	policy=nonincreasing; blocking=fa
 info	quality:return_width_artifact	261	261	0	ok	policy=nonincreasing; blocking=true
 info	quality:stack_slot_reuse	462	462	0	ok	policy=nonincreasing; blocking=false
 info	quality:string_based_aggregate_address	16	16	0	ok	policy=nonincreasing; blocking=false
-info	quality:undefined_type	14577	14577	0	ok	policy=nonincreasing; blocking=false
+info	quality:undefined_type	14541	14541	0	ok	policy=nonincreasing; blocking=false
 info	quality:unresolved_register_input	362	362	0	ok	policy=nonincreasing; blocking=true
 info	readability_by_function:raw_indirect_call	459	459	0	ok	policy=per-address nonincreasing; cross-function compensation forbidden
 info	readability_by_function:unresolved_register_input	362	362	0	ok	policy=per-address nonincreasing; cross-function compensation forbidden

@@ -602,12 +602,9 @@ int __thiscall STBoatC::GetMessage(STBoatC *this,STMessage *message)
     uVar3 = this_00->field_0062;
     puVar33 = this_00->field_05A6 + 0x1a;
     psVar39 = &this_00->field_0034;
-    for (iVar30 = 0x17; iVar30 != 0; iVar30 = iVar30 + -1) {
-      *(undefined4 *)psVar39 = *(undefined4 *)puVar33;
-      puVar33 = puVar33 + 2;
-      psVar39 = psVar39 + 2;
-    }
-    *psVar39 = *puVar33;
+    memmove(psVar39, puVar33, 0x5e); /* compiler REP MOVS byte copy */
+    psVar39 = psVar39 + 0x2e;
+    puVar33 = puVar33 + 0x2e;
     ((char *)psVar39)[1] = (char)puVar33[1];
     this_00->field_0076 = 0;
     this_00->field_006E = 0x2f;

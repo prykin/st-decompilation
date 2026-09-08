@@ -347,12 +347,7 @@ LAB_005f79aa:
           return;
         }
         puVar5 = this->field_02E6 + 4;
-        for (iVar4 = 10; iVar4 != 0; iVar4 = iVar4 + -1) {
-          *(undefined4 *)puVar5 = *(undefined4 *)local_24;
-          local_24 = local_24 + 2;
-          puVar5 = puVar5 + 2;
-        }
-        *puVar5 = *local_24;
+        memmove(puVar5, local_24, 0x2a); /* compiler REP MOVS byte copy */
         (&this->field_0x2a4)[this->field_02A0 * 6] = 1;
         *(undefined4 *)(&this->field_0x2a6 + this->field_02A0 * 6) = local_28;
         (&this->field_0x2a5)[this->field_02A0 * 6] = this->field_0024;

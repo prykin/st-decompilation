@@ -11529,6 +11529,7 @@
 "source/original/wlad/Tspr3d.cpp"	"g_currentExceptionFrame"	"g_currentExceptionFrame"	"U"
 "source/original/wlad/Tspr3d.cpp"	"g_overwriteContext_007ED77C"	"g_overwriteContext_007ED77C"	"U"
 "source/original/wlad/Tspr3d.cpp"	"memmove"	"memmove"	"U"
+"source/original/wlad/Tspr3d.cpp"	"memset"	"memset"	"U"
 "source/original/wlad/tc_grp.cpp"	"DAT_00808754"	"DAT_00808754"	"U"
 "source/original/wlad/tc_grp.cpp"	"_ZN10STGameObjC8vfunc_2CEv"	"STGameObjC::vfunc_2C()"	"W"
 "source/original/wlad/tc_grp.cpp"	"_ZN10STGameObjC9vfunc_100Eh"	"STGameObjC::vfunc_100(unsigned char)"	"W"

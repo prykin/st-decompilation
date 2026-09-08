@@ -1,5 +1,5 @@
 {
-  "boundary_manifest_sha256": "5e6b1d895c4ce01446189e98111a3c6b4b85a0c6cbdf977659e6b6e99ccb9f47",
+  "boundary_manifest_sha256": "2c4171971bdf6ca10e7844f9d1171c73902d523c85559a49614501d4832118e2",
   "files": {
     "call_frame_boundaries.tsv": "cb3f07fa4f9ac5a5db03f76ff696ec33f64f1e20ad4d1512ced05bfc95418b30",
     "caller_arguments.tsv": "2e849508e4d05437b884acd9a9b3fa748e769434bba7263a539db4b30624a56e",
@@ -40,6 +40,6 @@
     "word_output_arguments.tsv": "8ec0da1e6c2e54c2544a30adedd0bc6c1ebebd5e156736f32612cb39212fc34b",
     "word_outputs.tsv": "463133bb378d66b591cfccc5aa69adac5697500141cc87b4a7c8ce0baa5f2835"
   },
-  "producer_sha256": "559f731f35ddad8b4beb09dc4df9e04cc18c8b4e4e99ad389d550365cf9b8214",
+  "producer_sha256": "96a8a093dcbce1f27bc29a64a9488c2ac14dbfcd9693b434f49a9b6bddccac8c",
   "schema": "st-library-output-effects-v1"
 }

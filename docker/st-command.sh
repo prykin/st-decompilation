@@ -866,9 +866,14 @@ library_return_trial() {
     local -a plan_args=()
     case "$mode" in
         return) driver=st_library_return_trial.py; script=STLibraryReturnTrial.java ;;
-        parameter) driver=st_library_parameter_trial.py; script=STLibraryParameterTrial.java ;;
-        private-parameter|private-source|private-prefix|private-prefix-source)
-            if [[ "$mode" == private-source ]]; then
+        parameter)
+            driver=st_library_parameter_trial.py; script=STLibraryParameterTrial.java
+            plan_args=(--domain "${neutral_control:-all}")
+            ;;
+        parameter-source|private-parameter|private-source|private-prefix|private-prefix-source)
+            if [[ "$mode" == parameter-source ]]; then
+                driver=st_library_parameter_source_trial.py; script=STLibraryParameterSourceTrial.java
+            elif [[ "$mode" == private-source ]]; then
                 driver=st_library_private_source_trial.py; script=STLibraryPrivateSourceTrial.java
             elif [[ "$mode" == private-prefix-source ]]; then
                 driver=st_library_private_prefix_trial.py; script=STLibraryPrivatePrefixSourceTrial.java
@@ -906,16 +911,22 @@ library_return_trial() {
     after=$(project_tree_sha256)
     [[ "$before" == "$after" ]] || fail "project changed during rollback-only $mode trial"
     if (( status != 0 )) || grep -Eq \
-            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|PrivateParameter|PrivateSource|PrivatePrefix|PrivatePrefixSource)Trial' "$diagnostic"; then
+            'REPORT SCRIPT ERROR:|> Error running script:|ERROR.*STLibrary(Return|Parameter|ParameterSource|PrivateParameter|PrivateSource|PrivatePrefix|PrivatePrefixSource)Trial' "$diagnostic"; then
         tail -n 80 -- "$diagnostic"
         return 1
     fi
     python3 "$repo/tools/$driver" verify --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" || return
     if [[ "$mode" == return ]]; then
         python3 "$repo/tools/st_library_trial_compile.py" --repo "$repo" --scope "$scope_dir" --plan "$staging/plan" --trial "$staging/trial" --jobs "${ST_COMPILE_JOBS:-4}" || return
+    elif [[ "$mode" == parameter-source ]]; then
+        python3 "$repo/tools/st_library_parameter_compile.py" --repo "$repo" --scope "$scope_dir" --stage "$staging" || return
     fi
     echo "$mode trial staged at $staging; no persistent application"
-    [[ "$mode" == return ]] || echo "Parameter trial is NOT compiler/provider/ABI acceptance; full affected game/library source controls are still required"
+    if [[ "$mode" == parameter-source ]]; then
+        echo "Complete game/library compiler controls passed; provider/ABI acceptance and persistence remain separate"
+    elif [[ "$mode" != return ]]; then
+        echo "Parameter trial is NOT compiler/provider/ABI acceptance; full affected game/library source controls are still required"
+    fi
 }
 
 library_trial_frontier() {
@@ -1201,12 +1212,17 @@ case "$command" in
         with_project_read_lock run_logged library-return-trial library_return_trial "$1"
         ;;
     library-parameter-trial)
-        (( $# == 1 )) || fail "library-parameter-trial requires one audited LIBRARY_* tag"
-        with_project_read_lock run_logged library-parameter-trial library_return_trial "$1" parameter
+        (( $# >= 1 && $# <= 2 )) || fail "library-parameter-trial requires an audited LIBRARY_* tag and optional all/pointer-cells domain"
+        [[ "${2:-all}" == all || "${2:-all}" == pointer-cells ]] || fail "unknown parameter domain"
+        with_project_read_lock run_logged library-parameter-trial library_return_trial "$1" parameter "${2:-all}"
         ;;
     library-private-parameter-trial)
         (( $# == 2 )) || fail "library-private-parameter-trial requires an audited tag and a sealed opaque control"
         with_project_read_lock run_logged library-private-parameter-trial library_return_trial "$1" private-parameter "$2"
+        ;;
+    library-parameter-source-trial)
+        (( $# == 2 )) || fail "library-parameter-source-trial requires an audited tag and a passing parameter control"
+        with_project_read_lock run_logged library-parameter-source-trial library_return_trial "$1" parameter-source "$2"
         ;;
     library-private-source-trial)
         (( $# == 2 )) || fail "library-private-source-trial requires an audited tag and a sealed opaque control"

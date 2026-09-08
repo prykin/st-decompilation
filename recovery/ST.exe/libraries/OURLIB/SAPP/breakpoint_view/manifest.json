@@ -1,5 +1,5 @@
 {
-  "accepted_return_epoch_sha256": "620e8e311c2bb29b88b38774b47f78608f2012db153655c8a5cfedc6a004e8a2",
+  "accepted_return_epoch_sha256": "5ec56a001928ce0ded92156ef0ab920581abecccb4594dc83b6763c803f2b2fa",
   "files": {
     "baseline/abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
     "baseline/declaration_probe_diagnostics.tsv": "6526dd30ee2cc877c585f235bc686a7f48b268666bf11575b4d3301fe130e463",
@@ -43,21 +43,21 @@
     "machine/functions/006E5F00/decomp.c": "0b90b406d7158f4ebac83cf208911ed5cb073f14be97449b68482574a18f1e81",
     "machine/high_ops.tsv": "66f362cdfe4ad113b3a3f85871148ae05e6cfe56862c04c58b71b496648704b3",
     "machine/image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "machine/manifest.tsv": "335dd1bf33f8cbc46af5e4d1599ad271bcdf88e6924da8350aa597660f9a4062",
+    "machine/manifest.tsv": "b5f1b96a47d52a42be553831966430ecf96e22a446bc86cec3bc06431788ddd6",
     "machine/tokens.tsv": "88ed67ce89ef02ed76fbf911d73b3355c5aa8441b606b71c517692ee4231fd87",
     "storage_views.tsv": "03768f69f5fa9c5dc8b5e85419e2a7125f4063f053761a3738dd8133d3862422",
     "summary.json": "863803772f18905631deea09edd9a65a6a590f8b6d6d4b9502f83d3da05df541",
     "views.json": "63e828d60bc946ae94d38cc48a675a5d315a06e94f8de1693e4eabe95328e52a"
   },
-  "reference_sha256": "15af1d1e42f1e00fb467b457a9554b63de4469212bb7d8adc5a1ddfed0c92986",
+  "reference_sha256": "8492ac93938f300d6f3bfe90c0d003ea1d2d622b5087272f258afc1812e8d394",
   "schema": "st-library-breakpoints-v1",
-  "scope_sha256": "2baeb84e0f68dcfa4a2239ef7a7555d7adecb955e1703357605d40b1894dd254",
+  "scope_sha256": "5302d39e486046e70bbdef67c55b9e360626936c23685a8c2d265837e640ec43",
   "tools": {
     "config/library-breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
     "config/library-reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
     "tools/st_compile_audit.py": "84f900eb9e593566549471c8ac4708e41ad2fb42b163ba01d90cbb8d267a94ab",
-    "tools/st_library_breakpoints.py": "3ea9b99329f464ba2fdcb5b4c79fb43271af36efb9972b9b12f1ac5c92c6a4fd",
-    "tools/st_library_views.py": "3ea9b99329f464ba2fdcb5b4c79fb43271af36efb9972b9b12f1ac5c92c6a4fd",
-    "tools/st_source_tree.py": "3ea9b99329f464ba2fdcb5b4c79fb43271af36efb9972b9b12f1ac5c92c6a4fd"
+    "tools/st_library_breakpoints.py": "4335165b70530944dec4649445f51cbdb564d9b706c41c218a8e567251c8b4fd",
+    "tools/st_library_views.py": "4335165b70530944dec4649445f51cbdb564d9b706c41c218a8e567251c8b4fd",
+    "tools/st_source_tree.py": "4335165b70530944dec4649445f51cbdb564d9b706c41c218a8e567251c8b4fd"
   }
 }

@@ -51,6 +51,71 @@ have been checked.
 
 ## Current authoritative state
 
+Q-066 now has a narrower, machine-role-derived parameter preflight: only the
+two `address_of_pointer_storage` arguments with complete offset-zero dword
+accesses are selected. Their node-address partners remain `deferred_domain`,
+with all proofs and callers retained. The 54-function experiment changes the
+first parameter of `006B98C0` and `006B9910` to `void *`, changes no locals,
+and passes declaration/type/ABI/anchor/readability checks. Candidate
+`77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2`
+is **not** the accepted Program. Both full trial exports and the ABI fixture
+gate also pass, with exact semantic rollback; no compiler acceptance yet.
+
+`library-parameter-source-trial` reuses the full corpus/SSA capture and game
+compiler controls without synthesizing private-local proofs. All 136 Java
+sources compile and 119 scripts / 17 helpers load in Ghidra. The 661 Python
+contracts pass. Its first verifier incorrectly re-reserved disk space for
+already-created corpora; resource reservation is now execution-preflight-only,
+with a replay regression test. That stopped experiment has no compiler result.
+
+A separate baseline prerequisite was exposed: the current exporter folds
+previously published loops in 15 functions into `memset` / `memmove`;
+`004AD790` / `005B7540` were the first two noticed, not the complete delta.
+The unchanged-Program trial-before corpus therefore no longer reproduces the
+old accepted source payload. Refresh/accept the canonical corpus and complete
+game source/compiler controls before replaying the parameter experiment; do
+not rehash the old trial as accepted. Only `corpus-export`, not general recovery
+or parameter application, is needed for that presentation refresh. The actual
+refresh and confirming export pass with unchanged Program `c4cb73...` and
+corpus `9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4`.
+The confirming receipt has zero errors/warnings. Eight generated game TUs
+change; all 328 TUs compile with zero errors and the same 1,477 warnings, and
+the per-address compiler gate plus accepted-return epoch replay pass. Current
+game source manifest is
+`2bf6da7ec5f184f623b5f5467f5ed982ac20251a5fa18d55d4f38b4b275539d2`.
+Dependent linker/library replay passes, retaining eight SAPP errors and eleven
+representation obligations. Snapshot verification retains Program `c4cb73...`
+and packed SHA `d9af9acb...`; no new GZF is required for this text-only refresh.
+The old/new library renderer reproduces all 40 payloads across 26 TUs exactly
+on one current sealed input; only its producer identity differs.
+
+The 54-function boundary contains 22 game and **32 library bodies**, including
+six outside the original 26-member SAPP selection (one SAPP, two DDX, three
+SND). They need separate complete library compiler controls. Use each genuine
+trial phase's corpus/receipt for current declarations; the accepted pre-change
+function JSON cannot supply the after parameter signatures. Never relabel the
+original reference manifest as a 32-member export, silently widen mutation
+scope, or claim the whole-game compiler covers excluded library bodies.
+This is now implemented as a deterministic affected-coverage ledger and
+`st_library_parameter_compile.py`, automatically following the parameter-only
+full game control. Its input-only adapter keeps each original owner and both
+genuine phase receipts; the existing source writer remains the sole C++ writer.
+It checks every library TU and the original selection's frozen diagnostic
+multiset separately. No complete real 32-TU trial result is claimed yet.
+The renewed pointer-cell preflight is
+`.st-local/library-parameter-trial.heaJnG`, with trial manifest
+`5a4766c877e01392afb44f42e948714b6c2a7c4ad7583c240a90217db0e34636`.
+It again changes only two parameters, retains all 54 functions and passes
+structural/ABI/readability controls with exact rollback. Use this current
+preflight, not `.sZY3pz`, for the next `library-parameter-source-trial`.
+All 671 container contracts pass. Full source/library acceptance and persistent
+parameter application remain open; Q-066/Q-067 are not complete.
+
+Two completed expanded trials were archived and byte-compared before cleanup:
+`.st-local/archives/library-private-source-trial.39u8Pq.tar.gz` and
+`.st-local/archives/library-parameter-source-trial.x7kzHW.tar.gz`.
+Restore their trees explicitly before reusing their diagnostic evidence.
+
 Game/library source-producer separation is implemented. The game facade now
 loads its library adapter only in the explicit library mode or compatibility
 lookup. The game producer binds 16 files; library projections retain their

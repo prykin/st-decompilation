@@ -1,7 +1,10 @@
 from copy import deepcopy
 import csv
 import io
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import st_library_parameter_trial as trial
 import st_link_surface as link
@@ -20,6 +23,72 @@ def variables(values):
 
 
 class ParameterTrialTests(unittest.TestCase):
+    def cell_fixture(self):
+        f = self.fixture()
+        f[1][0]["type"] = "/uint *"
+        f[1].append(dict(f[1][0], ordinal="1", storage="Stack[0x8]:4", name="param_2", type="/int *"))
+        f[2][:] = [r for r in f[2] if r["function"] != "00001000"]
+        f[2].extend(dict(function="00001000", **r) for r in code([
+            "PUSH EBP", "MOV EBP,ESP", "MOV ECX,dword ptr [EBP + 0x8]",
+            "MOV EDX,dword ptr [ECX]", "MOV EDX,dword ptr [EDX]",
+            "MOV EAX,dword ptr [EBP + 0xc]", "MOV EDX,dword ptr [EAX]",
+            "MOV dword ptr [ECX],EDX", "XOR EAX,EAX", "POP EBP", "RET 0x8"]))
+        return f
+
+    def test_cell_domain_uses_independent_accesses_and_keeps_other_domains_visible(self):
+        _, review, proofs, transports = trial.infer(*self.cell_fixture())
+        before = deepcopy((review, proofs, transports))
+        self.assertEqual([r["status"] for r in review], ["proposed", "proposed"])
+        chosen = trial.select_domain(review, proofs, "pointer-cells")
+        self.assertEqual([r["status"] for r in chosen], ["proposed", "deferred_domain"])
+        self.assertEqual(chosen[1]["consumers"], review[1]["consumers"])
+        self.assertIn("coupled follow-up", chosen[1]["reason"])
+        self.assertEqual((review, proofs, transports), before)
+        self.assertEqual(trial.select_domain(review, proofs, "all"), review)
+
+    def test_cell_selection_cannot_promote_protected_or_unproved_rows(self):
+        _, review, proofs, _ = trial.infer(*self.cell_fixture())
+        review[0].update(status="review", reason="protected")
+        self.assertEqual(trial.select_domain(review, proofs, "pointer-cells")[0]["status"], "review")
+        for field, value in (("domain", "opaque_address"), ("status", "review"),
+                             ("pointer_cell_evidence", ""), ("storage", "ECX:4"),
+                             ("accesses", [])):
+            _, rows, facts, _ = trial.infer(*self.cell_fixture())
+            facts[0][field] = value
+            self.assertEqual(trial.select_domain(rows, facts, "pointer-cells")[0]["status"], "deferred_domain")
+        for field, value in (("offset", 4), ("width", 2)):
+            _, rows, facts, _ = trial.infer(*self.cell_fixture())
+            next(a for a in facts[0]["accesses"] if a["level"] == 1)[field] = value
+            self.assertEqual(trial.select_domain(rows, facts, "pointer-cells")[0]["status"], "deferred_domain")
+        with self.assertRaises(link.InventoryError):
+            trial.select_domain(review, proofs, "00001000")
+
+    def test_domain_plan_replays_and_preserves_all_deferred_caller_inspection(self):
+        complete, review, proofs, transports = trial.infer(*self.cell_fixture())
+        complete[1]["function"] = review[1]["function"] = "00003000"
+        complete[1]["consumers"] = review[1]["consumers"] = "00004000:00004010"
+        proofs[1]["function"] = "00003000"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp); parent = repo / "recovery/ST.exe/libraries/SAPP"; output = repo / "plan"
+            (parent / "boundary_audit").mkdir(parents=True)
+            (repo / "decomp/ST.exe").mkdir(parents=True)
+            link.write_json(parent / "boundary_audit/manifest.json", {})
+            link.write_json(repo / "recovery/ST.exe/export_receipt.json", {"program_semantic_sha256": "fixture"})
+            link.write_json(repo / "decomp/ST.exe/memory_map.json", [])
+            link.write_tsv(parent / "selection.tsv", ["address"], [dict(address="00005000")])
+            with patch.object(trial, "derive", return_value=(complete, review, proofs, transports)), \
+                 patch.object(trial.trial, "tool_bindings", return_value={}):
+                selected = trial.plan(repo, parent, output, "pointer-cells")
+                self.assertEqual(len(selected), 1)
+                self.assertEqual({r["address"] for r in link.read_tsv(output / "functions.tsv")},
+                                 {"00001000", "00002000", "00003000", "00004000", "00005000"})
+                self.assertEqual(trial.verify_plan(repo, parent, output), selected)
+                binding = link.read_tsv(output / "binding.tsv")
+                next(r for r in binding if r["key"] == "parameter_domain")["value"] = "all"
+                link.write_tsv(output / "binding.tsv", ["key", "value"], binding)
+                with self.assertRaises(link.InventoryError):
+                    trial.verify_plan(repo, parent, output)
+
     def fixture(self):
         f = dict(address="00001000", name="helper", prototype="void helper(int param_1)", signature_source="ANALYSIS",
                  convention="__stdcall", custom_storage="false", varargs="false", thunk="false")

@@ -14199,12 +14199,7 @@ LAB_0044326c:
             /* ST_CALLSITE[00443348]: CALL 0x004024cd; direct=004024CD STGameObjC::sub_0048DC90 */
             psVar7 = STPointerBoundaryCast<short *>(st::fn_004024CD(this_00,local_19c));
             psVar19 = local_158;
-            for (iVar11 = 0x10; iVar11 != 0; iVar11 = iVar11 + -1) {
-              *(undefined4 *)psVar19 = *(undefined4 *)psVar7;
-              psVar7 = psVar7 + 2;
-              psVar19 = psVar19 + 2;
-            }
-            *psVar19 = *psVar7;
+            memmove(psVar19, psVar7, 0x42); /* compiler REP MOVS byte copy */
             uVar16 = local_3c;
             if ((local_152 == -1) || (local_148 == -1)) goto cf_common_join_004435CD;
             /* ST_PSEUDO[call_clobber_piece]: candidate volatile-register merge after CALL: split the partial-register lifetime */

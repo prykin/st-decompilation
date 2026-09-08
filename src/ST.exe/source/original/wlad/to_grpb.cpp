@@ -3338,12 +3338,8 @@ int __thiscall st::fn_0049C210(STGroupBoatC *this,int param_1)
           /* ST_CALLSITE[0049C8AF]: CALL 0x004024cd; direct=004024CD STGameObjC::sub_0048DC90 */
           psVar6 = STPointerBoundaryCast<short *>(st::fn_004024CD(reinterpret_cast<STGameObjC *>(this_01),local_100));
           psVar16 = local_78;
-          for (iVar7 = 0x10; iVar7 != 0; iVar7 = iVar7 + -1) {
-            *(undefined4 *)psVar16 = *(undefined4 *)psVar6;
-            psVar6 = psVar6 + 2;
-            psVar16 = psVar16 + 2;
-          }
-          *psVar16 = *psVar6;
+          memmove(psVar16, psVar6, 0x42); /* compiler REP MOVS byte copy */
+          iVar7 = 0;
           if ((local_3e == 6) || (local_3e == 0xe)) break;
           if (local_1c == 1) {
             if (local_72 != -1) {
@@ -3462,12 +3458,9 @@ int __thiscall st::fn_0049CD30(STGroupBoatC *this,int param_1)
     local_24->field_0065 = 0;
     psVar11 = reinterpret_cast<short *>(&local_24->field_0137);
     psVar13 = &local_24->field_0276;
-    for (iVar8 = 7; iVar8 != 0; iVar8 = iVar8 + -1) {
-      *(undefined4 *)psVar13 = *(undefined4 *)psVar11;
-      psVar11 = psVar11 + 2;
-      psVar13 = psVar13 + 2;
-    }
-    *psVar13 = *psVar11;
+    memmove(psVar13, psVar11, 0x1e); /* compiler REP MOVS byte copy */
+    psVar13 = psVar13 + 0xe;
+    psVar11 = psVar11 + 0xe;
     ((char *)psVar13)[1] = (char)psVar11[1];
     local_20 = g_playSystem_00802A38->field_00E4;
     local_44 = local_24->field_0137;
@@ -9207,12 +9200,10 @@ undefined4 * __thiscall st::fn_004A4F10(STGroupBoatC *this,int *param_1)
   STField<short>(puVar6,0x27f) = local_14->field_0274;
   psVar9 = &local_14->field_0276;
   psVar13 = (short *)((int)puVar6 + 0x281);
-  for (iVar5 = 7; iVar5 != 0; iVar5 = iVar5 + -1) {
-    *(undefined4 *)psVar13 = *(undefined4 *)psVar9;
-    psVar9 = psVar9 + 2;
-    psVar13 = psVar13 + 2;
-  }
-  *psVar13 = *psVar9;
+  memmove(psVar13, psVar9, 0x1e); /* compiler REP MOVS byte copy */
+  psVar13 = psVar13 + 0xe;
+  psVar9 = psVar9 + 0xe;
+  iVar5 = 0;
   ((char *)psVar13)[1] = (char)psVar9[1];
   puVar6[0xa8] = *(undefined4 *)&local_14->field_0295;
   *(short *)(puVar6 + 0xa9) = local_14->field_0299;
@@ -9984,12 +9975,9 @@ void __thiscall st::fn_004A67A0(STGroupBoatC *this,undefined4 *param_1)
   local_8->field_0274 = STField<short>(local_c,0x27f);
   psVar10 = (short *)((int)local_c + 0x281);
   psVar12 = &local_8->field_0276;
-  for (iVar7 = 7; iVar7 != 0; iVar7 = iVar7 + -1) {
-    *(undefined4 *)psVar12 = *(undefined4 *)psVar10;
-    psVar10 = psVar10 + 2;
-    psVar12 = psVar12 + 2;
-  }
-  *psVar12 = *psVar10;
+  memmove(psVar12, psVar10, 0x1e); /* compiler REP MOVS byte copy */
+  psVar12 = psVar12 + 0xe;
+  psVar10 = psVar10 + 0xe;
   ((char *)psVar12)[1] = (char)psVar10[1];
   uVar1 = local_c[0xa8];
   local_8->field_0295 = (short)uVar1;

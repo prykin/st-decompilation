@@ -1,7 +1,7 @@
 {
-  "accepted_receipt_sha256": "c92cdd501c88b1404fe95d6ee1f73893027e592133ad675dac0c03068e245a15",
+  "accepted_receipt_sha256": "22434fa5e0e54a3930251b5d87a34637fb207942ddf36ec41b66d9be350f1113",
   "accepted_snapshot_sha256": "dfb1355abf5557d5ac231edd21e54511ca03a9f59d12ae5473445d315da5b192",
-  "accepted_source_sha256": "35b0ea5fa1d7aec0d9c73b0bb39122a46a862bc33ef1f8b2895ecc5632eacdf6",
+  "accepted_source_sha256": "2bf6da7ec5f184f623b5f5467f5ed982ac20251a5fa18d55d4f38b4b275539d2",
   "applied_manifest_sha256": "c83625f79384eaf1387a9e714bcee1d5303f2eb7aa37ad8826ea28d3286dd010",
   "candidate_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
   "compiler_control_argument_transitions": [
@@ -224,8 +224,8 @@
   },
   "game_compile_controls": {
     "after": {
-      "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
-      "summary.json": "4c0de121d4576035749ed22046c5524ab8137ec0c6726ae8d58c5ab6c30bb9ac"
+      "issues.jsonl": "6cade2039942853c40766036d2b93eda3495182aeafa50e33224eb3bcb4b9c58",
+      "summary.json": "25f3a64071261c74fd48e934c6b38eb112978605c9c78e1e3d7e32b222829df2"
     },
     "before": {
       "issues.jsonl": "89f94f13aece63499a5f0cba0613f97c98b5746fede0fb66a6203d87dad4dcc7",
@@ -239,7 +239,7 @@
   "library_abi_accepted": false,
   "predecessor_program": "03c7a704cf53b541b1a04f45b46defa235c3ddcbf83e6ad40348b38c6383ce64",
   "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
-  "producer_sha256": "6f8e3d5d66c072234170fac214cbba4a335500e47a1d2c353ac547f33f8f24fb",
+  "producer_sha256": "6b93797f26d70a15467c69d296d4b7d6cd7638b6b16f5be6b4bf82b57bf96e75",
   "reason": "exact independently rederived return delta; retain predecessor debt unchanged; ordinary per-address gates remain mandatory",
   "returns": [
     {

@@ -120,6 +120,23 @@ Library projections remain separate trees with their own receipts and debt
 gates. Rebuild changed producer-bound library reports through their writers;
 never edit their hashes to silence stale-proof checks.
 
+The same equivalence command accepts library reference/control manifests using
+the full library producer profile. Their `audit/summary.json` has no producer
+field and must stay byte-identical; it receives no metadata exemption. Both
+versions must use the same inputs, projection mode, membership and ownership.
+Generate an old implementation and its candidate against one current sealed
+scope; an unrelated corpus rebind cannot substitute for that comparison.
+
+For a renderer-only library change, `st_library_renderer_equivalence.py`
+accepts a retained baseline `tools/` tree under `.st-local/` and a fresh ignored
+output directory. It requires the complete producer closure to differ only in
+`sttool/source/library.py`. Current verified input readers serve both versions;
+the old renderer receives the independently derived identity of its actual
+old-module/identical-shared-code combination. Missing or changed shared
+dependencies refuse the experiment. This avoids loading stale input validators
+merely to compare a renderer, without rebinding a receipt or weakening payload
+equivalence. The completed control retains all 40 library payloads / 26 TUs.
+
 An intentional restoration of an omitted calling convention is not byte
 equivalence. Use the separate [source ABI transport gate](source-abi-transport.md)
 to prove only exact metadata-bound attribute insertions, then the full compiler

@@ -5421,16 +5421,7 @@ switchD_00534835_caseD_1:
             *pbVar19 = DAT_0080874d;
             puVar23 = local_20;
             pbVar19 = pbVar19 + uVar22;
-            for (uVar20 = local_18 >> 2; uVar20 != 0; uVar20 = uVar20 - 1) {
-              *(undefined4 *)pbVar19 = *(undefined4 *)puVar23;
-              puVar23 = puVar23 + 2;
-              pbVar19 = pbVar19 + 4;
-            }
-            for (uVar22 = local_18 & 3; uVar22 != 0; uVar22 = uVar22 - 1) {
-              *pbVar19 = (byte)*puVar23;
-              puVar23 = (ushort *)((int)puVar23 + 1);
-              pbVar19 = pbVar19 + 1;
-            }
+            memmove(pbVar19, puVar23, local_18); /* compiler REP MOVS byte copy */
             /* ST_CALLSITE[005358AE]: CALL 0x00403c33; direct=00403C33 STPlaySystemC::sub_0054EDF0 */
             st::fn_00403C33
                       (g_playSystem_00802A38,(undefined4 *)0x32,local_14,1,local_18 + local_8 * 2);

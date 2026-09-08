@@ -14646,6 +14646,7 @@
 {"address": "005B7540", "detail": "assignment local_10: explicit pointer view undefined * -> short *", "kind": "exact_pointer_boundary_cast"}
 {"address": "005B7540", "detail": "assignment local_10: explicit pointer view undefined * -> short *", "kind": "exact_pointer_boundary_cast"}
 {"address": "005B7540", "detail": "assignment local_8: explicit pointer view uint * -> MMsgTy_Record_00BC_01FB *", "kind": "exact_pointer_boundary_cast"}
+{"address": "005B7540", "detail": "assignment pMVar15: explicit pointer view byte * -> MMsgTy_Record_00BC_01FB *", "kind": "exact_pointer_boundary_cast"}
 {"address": "005B7540", "detail": "assignment pSVar3: unresolved field word -> SpriteClassTyVTable *", "kind": "exact_pointer_boundary_cast"}
 {"address": "005B7540", "detail": "assignment pcVar11: explicit pointer view undefined4 * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "005B7540", "detail": "assignment puVar14: explicit pointer view undefined4 * -> byte *", "kind": "exact_pointer_boundary_cast"}
@@ -27220,8 +27221,6 @@
 {"address": "00489950", "detail": "RecoveredRecord_00489950_C0CE8121 * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "004AD1F0", "detail": "AnonPointee_STT3DSprC_0020 * unnamed byte address +0x1", "kind": "unnamed_record_byte_address"}
 {"address": "004AD1F0", "detail": "AnonPointee_STT3DSprC_0020 * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
-{"address": "004AD790", "detail": "RecoveredRecordView_004AD790_D4DB5A31 * unnamed byte address +0x1", "kind": "unnamed_record_byte_address"}
-{"address": "004AD790", "detail": "RecoveredRecordView_004AD790_D4DB5A31 * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "004D11D0", "detail": "TLOEmbryoTy * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "00505960", "detail": "AnonShape_00505960_269BEFC9 * unnamed byte address +0x6", "kind": "unnamed_record_byte_address"}
 {"address": "0052AB40", "detail": "RecoveredRecord_0052AB40_8E5CB246 * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
@@ -27257,7 +27256,6 @@
 {"address": "005A4350", "detail": "RecoveredRecord_0055C050_16147770 * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "005AA2C0", "detail": "FSGSTy_Record_00BC_01FB * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "005B2790", "detail": "ChooseMapTy_Record_00BC_01FB * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
-{"address": "005B7540", "detail": "MMsgTy_Record_00BC_01FB * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "005B87D0", "detail": "MMsgTy_Record_00BC_01FB * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "005B95B0", "detail": "MMsgTy_Record_00BC_01FB * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}
 {"address": "005BD2E0", "detail": "PrividerTy_Record_00BC_01FB * unnamed byte address +0x4", "kind": "unnamed_record_byte_address"}

@@ -277,11 +277,9 @@ LAB_005b7655:
             do {
               psVar7 = local_10;
               pMVar15 = local_8;
-              for (iVar10 = 9; iVar10 != 0; iVar10 = iVar10 + -1) {
-                pMVar15->field_0000 = *(undefined4 *)psVar7;
-                psVar7 = (short *)((int)psVar7 + 4);
-                pMVar15 = (MMsgTy_Record_00BC_01FB *)&pMVar15->field_0x4;
-              }
+              memmove(pMVar15, psVar7, 0x24); /* compiler REP MOVS byte copy */
+              pMVar15 = (MMsgTy_Record_00BC_01FB *)((byte *)pMVar15 + 0x24);
+              psVar7 = psVar7 + 0x12;
               *(short *)&pMVar15->field_0000 = *psVar7;
               STField<undefined1>(pMVar15,0x2) = STField<undefined1>(psVar7,2);
               if (local_8->field_0000 != 0) {

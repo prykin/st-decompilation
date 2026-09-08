@@ -28,6 +28,7 @@ from st_x86_result_uses import direct_call
 from sttool.snapshot import verified
 
 SCHEMA = "st-library-parameter-trial-v1"
+DOMAINS = ("all", "pointer-cells")
 TOOLS = trial.TOOLS + ("tools/st_library_parameter_trial.py", "tools/st_x86_parameter_domains.py",
                        "tools/st_x86_memory_effects.py", "tools/st_x86_result_uses.py",
                        "tools/st_x86_call_arguments.py", "scripts/STLibraryParameterTrial.java")
@@ -172,18 +173,56 @@ def derive(repo, parent):
                  link.read_json(repo / "decomp/ST.exe/memory_map.json"))
 
 
-def plan(repo, parent, output):
+def select_domain(review, proofs, domain):
+    """Bound a rollback experiment by a proved role, never an address/type name.
+
+    Selection cannot turn review into permission. Keep deferred proposals and
+    their complete proof/caller inventory visible for the subsequent coupled
+    work; this mode is not a declaration that the omitted domains are correct.
+    """
+    if domain not in DOMAINS:
+        raise link.InventoryError("unknown parameter domain: " + str(domain))
+    if domain == "all":
+        return review
+    cells = set()
+    for proof in proofs:
+        root = [a for a in proof.get("accesses", ()) if a["level"] == 1]
+        if (proof.get("status") == "proved_opaque_pointer_domain" and
+                proof.get("domain") == "address_of_pointer_storage" and
+                proof.get("pointer_cell_evidence") and root and
+                all(a["offset"] == 0 and a["width"] == 4 for a in root)):
+            storage = re.fullmatch(r"stack:([0-9]+)", proof.get("storage", ""))
+            if storage:
+                cells.add((proof["function"], int(storage[1])))
+    return [dict(row, status="deferred_domain", reason=row["reason"] +
+                 "; outside this exact pointer-cell experiment; retained for coupled follow-up")
+            if row["status"] == "proposed" and (row["function"], int(row["stack_offset"])) not in cells
+            else dict(row) for row in review]
+
+
+def plan_domain(output):
+    binding = {r["key"]: r["value"] for r in link.read_tsv(output / "binding.tsv")}
+    domain = binding.get("parameter_domain", "all")
+    if domain not in DOMAINS:
+        raise link.InventoryError("unknown sealed parameter domain")
+    return domain
+
+
+def plan(repo, parent, output, domain="all"):
     scope.require_safe_output(repo, output)
-    proposals, review, proofs, transports = derive(repo, parent)
+    complete, review, proofs, transports = derive(repo, parent)
+    review = select_domain(review, proofs, domain)
+    proposals = [r for r in review if r["status"] == "proposed"]
     output.mkdir(parents=True, exist_ok=True)
     link.write_tsv(output / "proposals.tsv", list(review[0]) if review else ["function", "status"], proposals)
     link.write_tsv(output / "review.tsv", list(review[0]) if review else ["function", "status"], review)
     link.write_json(output / "proofs.json", proofs)
     link.write_tsv(output / "transports.tsv", list(transports[0]) if transports else ["function", "caller"], transports)
-    inspected = {r["function"] for r in proposals} | {r["address"] for r in link.read_tsv(parent / "selection.tsv")}
-    inspected.update(c.split(":")[0] for r in proposals for c in r["consumers"].split("|") if c)
+    inspected = {r["function"] for r in complete} | {r["address"] for r in link.read_tsv(parent / "selection.tsv")}
+    inspected.update(c.split(":")[0] for r in complete for c in r["consumers"].split("|") if c)
     link.write_tsv(output / "functions.tsv", ["address"], [dict(address=a) for a in sorted(inspected)])
-    bindings = dict(schema=SCHEMA, mode="rollback_only", boundary_sha256=link.sha(parent / "boundary_audit/manifest.json"),
+    bindings = dict(schema=SCHEMA, mode="rollback_only", parameter_domain=domain,
+        boundary_sha256=link.sha(parent / "boundary_audit/manifest.json"),
         program_semantic_sha256=link.read_json(repo / "recovery/ST.exe/export_receipt.json")["program_semantic_sha256"])
     bindings.update({n: link.sha(output / n) for n in ("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv")})
     bindings.update(trial.tool_bindings(repo, TOOLS))
@@ -200,7 +239,7 @@ def plan(repo, parent, output):
 def verify_plan(repo, parent, output):
     with tempfile.TemporaryDirectory(prefix="st-parameter-plan-") as temp:
         expected = Path(temp)
-        proposals = plan(repo, parent, expected)
+        proposals = plan(repo, parent, expected, plan_domain(output))
         for name in ("proposals.tsv", "review.tsv", "functions.tsv", "proofs.json", "transports.tsv", "binding.tsv"):
             if link.sha(expected / name) != link.sha(output / name):
                 raise link.InventoryError("parameter plan does not replay: " + name)
@@ -260,10 +299,11 @@ def main():
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--trial", type=Path)
+    parser.add_argument("--domain", choices=DOMAINS, default="all", help="rollback selection only; full caller inspection is retained")
     args = parser.parse_args()
     try:
         if args.mode == "plan":
-            print("Rollback-only parameter candidates:", len(plan(args.repo, args.scope, args.plan)))
+            print("Rollback-only parameter candidates:", len(plan(args.repo, args.scope, args.plan, args.domain)))
         elif args.trial is None:
             raise ValueError("verify requires --trial")
         else:

@@ -33,3 +33,32 @@ class EquivalenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);self.tree(root/'old','a');self.tree(root/'new','b','int *wrong;\n')
             with self.assertRaises(InventoryError):compare_source(root/'old',root/'new','b')
+
+    def test_library_audit_and_membership_are_strict_payloads(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, producer in (('old', 'a'), ('new', 'b')):
+                path = root / name
+                self.tree(path, producer)
+                audit = path / 'audit/summary.json'
+                audit.write_text('{"mode":"reference_only","facts":1}')
+                manifest = json.loads((path / 'source_manifest.json').read_text())
+                manifest.update(mode='reference_only', library_family='LIBRARY_A')
+                row = next(r for r in manifest['files'] if r['path'] == 'audit/summary.json')
+                row.update(size=audit.stat().st_size, sha256=hashlib.sha256(audit.read_bytes()).hexdigest())
+                (path / 'source_manifest.json').write_text(json.dumps(manifest))
+            self.assertEqual(compare_source(root/'old', root/'new', 'b')['status'], 'passed')
+            for key, value in (('library_family', 'LIBRARY_B'), ('mode', 'shared_boundary_control')):
+                manifest = json.loads((root/'new/source_manifest.json').read_text())
+                original = manifest[key]
+                manifest[key] = value
+                (root/'new/source_manifest.json').write_text(json.dumps(manifest))
+                with self.assertRaises(InventoryError): compare_source(root/'old', root/'new', 'b')
+                manifest[key] = original
+                (root/'new/source_manifest.json').write_text(json.dumps(manifest))
+            audit = root/'new/audit/summary.json'
+            audit.write_text('{"mode":"reference_only","facts":2}')
+            row = next(r for r in manifest['files'] if r['path'] == 'audit/summary.json')
+            row.update(size=audit.stat().st_size, sha256=hashlib.sha256(audit.read_bytes()).hexdigest())
+            (root/'new/source_manifest.json').write_text(json.dumps(manifest))
+            with self.assertRaises(InventoryError): compare_source(root/'old', root/'new', 'b')

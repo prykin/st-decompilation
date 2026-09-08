@@ -590,7 +590,7 @@
       "generic_undefined_declaration": 4,
       "pointer_boundary_cast": 2,
       "raw_code_indirect_call": 1,
-      "raw_pointer_field_projection": 4,
+      "raw_pointer_field_projection": 2,
       "unaff_or_extraout": 5
     },
     "00443F30": {
@@ -690,7 +690,7 @@
       "pointer_boundary_cast": 6,
       "raw_code_indirect_call": 2,
       "raw_machine_field_projection": 58,
-      "raw_pointer_field_projection": 61,
+      "raw_pointer_field_projection": 59,
       "unaff_or_extraout": 26
     },
     "0045EF00": {
@@ -795,7 +795,7 @@
     "004758E0": {
       "generic_undefined_declaration": 1,
       "pointer_boundary_cast": 2,
-      "raw_pointer_field_projection": 3,
+      "raw_pointer_field_projection": 1,
       "unaff_or_extraout": 1
     },
     "004761B0": {
@@ -975,11 +975,11 @@
       "generic_undefined_declaration": 1,
       "pointer_boundary_cast": 4,
       "raw_machine_field_projection": 30,
-      "raw_pointer_field_projection": 28
+      "raw_pointer_field_projection": 20
     },
     "004900E0": {
       "raw_machine_field_projection": 9,
-      "raw_pointer_field_projection": 24
+      "raw_pointer_field_projection": 16
     },
     "004907E0": {
       "raw_machine_field_projection": 7
@@ -1173,11 +1173,11 @@
     },
     "0049C210": {
       "pointer_boundary_cast": 4,
-      "raw_pointer_field_projection": 4
+      "raw_pointer_field_projection": 2
     },
     "0049CD30": {
       "pointer_boundary_cast": 2,
-      "raw_pointer_field_projection": 3
+      "raw_pointer_field_projection": 1
     },
     "0049D230": {
       "pointer_boundary_cast": 1
@@ -1242,12 +1242,12 @@
     "004A4F10": {
       "generic_undefined_declaration": 1,
       "raw_machine_field_projection": 180,
-      "raw_pointer_field_projection": 80
+      "raw_pointer_field_projection": 78
     },
     "004A67A0": {
       "generic_undefined_declaration": 2,
       "raw_machine_field_projection": 140,
-      "raw_pointer_field_projection": 18
+      "raw_pointer_field_projection": 16
     },
     "004A7490": {
       "raw_pointer_field_projection": 3
@@ -1415,7 +1415,7 @@
       "generic_undefined_declaration": 1
     },
     "004AD790": {
-      "raw_pointer_field_projection": 8
+      "raw_pointer_field_projection": 6
     },
     "004ADBA0": {
       "generic_undefined_declaration": 1,
@@ -2907,7 +2907,7 @@
     },
     "00533D10": {
       "raw_machine_field_projection": 3,
-      "raw_pointer_field_projection": 48
+      "raw_pointer_field_projection": 46
     },
     "005381B0": {
       "pointer_boundary_cast": 1,
@@ -4445,7 +4445,7 @@
     "005B7540": {
       "pointer_boundary_cast": 1,
       "raw_machine_field_projection": 18,
-      "raw_pointer_field_projection": 8
+      "raw_pointer_field_projection": 7
     },
     "005B7EF0": {
       "generic_undefined_declaration": 3,
@@ -5093,7 +5093,7 @@
     "005F66F0": {
       "generic_undefined_declaration": 1,
       "pointer_boundary_cast": 3,
-      "raw_pointer_field_projection": 5
+      "raw_pointer_field_projection": 3
     },
     "005F68B0": {
       "generic_undefined_declaration": 1,
@@ -5105,7 +5105,7 @@
     "005F6F60": {
       "generic_undefined_declaration": 1,
       "raw_machine_field_projection": 1,
-      "raw_pointer_field_projection": 4,
+      "raw_pointer_field_projection": 2,
       "unaff_or_extraout": 1
     },
     "005F8810": {
@@ -6206,8 +6206,7 @@
       "generic_undefined_declaration": 1
     },
     "006315D0": {
-      "raw_machine_field_projection": 2,
-      "raw_pointer_field_projection": 1
+      "raw_machine_field_projection": 2
     },
     "00631880": {
       "generic_undefined_declaration": 2
@@ -10297,7 +10296,7 @@
     "pointer_boundary_cast": 1383,
     "raw_code_indirect_call": 459,
     "raw_machine_field_projection": 11751,
-    "raw_pointer_field_projection": 8846,
+    "raw_pointer_field_projection": 8806,
     "unaff_or_extraout": 529
   }
 }

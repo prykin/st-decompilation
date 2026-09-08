@@ -59,6 +59,11 @@ Original binaries are local under ignored `bin/` and must not be committed.
 - A mutating headless run is successful only when both the command and database
   save succeed. Ghidra 12.1.2 may log a save failure while returning zero; keep
   the runner's full-log save guard and never accept process status alone.
+- Do not edit a shell runner while a live Bash process is reading that file.
+  Finish the owned invocation first (or use a separately frozen script copy).
+  A syntactically valid replacement can still cause a running interpreter to
+  resume at an invalid byte offset. After such a failure, verify the completed
+  artifact/save boundary and resume only the remaining commands.
 - Never bulk-enable `apply=0` or related review flags. Preserve `USER_DEFINED`,
   `IMPORTED`, stale baselines, edited generated types, and explicit conflicts.
 - Run `STDecompExport` with the repository's `decomp/` directory only after the
@@ -135,6 +140,21 @@ Original binaries are local under ignored `bin/` and must not be committed.
   compensation or compiler-only acceptance; affected-library controls remain
   separate and all Program changes still roll back.
 - `library-parameter-trial` is rollback-only and includes shared game callers.
+  Its optional `pointer-cells` mode narrows mutation candidates only after the
+  full machine proof to exact offset-zero dword cells. Retain every deferred
+  domain/proof and the original complete caller inspection; seal/replay the
+  mode through private controls. This is not permission to abandon the other
+  proved parameter contradictions or relax acceptance.
+  A passing parameter-only preflight may enter `library-parameter-source-trial`:
+  require the identical candidate fingerprint, full isolated game exports and
+  warning-inclusive compilation. Do not invent private-local proofs to use
+  another trial facade; library/provider acceptance remains separate.
+  Its affected-library compiler control must retain every inspected library
+  caller and its actual owner, even outside the original selection. Bind a
+  separate coverage ledger; never relabel the original reference manifest.
+  Read each phase's declarations from its genuine corpus/receipt, require
+  the original selection's complete diagnostic control and per-address
+  nonincrease across all affected TUs. The source adapter selects inputs only.
   An exact pointer-bearing word is not an unbounded `void **` array contract.
   Keep heterogeneous count/payload tails and private link-slot views separate;
   a caller or helper readability regression rejects the coupled candidate.

@@ -1782,6 +1782,48 @@ eight compiler errors and eleven representation obligations. The packed
 checkpoint and live Program fingerprint are unchanged.
 This is not a library-body or ABI acceptance and does not close Q-066/Q-067.
 
+The next bounded preflight selects the two machine-proved pointer-cell roots
+only, retaining the other two safe parameter-domain proposals as deferred.
+It inspects the same 54 functions and passes the existing declaration/type,
+ABI-fixture, call-anchor and per-address readability controls with no local
+changes. Candidate `77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2`
+is rolled back, not accepted. The new parameter-only full-source facade shares
+the old corpus and failure-time SSA controls instead of manufacturing private
+proofs. Both isolated exports and the ABI fixtures pass; source compilation
+has not yet passed. Its disk preflight/replay separation is covered by tests.
+
+The full experiment also exposes an earlier unaccepted presentation refresh:
+existing compiler loops in 15 functions now fold under the current exporter. Accept that
+unchanged-Program corpus/source/compiler baseline separately before repeating
+the parameter trial. Complete shared compilation then needs 22 game plus 32
+library bodies, not just the original 26-member SAPP selection. Other proved
+parameter contradictions remain open. All 661 Python contracts, Java compilation
+of 136 sources and real provider loading of 119 scripts / 17 helpers pass.
+
+The corpus-only refresh and confirming export now retain Program `c4cb73...`
+with corpus `9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4`;
+the confirming export/ABI gates have no errors or warnings. Eight generated
+game TUs change. Full warning-inclusive compilation retains zero errors and
+1,477 warnings across 328 TUs; per-address compiler and accepted-epoch replay
+pass. Current game source manifest is
+`2bf6da7ec5f184f623b5f5467f5ed982ac20251a5fa18d55d4f38b4b275539d2`.
+Dependent linker/library replay passes with the same eight SAPP errors and
+eleven representation obligations. Snapshot verification retains the exact
+accepted Program and packed bytes. The old/new renderer passes the strict
+40-payload / 26-TU equivalence gate on one current sealed input. No new
+database candidate is accepted by this text-only refresh.
+The next trial automatically partitions all affected functions and compiles
+the 32 library bodies after the complete game control. Each phase uses its
+real declarations/receipt, every original library owner is preserved, and the
+26-member reference manifest is not relabelled. The input adapter adds no
+source rewrite; physical declarations, per-address diagnostics/readability,
+and the original selection's diagnostic control remain mandatory. The new
+controller has contract tests but no completed real 32-TU result yet.
+All 671 container tests pass. The renewed 54-function pointer-cell preflight
+again passes with two parameter changes and complete rollback; the next step
+is its full game plus affected-library source/compiler trial. Other node-domain,
+return, output and callable obligations remain open.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

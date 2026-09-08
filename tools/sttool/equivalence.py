@@ -31,15 +31,21 @@ def _manifest(root):
 def compare_source(baseline, candidate, expected_producer):
     baseline, candidate = Path(baseline), Path(candidate)
     old, new = _manifest(baseline), _manifest(candidate)
+    if old.get('mode') != new.get('mode'):
+        raise InventoryError('source projection mode changed')
+    # Library audit summaries contain no producer field. They remain strict
+    # byte payloads; only their marker/manifest carry the implementation ID.
+    identity_files = (IDENTITY_FILES - {'audit/summary.json'}
+                      if old.get('mode') in {'reference_only', 'shared_boundary_control'} else IDENTITY_FILES)
     if new.get('generator_sha256') != expected_producer:
         raise InventoryError('candidate producer identity is stale')
     old_names, new_names = {r['path'] for r in old['files']}, {r['path'] for r in new['files']}
     if old_names != new_names:
         raise InventoryError('source manifest file set changed')
     changes = []
-    for name in sorted(old_names | IDENTITY_FILES):
+    for name in sorted(old_names | identity_files):
         left, right = (baseline / name).read_bytes(), (candidate / name).read_bytes()
-        if name in IDENTITY_FILES:
+        if name in identity_files:
             a, b = json.loads(left), json.loads(right)
             if a.pop('generator_sha256', None) != old['generator_sha256'] or b.pop('generator_sha256', None) != new['generator_sha256']:
                 raise InventoryError('inconsistent source producer identity: ' + name)
@@ -55,7 +61,7 @@ def compare_source(baseline, candidate, expected_producer):
         # This exact file was independently compared above. Its hash and size
         # follow its one permitted producer field; all other entries stay exact.
         for row in manifest['files']:
-            if row['path'] in IDENTITY_FILES:
+            if row['path'] in identity_files:
                 row.pop('sha256'); row.pop('size')
     if a != b:
         raise InventoryError('source manifest changed beyond producer identity')

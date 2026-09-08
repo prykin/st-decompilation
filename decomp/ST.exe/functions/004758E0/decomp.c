@@ -147,12 +147,9 @@ int __thiscall STBoatC::UnLoadObj(STBoatC *this,int param_1)
         local_5 = local_c->field_0063;
         psVar12 = &this->field_0034;
         psVar13 = (short *)&local_c->field_0x34;
-        for (iVar6 = 0x17; iVar6 != 0; iVar6 = iVar6 + -1) {
-          *(undefined4 *)psVar13 = *(undefined4 *)psVar12;
-          psVar12 = psVar12 + 2;
-          psVar13 = psVar13 + 2;
-        }
-        *psVar13 = *psVar12;
+        memmove(psVar13, psVar12, 0x5e); /* compiler REP MOVS byte copy */
+        psVar13 = psVar13 + 0x2e;
+        psVar12 = psVar12 + 0x2e;
         ((char *)psVar13)[1] = (char)psVar12[1];
         local_c->field_0061 = uVar2;
         local_c->field_0062 = uVar1;

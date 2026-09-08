@@ -76,11 +76,7 @@ LAB_00631713:
               puVar10 = puVar5;
               psVar4 = &local_24;
               local_c = this;
-              for (iVar7 = 6; iVar7 != 0; iVar7 = iVar7 + -1) {
-                *(undefined4 *)psVar4 = *puVar10;
-                puVar10 = puVar10 + 1;
-                psVar4 = psVar4 + 2;
-              }
+              memmove(psVar4, puVar10, 0x18); /* compiler REP MOVS byte copy */
               ST3DSMAPContext::sub_006E91D0(g_sT3DSMAPContext_00807598,(int *)puVar5[4]);
               this_00 = local_c;
               /* ST_CALLSITE[00631753]: CALL 0x0040461a; direct=0040461A STManRuinC::sub_00630AC0 */

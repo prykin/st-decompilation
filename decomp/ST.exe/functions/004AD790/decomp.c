@@ -76,14 +76,7 @@ undefined4 * __thiscall STT3DSprC::SaveSpr(STT3DSprC *this,uint *param_1)
   local_14 = Library::DKW::LIB::MemAlloc(*param_1);
   uVar9 = *param_1;
   pRVar13 = local_14;
-  for (uVar7 = uVar9 >> 2; uVar7 != 0; uVar7 = uVar7 - 1) {
-    *(undefined4 *)pRVar13 = 0;
-    pRVar13 = (RecoveredRecordView_004AD790_D4DB5A31 *)&pRVar13->field_0x4;
-  }
-  for (uVar9 = uVar9 & 3; uVar9 != 0; uVar9 = uVar9 - 1) {
-    *(undefined1 *)pRVar13 = 0;
-    pRVar13 = (RecoveredRecordView_004AD790_D4DB5A31 *)&pRVar13->field_0x1;
-  }
+  memset(pRVar13, 0, uVar9); /* compiler bulk-zero initialization */
   pcVar11 = &local_14[1].field_0x4;
   *(undefined4 *)local_14 = this_00->field_0004;
   *(undefined4 *)&local_14->field_0x4 = this_00->field_0008;

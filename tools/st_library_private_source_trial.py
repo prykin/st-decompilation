@@ -24,7 +24,7 @@ from sttool.snapshot import verified
 
 SCHEMA = "st-library-private-source-trial-v1"
 TOOLS = private.TOOLS + ("tools/st_library_private_source_trial.py", "tools/st_source_reuse.py",
-    "scripts/STLibraryPrivateSourceTrial.java", "scripts/STLibraryCorpusControl.java",
+    "scripts/STLibraryPrivateSourceTrial.java", "scripts/STLibraryCorpusControl.java", "scripts/STLibrarySourceControl.java",
     "scripts/STDecompExport.java", "scripts/STExportRegressionGate.java")
 
 
@@ -34,7 +34,7 @@ def accepted_source(repo):
         raise link.InventoryError("accepted source binding is not intact: " + result.reason)
 
 
-def source_binding(repo, plan_root):
+def source_binding(repo, plan_root, producer_tools=TOOLS, extra=None):
     accepted_source(repo)
     files = reference.file_hashes(repo / "decomp/ST.exe")
     if not files:
@@ -43,10 +43,14 @@ def source_binding(repo, plan_root):
         [dict(path=p, sha256=h) for p, h in sorted(files.items())])
     binding = dict(schema=SCHEMA, private_plan_sha256=link.sha(plan_root / "binding.tsv"),
                    source_files_sha256=link.sha(plan_root / "source_files.tsv"))
-    binding.update(trials.tool_bindings(repo, TOOLS))
+    binding.update(trials.tool_bindings(repo, producer_tools))
     binding.update({p: link.sha(repo / p) for p in (
         "src/ST.exe/source_manifest.json", "recovery/ST.exe/export_receipt.json",
         "recovery/ST.exe/local_lifetime_proposals.tsv", "decomp/ST.exe/manifest.json")})
+    if extra:
+        if binding.keys() & extra.keys():
+            raise link.InventoryError("source control cannot replace an existing binding")
+        binding.update(extra)
     link.write_tsv(plan_root / "source_binding.tsv", ["key", "value"],
         [dict(key=k, value=v) for k, v in sorted(binding.items())])
 
@@ -54,10 +58,14 @@ def source_binding(repo, plan_root):
 def plan(repo, parent, output, neutral_control):
     proposals, locals_ = private.plan(repo, parent, output, neutral_control)
     source_binding(repo, output)
+    require_space(repo)
+    return proposals, locals_
+
+
+def require_space(repo):
     corpus_size = sum(p.stat().st_size for p in (repo / "decomp/ST.exe").rglob("*") if p.is_file())
     if shutil.disk_usage(repo).free < 3 * corpus_size + 512 * 1024 * 1024:
         raise link.InventoryError("insufficient space for isolated full corpus/source controls")
-    return proposals, locals_
 
 
 @verified
@@ -197,13 +205,19 @@ def compile_game_controls(repo, stage, semantic):
     growth = new - old
     if growth:
         raise link.InventoryError("new per-address game diagnostics: " + str(dict(growth)))
-    return dict(source_manifests=manifests, before=results["before"]["statistics"], after=results["after"]["statistics"])
+    return dict(source_manifests=manifests, before=results["before"]["statistics"], after=results["after"]["statistics"],
+        compiler_files={phase: reference.file_hashes(stage / ("game-" + phase + "-compiler"))
+                        for phase in ("before", "after")})
 
 
 @verified
 def verify_exports(repo, parent, plan_root, candidate):
     verify_plan(repo, parent, plan_root)
     structural = private.verify_trial(repo, parent, plan_root, candidate)
+    return structural, verify_phase_exports(plan_root, candidate)
+
+
+def verify_phase_exports(plan_root, candidate):
     root = candidate.parent / "full-source"
     rows = link.read_tsv(root / "files.tsv")
     expected = {r["path"]: r["sha256"] for r in rows}
@@ -219,7 +233,7 @@ def verify_exports(repo, parent, plan_root, candidate):
         if (receipt.get("status") != "passed" or receipt.get("program_semantic_sha256") != semantic[phase] or
                 receipt.get("current_manifest_sha256") != link.sha(corpus / "manifest.json")):
             raise link.InventoryError("export is not bound to its exact trial phase")
-    return structural, semantic
+    return semantic
 
 
 def main():

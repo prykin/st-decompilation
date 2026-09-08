@@ -25,8 +25,10 @@ def main():
     else:
         if not args.baseline or not args.candidate:
             parser.error('source-equivalence requires --baseline and --candidate')
+        manifest = json.loads((args.candidate / 'source_manifest.json').read_text())
+        mode = 'library' if manifest.get('mode') in {'reference_only', 'shared_boundary_control'} else 'game'
         result = compare_source(args.baseline, args.candidate,
-                                source_producer_digest(args.repo/'tools/st_source_tree.py'))
+                                source_producer_digest(args.repo/'tools/st_source_tree.py', mode))
         print(json.dumps(result, sort_keys=True, indent=2))
 
 

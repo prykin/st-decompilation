@@ -285,12 +285,10 @@ undefined4 * __thiscall STGroupBoatC::SaveGrpBData(STGroupBoatC *this,int *param
   STField<short>(puVar6,0x27f) = local_14->field_0274;
   psVar9 = &local_14->field_0276;
   psVar13 = (short *)((int)puVar6 + 0x281);
-  for (iVar5 = 7; iVar5 != 0; iVar5 = iVar5 + -1) {
-    *(undefined4 *)psVar13 = *(undefined4 *)psVar9;
-    psVar9 = psVar9 + 2;
-    psVar13 = psVar13 + 2;
-  }
-  *psVar13 = *psVar9;
+  memmove(psVar13, psVar9, 0x1e); /* compiler REP MOVS byte copy */
+  psVar13 = psVar13 + 0xe;
+  psVar9 = psVar9 + 0xe;
+  iVar5 = 0;
   ((char *)psVar13)[1] = (char)psVar9[1];
   puVar6[0xa8] = *(undefined4 *)&local_14->field_0295;
   *(short *)(puVar6 + 0xa9) = local_14->field_0299;

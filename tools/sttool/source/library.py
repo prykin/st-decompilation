@@ -27,6 +27,8 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         self.library_scope = scope_path
         self.library_manifest = reference.verify(repo, scope_path)
         self.library_family, roots, _ = reference.context(repo, scope_path)
+        self.library_membership = {a: self.library_family for a in self.library_manifest["selected_addresses"]}
+        self.library_control = None
         self.library_corpus = roots["decomp"]
         self.library_body_root = self.library_corpus
         self.library_breakpoints = breakpoints
@@ -101,7 +103,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
 
     def _write_tree(self, root: Path) -> None:
         import st_library_reference as reference
-        selected = set(self.library_manifest["selected_addresses"])
+        selected = set(self.library_membership)
         self.input_hashes["library/reference_manifest.json"] = sha256_file(self.library_corpus / "reference_manifest.json")
         self.input_hashes["library/scope_manifest.json"] = sha256_file(self.library_scope / "manifest.json")
         if self.library_views is not None:
@@ -131,7 +133,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         bodies, used_globals, used_functions, used_external = {}, set(), set(selected), set()
         for address in sorted(selected):
             f = self.function_by_address[address]
-            if not f.get("library") or self.library_family not in f["tags"]:
+            if not f.get("library") or self.library_membership[address] not in f["tags"]:
                 raise GenerationError("reference member lost library ownership: " + address)
             raw = (self.library_body_root / "functions" / address / "decomp.c").read_text(encoding="utf-8")
             if self.library_views is not None:
@@ -219,7 +221,7 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
             path = root / relative
             path.parent.mkdir(exist_ok=True)
             origin = (self.library_body_root / "functions" / address / "decomp.c").relative_to(self.repo).as_posix()
-            path.write_text('#include "st/generated.hpp"\n' + f'// {self.library_family}; reference only\n#line 1 "{origin}"\n' +
+            path.write_text('#include "st/generated.hpp"\n' + f'// {self.library_membership[address]}; reference only\n#line 1 "{origin}"\n' +
                             "\n".join(line.rstrip() for line in body.rstrip().splitlines()) + "\n", encoding="utf-8")
             units.append(relative)
         self.stats.update(body_functions=len(bodies), translation_units=len(units))
@@ -257,4 +259,9 @@ class LibraryReferenceGenerator(SourceTreeGenerator):
         elif self.library_views is not None:
             manifest["library_views_sha256"] = sha256_file(self.library_scope / "source_views/manifest.json")
             manifest["library_declaration_probe"] = self.library_declaration_probe
+        if self.library_control is not None:
+            # A separately proved shared-call boundary is not a replacement
+            # for the original receipt-bound library selection or its owner.
+            manifest.update(mode="shared_boundary_control", shared_boundary=self.library_control,
+                            affected_library_members=dict(sorted(self.library_membership.items())))
         path.write_text(json_dump(manifest), encoding="utf-8")

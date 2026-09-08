@@ -5,13 +5,13 @@
     "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
-    "manifest.json": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
+    "manifest.json": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
     "strings.jsonl": "71c5b5cbc4523a20be8d742a03640e9dce5f3a2b3204fcad7adaf442d254bfe9",
     "types.jsonl": "39281b57a2962a85bac8f5f4d45069d11f39e9f18e56451cdeed578fea4118f1"
   },
-  "input_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
+  "input_manifest_sha256": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
   "issue_counts": {
     "address_stable_callable_symbol": 5,
     "ambiguous_direct_call": 1,
@@ -26,7 +26,7 @@
     "exact_indirect_member_call": 284,
     "exact_machine_lifetime_call_view": 244,
     "exact_output_lifetime_materialization": 2,
-    "exact_pointer_boundary_cast": 22448,
+    "exact_pointer_boundary_cast": 22449,
     "exact_pointer_float_storage_view": 14,
     "exact_pointer_switch_boundary": 4,
     "exact_storage_bit_cast": 1623,
@@ -57,7 +57,7 @@
     "synthetic_piece_storage_materialization": 62,
     "tagged_lifetime_scope_unresolved": 30,
     "type_name_collision": 2,
-    "unnamed_record_byte_address": 191,
+    "unnamed_record_byte_address": 188,
     "unresolved_external_prototype_boundary": 338,
     "void_call_phantom_assignment": 1
   },
@@ -86,7 +86,7 @@
     "exact_indirect_member_calls": 284,
     "exact_machine_lifetime_call_views": 244,
     "exact_output_lifetime_materializations": 2,
-    "exact_pointer_boundary_casts": 22448,
+    "exact_pointer_boundary_casts": 22449,
     "exact_pointer_float_storage_views": 14,
     "exact_pointer_switch_boundaries": 4,
     "exact_return_boundaries": 0,
@@ -136,7 +136,7 @@
     "synthetic_piece_storage_materializations": 62,
     "tagged_lifetime_materializations": 94,
     "translation_units": 328,
-    "unnamed_record_byte_addresses": 191,
+    "unnamed_record_byte_addresses": 188,
     "void_call_phantom_assignments": 1
   }
 }

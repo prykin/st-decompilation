@@ -875,12 +875,9 @@ int __thiscall st::fn_0044EE30(STBoatC *this,STMessage *message)
     uVar3 = this_00->field_0062;
     puVar33 = this_00->field_05A6 + 0x1a;
     psVar39 = &this_00->field_0034;
-    for (iVar30 = 0x17; iVar30 != 0; iVar30 = iVar30 + -1) {
-      *(undefined4 *)psVar39 = *(undefined4 *)puVar33;
-      puVar33 = puVar33 + 2;
-      psVar39 = psVar39 + 2;
-    }
-    *psVar39 = *puVar33;
+    memmove(psVar39, puVar33, 0x5e); /* compiler REP MOVS byte copy */
+    psVar39 = psVar39 + 0x2e;
+    puVar33 = puVar33 + 0x2e;
     ((char *)psVar39)[1] = (char)puVar33[1];
     this_00->field_0076 = 0;
     this_00->field_006E = 0x2f;
@@ -18742,12 +18739,9 @@ int __thiscall st::fn_004758E0(STBoatC *this,int param_1)
         local_5 = local_c->field_0063;
         psVar12 = &this->field_0034;
         psVar13 = reinterpret_cast<short *>(&local_c->field_0x34);
-        for (iVar6 = 0x17; iVar6 != 0; iVar6 = iVar6 + -1) {
-          *(undefined4 *)psVar13 = *(undefined4 *)psVar12;
-          psVar12 = psVar12 + 2;
-          psVar13 = psVar13 + 2;
-        }
-        *psVar13 = *psVar12;
+        memmove(psVar13, psVar12, 0x5e); /* compiler REP MOVS byte copy */
+        psVar13 = psVar13 + 0x2e;
+        psVar12 = psVar12 + 0x2e;
         ((char *)psVar13)[1] = (char)psVar12[1];
         local_c->field_0061 = uVar2;
         local_c->field_0062 = uVar1;
@@ -25655,20 +25649,14 @@ undefined4 * __thiscall st::fn_0048FAC0(STBoatC *this,int *param_1)
   STField<undefined4>(puVar2,0x39a) = local_14->field_0497;
   psVar12 = &local_14->field_049B;
   psVar15 = (short *)((int)puVar2 + 0x39e);
-  for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar15 = *(undefined4 *)psVar12;
-    psVar12 = psVar12 + 2;
-    psVar15 = psVar15 + 2;
-  }
-  *psVar15 = *psVar12;
+  memmove(psVar15, psVar12, 0x42); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar12 = &local_14->field_04DD;
   puVar11 = puVar2 + 0xf8;
-  for (iVar6 = 0xc; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *puVar11 = *(uint *)psVar12;
-    psVar12 = psVar12 + 2;
-    puVar11 = puVar11 + 1;
-  }
-  *(short *)puVar11 = *psVar12;
+  memmove(puVar11, psVar12, 0x32); /* compiler REP MOVS byte copy */
+  puVar11 = puVar11 + 0xc;
+  psVar12 = psVar12 + 0x18;
+  iVar6 = 0;
   STField<char>(puVar11,2) = (char)psVar12[1];
   puVar4 = reinterpret_cast<byte *>(&local_14->field_0510);
   puVar16 = (byte *)((int)puVar2 + 0x413);
@@ -25745,20 +25733,12 @@ undefined4 * __thiscall st::fn_0048FAC0(STBoatC *this,int *param_1)
   }
   psVar12 = &local_14->field_068B;
   psVar15 = (short *)((int)puVar2 + 0x58e);
-  for (iVar6 = 7; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar15 = *(undefined4 *)psVar12;
-    psVar12 = psVar12 + 2;
-    psVar15 = psVar15 + 2;
-  }
-  *psVar15 = *psVar12;
+  memmove(psVar15, psVar12, 0x1e); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar12 = &local_14->field_06A9;
   puVar11 = puVar2 + 0x16b;
-  for (iVar6 = 8; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *puVar11 = *(uint *)psVar12;
-    psVar12 = psVar12 + 2;
-    puVar11 = puVar11 + 1;
-  }
-  *(short *)puVar11 = *psVar12;
+  memmove(puVar11, psVar12, 0x22); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar12 = &local_14->field_06CB;
   puVar4 = (byte *)((int)puVar2 + 0x5ce);
   for (iVar6 = 8; iVar6 != 0; iVar6 = iVar6 + -1) {
@@ -25891,20 +25871,13 @@ void __thiscall st::fn_004900E0(STBoatC *this,int param_1)
   local_8->field_0497 = local_10->field_039A;
   psVar8 = reinterpret_cast<short *>(&local_10->field_0x39e);
   psVar13 = &local_8->field_049B;
-  for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar13 = *(undefined4 *)psVar8;
-    psVar8 = psVar8 + 2;
-    psVar13 = psVar13 + 2;
-  }
-  *psVar13 = *psVar8;
+  memmove(psVar13, psVar8, 0x42); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar8 = reinterpret_cast<short *>(&local_10->field_0x3e0);
   psVar13 = &local_8->field_04DD;
-  for (iVar6 = 0xc; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar13 = *(undefined4 *)psVar8;
-    psVar8 = psVar8 + 2;
-    psVar13 = psVar13 + 2;
-  }
-  *psVar13 = *psVar8;
+  memmove(psVar13, psVar8, 0x32); /* compiler REP MOVS byte copy */
+  psVar13 = psVar13 + 0x18;
+  psVar8 = psVar8 + 0x18;
   ((char *)psVar13)[1] = (char)psVar8[1];
   puVar9 = reinterpret_cast<byte *>(&local_10->field_0x413);
   puVar12 = reinterpret_cast<byte *>(&local_8->field_0510);
@@ -25985,20 +25958,12 @@ void __thiscall st::fn_004900E0(STBoatC *this,int param_1)
   iVar6 = 0;
   psVar8 = reinterpret_cast<short *>(&local_10->field_0x58e);
   psVar13 = &local_8->field_068B;
-  for (iVar6 = 7; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar13 = *(undefined4 *)psVar8;
-    psVar8 = psVar8 + 2;
-    psVar13 = psVar13 + 2;
-  }
-  *psVar13 = *psVar8;
+  memmove(psVar13, psVar8, 0x1e); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar8 = reinterpret_cast<short *>(&local_10->field_0x5ac);
   psVar13 = &local_8->field_06A9;
-  for (iVar6 = 8; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar13 = *(undefined4 *)psVar8;
-    psVar8 = psVar8 + 2;
-    psVar13 = psVar13 + 2;
-  }
-  *psVar13 = *psVar8;
+  memmove(psVar13, psVar8, 0x22); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   puVar9 = reinterpret_cast<byte *>(&local_10->field_0x5ce);
   psVar8 = &local_8->field_06CB;
   for (iVar6 = 8; iVar6 != 0; iVar6 = iVar6 + -1) {

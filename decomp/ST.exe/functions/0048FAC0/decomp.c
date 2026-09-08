@@ -108,20 +108,14 @@ undefined4 * __thiscall STBoatC::SaveBoatData(STBoatC *this,int *param_1)
   STField<undefined4>(puVar2,0x39a) = local_14->field_0497;
   psVar12 = &local_14->field_049B;
   psVar15 = (short *)((int)puVar2 + 0x39e);
-  for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar15 = *(undefined4 *)psVar12;
-    psVar12 = psVar12 + 2;
-    psVar15 = psVar15 + 2;
-  }
-  *psVar15 = *psVar12;
+  memmove(psVar15, psVar12, 0x42); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar12 = &local_14->field_04DD;
   puVar11 = puVar2 + 0xf8;
-  for (iVar6 = 0xc; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *puVar11 = *(uint *)psVar12;
-    psVar12 = psVar12 + 2;
-    puVar11 = puVar11 + 1;
-  }
-  *(short *)puVar11 = *psVar12;
+  memmove(puVar11, psVar12, 0x32); /* compiler REP MOVS byte copy */
+  puVar11 = puVar11 + 0xc;
+  psVar12 = psVar12 + 0x18;
+  iVar6 = 0;
   STField<char>(puVar11,2) = (char)psVar12[1];
   puVar4 = (byte *)&local_14->field_0510;
   puVar16 = (byte *)((int)puVar2 + 0x413);
@@ -198,20 +192,12 @@ undefined4 * __thiscall STBoatC::SaveBoatData(STBoatC *this,int *param_1)
   }
   psVar12 = &local_14->field_068B;
   psVar15 = (short *)((int)puVar2 + 0x58e);
-  for (iVar6 = 7; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *(undefined4 *)psVar15 = *(undefined4 *)psVar12;
-    psVar12 = psVar12 + 2;
-    psVar15 = psVar15 + 2;
-  }
-  *psVar15 = *psVar12;
+  memmove(psVar15, psVar12, 0x1e); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar12 = &local_14->field_06A9;
   puVar11 = puVar2 + 0x16b;
-  for (iVar6 = 8; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *puVar11 = *(uint *)psVar12;
-    psVar12 = psVar12 + 2;
-    puVar11 = puVar11 + 1;
-  }
-  *(short *)puVar11 = *psVar12;
+  memmove(puVar11, psVar12, 0x22); /* compiler REP MOVS byte copy */
+  iVar6 = 0;
   psVar12 = &local_14->field_06CB;
   puVar4 = (byte *)((int)puVar2 + 0x5ce);
   for (iVar6 = 8; iVar6 != 0; iVar6 = iVar6 + -1) {

@@ -51,7 +51,7 @@ def plan(repo, parent, output, neutral_control):
     switches, switch_files = stack_cells.switch_evidence(repo, [r for r in instructions if r["function"] in needed], image_blocks)
     if not locals_:
         raise link.InventoryError("no closed private lifetime candidates")
-    proposals = parameters.plan(repo, parent, output)
+    proposals = parameters.plan(repo, parent, output, parameters.plan_domain(neutral_control / "plan"))
     selected = {r["address"] for r in link.read_tsv(output / "functions.tsv")}
     affected = {r["function"] for r in proposals} | {c.split(":")[0] for r in proposals for c in r["consumers"].split("|")}
     if any(r["function"] not in selected & affected for r in locals_ + cells):

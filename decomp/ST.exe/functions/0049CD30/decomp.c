@@ -74,12 +74,9 @@ int __thiscall STGroupBoatC::GrpBuild(STGroupBoatC *this,int param_1)
     local_24->field_0065 = 0;
     psVar11 = &local_24->field_0137;
     psVar13 = &local_24->field_0276;
-    for (iVar8 = 7; iVar8 != 0; iVar8 = iVar8 + -1) {
-      *(undefined4 *)psVar13 = *(undefined4 *)psVar11;
-      psVar11 = psVar11 + 2;
-      psVar13 = psVar13 + 2;
-    }
-    *psVar13 = *psVar11;
+    memmove(psVar13, psVar11, 0x1e); /* compiler REP MOVS byte copy */
+    psVar13 = psVar13 + 0xe;
+    psVar11 = psVar11 + 0xe;
     ((char *)psVar13)[1] = (char)psVar11[1];
     local_20 = g_playSystem_00802A38->field_00E4;
     local_44 = local_24->field_0137;

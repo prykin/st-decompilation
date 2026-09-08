@@ -1,10 +1,23 @@
 import csv
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 
 class RegistryTests(unittest.TestCase):
+    def test_parameter_domain_option_reaches_the_read_only_handler(self):
+        root = Path(__file__).resolve().parents[1]
+        for count, accepted in ((0, False), (1, True), (2, True), (3, False)):
+            result = subprocess.run(["bash", "-c", 'source "$1"; st_validate_command library-parameter-trial "$2" "$3"',
+                                     "--", str(root / "docker/commands.sh"), str(count), str(root / "docker/commands.tsv")],
+                                    capture_output=True, timeout=10)
+            self.assertEqual(result.returncode == 0, accepted, result.stderr)
+        body = (root / "docker/st-command.sh").read_text().split('    library-parameter-trial)\n', 1)[1].split('        ;;', 1)[0]
+        self.assertIn('"${2:-all}" == pointer-cells', body)
+        self.assertIn('with_project_read_lock', body)
+        self.assertIn('parameter "${2:-all}"', body)
+
     def test_command_registry_matches_every_handler_and_lock(self):
         root=Path(__file__).resolve().parents[1]
         text=(root/'docker/st-command.sh').read_text().split('case "$command" in\n',1)[1]

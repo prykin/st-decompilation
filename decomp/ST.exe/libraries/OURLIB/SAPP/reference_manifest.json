@@ -1,15 +1,15 @@
 {
   "abi_accepted": false,
   "binding": {
-    "corpus_manifest_sha256": "f4d5ba156d5fcaa65aa2a0428699870f67122d45ee39c1d5651dae51e8e6c512",
+    "corpus_manifest_sha256": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
     "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
-    "library_inventory_sha256": "b1e7d68ee70203c1619eec703351b584b5551a196ef098c989e4a485ee57367b",
+    "library_inventory_sha256": "a490e936703388939c4d691fd6beb4e6e38edc7308bbf27f5772cb3c77f4cc99",
     "mode": "audit_only",
     "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
     "schema": "st-library-scope-v1",
     "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
-    "source_manifest_sha256": "35b0ea5fa1d7aec0d9c73b0bb39122a46a862bc33ef1f8b2895ecc5632eacdf6"
+    "source_manifest_sha256": "2bf6da7ec5f184f623b5f5467f5ed982ac20251a5fa18d55d4f38b4b275539d2"
   },
   "family": "LIBRARY_OURLIB_SAPP",
   "files": {
@@ -69,15 +69,15 @@
     "functions/006E5F00/disasm.txt": "1d9bc4d1806cfd1d693ca14e1df66195a311325e021d2e2dc03602ef234c801e",
     "high_ops.tsv": "4ca4d98a9e4c26642a6a968fbb54fb2127a94c0ac1ddea72e6b7d2baba1b4dae",
     "image_spans.tsv": "e56de77292ac0c1419dbce9275a1879b65e64124b8c67b864af8890d4307fa96",
-    "manifest.tsv": "f01ca8b7c95a643a881f3dede247b8b60c6407dd1cdf94bafebe69230ce7fe53",
+    "manifest.tsv": "4810d993200ac21878f086d0b9a2f88fb1324141b357cdcb13c712e4228eb0b4",
     "tokens.tsv": "f049ecaf18d92b9278394d633874737c294cfcd16554ff1452e729fbdc53a7ae"
   },
   "integrity_status": "complete",
   "mode": "reference_only",
   "mutation_enabled": false,
-  "publisher_sha256": "3ea9b99329f464ba2fdcb5b4c79fb43271af36efb9972b9b12f1ac5c92c6a4fd",
+  "publisher_sha256": "4335165b70530944dec4649445f51cbdb564d9b706c41c218a8e567251c8b4fd",
   "schema": "st-library-reference-v1",
-  "scope_manifest_sha256": "2baeb84e0f68dcfa4a2239ef7a7555d7adecb955e1703357605d40b1894dd254",
+  "scope_manifest_sha256": "5302d39e486046e70bbdef67c55b9e360626936c23685a8c2d265837e640ec43",
   "selected_addresses": [
     "006E3510",
     "006E3810",

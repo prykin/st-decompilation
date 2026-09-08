@@ -140,11 +140,8 @@ byte * __thiscall st::fn_005F66F0(STColl3C *this,uint *param_1)
     pbVar3 = (byte *)st::fn_006ACF50(pbVar2,newSize);
     puVar10 = pSVar1->field_02E6;
     pbVar11 = pbVar3 + (newSize - uVar5) + -0x6c;
-    for (iVar4 = 0x1b; iVar4 != 0; iVar4 = iVar4 + -1) {
-      *(undefined4 *)pbVar11 = *(undefined4 *)puVar10;
-      puVar10 = puVar10 + 2;
-      pbVar11 = pbVar11 + 4;
-    }
+    memmove(pbVar11, puVar10, 0x6c); /* compiler REP MOVS byte copy */
+    iVar4 = 0;
     if (uVar5 != 0) {
       /* ST_PSEUDO[raw_pointer_offset]: candidate structure field after proof; otherwise retain buffer arithmetic */
       pbVar11 = *(byte **)(local_14->field_02E6 + 0x2c);
@@ -684,12 +681,7 @@ LAB_005f79aa:
           return;
         }
         puVar5 = this->field_02E6 + 4;
-        for (iVar4 = 10; iVar4 != 0; iVar4 = iVar4 + -1) {
-          *(undefined4 *)puVar5 = *(undefined4 *)local_24;
-          local_24 = local_24 + 2;
-          puVar5 = puVar5 + 2;
-        }
-        *puVar5 = *local_24;
+        memmove(puVar5, local_24, 0x2a); /* compiler REP MOVS byte copy */
         (&this->field_0x2a4)[this->field_02A0 * 6] = 1;
         *(undefined4 *)(&this->field_0x2a6 + this->field_02A0 * 6) = local_28;
         (&this->field_0x2a5)[this->field_02A0 * 6] = this->field_0024;

@@ -208,12 +208,9 @@ void __thiscall STGroupBoatC::RestoreGrpBData(STGroupBoatC *this,undefined4 *par
   local_8->field_0274 = STField<short>(local_c,0x27f);
   psVar10 = (short *)((int)local_c + 0x281);
   psVar12 = &local_8->field_0276;
-  for (iVar7 = 7; iVar7 != 0; iVar7 = iVar7 + -1) {
-    *(undefined4 *)psVar12 = *(undefined4 *)psVar10;
-    psVar10 = psVar10 + 2;
-    psVar12 = psVar12 + 2;
-  }
-  *psVar12 = *psVar10;
+  memmove(psVar12, psVar10, 0x1e); /* compiler REP MOVS byte copy */
+  psVar12 = psVar12 + 0xe;
+  psVar10 = psVar10 + 0xe;
   ((char *)psVar12)[1] = (char)psVar10[1];
   uVar1 = local_c[0xa8];
   local_8->field_0295 = (short)uVar1;

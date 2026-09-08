@@ -88,11 +88,8 @@ byte * __thiscall STColl3C::sub_005F66F0(STColl3C *this,uint *param_1)
     pbVar3 = Library::DKW::LIB::MemRealloc(pbVar2,newSize);
     puVar10 = pSVar1->field_02E6;
     pbVar11 = pbVar3 + (newSize - uVar5) + -0x6c;
-    for (iVar4 = 0x1b; iVar4 != 0; iVar4 = iVar4 + -1) {
-      *(undefined4 *)pbVar11 = *(undefined4 *)puVar10;
-      puVar10 = puVar10 + 2;
-      pbVar11 = pbVar11 + 4;
-    }
+    memmove(pbVar11, puVar10, 0x6c); /* compiler REP MOVS byte copy */
+    iVar4 = 0;
     if (uVar5 != 0) {
       /* ST_PSEUDO[raw_pointer_offset]: candidate structure field after proof; otherwise retain buffer arithmetic */
       pbVar11 = *(byte **)(local_14->field_02E6 + 0x2c);
