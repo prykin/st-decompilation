@@ -6,10 +6,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import ghidra.program.model.listing.Function;
 
-public final class STLibraryParameterApplier extends STLibraryParameterTrial {
-    private static final String PROMOTION_SCHEMA = "st-library-parameter-clone-promotion-v1";
+public class STLibraryParameterApplier extends STLibraryParameterTrial {
+    protected String promotionSchema() { return "st-library-parameter-clone-promotion-v1"; }
+    protected String promotionStatus() { return "passed_clone_only"; }
+    protected String applicationStatus() { return "applied_clone_only"; }
+    protected String promotionProducer() { return "tools/st_library_parameter_promotion.py"; }
 
-    private static Map<String, String> pairs(Path path) throws Exception {
+    protected static Map<String, String> pairs(Path path) throws Exception {
         Map<String, String> result = new TreeMap<>();
         for (var row : STLibraryScope.rows(path))
             if (result.put(row.get("key"), row.get("value")) != null)
@@ -17,7 +20,7 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
         return result;
     }
 
-    private Path bound(Path repository, String relative, Map<String, String> files) throws Exception {
+    protected Path bound(Path repository, String relative, Map<String, String> files) throws Exception {
         if (relative == null || Path.of(relative).isAbsolute() || !files.containsKey(relative))
             throw new IllegalStateException("Unbound promotion input: " + relative);
         Path path = repository.resolve(relative).normalize().toRealPath();
@@ -31,20 +34,7 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
         return Files.readString(output.resolve(currentProgram.getName()).resolve("program_semantic.sha256")).trim();
     }
 
-    @Override protected void run() throws Exception {
-        end(true);
-        if (currentProgram == null || getScriptArgs().length != 2)
-            throw new IllegalArgumentException("Usage: STLibraryParameterApplier.java <clone-promotion> <empty-output>");
-        Path repository = getSourceFile().getFile(false).toPath().getParent().getParent().toRealPath();
-        Path promotion = Path.of(getScriptArgs()[0]).toRealPath();
-        Path output = Path.of(getScriptArgs()[1]).toAbsolutePath().normalize();
-        if (!promotion.startsWith(repository.resolve(".st-local")) ||
-                !output.getParent().toRealPath().startsWith(repository.resolve(".st-local")) || Files.exists(output))
-            throw new IllegalStateException("Clone controls require fresh ignored local output");
-        Map<String, String> contract = pairs(promotion.resolve("promotion.tsv"));
-        if (!PROMOTION_SCHEMA.equals(contract.get("schema")) || !"passed_clone_only".equals(contract.get("status")) ||
-                !STLibraryScope.sha(promotion.resolve("files.tsv")).equals(contract.get("files_sha256")))
-            throw new IllegalStateException("No exact parameter clone promotion");
+    protected void authorizeProject(Path repository, Map<String, String> contract) throws Exception {
         Path clone = repository.resolve(contract.get("project_root")).normalize().toRealPath();
         Path allowed = repository.resolve("proj/parameter-trials").toRealPath();
         var locator = currentProgram.getDomainFile().getProjectLocator();
@@ -52,13 +42,34 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
                 !Path.of(locator.getLocation()).toRealPath().equals(clone) ||
                 !locator.getName().equals(contract.get("project_name")))
             throw new IllegalStateException("Parameter promotion does not authorize this project");
+    }
+
+    protected void additionalBindings(Path repository, Map<String, String> contract,
+            Map<String, String> files) throws Exception { }
+
+    @Override protected void run() throws Exception {
+        end(true);
+        if (currentProgram == null || getScriptArgs().length != 2)
+            throw new IllegalArgumentException("Usage: parameter applier <exact-promotion> <empty-output>");
+        Path repository = getSourceFile().getFile(false).toPath().getParent().getParent().toRealPath();
+        Path promotion = Path.of(getScriptArgs()[0]).toRealPath();
+        Path output = Path.of(getScriptArgs()[1]).toAbsolutePath().normalize();
+        if (!promotion.startsWith(repository.resolve(".st-local")) ||
+                !output.getParent().toRealPath().startsWith(repository.resolve(".st-local")) || Files.exists(output))
+            throw new IllegalStateException("Parameter controls require fresh ignored local output");
+        Map<String, String> contract = pairs(promotion.resolve("promotion.tsv"));
+        if (!promotionSchema().equals(contract.get("schema")) || !promotionStatus().equals(contract.get("status")) ||
+                !STLibraryScope.sha(promotion.resolve("files.tsv")).equals(contract.get("files_sha256")))
+            throw new IllegalStateException("No exact parameter promotion for this applier");
+        authorizeProject(repository, contract);
         Map<String, String> files = new TreeMap<>();
         for (var row : STLibraryScope.rows(promotion.resolve("files.tsv")))
             if (files.put(row.get("path"), row.get("sha256")) != null)
                 throw new IllegalStateException("Duplicate promoted file");
         for (String name : files.keySet()) { monitor.checkCancelled(); bound(repository, name, files); }
         bound(repository, "scripts/STLibraryParameterApplier.java", files);
-        bound(repository, "tools/st_library_parameter_promotion.py", files);
+        bound(repository, promotionProducer(), files);
+        additionalBindings(repository, contract, files);
         String stageName = contract.get("control_stage");
         Path stage = repository.resolve(stageName).normalize().toRealPath();
         if (!stage.startsWith(repository.resolve(".st-local"))) throw new IllegalStateException("Foreign control stage");
@@ -81,7 +92,7 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
                 if (!STLibraryScope.sha(fresh.resolve(entry.getKey())).equals(entry.getValue()))
                     throw new IllegalStateException("Changed fresh proof artifact: " + entry.getKey());
         if (!fingerprint(output.resolve("before-state")).equals(contract.get("before_semantic_sha256")))
-            throw new IllegalStateException("Clone predecessor is not the accepted Program");
+            throw new IllegalStateException("Parameter predecessor is not the accepted Program");
         List<Map<String, String>> proposals = STLibraryScope.rows(stage.resolve("plan/proposals.tsv"));
         if (proposals.isEmpty()) throw new IllegalStateException("Empty parameter candidate");
         for (var row : proposals) {
@@ -93,7 +104,7 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
                 throw new IllegalStateException("Stale/protected parameter owner");
             validateProposal(f, row);
         }
-        int transaction = currentProgram.startTransaction("Apply exact verified pointer-storage parameters in clone");
+        int transaction = currentProgram.startTransaction("Apply exact verified pointer-storage parameters: " + applicationStatus());
         boolean commit = false;
         Path gate = output.resolve("abi-gate");
         try {
@@ -111,7 +122,7 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
         } finally { currentProgram.endTransaction(transaction, commit); }
         if (!fingerprint(output.resolve("committed-state")).equals(contract.get("candidate_semantic_sha256")))
             throw new IllegalStateException("Committed parameter candidate was not retained");
-        Map<String, String> result = new TreeMap<>(Map.of("schema", PROMOTION_SCHEMA, "status", "applied_clone_only",
+        Map<String, String> result = new TreeMap<>(Map.of("schema", promotionSchema(), "status", applicationStatus(),
             "promotion_sha256", STLibraryScope.sha(promotion.resolve("promotion.tsv")),
             "fresh_trial_sha256", STLibraryScope.sha(fresh.resolve("manifest.tsv")),
             "abi_gate_sha256", STLibraryScope.sha(gate.resolve("abi_regression_report.tsv")),
@@ -119,6 +130,6 @@ public final class STLibraryParameterApplier extends STLibraryParameterTrial {
         StringBuilder text = new StringBuilder("key\tvalue\n");
         for (var item : result.entrySet()) text.append(STLibraryViewFacts.row(item.getKey(), item.getValue())).append('\n');
         Files.writeString(output.resolve("application.tsv"), text, StandardCharsets.UTF_8);
-        println("Exact parameter candidate committed in dedicated clone; canonical Program and provider acceptance unchanged");
+        println("Exact parameter candidate committed: " + applicationStatus() + "; save/reopen and publication checks remain mandatory");
     }
 }

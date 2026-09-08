@@ -1847,7 +1847,7 @@ project bytes remain unchanged. The applier rejects the authoritative project
 in a real negative test before creating any application output. All 137 Java
 sources compile, 120 scripts / 17 helpers load, and 685 container tests pass.
 This closes the saved-clone prerequisite, not Q-066. Guarded live promotion
-and a composed accepted-epoch protocol must be implemented together before
+and a composed accepted-epoch protocol are the coupled next layer before
 publishing this candidate; the existing return-only epoch is not overwritten.
 
 The predecessor-control preservation prerequisite now passes as well. A
@@ -1858,6 +1858,20 @@ closes the two real missing-input refusals (snapshot metadata and a preflight
 fingerprint). The 694 container contracts pass. This preserves reproducible
 ancestry for the forthcoming composed transition; it does not authorize live
 mutation, publish a successor epoch or close Q-066.
+
+Guarded live promotion and composed declaration ancestry are now implemented,
+but not yet exercised on the authoritative Program. The common applier passes
+another exact saved/reopened clone control after refactoring; 138 Java sources
+compile, 121 scripts / 17 helpers load and 704 container tests pass. The live
+promotion's read-only preparation passes, and a real wrong-project negative
+refuses the live entry before output with unchanged clone bytes. The live
+command was rejected by the permission reviewer before Ghidra started, because
+it requires separate explicit parameter-persistence authorization. Do not bypass
+that refusal or rewrite the rollback-only rule. The existing return capsule and
+all accepted Program/corpus/source/snapshot artifacts remain unchanged. After
+authorization: apply/save/reopen the exact candidate, run ordinary game and
+snapshot acceptance, publish the composed capsule, then switch the library
+view/breakpoint consumers to the new chain reader and replay their normal gates.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

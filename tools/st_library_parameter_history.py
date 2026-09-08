@@ -18,7 +18,7 @@ import shutil
 import tempfile
 
 import st_library_parameter_promotion as promotion
-from st_library_epoch_guard import validated_epoch
+from st_library_epoch_chain import NAME as DECLARATION_EPOCH, validated_epoch
 from sttool.snapshot import VerificationContext, file_digest
 from sttool.producers import dependency_files
 
@@ -160,8 +160,9 @@ def capture(repo, scope, promoted, applied, reopened, output):
         # The legacy epoch reader intentionally uses raw file digests here,
         # outside the command-local snapshot cache. These are schema inputs,
         # not optional files inferred from observed cache hits.
+        predecessor = scope / DECLARATION_EPOCH if (scope / DECLARATION_EPOCH).is_file() else scope / "accepted_return_epoch.json"
         for path in (repo / "recovery/ST.exe/export_receipt.json", repo / "src/ST.exe/source_manifest.json",
-                     repo / "ghidra/ST.exe.snapshot.tsv", scope / "accepted_return_epoch.json"):
+                     repo / "ghidra/ST.exe.snapshot.tsv", predecessor):
             name = promotion.relative(repo, path)
             files[safe_name(name)] = file_digest(path)
             directories.extend(p.as_posix() for p in PurePosixPath(name).parents if p.as_posix() != ".")
@@ -169,7 +170,7 @@ def capture(repo, scope, promoted, applied, reopened, output):
         manifest = dict(schema=SCHEMA, status="retained_not_promoted", result=result,
             scope=promotion.relative(repo, scope), promotion=promotion.relative(repo, promoted),
             applied=promotion.relative(repo, applied), reopened=promotion.relative(repo, reopened),
-            predecessor_epoch_sha256=file_digest(scope / "accepted_return_epoch.json"),
+            predecessor_epoch=promotion.relative(repo, predecessor), predecessor_epoch_sha256=file_digest(predecessor),
             before_semantic_sha256=contract["before_semantic_sha256"],
             candidate_semantic_sha256=contract["candidate_semantic_sha256"],
             files=files, directories=directories)
@@ -226,7 +227,9 @@ def verify_tree(repo, manifest):
     if actual != manifest["files"] or any(p.is_symlink() for p in repo.rglob("*")):
         raise link.InventoryError("historical verifier/input payload is not exact")
     scope = repo / manifest["scope"]
-    if file_digest(scope / "accepted_return_epoch.json") != manifest["predecessor_epoch_sha256"]:
+    predecessor = repo / manifest.get("predecessor_epoch", manifest["scope"] + "/accepted_return_epoch.json")
+    if promotion.relative(repo, predecessor.parent) != manifest["scope"] or predecessor.name not in {
+            "accepted_return_epoch.json", DECLARATION_EPOCH} or file_digest(predecessor) != manifest["predecessor_epoch_sha256"]:
         raise link.InventoryError("changed predecessor acceptance capsule")
     result = promotion.verify_applied(repo, scope, repo / manifest["promotion"],
                                      repo / manifest["applied"], repo / manifest["reopened"])

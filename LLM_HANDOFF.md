@@ -51,6 +51,37 @@ have been checked.
 
 ## Current authoritative state
 
+Guarded live promotion is implemented but **not applied**. The permission
+reviewer rejected `library-parameter-apply` before it launched Ghidra, interpreting
+the rollback-only parameter-trial rule as requiring separate explicit approval
+for persistence. Do not retry through another route or edit that rule to bypass
+the refusal. The two exact candidates remain `006B98C0` ordinal 0 (`/int *` to
+`/void *`) and `006B9910` ordinal 0 (`/undefined4 *` to `/void *`).
+
+New entries: `STLibraryParameterLiveApplier`, `st_library_parameter_live.py`,
+`st_library_parameter_epoch.py`, `st_library_epoch_chain.py`, and runner commands
+`library-parameter-apply` / `library-parameter-accept`. The clone/live entries
+share the fresh rollback, exact ABI and fingerprint checks but have distinct
+project guards and schemas. The new shared implementation passed another
+saved/reopened clone test at `.st-local/library-parameter-apply-trial.dwVSDU`.
+138 Java sources compile, 121 scripts / 17 helpers load, and 704 tests pass.
+Logs use the `.st-local/q066-live-parameter-` prefix.
+
+A read-only live-promotion preparation passed under
+`.st-local/q066-live-promotion-ready`: `promotion.tsv` binds 329 files and the
+exact `c4cb73...` -> `77d722...` candidate. Its historical replay and native
+command succeeded (`.st-local/q066-live-promotion-preflight.log`). A real
+`-readOnly` invocation of the live entry on clone `dwVSDU` refused that wrong
+project before creating output, with byte-identical clone files afterwards;
+see `.st-local/q066-live-wrong-project.log`. These are not live application.
+The new declaration-chain reader is deliberately
+**not yet wired** into `st_library_views.py` / `st_library_breakpoints.py`, to
+keep their exact predecessor raw bindings valid for the fresh Java trial.
+After approval, live apply/save/reopen must precede ordinary accepted export,
+source/compile and snapshot verification/publication. Publish the composed
+capsule before switching those consumers; rebuild their normal projections and
+gates afterwards. The old return capsule/frozen debt must remain byte-identical.
+
 Acceptance-chain evidence preservation now passes a complete independent
 historical replay. `st_library_parameter_history.py` retains the actual verifier
 and 107,725 input files / 36,044 directories in a deterministic ~131 MiB archive.
@@ -68,8 +99,8 @@ Temporary unpacked files are removed; the complete archive and logs remain.
 Replay runs the archived verifier in a relocated container-local checkout,
 without invoking Ghidra or a compiler and without changing old producer hashes.
 Use it to preserve/reprove predecessor controls after the current readers or
-Program change. Live promotion/composed acceptance are still not implemented;
-neither `live_application` nor `successor_accepted` is true in this result.
+Program change. This historical result itself grants neither live promotion
+nor composed acceptance; neither flag is true in the retained report.
 
 The exact parameter candidate has now been committed, saved and reopened in
 the dedicated temporary Ghidra project
@@ -89,9 +120,9 @@ compile, 120 scripts / 17 helpers load, and 685 container contracts pass.
 check the actual Ghidra project locator, rerun the full rollback probe, repeat
 the ABI gate and require exact whole-Program equality before commit and after
 reopen. They do not accept the library ABI/provider or authorize live mutation.
-The canonical Program/corpus/source/GZF are still unchanged. Next implement
-explicit guarded live promotion **together with** composed accepted-epoch
-handling; do not bypass the clone guard, overwrite the return-only capsule,
+The canonical Program/corpus/source/GZF are still unchanged. The separate live
+and composed-epoch paths described above still need explicit authorization and
+actual publication. Do not bypass the clone guard, overwrite the return-only capsule,
 replace a project database, or rehash old acceptance artifacts.
 
 The complete pointer-cell source control now has a real result in

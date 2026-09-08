@@ -1038,6 +1038,54 @@ library_parameter_apply_trial() {
     echo "Exact parameter candidate saved and reopened in $clone_root only; reports=$staging"
 }
 
+library_parameter_live() {
+    local family=$1 archive=$2 scope_dir staging status
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    [[ "$archive" = /* ]] || archive="$repo/$archive"
+    archive=$(realpath "$archive") || return
+    [[ "$archive" == "$repo/.st-local/"* && -f "$archive" ]] || fail "history must be a retained local archive"
+    staging=$(mktemp -d "$repo/.st-local/library-parameter-live.XXXXXX") || return
+    python3 "$repo/tools/st_library_parameter_live.py" prepare --repo "$repo" --scope "$scope_dir" \
+        --archive "$archive" --project-root "$project_root" --project-name "$project_name" \
+        --promotion "$staging/promotion" >"$staging/prepare.log" 2>&1 || {
+            tail -n 50 "$staging/prepare.log"; return 1;
+        }
+    run_script STLibraryParameterLiveApplier.java "$staging/promotion" "$staging/applied" \
+        >"$staging/apply.log" 2>&1 || { tail -n 70 "$staging/apply.log"; return 1; }
+    set +e
+    "$headless" "$project_root" "$project_name" -process "$program" -noanalysis -readOnly \
+        -scriptPath "$repo/scripts" -postScript STEvidenceLedger.java fingerprint "$staging/reopened" \
+        >"$staging/reopen.log" 2>&1
+    status=$?
+    set -e
+    if (( status != 0 )) || ghidra_script_failed "$staging/reopen.log"; then
+        tail -n 60 "$staging/reopen.log"; return 1
+    fi
+    python3 "$repo/tools/st_library_parameter_live.py" verify-applied --repo "$repo" \
+        --promotion "$staging/promotion" --applied "$staging/applied" --reopened "$staging/reopened" || return
+    echo "Exact live parameter candidate saved/reopened; not yet published; reports=$staging"
+}
+
+library_parameter_accept() {
+    local family=$1 prior=$2 compiled=$3 previous=$4 scope_dir staging path
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    [[ "$prior" = /* ]] || prior="$repo/$prior"
+    [[ "$compiled" = /* ]] || compiled="$repo/$compiled"
+    [[ "$previous" = /* ]] || previous="$repo/$previous"
+    for path in "$prior" "$compiled" "$previous"; do
+        [[ "$(realpath "$path")" == "$repo/.st-local/"* ]] || fail "application/compiler controls must remain local"
+    done
+    staging=$(mktemp -d "$repo/.st-local/library-parameter-epoch.XXXXXX") || return
+    python3 "$repo/tools/st_library_parameter_epoch.py" --repo "$repo" --scope "$scope_dir" \
+        --promotion "$prior/promotion" --applied "$prior/applied" --reopened "$prior/reopened" \
+        --game-compile "$compiled" --prior-game-compile "$previous" --replay "$staging/history" || return
+    echo "Exact declaration successor accepted; inherited library debt/provider obligations remain; reports=$staging"
+}
+
 library_boundary() {
     local family=$1 scope_dir staging diagnostic status before after iteration current next settled=0
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
@@ -1285,6 +1333,14 @@ case "$command" in
     library-parameter-apply-trial)
         (( $# == 2 )) || fail "library-parameter-apply-trial requires an exact library tag and completed source control"
         with_project_read_lock run_logged library-parameter-apply-trial library_parameter_apply_trial "$1" "$2"
+        ;;
+    library-parameter-apply)
+        (( $# == 2 )) || fail "library-parameter-apply requires an exact library tag and replayable saved-clone history"
+        with_project_lock run_logged library-parameter-apply library_parameter_live "$1" "$2"
+        ;;
+    library-parameter-accept)
+        (( $# == 4 )) || fail "library-parameter-accept requires tag, live result, new game compile and prior game compile"
+        with_project_read_lock run_logged library-parameter-accept library_parameter_accept "$1" "$2" "$3" "$4"
         ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"

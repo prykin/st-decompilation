@@ -121,6 +121,60 @@ and library compiler controls. All 694 container contracts pass. No live
 Program, accepted receipt, source payload or frozen baseline changes in this
 step. The two rejected incomplete archives remain diagnostic attempts only.
 
+## Guarded live successor (explicit authorization required)
+
+The live path is a separate command; it does not change the rollback-only
+contract of `library-parameter-trial`. It must not be used to bypass a permission
+refusal. After explicit authority to persist the exact candidate:
+
+```sh
+caffeinate -dims docker/run.sh library-parameter-apply LIBRARY_OURLIB_SAPP \
+  .st-local/parameter-history.tar.gz
+```
+
+The command replays the historical controls, binds their exact plan/trial
+payload to the current live applier and publisher, and requires the actual
+configured project under `proj/`. The ordinary clone entry still refuses that
+project; the new live entry refuses clones. Both entries share the same exact
+fresh rollback/ABI/fingerprint/commit checks. The runner checks actual saving
+and read-only reopening. Its status is `saved_live_candidate_unpublished`, not
+accepted source or provider readiness.
+
+After the ordinary ABI/export/readability gates, source generation, complete
+warning-inclusive game compile and snapshot verify/publication, use:
+
+```sh
+docker/run.sh library-parameter-accept LIBRARY_OURLIB_SAPP \
+  .st-local/library-parameter-live.RESULT \
+  .st-local/new-game-compile .st-local/prior-game-compile
+```
+
+The publisher independently replays the complete historical proofs again,
+rechecks the current strict all-Program parameter delta, exact saved candidate,
+full game acceptance and packed checkpoint. Only the three accepted
+receipt/source-manifest/snapshot-metadata payloads may have advanced; every
+other bound tool and proof must remain exact. The predecessor byte hashes for
+those three files still have to match the historical archive.
+
+`accepted_declaration_epoch.json` continues the immutable predecessor capsule;
+it does not overwrite `accepted_return_epoch.json` or the frozen compiler debt.
+Later declaration predecessors are retained under their content hash. The
+small `st_library_epoch_chain.py` consumption contract verifies that ancestry,
+exact parameter/signature transitions and the current receipt/source/snapshot.
+The historical return reader is deliberately unchanged. Library view and
+breakpoint consumers must switch to the chain reader only after the first
+successor is accepted, then rebuild through their normal writers/gates.
+
+Current validation: 138 Java sources compile, 121 scripts / 17 helpers load,
+and 704 container contracts pass. The refactored common applier also reproduces
+the complete saved/reopened clone candidate. The read-only live-promotion
+preparation passes and binds 329 exact inputs. A real `-readOnly` wrong-project
+test rejects the live entry before output/mutation, retaining all clone bytes.
+The live command was denied by
+the permission reviewer before launching Ghidra; no canonical Program or
+accepted artifacts were changed. Explicit live authorization and subsequent
+publication/consumer replay remain outstanding.
+
 ## Full game compiler control
 
 When the **parameter-only** preflight already passes, use its actual sealed

@@ -25,6 +25,8 @@ library-virtual-tails	1	1	read
 library-parameter-trial	1	2	read
 library-parameter-source-trial	2	2	read
 library-parameter-apply-trial	2	2	read
+library-parameter-apply	2	2	write
+library-parameter-accept	4	4	read
 library-private-parameter-trial	2	2	read
 library-private-source-trial	2	2	read
 library-private-prefix-trial	3	3	read
