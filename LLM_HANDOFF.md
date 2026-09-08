@@ -51,6 +51,52 @@ have been checked.
 
 ## Current authoritative state
 
+The complete pointer-cell source control now has a real result in
+`.st-local/library-parameter-source-trial.w8dkD0`. Both 328-TU game trees have
+zero errors and 1,711 warnings under the trial compiler's stricter writable-
+string warning policy; before/after diagnostics are nonincreasing per address.
+The accepted ordinary game audit still has 1,477 warnings: these are different
+compiler flag controls, not 234 new candidate warnings.
+
+The first affected-library stage stopped because it read only the original
+selection's machine facts while receiving High/INT3 evidence for all 54
+inspected functions. The corrected input projection uses the complete verified
+shared-boundary machine surface and overlays only exact phase declarations
+from the all-Program trial ABI dump. No machine bytes, ownership, physical
+types, reference manifest or mutation selection change.
+
+The downstream compiler was resumed without another export or game compile.
+Its continuation retains the old tools tree at
+`.st-local/q066-parameter-compiler-baseline/tools`, permits a change only to the
+previously unsuccessful library compiler consumer, and replays every other
+source/machine/phase/control binding unchanged. Existing receipts and reports
+are not rehashed or rewritten as a new acceptance state. The 32 affected
+library TUs have **108 -> 104 errors, 74 -> 74 warnings**, with no per-address
+diagnostic/readability growth. The original 26 SAPP bodies reproduce their
+frozen eight-error baseline and the candidate reduces it to six. Extra callers
+account for 100 -> 98 errors; they must not be omitted from later acceptance.
+Four diagnostic repairs occur at `006B7190`, `006E53A0`, `006E5970`, `006E5C70`.
+
+This is compiler-control success for candidate `77d722...`, **not persistent
+application, public ABI/provider acceptance or Q-066 closure**. The accepted
+Program/corpus/source remain `c4cb73...` / `9aff001...` / `2bf6da7...`.
+Use `st_library_parameter_control.py` to reverify completed controls without
+Ghidra/source generation/recompilation. The next engineering step is exact
+guarded parameter promotion plus a composed accepted-epoch contract, not a
+return-only capsule overwrite. Remaining candidate library errors classify as
+51 undeclared identifiers, 27 assignments, 22 missing members, two call
+arguments and the two void/callable errors. Preserve the full caller queue.
+
+The recursive lookup `006E4540` / wrapper `006E45A0` remains a separate return
+candidate: inspect the existing `st_x86_return_roles.py` induction proof rather
+than implementing a duplicate. Its machine code has full-EAX zero, a returned
+ECX value independently used as a memory base, and a self-call forwarding
+term. That is a discovery lead, not a new pointer return or termination claim.
+
+The final independent control replay and all 679 container contracts pass.
+The main source writer, accepted Program and generated canonical trees were
+not changed by this compiler-consumer correction.
+
 Q-066 now has a narrower, machine-role-derived parameter preflight: only the
 two `address_of_pointer_storage` arguments with complete offset-zero dword
 accesses are selected. Their node-address partners remain `deferred_domain`,
@@ -101,15 +147,16 @@ This is now implemented as a deterministic affected-coverage ledger and
 full game control. Its input-only adapter keeps each original owner and both
 genuine phase receipts; the existing source writer remains the sole C++ writer.
 It checks every library TU and the original selection's frozen diagnostic
-multiset separately. No complete real 32-TU trial result is claimed yet.
+multiset separately. The completed real 32-TU result is recorded above.
 The renewed pointer-cell preflight is
 `.st-local/library-parameter-trial.heaJnG`, with trial manifest
 `5a4766c877e01392afb44f42e948714b6c2a7c4ad7583c240a90217db0e34636`.
 It again changes only two parameters, retains all 54 functions and passes
 structural/ABI/readability controls with exact rollback. Use this current
 preflight, not `.sZY3pz`, for the next `library-parameter-source-trial`.
-All 671 container contracts pass. Full source/library acceptance and persistent
-parameter application remain open; Q-066/Q-067 are not complete.
+The preceding checkpoint passed all 671 container contracts. The full
+source/library comparison now passes as recorded above; persistent parameter
+application remains open and Q-066/Q-067 are not complete.
 
 Two completed expanded trials were archived and byte-compared before cleanup:
 `.st-local/archives/library-private-source-trial.39u8Pq.tar.gz` and

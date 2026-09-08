@@ -1812,17 +1812,32 @@ eleven representation obligations. Snapshot verification retains the exact
 accepted Program and packed bytes. The old/new renderer passes the strict
 40-payload / 26-TU equivalence gate on one current sealed input. No new
 database candidate is accepted by this text-only refresh.
-The next trial automatically partitions all affected functions and compiles
-the 32 library bodies after the complete game control. Each phase uses its
-real declarations/receipt, every original library owner is preserved, and the
-26-member reference manifest is not relabelled. The input adapter adds no
-source rewrite; physical declarations, per-address diagnostics/readability,
-and the original selection's diagnostic control remain mandatory. The new
-controller has contract tests but no completed real 32-TU result yet.
-All 671 container tests pass. The renewed 54-function pointer-cell preflight
-again passes with two parameter changes and complete rollback; the next step
-is its full game plus affected-library source/compiler trial. Other node-domain,
-return, output and callable obligations remain open.
+The completed 54-function pointer-cell experiment changes only two parameters
+and rolls the Program back exactly. Both full 328-TU game controls have zero
+errors and 1,711 warnings under the trial's stricter writable-string flag set;
+the ordinary accepted audit remains 0 / 1,477. The 32 affected library bodies
+retain 108 -> 104 errors and 74 -> 74 warnings, with no new per-address
+diagnostic or readability loss. Original SAPP bodies reproduce the frozen
+eight-error baseline and improve to six. The six additional library callers
+reveal 100 -> 98 errors which must remain in the acceptance scope.
+
+An initial compiler-adapter failure exposed a selection/boundary mismatch in
+its INT3 evidence reader. The corrected input-only projection uses the complete
+verified machine boundary and the exact trial phase's declarations; all owners,
+machine bytes and physical types remain unchanged. Only the previously
+unsuccessful compiler consumer changed. Its retained-tool continuation replays
+the complete historical source/game controls without re-exporting or rehashing
+their acceptance artifacts. `st_library_parameter_control.py` independently
+checks the finished controls without source generation or recompilation.
+
+No parameter candidate is persisted and Q-066 remains open. Next: exact
+guarded promotion and composed accepted-epoch handling, followed by the
+remaining node-domain, return, output and callable obligations. Candidate
+library debt is 51 undeclared identifiers, 27 assignments, 22 missing members,
+two argument errors and two void/callable errors; no caller is dropped merely
+because its body lies outside the original 26-member SAPP selection.
+The independent finished-control replay and all 679 container tests pass;
+canonical Program/corpus/source payloads remain unchanged by this correction.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

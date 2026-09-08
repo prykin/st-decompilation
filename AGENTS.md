@@ -160,6 +160,14 @@ Original binaries are local under ignored `bin/` and must not be committed.
   a caller or helper readability regression rejects the coupled candidate.
   The command supplies no persistent parameter promotion or compiler/provider
   acceptance. See `docs/library-parameter-trial.md`.
+- A completed game/source control may survive a correction only to its still
+  unsuccessful downstream library compiler consumer. Retain the old tools
+  closure, independently match every unchanged proof/writer dependency and
+  all phase/source/compiler artifacts, and record a separate continuation.
+  Never rehash the old receipt as a new acceptance state. A shared dependency
+  change or existing completed library gate refuses that continuation. Shared
+  compiler inputs need the full verified machine boundary, not only selected
+  library members, with exact phase ABI declarations and unchanged ownership.
 - `library-private-parameter-trial` adds only machine-proved private lifetimes
   to that rollback control. A late High hash can retain a name while ignoring
   its type; normalized LOAD hashes must be unique and every final private

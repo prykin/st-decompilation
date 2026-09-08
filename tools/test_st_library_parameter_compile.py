@@ -1,4 +1,5 @@
 from contextlib import ExitStack
+import csv
 from pathlib import Path
 import tempfile
 import unittest
@@ -27,6 +28,7 @@ class AffectedCompilerTests(unittest.TestCase):
                 self.library_manifest = {"selected_addresses": ["00001000"]}
             mocks.enter_context(patch.object(control, "verify_game"))
             mocks.enter_context(patch.object(control.LibraryReferenceGenerator, "__init__", initialize))
+            mocks.enter_context(patch.object(control, "phase_machine", return_value=parent))
             replay = mocks.enter_context(patch.object(control.bp, "replay", return_value=([], {"edits": []})))
             generator = control.AffectedSourceInputs(repo, parent, stage, "after")
             self.assertEqual(generator.library_membership, {"00001000": "LIBRARY_A", "00002000": "LIBRARY_B"})
@@ -61,7 +63,7 @@ class AffectedCompilerTests(unittest.TestCase):
                 (compiler / "issues.jsonl").write_text("")
                 gate["compiler_files"][phase] = control.reference.file_hashes(compiler)
             control.link.write_json(stage / "game_source_gate.json", gate)
-            mocks.enter_context(patch.object(control.full, "verify_exports", return_value=({}, dict(before="before", after="after"))))
+            mocks.enter_context(patch.object(control, "phase_exports", return_value=({}, dict(before="before", after="after"))))
             payload = mocks.enter_context(patch.object(control.game, "source_payload", return_value={"unit.cpp": "hash"}))
             self.assertEqual(control.verify_game(repo, repo / "scope", stage), gate)
             self.assertEqual(payload.call_count, 2)
@@ -75,6 +77,57 @@ class AffectedCompilerTests(unittest.TestCase):
             for stage, phase in ((repo / ".st-local/control", "maybe"), (repo / "tracked", "after")):
                 with self.assertRaises((control.link.InventoryError, ValueError)):
                     control.AffectedSourceInputs(repo, repo / "scope", stage, phase)
+
+    def test_continuation_allows_only_the_unfinished_compiler_leaf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp).resolve(); stage = repo / ".st-local/control"
+            before = repo / ".st-local/retained/tools"; after = repo / "tools"
+            for root, version in ((before, 1), (after, 2)):
+                root.mkdir(parents=True)
+                (root / "st_library_parameter_compile.py").write_text(f"import helper\nVERSION = {version}\n")
+                (root / "helper.py").write_text("UNCHANGED = True\n")
+            for name in ("game_source_gate.json", "plan/source_binding.tsv", "trial/manifest.tsv"):
+                path = stage / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text("{}\n")
+            result = control.resume_binding(repo, stage, before)
+            self.assertNotEqual(result["baseline_driver_sha256"], result["candidate_driver_sha256"])
+            (after / "helper.py").write_text("UNCHANGED = False\n")
+            with self.assertRaisesRegex(control.link.InventoryError, "shared proof/source"):
+                control.resume_binding(repo, stage, before)
+
+    def test_phase_facts_keep_extra_caller_instructions_and_exact_parameter_domain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp); parent = repo / "scope"; stage = repo / ".st-local/control"
+            machine = parent / "boundary_audit/machine"; machine.mkdir(parents=True)
+            for name in ("types.tsv", "components.tsv", "instructions.tsv", "pcode.tsv"):
+                (machine / name).write_text("extra caller machine facts\n")
+            functions = [dict(address=a, name="fn_" + a, prototype="old", signature_source="ANALYSIS", convention="__cdecl")
+                         for a in ("00001000", "00002000")]
+            control.link.write_tsv(machine / "functions.tsv", list(functions[0]), functions)
+            slot = dict(function="00001000", kind="parameter", ordinal="0", name="param_1",
+                        type="/int *", source="DEFAULT", storage="Stack[0x4]:4", length="4", first_use="0")
+            control.link.write_tsv(machine / "slots.tsv", list(slot), [slot])
+            (stage / "plan").mkdir(parents=True)
+            control.link.write_tsv(stage / "plan/functions.tsv", ["address"], [dict(address=a["address"]) for a in functions])
+            proposal = dict(function="00001000", ordinal="0", proposed_parameter_type="/void *",
+                            **{"expected_parameter_" + k: slot[k] for k in ("name", "type", "source", "storage")})
+            control.link.write_tsv(stage / "plan/proposals.tsv", list(proposal), [proposal])
+            (stage / "trial/after").mkdir(parents=True)
+            abi = [dict(function=f["address"], **{k: f[k] for k in ("name", "signature_source", "convention")},
+                        prototype="after", parameters="param_1\t/void *\tStack[0x4]:4\tDEFAULT\t0") for f in functions]
+            def write_abi():
+                with (stage / "trial/after/abi.tsv").open("w", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=list(abi[0]), delimiter="\t")
+                    writer.writeheader(); writer.writerows(abi)
+            write_abi()
+            root = control.phase_machine(parent, stage, "after")
+            self.assertEqual((root / "machine/instructions.tsv").read_bytes(), (machine / "instructions.tsv").read_bytes())
+            self.assertEqual(control.link.read_tsv(root / "machine/slots.tsv")[0]["type"], "/void *")
+            self.assertEqual(len(control.link.read_tsv(root / "machine/functions.tsv")), 2)
+            self.assertEqual(control.phase_machine(parent, stage, "after"), root)
+            abi[0]["parameters"] = "param_1\t/void *\tStack[0x8]:4\tDEFAULT\t0"
+            write_abi()
+            with self.assertRaisesRegex(control.link.InventoryError, "unchanged-width"):
+                control.phase_machine(parent, stage, "after")
 
 
 if __name__ == "__main__":

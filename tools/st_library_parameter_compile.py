@@ -10,6 +10,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
+import tempfile
 
 import st_library_affected_coverage as affected
 import st_library_parameter_source_trial as full
@@ -19,14 +20,117 @@ import st_library_breakpoints as bp
 import st_library_reference as reference
 import st_link_surface as link
 from st_source_tree import LibraryReferenceGenerator
-from sttool.producers import producer_digest
-from sttool.snapshot import verified
+from sttool.producers import dependency_files, producer_digest
+from sttool.snapshot import file_digest, verified
+
+
+def phase_exports(repo, parent, stage):
+    resume = stage / "compiler_resume.json"
+    if not resume.exists():
+        return full.verify_exports(repo, parent, stage / "plan", stage / "trial")
+    saved = link.read_json(resume)
+    baseline = repo / saved["baseline_tools"]
+    if saved != resume_binding(repo, stage, baseline):
+        raise link.InventoryError("changed completed-stage compiler continuation")
+    # Only the not-yet-successful downstream compiler adapter may change.
+    # No old receipt, plan, generated source or diagnostic is rewritten.
+    with tempfile.TemporaryDirectory(prefix="st-parameter-compiler-replay-") as tmp:
+        output = Path(tmp)
+        original = {r["key"]: r["value"] for r in link.read_tsv(stage / "plan/source_binding.tsv")}
+        full.plan(repo, parent, output, repo / original["parameter_control"], check_resources=False)
+        for name in full.FILES:
+            if name == "source_binding.tsv":
+                rows = link.read_tsv(output / name)
+                expected = {r["key"]: r["value"] for r in rows}
+                expected["tools/" + Path(__file__).name] = file_digest(baseline / Path(__file__).name)
+                expected["producer:tools/" + Path(__file__).name] = producer_digest(baseline / Path(__file__).name)
+                if len(original) != len(link.read_tsv(stage / "plan" / name)) or original != expected:
+                    raise link.InventoryError("completed game control changed outside the compiler consumer")
+            elif link.sha(output / name) != link.sha(stage / "plan" / name):
+                raise link.InventoryError("changed completed parameter/source proof: " + name)
+    structural = full.parameters.verify_trial(repo, parent, stage / "plan", stage / "trial")
+    semantic = game.verify_phase_exports(stage / "plan", stage / "trial")
+    if semantic["after"] != original["expected_candidate_semantic_sha256"]:
+        raise link.InventoryError("changed completed candidate Program")
+    affected.publish(parent, stage / "plan", stage / "trial")
+    return structural, semantic
+
+
+def resume_binding(repo, stage, baseline):
+    baseline = baseline.resolve()
+    full.private.local_stage(repo, baseline)
+    if baseline.name != "tools":
+        raise link.InventoryError("compiler continuation needs the complete retained tools tree")
+    maps = []
+    for root in (baseline, repo / "tools"):
+        files, _ = dependency_files(root / Path(__file__).name)
+        maps.append({p.relative_to(root).as_posix(): file_digest(p) for p in files})
+    if maps[0].keys() != maps[1].keys() or \
+            [p for p in maps[0] if maps[0][p] != maps[1][p]] != [Path(__file__).name]:
+        raise link.InventoryError("compiler continuation changed shared proof/source dependencies")
+    return dict(schema="st-library-compiler-continuation-v1", baseline_tools=baseline.relative_to(repo).as_posix(),
+        baseline_driver_sha256=maps[0][Path(__file__).name],
+        candidate_driver_sha256=maps[1][Path(__file__).name],
+        game_gate_sha256=link.sha(stage / "game_source_gate.json"),
+        source_binding_sha256=link.sha(stage / "plan/source_binding.tsv"),
+        trial_sha256=link.sha(stage / "trial/manifest.tsv"),
+        policy="completed game/source proof unchanged; downstream compiler consumer only")
+
+
+def phase_machine(parent, stage, phase):
+    """Exact broad machine facts plus only the phase's proved declarations.
+
+    This is an input projection, not an EvidenceAnalyzer manifest or a new
+    library selection. Machine bytes, physical types and ownership are copied
+    unchanged from the independently verified shared boundary.
+    """
+    source = parent / "boundary_audit/machine"
+    root = stage / "phase-input-facts" / phase
+    target = root / "machine"
+    files = ("types.tsv", "components.tsv", "instructions.tsv", "pcode.tsv")
+    functions = link.read_tsv(source / "functions.tsv")
+    slots = link.read_tsv(source / "slots.tsv")
+    abi = {r["function"]: r for r in link.read_tsv(stage / "trial" / phase / "abi.tsv")}
+    inspected = {r["address"] for r in link.read_tsv(stage / "plan/functions.tsv")}
+    if not inspected <= {r["address"] for r in functions}:
+        raise link.InventoryError("shared boundary lacks affected machine functions")
+    for f in functions:
+        if f["address"] in inspected:
+            actual = abi[f["address"]]
+            for key in ("name", "prototype", "signature_source", "convention"):
+                f[key] = actual[key]
+    for proposal in link.read_tsv(stage / "plan/proposals.tsv"):
+        matches = [r for r in slots if r["function"] == proposal["function"] and
+                   r["kind"] == "parameter" and r["ordinal"] == proposal["ordinal"]]
+        if len(matches) != 1:
+            raise link.InventoryError("missing/duplicate phase parameter slot")
+        slot = matches[0]
+        for key in ("name", "type", "source", "storage"):
+            if slot[key] != proposal["expected_parameter_" + key]:
+                raise link.InventoryError("boundary slot differs from exact parameter predecessor")
+        actual = full.parameters.parameter_rows(abi[proposal["function"]]["parameters"])[int(proposal["ordinal"])]
+        expected_type = proposal["proposed_parameter_type"] if phase == "after" else proposal["expected_parameter_type"]
+        if actual[:4] != [slot["name"], expected_type, slot["storage"], slot["source"]] or slot["length"] != "4":
+            raise link.InventoryError("phase parameter is not the exact unchanged-width trial declaration")
+        slot["type"] = actual[1]
+    with tempfile.TemporaryDirectory(prefix="st-phase-machine-") as tmp:
+        fresh = Path(tmp)
+        for name in files:
+            shutil.copyfile(source / name, fresh / name)
+        link.write_tsv(fresh / "functions.tsv", list(functions[0]), functions)
+        link.write_tsv(fresh / "slots.tsv", list(slots[0]), slots)
+        if target.exists():
+            reference.check_files(target, reference.file_hashes(fresh))
+        else:
+            root.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(fresh, target)
+    return root
 
 
 @verified
 def verify_game(repo, parent, stage):
     full.private.local_stage(repo, stage)
-    _, semantic = full.verify_exports(repo, parent, stage / "plan", stage / "trial")
+    _, semantic = phase_exports(repo, parent, stage)
     gate = link.read_json(stage / "game_source_gate.json")
     if (gate.get("status") != "game_controls_passed" or
             gate.get("trial_sha256") != link.sha(stage / "trial/manifest.tsv")):
@@ -89,7 +193,8 @@ class AffectedSourceInputs(LibraryReferenceGenerator):
             inputs.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(raw, inputs)
         self.library_body_root = inputs
-        _, self.library_views = bp.replay(parent, raw)
+        facts = phase_machine(parent, stage, phase)
+        _, self.library_views = bp.replay(facts, raw)
         self.output = stage / ("library-" + phase + "-source")
         self.input_hashes["library/shared-boundary/coverage.json"] = self.library_control["coverage_sha256"]
         self.input_hashes["library/shared-boundary/game-gate.json"] = self.library_control["game_gate_sha256"]
@@ -181,9 +286,21 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--scope", type=Path, required=True)
     parser.add_argument("--stage", type=Path, required=True)
+    parser.add_argument("--resume-tools", type=Path,
+        help="retained pre-fix tools tree; continue completed game controls without re-export/recompile")
     args = parser.parse_args()
     try:
-        result = run(args.repo.resolve(), args.scope.resolve(), args.stage.resolve())
+        repo, parent, stage = args.repo.resolve(), args.scope.resolve(), args.stage.resolve()
+        if args.resume_tools:
+            full.private.local_stage(repo, stage)
+            if (stage / "affected-library-compiler-gate/gate.json").exists():
+                raise link.InventoryError("completed library gate cannot be silently replaced")
+            binding = resume_binding(repo, stage, args.resume_tools)
+            path = stage / "compiler_resume.json"
+            if path.exists() and link.read_json(path) != binding:
+                raise link.InventoryError("different compiler continuation already exists")
+            link.write_json(path, binding)
+        result = run(repo, parent, stage)
         print(f"Affected-library compiler controls: {result['translation_units']} complete TUs; not ABI/provider acceptance")
     except (link.InventoryError, ValueError, KeyError, OSError, RuntimeError) as exc:
         parser.exit(1, f"Affected-library compiler control rejected: {exc}\n")

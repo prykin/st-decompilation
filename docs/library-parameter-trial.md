@@ -105,6 +105,56 @@ caller TUs get explicit before/after controls rather than being omitted.
 No provider, public ABI or persistent application is accepted by this gate.
 All controls and failures remain in ignored local staging.
 
+### Reverify a completed control
+
+```sh
+docker/run.sh shell -c 'python3 /workspace/tools/st_library_parameter_control.py \
+  --repo /workspace --scope /workspace/recovery/ST.exe/libraries/OURLIB/SAPP \
+  --stage /workspace/.st-local/library-parameter-source-trial.CONTROL'
+```
+
+This verifier starts no Ghidra process, source generation or compiler. It
+replays the original machine/phase proofs, complete game compiler artifacts,
+affected-library coverage, each source payload, actual per-phase Program
+identity and library ownership. It then rechecks the frozen original-selection
+diagnostics, all additional callers, per-address diagnostic/readability
+nonincrease and unchanged physical/global/runtime declarations. The coverage
+ledger is deterministically replayed by the underlying phase verifier.
+
+Rehashing a report does not authorize a missing caller, a different owner or
+new diagnostics. Failed/stale gates and any provider/ABI/persistence claim are
+refused. `compiler_controls_verified` is deliberately not a promotion token;
+a later persistent applier must still bind and reproduce the exact candidate.
+
+### Complete pointer-cell result
+
+Both 328-TU game controls compile with zero errors and the same 1,711 warnings.
+Unlike the ordinary accepted game audit (1,477 warnings), this trial also
+retains writable-string warnings; counts from these different flag sets must
+not be presented as a candidate regression.
+
+The complete 32-library-body control has 108 -> 104 errors and 74 -> 74 warnings,
+with per-address diagnostic/readability nonincrease. The original 26 SAPP
+bodies reproduce the frozen eight-error control and improve to six; the six
+extra library callers account for the remaining 100 -> 98 errors. This is a
+passed comparison, not a clean library build. No candidate Program is saved.
+
+The first compiler attempt failed before compilation: High/INT3 evidence
+covered all 54 inspected functions, but its machine reader covered only the
+original selection. The input projection now retains the complete verified
+boundary and the exact phase's parameter declarations. It never invents an
+EvidenceAnalyzer receipt or widens the mutation selection.
+
+A completed game phase can continue after a compiler-consumer-only correction
+with `st_library_parameter_compile.py --resume-tools <retained-tools-tree>`.
+The retained and current transitive closures must differ in that consumer
+alone. Every other proof, source input, trial fingerprint, generated payload
+and compiler report replays unchanged; the old source binding is retained,
+not relabelled as a new export. A changed shared proof/writer dependency, stale
+phase, different continuation or already completed library gate refuses this
+path. The separate continuation binding explicitly records both consumer
+identities. No Ghidra run, source-game regeneration or game recompile occurs.
+
 The first full-corpus control rejects the previously structurally passing
 private candidate. The before export reuses all 10,407 function records and
 exactly retains the accepted manifest. The candidate refreshes 31 records / 22
