@@ -91,6 +91,17 @@ checks. The container tooling check also runs Java contracts without opening a
 Program. `build-scripts` proves compilation, not OSGi loading;
 `script-load-audit` exercises the real provider without running recovery.
 
+GitHub's `Tooling contracts` workflow runs the same container `tooling-check`
+entry. It builds the repository's Compose image, which supplies checksum-pinned
+Ghidra, JDK and the compiler fixtures; installing only a host JDK is insufficient
+for the Java contracts. CI does not hydrate/open a Program, fetch LFS payloads,
+compile the game or publish artifacts. The runtime container has no network,
+repository credentials or write access to `.git`; image construction needs the
+ordinary package/Ghidra downloads. A local container pass is not proof that a
+new remote Actions invocation has succeeded.
+Every fresh hosted runner currently builds that image; there is no cross-run
+image cache. This adds setup time but avoids a second, incomplete CI toolchain.
+
 For a changed analyzer, retain an ignored copy of its old source dependencies
 and replay each version on the same Program:
 
