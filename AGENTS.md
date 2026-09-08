@@ -125,6 +125,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   persistent return application must reproduce that exact passed candidate.
   Protected declarations require reviewed transitions, not permanent trust or
   bulk removal. See `docs/library-return-trial.md`.
+- Before composing an accepted library declaration epoch, retain and replay its
+  predecessor controls with `st_library_parameter_history.py`. Observe raw
+  file reads as well as shared-cache inputs; replay the archived verifier and
+  exact payload in an isolated checkout, never rehash an old receipt as new
+  acceptance. A historical saved-clone result is not live promotion or provider
+  acceptance. Compressed inputs/logs remain ignored; expanded replay trees are
+  disposable. See `docs/library-parameter-trial.md`.
 - `library-private-prefix-trial` is rollback-only. A function-private recursive
   prefix requires one exact image-word root, complete offset-zero recursive
   flow, raw field widths and independently traced signed-comparison consumers.

@@ -84,6 +84,43 @@ is refused before creating application output, with all project bytes unchanged.
 Validation includes 137 compiled Java sources, actual loading of 120 scripts /
 17 helpers and 685 container tests. The authoritative Program remains `c4cb73...`.
 
+### Preserve predecessor proofs before composing acceptance
+
+`tools/st_library_parameter_history.py` retains the complete saved-clone control
+with its original verification code and input epoch. This is necessary before
+changing the live Program or the library epoch readers: old compiler controls
+must not acquire today's producer hashes merely to pass a stale-input check.
+
+The `capture` command takes `--scope`, `--promotion`, `--applied`, `--reopened`
+and a fresh ignored `--archive`. It first replays the full compiler and
+saved/reopened-clone checks. Its deterministic compressed archive includes the
+actual input payloads, source-resolution inventory, verifier dependencies and
+the accepted predecessor receipt/source/snapshot metadata. Original binaries,
+live project databases and machine configuration are not proof inputs.
+
+`replay --archive <archive> --output <fresh-ignored-directory>` extracts those
+inputs into disposable container-local storage and runs the retained verifier
+in a separate interpreter. Every payload digest, complete game/library control,
+clone result and predecessor capsule must reproduce. A missing input, changed
+tool, escaping path or extra archive member refuses the replay. The archive,
+inventory and full result/failure log remain local; the expanded duplicate is
+removed by default (`--keep-tree` retains it for inspection).
+
+Real negative replays caught missing packed-snapshot metadata and an original
+trial's semantic fingerprint: their legacy readers bypass the shared cache.
+Capture therefore observes actual Python file-open reads with pre/post content
+checks, in addition to the shared cache and accepted-epoch schema inputs. It
+does not maintain a growing list of individual missing trial files.
+A successful historical replay is **not** live application, a successor
+acceptance capsule, or Windows provider acceptance.
+
+The complete real replay passes with 107,725 retained files / 36,044 directories
+in a roughly 131 MiB deterministic archive. It reproduces the saved candidate
+`77d722c3...` and accepted predecessor `c4cb73...`, including all original game
+and library compiler controls. All 694 container contracts pass. No live
+Program, accepted receipt, source payload or frozen baseline changes in this
+step. The two rejected incomplete archives remain diagnostic attempts only.
+
 ## Full game compiler control
 
 When the **parameter-only** preflight already passes, use its actual sealed

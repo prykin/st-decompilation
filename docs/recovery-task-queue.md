@@ -1850,6 +1850,15 @@ This closes the saved-clone prerequisite, not Q-066. Guarded live promotion
 and a composed accepted-epoch protocol must be implemented together before
 publishing this candidate; the existing return-only epoch is not overwritten.
 
+The predecessor-control preservation prerequisite now passes as well. A
+deterministic compressed history replays the original verifier against all
+107,725 retained input files in a relocated temporary checkout, including both
+complete compiler controls and the saved/reopened clone. Raw-read observation
+closes the two real missing-input refusals (snapshot metadata and a preflight
+fingerprint). The 694 container contracts pass. This preserves reproducible
+ancestry for the forthcoming composed transition; it does not authorize live
+mutation, publish a successor epoch or close Q-066.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

@@ -51,6 +51,26 @@ have been checked.
 
 ## Current authoritative state
 
+Acceptance-chain evidence preservation now passes a complete independent
+historical replay. `st_library_parameter_history.py` retains the actual verifier
+and 107,725 input files / 36,044 directories in a deterministic ~131 MiB archive.
+The first two real replays correctly refused omitted raw-read inputs (snapshot
+metadata and a preflight semantic fingerprint); capture now observes actual
+file reads, not just the shared verification cache. All 694 container contracts
+pass. The accepted Program/corpus/source are unchanged.
+
+Archive: `.st-local/q066-pointer-cell-history-v3.tar.gz`, SHA-256
+`955dc8649a4552072fdddf6207e45fbd13a865065bb59579122f2084a46e32fd`.
+Result: `.st-local/q066-pointer-cell-history-replay-v3/replay.json`, status
+`historical_saved_clone_verified`; the native command returned zero. Its retained
+predecessor capsule is `5ec56a001928ce0ded92156ef0ab920581abecccb4594dc83b6763c803f2b2fa`.
+Temporary unpacked files are removed; the complete archive and logs remain.
+Replay runs the archived verifier in a relocated container-local checkout,
+without invoking Ghidra or a compiler and without changing old producer hashes.
+Use it to preserve/reprove predecessor controls after the current readers or
+Program change. Live promotion/composed acceptance are still not implemented;
+neither `live_application` nor `successor_accepted` is true in this result.
+
 The exact parameter candidate has now been committed, saved and reopened in
 the dedicated temporary Ghidra project
 `proj/parameter-trials/library-parameter-apply-trial.bKMter/candidate.gpr`.
