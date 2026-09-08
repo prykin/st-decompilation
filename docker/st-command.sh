@@ -1000,6 +1000,44 @@ library_return_apply_trial() {
     echo "Persistent application tested in $clone_root only; reports=$staging; accepted project and snapshot unchanged"
 }
 
+library_parameter_apply_trial() {
+    local family=$1 prior=$2 scope_dir staging clone_root before after status
+    [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
+    family=${family#LIBRARY_}
+    scope_dir="$repo/recovery/ST.exe/libraries/${family/_//}"
+    [[ "$prior" = /* ]] || prior="$repo/$prior"
+    prior=$(realpath "$prior") || return
+    [[ "$prior" == "$repo/.st-local/"* ]] || fail "passed control must be in ignored repository staging"
+    staging=$(mktemp -d "$repo/.st-local/library-parameter-apply-trial.XXXXXX") || return
+    clone_root="$repo/proj/parameter-trials/${staging##*/}"
+    python3 "$repo/tools/st_library_parameter_promotion.py" promote --repo "$repo" --scope "$scope_dir" \
+        --stage "$prior" --clone-root "$clone_root" --promotion "$staging/promotion" || return
+    before=$(project_tree_sha256) || return
+    set +e
+    (
+        project_root="$clone_root"
+        project_name=candidate
+        set -e
+        hydrate_project >"$staging/hydrate.log" 2>&1 || exit
+        run_script STLibraryParameterApplier.java "$staging/promotion" "$staging/applied" \
+            >"$staging/apply.log" 2>&1 || exit
+        "$headless" "$project_root" "$project_name" -process "$program" -noanalysis -readOnly \
+            -scriptPath "$repo/scripts" -postScript STEvidenceLedger.java fingerprint "$staging/reopened" \
+            >"$staging/reopen.log" 2>&1
+    )
+    status=$?
+    set -e
+    after=$(project_tree_sha256)
+    [[ "$before" == "$after" ]] || fail "authoritative project changed during parameter clone test"
+    if (( status != 0 )) || grep -Eq 'REPORT SCRIPT ERROR:|> Error running script:' "$staging/"*.log; then
+        tail -n 60 -- "$staging/"*.log
+        return 1
+    fi
+    python3 "$repo/tools/st_library_parameter_promotion.py" verify-applied --repo "$repo" --scope "$scope_dir" \
+        --promotion "$staging/promotion" --applied "$staging/applied" --reopened "$staging/reopened" || return
+    echo "Exact parameter candidate saved and reopened in $clone_root only; reports=$staging"
+}
+
 library_boundary() {
     local family=$1 scope_dir staging diagnostic status before after iteration current next settled=0
     [[ "$family" =~ ^LIBRARY_[A-Z0-9]+(_[A-Z0-9]+)*$ ]] || fail "expected one exact LIBRARY_* tag"
@@ -1244,6 +1282,10 @@ case "$command" in
         (( $# == 2 )) || fail "library-return-apply-trial requires one LIBRARY_* tag and a passed trial staging directory"
         with_project_read_lock run_logged library-return-apply-trial library_return_apply_trial "$1" "$2"
         ;;
+    library-parameter-apply-trial)
+        (( $# == 2 )) || fail "library-parameter-apply-trial requires an exact library tag and completed source control"
+        with_project_read_lock run_logged library-parameter-apply-trial library_parameter_apply_trial "$1" "$2"
+        ;;
     import)
         (( $# == 0 )) || fail "import accepts no additional arguments"
         require_repository
@@ -1297,7 +1339,7 @@ case "$command" in
     *)
         fail "unknown command '$command'; expected core, deep, abi-refresh, callable-refresh, "\
 "call-result-refresh, corpus-export, full, export, full-export, build-scripts, run-script, "\
-"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-virtual-tails, library-parameter-trial, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
+"source-tree, compile-audit, compile-audit-baseline, source-audit, q057-audit, q059-audit, link-surface, library-scope, library-reference, library-views, library-breakpoints, library-boundary, library-output-effects, library-virtual-tails, library-parameter-trial, library-parameter-apply-trial, library-return-trial, library-return-apply-trial, windows-toolchain-check, import, doctor, "\
 "headless-smoke, indirect-callsite-audit, snapshot, snapshot-verify, snapshot-publish, "\
 "project-hydrate, or shell"
         ;;

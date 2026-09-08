@@ -168,6 +168,13 @@ Original binaries are local under ignored `bin/` and must not be committed.
   change or existing completed library gate refuses that continuation. Shared
   compiler inputs need the full verified machine boundary, not only selected
   library members, with exact phase ABI declarations and unchanged ownership.
+- `library-parameter-apply-trial` tests only a dedicated saved/reopened clone.
+  Its promotion binds full game/library compiler and proof artifacts; the
+  applier checks the actual project locator, repeats the rollback probe and
+  ABI gate, and commits only the exact proved semantic fingerprint. Never
+  bypass that clone guard or treat clone success as live/provider acceptance.
+  Live adoption requires explicit promotion and composed epoch handling, not
+  an overwrite of the existing return-only acceptance capsule.
 - `library-private-parameter-trial` adds only machine-proved private lifetimes
   to that rollback control. A late High hash can retain a name while ignoring
   its type; normalized LOAD hashes must be unique and every final private

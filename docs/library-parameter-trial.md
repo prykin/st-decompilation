@@ -45,6 +45,45 @@ The associated JSON binds the plan, selection, trial and phase manifests; its
 status is explicitly `partitioned_not_compiled` until separate compiler controls
 cover every retained library body. Current signatures cannot supply ownership.
 
+## Saved-clone control
+
+After the complete game and affected-library compiler controls pass:
+
+```sh
+caffeinate -dims docker/run.sh library-parameter-apply-trial \
+  LIBRARY_OURLIB_SAPP .st-local/library-parameter-source-trial.CONTROL
+```
+
+This command derives a new clone-only promotion from independently replayed
+controls, binds the complete phase/source/compiler/proof inputs and raw tool
+hashes, and hydrates a fresh project from the verified packed checkpoint.
+`STLibraryParameterApplier` refuses the authoritative project: both the actual
+Ghidra project locator and name must match the dedicated promoted clone under
+`proj/parameter-trials/`.
+
+Before persistent mutation it runs the ordinary rollback probe again. Its
+entire manifest and before/after/ABI artifacts must exactly reproduce the
+compiler-tested candidate. Only then are the same protected, machine-derived
+parameter changes applied in a new transaction. The ABI gate is repeated and
+the whole-Program fingerprint must equal the proved candidate before commit.
+The runner requires an actual successful save, reopens the clone read-only,
+checks the fingerprint again, and verifies unchanged authoritative project
+bytes. A missing report, stale input, different project or changed candidate
+cannot be accepted as a saved clone.
+
+The command changes only its temporary project. It does not publish a Program
+snapshot, update the accepted corpus/source, install a provider, or override
+the existing return-only epoch capsule. Live application requires a separate
+explicit promotion and a composed accepted-transition protocol.
+
+The two-parameter candidate has passed this saved/reopened clone test with
+the exact preflight semantic fingerprint `77d722c3...`. The fresh rollback
+manifest is byte-identical to the complete source trial. The ABI gate passes
+again before commit. A real read-only invocation on the authoritative project
+is refused before creating application output, with all project bytes unchanged.
+Validation includes 137 compiled Java sources, actual loading of 120 scripts /
+17 helpers and 685 container tests. The authoritative Program remains `c4cb73...`.
+
 ## Full game compiler control
 
 When the **parameter-only** preflight already passes, use its actual sealed

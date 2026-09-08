@@ -1839,6 +1839,17 @@ because its body lies outside the original 26-member SAPP selection.
 The independent finished-control replay and all 679 container tests pass;
 canonical Program/corpus/source payloads remain unchanged by this correction.
 
+The exact two-parameter candidate now also passes the persistent clone test:
+fresh rollback artifacts match the completed compiler trial byte-for-byte,
+the repeated ABI fixture gate has zero errors/warnings, actual saving succeeds,
+and a read-only reopen reproduces Program `77d722c3...`. The authoritative
+project bytes remain unchanged. The applier rejects the authoritative project
+in a real negative test before creating any application output. All 137 Java
+sources compile, 120 scripts / 17 helpers load, and 685 container tests pass.
+This closes the saved-clone prerequisite, not Q-066. Guarded live promotion
+and a composed accepted-epoch protocol must be implemented together before
+publishing this candidate; the existing return-only epoch is not overwritten.
+
 ### Q-067 Build the internal-library surface required by the startup closure
 
 Status: authorized, follows Q-066. Select members from the accepted linker

@@ -51,6 +51,29 @@ have been checked.
 
 ## Current authoritative state
 
+The exact parameter candidate has now been committed, saved and reopened in
+the dedicated temporary Ghidra project
+`proj/parameter-trials/library-parameter-apply-trial.bKMter/candidate.gpr`.
+Reports/promotion are under `.st-local/library-parameter-apply-trial.bKMter`.
+The new rollback probe exactly reproduces trial manifest
+`5a4766c877e01392afb44f42e948714b6c2a7c4ad7583c240a90217db0e34636`;
+both persistent fingerprints and the reopened Program equal
+`77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2`.
+The repeated ABI gate is unchanged, with zero errors/warnings. A real read-only
+attempt on the authoritative project is refused before any output/mutation,
+and its complete project-file hash remains unchanged. All 137 Java sources
+compile, 120 scripts / 17 helpers load, and 685 container contracts pass.
+
+`library-parameter-apply-trial` and `st_library_parameter_promotion.py` support
+**clone-only** promotion. They bind all source/compiler/proof files and tools,
+check the actual Ghidra project locator, rerun the full rollback probe, repeat
+the ABI gate and require exact whole-Program equality before commit and after
+reopen. They do not accept the library ABI/provider or authorize live mutation.
+The canonical Program/corpus/source/GZF are still unchanged. Next implement
+explicit guarded live promotion **together with** composed accepted-epoch
+handling; do not bypass the clone guard, overwrite the return-only capsule,
+replace a project database, or rehash old acceptance artifacts.
+
 The complete pointer-cell source control now has a real result in
 `.st-local/library-parameter-source-trial.w8dkD0`. Both 328-TU game trees have
 zero errors and 1,711 warnings under the trial compiler's stricter writable-
