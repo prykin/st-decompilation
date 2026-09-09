@@ -18,9 +18,9 @@ int __stdcall fn_006B0C70(DArrayTy * array, uint index);
 // 006B1190: quarantined current declaration; not ABI evidence
 int __fastcall fn_006B1190(DArrayTy * array, byte * outElement);
 // 006B98C0: quarantined current declaration; not ABI evidence
-undefined4 __stdcall fn_006B98C0(int * param_1, int * param_2);
+undefined4 __stdcall fn_006B98C0(void * param_1, int * param_2);
 // 006B9910: quarantined current declaration; not ABI evidence
-void __stdcall fn_006B9910(undefined4 * param_1, int param_2);
+void __stdcall fn_006B9910(void * param_1, int param_2);
 // 006E3450: quarantined current declaration; not ABI evidence
 int __cdecl fn_006E3450(DArrayTy * param_1, int param_2, int * param_3, undefined4 * param_4);
 // 006E3510: quarantined current declaration; not ABI evidence

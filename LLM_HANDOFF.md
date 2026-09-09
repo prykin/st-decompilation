@@ -46,17 +46,95 @@ only for exact compiler/decompiler presentation artifacts.
 Never bulk-enable `apply=0`. Preserve `USER_DEFINED`, `IMPORTED`, edited
 generated types, stale baselines, and explicit conflicts. Inspect the recursive
 corpus and reports, not one convenient `decomp.c`. Do not claim a source change
-affected Ghidra until the user has run the pipeline and the generated reports
-have been checked.
+affected Ghidra until the actual mutating run, database save and generated
+reports have been checked.
 
 ## Current authoritative state
 
-Guarded live promotion is implemented but **not applied**. The permission
-reviewer rejected `library-parameter-apply` before it launched Ghidra, interpreting
-the rollback-only parameter-trial rule as requiring separate explicit approval
-for persistence. Do not retry through another route or edit that rule to bypass
-the refusal. The two exact candidates remain `006B98C0` ordinal 0 (`/int *` to
-`/void *`) and `006B9910` ordinal 0 (`/undefined4 *` to `/void *`).
+The user authorized the exact parameter-promotion step. It is now applied,
+saved, reopened, exported, compiled and published as a composed declaration
+epoch. Only ordinal 0 of `006B98C0` (`/int *` -> `/void *`) and `006B9910`
+(`/undefined4 *` -> `/void *`) changed. There are no new semantic records,
+physical types, return contracts, names or local/storage changes.
+
+| Accepted artifact | SHA-256 |
+| --- | --- |
+| Program | `77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2` |
+| Corpus manifest | `d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c` |
+| Source manifest | `d990d98e2a6676452c8d8e2980b175443041580e09f756ca41d88c97de5bb9ce` |
+| Packed Program | `cf518d2016db13ce2ff22354e8d8f062a73a186f006faf14f7775b586bc3f5c6` |
+
+All 328 game TUs compile with zero errors and the same 1,477 existing warnings;
+the per-address compiler gate passes. ABI/export gates report zero errors and
+warnings. Snapshot reimport reproduces the exact Program fingerprint.
+Raw offsets remain 1,103, raw indirect calls 459, typed vtable slots 3,192;
+undefined occurrences decrease from 14,541 to 14,536. Q-057–Q-059 stay accepted.
+
+Live application: `.st-local/library-parameter-live.L2n6P8`; compiler control:
+`.st-local/q066-live-game-compile`. The independently replayed publisher wrote
+`recovery/ST.exe/libraries/OURLIB/SAPP/accepted_declaration_epoch.json`, status
+`accepted_parameter_transition`, retaining the previous return capsule and
+frozen debt byte-for-byte. Library view/breakpoint consumers now use
+`st_library_epoch_chain.py`; their ordinary projection gates remain separate
+from game and provider acceptance. Lazy library-only imports must not change
+the game producer/cache.
+
+Q-066/Q-067 remain open. The passed coupled control reduces the original SAPP
+selection from eight compiler errors to six; its complete 32-body library caller
+control is 108 -> 104 errors / 74 -> 74 warnings. No caller may be dropped from
+later acceptance because it lies outside the selected 26 SAPP members.
+The fresh ordinary SAPP replay confirms six errors / 64 warnings, with 22/26
+TUs passing. Plain storage views retain 29 errors / 64 warnings; the raw
+reference has 63 errors / 46 warnings. These are intentionally different
+projection layers, not competing baselines.
+An initial normal boundary replay incorrectly dropped three corresponding-word
+review roots when the accepted neutral parameters made their adapters disappear.
+`st_library_epoch_obligations.py` now retains them from the validated immutable
+declaration history, reattaches exact current machine anchors and expands their
+callers again. No adapter is reinserted into C++ and no public ABI is inferred.
+Missing/ambiguous markup remains an explicit machine-only frontier.
+The fresh confirming boundary replay retains all 11 representation obligations
+(three from epoch history), 324 inspected functions, 18 relevant targets and
+474 exact direct callsites, with zero missing recorded callers. The 716 Python
+tests and Java neutral/export/image-anchor contracts pass. Game source reuse
+still verifies the exact 339-file inventory and unchanged `d990d98e...` manifest.
+The output-effect report preserves explicit `origin`/`proof_id` columns as well;
+it reports six diagnostics and eleven representation obligations without
+guessing their provenance from an identifier prefix.
+
+GitHub CI now builds the pinned Compose environment before that same tooling
+entry; it no longer runs Java contracts on a host with no Ghidra installation.
+The local container command passes. A clean-image rebuild was cancelled when
+host free space fell below 1 GiB; its temporary build layer was released.
+No successful clean-image or remote Actions run is claimed. Do not rebuild
+another full image on this nearly full host without an adequate disk preflight.
+The remaining SAPP families are return-domain errors (`006E3DD0`, `006E4650`),
+the two void/callable diagnostics in `006E4FC0`, and two `DArrayTy.data`/message
+assignments in `006E5D90`. Existing return/frontier and virtual-tail audits
+record the missing machine proofs; do not duplicate them or convert physical
+`void *` slots into callable types from the compiler alone.
+
+Next: finish these bounded machine obligations, then a real Windows/x86
+provider build. Microsoft CRT/STL/SDK license authorization is still required;
+the SDK-free COFF fixture is not a recovered-library archive. Do not reopen
+general recovery or claim Q-066 closed from this parameter step.
+
+Machine-local cleanup reclaimed roughly 4 GiB of expanded/duplicate task data.
+Verified archives and byte inventories remain under ignored `.st-local/archives/`;
+retired clone databases and selected expanded controls must be restored before
+reuse. The complete v3 predecessor archive remains available. Two incomplete
+predecessor archives were removed as superseded attempts, retaining diagnostic
+records. Host free space remains low; preflight another control or SDK install.
+
+## Historical checkpoints (not the current state)
+
+The reverse-chronological notes below retain earlier evidence and experiments.
+Their hashes, pending steps and test/error counts are historical; the accepted
+state and next work above take precedence.
+
+Guarded live promotion initially required separate persistence approval before
+Ghidra could launch. Subsequent user authorization and actual acceptance are
+recorded above; the clone guard and rollback-only contract were not bypassed.
 
 New entries: `STLibraryParameterLiveApplier`, `st_library_parameter_live.py`,
 `st_library_parameter_epoch.py`, `st_library_epoch_chain.py`, and runner commands
@@ -74,8 +152,8 @@ command succeeded (`.st-local/q066-live-promotion-preflight.log`). A real
 `-readOnly` invocation of the live entry on clone `dwVSDU` refused that wrong
 project before creating output, with byte-identical clone files afterwards;
 see `.st-local/q066-live-wrong-project.log`. These are not live application.
-The new declaration-chain reader is deliberately
-**not yet wired** into `st_library_views.py` / `st_library_breakpoints.py`, to
+At that prerequisite checkpoint the declaration-chain reader was deliberately
+not yet wired into `st_library_views.py` / `st_library_breakpoints.py`, to
 keep their exact predecessor raw bindings valid for the fresh Java trial.
 After approval, live apply/save/reopen must precede ordinary accepted export,
 source/compile and snapshot verification/publication. Publish the composed

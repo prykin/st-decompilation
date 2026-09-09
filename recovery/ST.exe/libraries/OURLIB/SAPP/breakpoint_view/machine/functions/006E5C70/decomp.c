@@ -28,7 +28,7 @@ int __thiscall SystemClassTy::GetToAllObjects(SystemClassTy *this,undefined4 par
   pSVar2 = local_8;
   if (iVar3 != 0) {
     g_currentExceptionFrame = local_54.previous;
-    FUN_006b98c0((int *)&local_8->field_000C,&local_10);
+    FUN_006b98c0(&local_8->field_000C,&local_10);
     iVar5 = ReportDebugMessage(s_E__Ourlib_Sapp_cpp_007ee78c,0x473,0,iVar3,&DAT_007a4ccc,
                                s_SystemClassTy__GetToAllObjects_E_007eeb90);
     if (iVar5 != 0) {
@@ -58,7 +58,7 @@ LAB_006e5cd8:
       local_c = local_c + 1;
     } while (local_c < pDVar6->count);
   }
-  FUN_006b98c0((int *)ppvVar1,&local_10);
+  FUN_006b98c0(ppvVar1,&local_10);
   g_currentExceptionFrame = local_54.previous;
   return 0;
 }

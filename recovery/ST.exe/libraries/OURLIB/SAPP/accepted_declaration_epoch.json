@@ -1,0 +1,413 @@
+{
+  "accepted_receipt_sha256": "58415c08afc12b8436f836c92b4c3b99ae8f4b4eeb3b2f4f464db8a6b39967a1",
+  "accepted_snapshot_sha256": "cfea3e840a189fde7b03373472c59e880481327d057269fd5bfe6e87fe442220",
+  "accepted_source_sha256": "d990d98e2a6676452c8d8e2980b175443041580e09f756ca41d88c97de5bb9ce",
+  "applied_sha256": "d40ed82b14d71734ae83ce1709f858936d710a0b753af8492e162fd5632410f6",
+  "candidate_program": "77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2",
+  "compiler_control_argument_transitions": [
+    {
+      "address": "006E5D90",
+      "anchor": "006E5E3D",
+      "before_line": 71,
+      "before_message": "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')",
+      "diagnostic_key": [
+        "006E5D90",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4' (aka 'unsigned int') with an lvalue of type 'undefined4[4]' (aka 'unsigned int[4]')"
+      ],
+      "kind": "stack_address_word_argument",
+      "proof_id": "1744bd6acac96dfa362b",
+      "reason": "replayed neutral carrier and exact LEA/PUSH/High call preserve address bits; frozen compiler debt and public parameter-domain obligation retained",
+      "replacement": "STLibraryStackAddressWord<undefined4>(local_2c)",
+      "status": "resolved_in_projection_only"
+    }
+  ],
+  "compiler_control_extent_transitions": [],
+  "compiler_control_output_transitions": [
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3E49",
+      "before_line": 62,
+      "before_message": "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')"
+      ],
+      "kind": "terminal_word_output",
+      "proof_id": "bb3ecea152d0513ec27b",
+      "reason": "replayed terminal-word/caller proof and exact current helper resolve this historical argument error; frozen control and public ABI retained",
+      "replacement": "STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E3E49) { return Library::Ourlib::SAPP::FUN_006e3a70(local_c,param_2,(int *)0x0,st_output_word_006E3E49); })",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E5970",
+      "anchor": "006E5A06",
+      "before_line": 57,
+      "before_message": "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')",
+      "diagnostic_key": [
+        "006E5970",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an rvalue of type 'undefined4 **' (aka 'unsigned int **')"
+      ],
+      "kind": "terminal_word_output",
+      "proof_id": "07a02ea62627fa4a83e2",
+      "reason": "replayed terminal-word/caller proof and exact current helper resolve this historical argument error; frozen control and public ABI retained",
+      "replacement": "STLibraryWordOutput<undefined4>(&local_10, [&](undefined4 *st_output_word_006E5A06) { return StartSystemTy::sub_006E5360(local_c,param_2,(int *)0x0,st_output_word_006E5A06); })",
+      "status": "resolved_in_projection_only"
+    }
+  ],
+  "compiler_control_storage_transitions": [
+    {
+      "address": "006E3510",
+      "anchor": "006E35F0",
+      "before_line": 67,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "31518f31450fb48af4e0",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0x10>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3510",
+      "anchor": "006E3600",
+      "before_line": 69,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "4d1eb2cf593a22450b90",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0xc>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3510",
+      "anchor": "006E3610",
+      "before_line": 71,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "58f65d47380ec9c5cf12",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0x28>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3510",
+      "anchor": "006E361B",
+      "before_line": 73,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E3510",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "450f0b26fc56a9a27c78",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "  STLibraryStoreWord<0x2c>(*context,pDVar4);",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E41D0",
+      "anchor": "006E421D",
+      "before_line": 30,
+      "before_message": "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'",
+      "diagnostic_key": [
+        "006E41D0",
+        "error",
+        "assignment_type",
+        "incompatible pointer to integer conversion assigning to 'undefined4' (aka 'unsigned int') from 'DArrayTy *'"
+      ],
+      "kind": "pointer_word_store",
+      "proof_id": "ed88772ede670478ab03",
+      "reason": "independently replayed four-byte STORE view at the exact historical diagnostic; frozen compiler control retained",
+      "replacement": "      STLibraryStoreWord<0x14>(*pAVar1,pDVar2);",
+      "status": "resolved_in_projection_only"
+    }
+  ],
+  "compiler_control_word_alias_transitions": [
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3EBF",
+      "before_line": 76,
+      "before_message": "assigning to 'int *' from 'undefined4 *' (aka 'unsigned int *') converts between pointers to integer types with different sign",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "assignment_type",
+        "assigning to 'int *' from 'undefined4 *' (aka 'unsigned int *') converts between pointers to integer types with different sign"
+      ],
+      "kind": "word_alias_assignment",
+      "proof_id": "68c58a8d25481731fbe5",
+      "reason": "replayed exact corresponding signed/unsigned cell view; frozen diagnostic and public boundary obligations retained",
+      "replacement": "STLibraryWordAlias<int>(&local_c->field_0030)",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3EC6",
+      "before_line": 77,
+      "before_message": "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an lvalue of type 'int *'",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'undefined4 *' (aka 'unsigned int *') with an lvalue of type 'int *'"
+      ],
+      "kind": "word_alias_argument",
+      "proof_id": "ff5fa82ca7edeec03c79",
+      "reason": "replayed exact corresponding signed/unsigned cell view; frozen diagnostic and public boundary obligations retained",
+      "replacement": "STLibraryWordAlias<undefined4>(local_1c)",
+      "status": "resolved_in_projection_only"
+    },
+    {
+      "address": "006E3DD0",
+      "anchor": "006E3FC1",
+      "before_line": 133,
+      "before_message": "cannot initialize a parameter of type 'int *' with an rvalue of type 'undefined4 *' (aka 'unsigned int *')",
+      "diagnostic_key": [
+        "006E3DD0",
+        "error",
+        "call_argument_type",
+        "cannot initialize a parameter of type 'int *' with an rvalue of type 'undefined4 *' (aka 'unsigned int *')"
+      ],
+      "kind": "word_alias_argument",
+      "proof_id": "97dd167a4767de6518c0",
+      "reason": "replayed exact corresponding signed/unsigned cell view; frozen diagnostic and public boundary obligations retained",
+      "replacement": "STLibraryWordAlias<int>(&local_c->field_0030)",
+      "status": "resolved_in_projection_only"
+    }
+  ],
+  "frozen_controls": {
+    "breakpoint_view": {
+      "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
+      "declaration_probe_diagnostics.tsv": "6526dd30ee2cc877c585f235bc686a7f48b268666bf11575b4d3301fe130e463",
+      "declaration_probe_members.tsv": "f6bf670960e8508dce4cc93cc671fcf1ccfce1c6d44c69802451ea69297944e1",
+      "declaration_probe_source_manifest.json": "4bf5561551ca53b2f7cebfb75bea78dc499145dedbc12763894a46785cce2695",
+      "diagnostics.tsv": "e8a645b46080ce35cfcef2c9af301597439c21b664eafae49d1b8a8a985f0c46",
+      "manifest.json": "be0c89f249ff9a02ad24f7102332639d70cb12adbd686fd3866d36b7bd3dbbbd",
+      "members.tsv": "1993e4d90fee4aaf0c93bee3eda42efbbb30847e39232cd624ea0e4b6a97993c",
+      "source_manifest.json": "f4592987b441ed54a5a025a201476b75209d465244a0e19c4db70cb1d33eac38",
+      "source_view_gate.json": "1cd01fe607191acaac050c6ae24edfa064bcebc3d18d88aa9816dd58b25b59eb",
+      "summary.json": "c311d9d8608a1d99c90c51325d524387867ef5ab6f1036b1e89b4656bd9a0aed"
+    },
+    "source_views": {
+      "abi_debt.tsv": "f5ddfbaaad20d67aacc9e449fd34c7222a7e4a5999c527189b9e6fa753581baa",
+      "diagnostics.tsv": "14d82befb2c05a0db55e362ced10bb3ee19b81862ec420b4fab7eeecfb1a3f6a",
+      "manifest.json": "36509fed59ad2972e4842d63be71904213b692baec267d1e1428df3278ebf6f1",
+      "members.tsv": "2198bf9aa7b2659a50c08e2d3e61950f5dff131368221929b05a1e416113f244",
+      "source_manifest.json": "352929d5cee10c04b581b9da1c9b750da54c34839a06d08fcd35fdbc15219453",
+      "summary.json": "efdb89a61f38ccaf88649fce05c4f275a9f6f02e180ff19b6f03296a40b6cafe"
+    }
+  },
+  "game_compile_controls": {
+    "after": {
+      "issues.jsonl": "0dbf59d7769a8fb8b939aa1127fbf73257457ca04174fea247caa9b2a6e6a6ac",
+      "summary.json": "02b2e95e49bcc2bc4be81ff4f1b1266427830b3841c3214deeba70cab3f23d98"
+    },
+    "before": {
+      "issues.jsonl": "6cade2039942853c40766036d2b93eda3495182aeafa50e33224eb3bcb4b9c58",
+      "summary.json": "25f3a64071261c74fd48e934c6b38eb112978605c9c78e1e3d7e32b222829df2"
+    }
+  },
+  "game_trial_gate_sha256": "38b6d3e0f0eb601702191bb17742345c0b02d282cd97c51532be26a0e8f3a87f",
+  "history_archive_sha256": "955dc8649a4552072fdddf6207e45fbd13a865065bb59579122f2084a46e32fd",
+  "history_replay_sha256": "6592c13f449f97dd3bb40e3d7f5353310edb0b28d0e4ac4fc7861e40a6a16634",
+  "library_abi_accepted": false,
+  "library_trial_gate_sha256": "90e75525f2a044aebb1d5de6a918c150e3d38496482177b035d7269a9e0c9f05",
+  "parameter_signature_transitions": {
+    "006B98C0": {
+      "after": {
+        "decompiler_signature": "undefined4 FUN_006b98c0(void *param_1,int *param_2);",
+        "listing_signature": "undefined4 FUN_006b98c0(void * param_1, int * param_2)",
+        "signature_source": "ANALYSIS"
+      },
+      "before": {
+        "decompiler_signature": "undefined4 FUN_006b98c0(int *param_1,int *param_2);",
+        "listing_signature": "undefined4 FUN_006b98c0(int * param_1, int * param_2)",
+        "signature_source": "ANALYSIS"
+      }
+    },
+    "006B9910": {
+      "after": {
+        "decompiler_signature": "void FUN_006b9910(void *param_1,int param_2);",
+        "listing_signature": "void FUN_006b9910(void * param_1, int param_2)",
+        "signature_source": "ANALYSIS"
+      },
+      "before": {
+        "decompiler_signature": "void FUN_006b9910(undefined4 *param_1,int param_2);",
+        "listing_signature": "void FUN_006b9910(undefined4 * param_1, int param_2)",
+        "signature_source": "ANALYSIS"
+      }
+    }
+  },
+  "parameter_transition": [
+    {
+      "consumers": "0054E950:0054E9DF|0054EB20:0054EB35|00672F00:00672F2A|006736F0:006738F8|006B7190:006B72EE|006B7190:006B7365|006B9890:006B98A2|006C0FB0:006C115B|006C1BA0:006C1C43|006C1F90:006C1FE2|006C2530:006C2757|006C3AA0:006C3AC0|006E3DD0:006E3F95|006E3DD0:006E3FC1|006E53A0:006E5437|006E53A0:006E5464|006E5970:006E5B49|006E5970:006E5B72|006E5C70:006E5D19|006E5C70:006E5D45|006E6580:006E6596|006E6580:006E65AD|006E6780:006E67A9|006E6830:006E6859|006E6FB0:006E833E|006E91D0:006E91F6",
+      "domain": "address_of_pointer_storage",
+      "expected_name": "FUN_006b98c0",
+      "expected_parameter_name": "param_1",
+      "expected_parameter_source": "DEFAULT",
+      "expected_parameter_storage": "Stack[0x4]:4",
+      "expected_parameter_type": "/int *",
+      "expected_prototype": "undefined4 FUN_006b98c0(int * param_1, int * param_2)",
+      "expected_source": "ANALYSIS",
+      "function": "006B98C0",
+      "ordinal": "0",
+      "pointer_cell_evidence": "dereferenced_load:006B98C9:006B98E4",
+      "proposed_parameter_type": "/void *",
+      "reason": "closed callee address-domain proof; exact recorded call boundaries inspected; rollback candidate only, unresolved caller provenance is not a persistent ABI receipt",
+      "stack_offset": "4",
+      "status": "proposed"
+    },
+    {
+      "consumers": "0054E950:0054E9C3|0054EEE0:0054F050|0054EEE0:0054F073|0054F1D0:0054F309|0054F1D0:0054F379|006736F0:00673830|006B7190:006B723F|006C0FB0:006C11C8|006C13D0:006C146B|006C2530:006C27CE|006D8260:006D8414|006E3DD0:006E3EC6|006E53A0:006E53E3|006E5970:006E5AA2|006E5C70:006E5CB0|006E6460:006E64CF|006E6460:006E64E4|006E65C0:006E6613|006E6710:006E6749|006E67C0:006E67F9|006E9000:006E9057",
+      "domain": "address_of_pointer_storage",
+      "expected_name": "FUN_006b9910",
+      "expected_parameter_name": "param_1",
+      "expected_parameter_source": "DEFAULT",
+      "expected_parameter_storage": "Stack[0x4]:4",
+      "expected_parameter_type": "/undefined4 *",
+      "expected_prototype": "void FUN_006b9910(undefined4 * param_1, int param_2)",
+      "expected_source": "ANALYSIS",
+      "function": "006B9910",
+      "ordinal": "0",
+      "pointer_cell_evidence": "dereferenced_load:006B991F:006B992B|pointer_store:006B9925:006B9919",
+      "proposed_parameter_type": "/void *",
+      "reason": "closed callee address-domain proof; exact recorded call boundaries inspected; rollback candidate only, unresolved caller provenance is not a persistent ABI receipt",
+      "stack_offset": "4",
+      "status": "proposed"
+    }
+  ],
+  "parameters": [
+    {
+      "consumers": "0054E950:0054E9DF|0054EB20:0054EB35|00672F00:00672F2A|006736F0:006738F8|006B7190:006B72EE|006B7190:006B7365|006B9890:006B98A2|006C0FB0:006C115B|006C1BA0:006C1C43|006C1F90:006C1FE2|006C2530:006C2757|006C3AA0:006C3AC0|006E3DD0:006E3F95|006E3DD0:006E3FC1|006E53A0:006E5437|006E53A0:006E5464|006E5970:006E5B49|006E5970:006E5B72|006E5C70:006E5D19|006E5C70:006E5D45|006E6580:006E6596|006E6580:006E65AD|006E6780:006E67A9|006E6830:006E6859|006E6FB0:006E833E|006E91D0:006E91F6",
+      "domain": "address_of_pointer_storage",
+      "expected_name": "FUN_006b98c0",
+      "expected_parameter_name": "param_1",
+      "expected_parameter_source": "DEFAULT",
+      "expected_parameter_storage": "Stack[0x4]:4",
+      "expected_parameter_type": "/int *",
+      "expected_prototype": "undefined4 FUN_006b98c0(int * param_1, int * param_2)",
+      "expected_source": "ANALYSIS",
+      "function": "006B98C0",
+      "ordinal": "0",
+      "pointer_cell_evidence": "dereferenced_load:006B98C9:006B98E4",
+      "proposed_parameter_type": "/void *",
+      "reason": "closed callee address-domain proof; exact recorded call boundaries inspected; rollback candidate only, unresolved caller provenance is not a persistent ABI receipt",
+      "stack_offset": "4",
+      "status": "proposed"
+    },
+    {
+      "consumers": "0054E950:0054E9C3|0054EEE0:0054F050|0054EEE0:0054F073|0054F1D0:0054F309|0054F1D0:0054F379|006736F0:00673830|006B7190:006B723F|006C0FB0:006C11C8|006C13D0:006C146B|006C2530:006C27CE|006D8260:006D8414|006E3DD0:006E3EC6|006E53A0:006E53E3|006E5970:006E5AA2|006E5C70:006E5CB0|006E6460:006E64CF|006E6460:006E64E4|006E65C0:006E6613|006E6710:006E6749|006E67C0:006E67F9|006E9000:006E9057",
+      "domain": "address_of_pointer_storage",
+      "expected_name": "FUN_006b9910",
+      "expected_parameter_name": "param_1",
+      "expected_parameter_source": "DEFAULT",
+      "expected_parameter_storage": "Stack[0x4]:4",
+      "expected_parameter_type": "/undefined4 *",
+      "expected_prototype": "void FUN_006b9910(undefined4 * param_1, int param_2)",
+      "expected_source": "ANALYSIS",
+      "function": "006B9910",
+      "ordinal": "0",
+      "pointer_cell_evidence": "dereferenced_load:006B991F:006B992B|pointer_store:006B9925:006B9919",
+      "proposed_parameter_type": "/void *",
+      "reason": "closed callee address-domain proof; exact recorded call boundaries inspected; rollback candidate only, unresolved caller provenance is not a persistent ABI receipt",
+      "stack_offset": "4",
+      "status": "proposed"
+    }
+  ],
+  "predecessor_epoch": "accepted_return_epoch.json",
+  "predecessor_epoch_sha256": "5ec56a001928ce0ded92156ef0ab920581abecccb4594dc83b6763c803f2b2fa",
+  "predecessor_program": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+  "predecessor_reference": "d2497f9d0ee2ced5e8dd4c42815fa936c9318b9d67489d77c64f2fd26fad5fcc",
+  "producer_sha256": "12de2ab3dbaef561d3064cfcbb424083aabe54cee9caf27637eae01d2aa2528d",
+  "promotion_sha256": "7acbe3de99a407229712c3c8fee46f4e67cc08597968cc7f675dfd724cd18ac5",
+  "reason": "exact saved/reopened parameter delta; complete historical proof replay and fresh game/export/snapshot acceptance; inherited frozen library debt is not rebased",
+  "returns": [
+    {
+      "callsite": "006E3A83",
+      "consumers": "006E3DD0:006E3E4E",
+      "expected_name": "Library::Ourlib::SAPP::FUN_006e3a70",
+      "expected_prototype": "undefined FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)",
+      "expected_return_source": "DEFAULT",
+      "expected_return_storage": "<UNASSIGNED>",
+      "expected_return_type": "/undefined",
+      "expected_source": "ANALYSIS",
+      "function": "006E3A70",
+      "proposed_return_storage": "EAX:4",
+      "proposed_return_type": "/uint",
+      "reason": "closed call-free/x87-free EAX constant definitions, exact unchanged wrapper forwarding and complete direct full-width caller tests; machine-word representation only",
+      "return_sites": "006E34AB|006E34B2|006E34BC",
+      "status": "proposed",
+      "target": "006E3450",
+      "values": "00000000|FFFFFFFC"
+    }
+  ],
+  "schema": "st-library-accepted-declaration-epoch-v1",
+  "signature_transitions": {
+    "006B98C0": {
+      "after": {
+        "decompiler_signature": "undefined4 FUN_006b98c0(void *param_1,int *param_2);",
+        "listing_signature": "undefined4 FUN_006b98c0(void * param_1, int * param_2)",
+        "signature_source": "ANALYSIS"
+      },
+      "before": {
+        "decompiler_signature": "undefined4 FUN_006b98c0(int *param_1,int *param_2);",
+        "listing_signature": "undefined4 FUN_006b98c0(int * param_1, int * param_2)",
+        "signature_source": "ANALYSIS"
+      }
+    },
+    "006B9910": {
+      "after": {
+        "decompiler_signature": "void FUN_006b9910(void *param_1,int param_2);",
+        "listing_signature": "void FUN_006b9910(void * param_1, int param_2)",
+        "signature_source": "ANALYSIS"
+      },
+      "before": {
+        "decompiler_signature": "void FUN_006b9910(undefined4 *param_1,int param_2);",
+        "listing_signature": "void FUN_006b9910(undefined4 * param_1, int param_2)",
+        "signature_source": "ANALYSIS"
+      }
+    },
+    "006E3A70": {
+      "after": {
+        "decompiler_signature": "uint __thiscall Library::Ourlib::SAPP::FUN_006e3a70(void *this,int param_1,int *param_2,undefined4 *param_3);",
+        "listing_signature": "uint FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)",
+        "signature_source": "ANALYSIS"
+      },
+      "before": {
+        "decompiler_signature": "void __thiscall Library::Ourlib::SAPP::FUN_006e3a70(void *this,int param_1,int *param_2,undefined4 *param_3);",
+        "listing_signature": "undefined FUN_006e3a70(void * this, int param_1, int * param_2, undefined4 * param_3)",
+        "signature_source": "ANALYSIS"
+      }
+    }
+  },
+  "status": "accepted_parameter_transition",
+  "trial_sha256": "5a4766c877e01392afb44f42e948714b6c2a7c4ad7583c240a90217db0e34636",
+  "validation_sha256": "32fbe6558a0e18bb379cc8e64da77b260704bf791d1a204e1dfa2a0bc5d0f3c5",
+  "warning_inclusive_game_tus": 328,
+  "windows_provider_accepted": false
+}

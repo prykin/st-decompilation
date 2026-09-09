@@ -135,7 +135,7 @@ def replay(plan, raw):
 
 
 def publish(repo, plan, raw):
-    from st_library_epoch_guard import epoch_binding, retain_frozen_baseline
+    from st_library_epoch_chain import epoch_binding, retain_frozen_baseline
     files, original = machine_inputs(repo, plan, raw)
     proofs, adapters = replay(plan, raw)
     output, _ = roots(repo, plan)
@@ -184,7 +184,7 @@ def publish(repo, plan, raw):
 
 @verified
 def verify(repo, plan):
-    from st_library_epoch_guard import epoch_binding, validated_epoch
+    from st_library_epoch_chain import epoch_binding, validated_epoch
     output, _ = roots(repo, plan)
     _, original = machine_inputs(repo, plan, output / "machine")
     manifest = link.read_json(output / "manifest.json")
@@ -204,7 +204,7 @@ def verify(repo, plan):
 
 def regression_gate(before, after, diagnostics_before, diagnostics_after, *, scope=None, repo=None):
     if scope is not None:
-        from st_library_epoch_guard import signature_control
+        from st_library_epoch_chain import signature_control
         before = signature_control(scope, "breakpoint_view", before, repo)
     old = {r["address"]: r for r in before}
     if len(after) != len(old) or {r["address"] for r in after} != set(old):

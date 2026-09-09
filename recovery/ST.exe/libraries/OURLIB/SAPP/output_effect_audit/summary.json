@@ -29,7 +29,7 @@
   "consumer_parameters": {
     "pointer_use_with_frontiers": 2
   },
-  "diagnostic_rows": 8,
+  "diagnostic_rows": 6,
   "entry_register_contracts": 12,
   "forwarded_pointer_returns": 1,
   "forwarded_terminal_outputs": 4,
@@ -70,7 +70,7 @@
     "proved_pointer_role": 1,
     "review": 17
   },
-  "review_rows": 19,
+  "review_rows": 17,
   "schema": "st-library-output-effects-v1",
   "status": "passed",
   "store_domains": {

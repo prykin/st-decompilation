@@ -58,6 +58,15 @@ missing callers; this is not dynamic/address-taken closure. The manifest binds t
 boundary report and the transitive producer identity. Verification recomputes
 the full output and rejects changed, missing or extra files.
 
+`review.tsv` carries the boundary's explicit `origin` and `proof_id` through
+the effect analysis. Compiler diagnostics and retained representation reviews
+are counted from those fields, never from an ID prefix. Unknown origins,
+missing representation proofs or a proof falsely attached to a compiler row
+refuse the audit. An accepted declaration can remove a rendered adapter while
+its historical boundary remains review; the current confirming result retains
+six diagnostics and eleven representation obligations across eighteen targets,
+with zero missing recorded callers.
+
 This distinction matters for the current SAPP families: the node-insertion
 helper initializes its incoming node's link on every return path, while the
 lookup helper writes its optional output only on selected paths. A correct

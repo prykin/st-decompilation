@@ -673,7 +673,7 @@ LAB_006e7ff9:
       else {
         pAVar6 = *(AnonShape_006E6AF0_D2F012A7 **)pAVar2;
 
-        FUN_006b98c0((int *)&this->field_0442,(int *)pAVar2);
+        FUN_006b98c0(&this->field_0442,(int *)pAVar2);
         FUN_006a5e90((short *)pAVar2);
         pAVar2 = pAVar6;
       }

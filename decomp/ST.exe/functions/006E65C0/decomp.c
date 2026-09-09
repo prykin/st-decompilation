@@ -38,6 +38,7 @@ ST3DSMAPContext::sub_006E65C0
 {
   void *pvVar1;
 
+
   pvVar1 = Library::DKW::LIB::MemAllocClear(0x1c);
   if (pvVar1 == nullptr) {
     return 0xfffffffe;

@@ -250,6 +250,7 @@ class EpochTests(unittest.TestCase):
         files, _ = dependency_files(repo / "tools/st_source_tree.py")
         names = {p.name for p in files}
         self.assertIn("st_library_epoch_guard.py", names)
+        self.assertIn("st_library_epoch_chain.py", names)
         self.assertTrue({"st_library_epoch.py", "st_library_return_trial.py", "st_library_boundary.py"}.isdisjoint(names))
         guards, _ = dependency_files(repo / "tools/st_library_epoch_guard.py")
         self.assertTrue({"st_source_tree.py", "st_library_views.py", "st_library_reference.py", "st_library_epoch.py",

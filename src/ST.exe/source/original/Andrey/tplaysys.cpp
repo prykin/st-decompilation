@@ -1277,20 +1277,23 @@ void __thiscall st::fn_0054E950(STPlaySystemC *this,undefined4 *param_1,uint par
     local_50.previous = g_currentExceptionFrame;
     g_currentExceptionFrame = &local_50;
     local_c = this;
+
     iVar3 = st::fn_0072D7F0(local_50.jumpBuffer,0);
     if (iVar3 == 0) {
+
       pvVar3 = st::fn_006AAC10(param_2 + 8);
       pSVar2 = local_c;
       STField<uint>(pvVar3,4) = param_2;
       puVar7 = (byte *)((int)pvVar3 + 8);
       memmove(puVar7, param_1, param_2); /* compiler REP MOVS byte copy */
       puVar7 = reinterpret_cast<byte *>((&local_c->field_0065));
-      st::fn_006B9910(reinterpret_cast<undefined4 *>(puVar7),(int)pvVar3);
+      st::fn_006B9910(puVar7,(int)pvVar3);
       uVar6 = pSVar2->field_0069 + 1;
       pSVar2->field_0069 = uVar6;
       if (0xd2 < uVar6) {
         local_8 = (int *)*puVar7;
-        iVar5 = st::fn_006B98C0(reinterpret_cast<int *>(puVar7),local_8);
+
+        iVar5 = st::fn_006B98C0(puVar7,local_8);
         if (iVar5 != 0) {
           if (local_8 != nullptr) {
             st::fn_006AB060(&local_8);
@@ -1302,6 +1305,7 @@ void __thiscall st::fn_0054E950(STPlaySystemC *this,undefined4 *param_1,uint par
       return;
     }
     g_currentExceptionFrame = local_50.previous;
+
     iVar4 = st::fn_006AD4D0(st::mutable_c_string("E:\\__titans\\Andrey\\tplaysys.cpp"),0x482,0,iVar3,
                                st::mutable_c_string("%s"),"STPlaySystemC::AddToRep");
     if (iVar4 != 0) {
@@ -1546,14 +1550,14 @@ st::fn_0054EEE0
         bVar3 = false;
       }
       if (bVar3) {
-        st::fn_006B9910(reinterpret_cast<undefined4 *>(&local_8->field_0039),(int)pvVar4);
+        st::fn_006B9910(&local_8->field_0039,(int)pvVar4);
         /* ST_CALLSITE[0054F058]: CALL 0x00405420; direct=00405420 PlaySystemTy::SendClientMail */
         st::fn_00405420(reinterpret_cast<PlaySystemTy *>(local_8));
         g_currentExceptionFrame = local_54.previous;
         return;
       }
     }
-    st::fn_006B9910(reinterpret_cast<undefined4 *>(&local_8->field_0039),(int)pvVar4);
+    st::fn_006B9910(&local_8->field_0039,(int)pvVar4);
     g_currentExceptionFrame = local_54.previous;
     return;
   }
@@ -1709,7 +1713,7 @@ joined_r0x0054f526:
             goto joined_r0x0054f3c5;
           case 0x30:
             if (local_c->field_00E8 == 0) {
-              st::fn_006B9910(reinterpret_cast<undefined4 *>(&local_c->field_0039),(int)local_8);
+              st::fn_006B9910(&local_c->field_0039,(int)local_8);
             }
             break;
           case 0x33:
@@ -1740,7 +1744,7 @@ LAB_0054f52c:
                 puVar24 = reinterpret_cast<byte *>((puVar12));
                 memmove(puVar24, puVar20, uVar11); /* compiler REP MOVS byte copy */
                 uVar18 = 0;
-                st::fn_006B9910(reinterpret_cast<undefined4 *>(&local_c->field_0039),(int)puVar12);
+                st::fn_006B9910(&local_c->field_0039,(int)puVar12);
                 puVar19 = (undefined4 *)((int)puVar19 + (int)local_2c + 0x1b);
                 local_24 = local_24 + 1;
               } while (local_24 < *(uint *)local_8);

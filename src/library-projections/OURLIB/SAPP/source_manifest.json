@@ -23,8 +23,8 @@
     },
     {
       "path": "include/st/generated.hpp",
-      "sha256": "979566674b73e1374e698ceb54d9a1d32b3bcaa59382e7f9c008faddf7b367b5",
-      "size": 372
+      "sha256": "fa56ad3b61b345fec40f64830f0a26cfa1f65b8be190a47cb10cdeda753d05ed",
+      "size": 335
     },
     {
       "path": "include/st/library_breakpoint.hpp",
@@ -35,11 +35,6 @@
       "path": "include/st/library_reference_views.hpp",
       "sha256": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
       "size": 1844
-    },
-    {
-      "path": "include/st/library_word_alias.hpp",
-      "sha256": "6119686814e3221f4e4147a53fe7cf79686d6d8b8f122d33046cbb3ea3756e56",
-      "size": 840
     },
     {
       "path": "include/st/library_word_argument.hpp",
@@ -58,8 +53,8 @@
     },
     {
       "path": "include/st/recovered_functions.hpp",
-      "sha256": "948011d1497d42b61f5f008c3b4ab629ba86fbf7fd75046e396160762afd5940",
-      "size": 6683
+      "sha256": "3e054414f2ae87ac5f8afc586bee892e180de0dba9e47758687068cc4d009463",
+      "size": 6678
     },
     {
       "path": "include/st/recovered_globals.hpp",
@@ -103,8 +98,8 @@
     },
     {
       "path": "source/006E3DD0.cpp",
-      "sha256": "2c18381e300762c604a3f20860ba802c50b0bfd89fd8e1a8f3b20f267b8749d0",
-      "size": 5397
+      "sha256": "ed826891f209ecfde351a8075c1e7a1b0cd8f6ca15865ecc4bffde99801e2fce",
+      "size": 5316
     },
     {
       "path": "source/006E40E0.cpp",
@@ -183,13 +178,13 @@
     },
     {
       "path": "source/006E5970.cpp",
-      "sha256": "8b74fb6254465b6858dc37878df0d39ef8f5835caa672b983bac582542036a45",
-      "size": 5110
+      "sha256": "411f490ab53f0f685f88b5c01327c3d59e276fd79d887ecc4040f329e775e451",
+      "size": 5096
     },
     {
       "path": "source/006E5C70.cpp",
-      "sha256": "52a52fe72f3c21ea504faf55c7773b265c6d67e161e7b84ad2190192e8114f45",
-      "size": 2067
+      "sha256": "eee27132505c118ada654b369b2730b00e3dc628565f346eda8ac3d7255129ce",
+      "size": 2053
     },
     {
       "path": "source/006E5D90.cpp",
@@ -203,33 +198,32 @@
     }
   ],
   "function_identity": "entry_address",
-  "generator_sha256": "4335165b70530944dec4649445f51cbdb564d9b706c41c218a8e567251c8b4fd",
+  "generator_sha256": "b7b61da8986d408a911c0b4094bfe11bf309edb00a4b08fd293a2e1d3920f13c",
   "input_files": {
-    "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
-    "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
+    "call_relations.jsonl": "395c51735169134f4c43543703b67fc0613693eccd49cd9201b0aa9654c70ee0",
+    "functions.json": "9a5fb9e77e23c83ac39d0d0604ac4439ccd5dec9ea1be919484b0b53fa2c261a",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
     "library/breakpoint.hpp": "c6c7620bddec709675b8940419e3752fc5f459abdd7c7a665e9ba71fa144e8b7",
-    "library/breakpoint_view/manifest.json": "733821fbbd316abfc59092b2938382e0b91ff211c1da88e9b5bf21f2ca5c67d6",
+    "library/breakpoint_view/manifest.json": "17046d105364004bbd5ba112b00314716b41b3729ba7c7782f63084dffa15f10",
     "library/reference-views.hpp": "6409156b02aa3bc74861ab55737dca66cbea25d9c2ca30b05b46d70026f99a79",
-    "library/reference_manifest.json": "8492ac93938f300d6f3bfe90c0d003ea1d2d622b5087272f258afc1812e8d394",
-    "library/scope_manifest.json": "5302d39e486046e70bbdef67c55b9e360626936c23685a8c2d265837e640ec43",
-    "library/word-alias.hpp": "6119686814e3221f4e4147a53fe7cf79686d6d8b8f122d33046cbb3ea3756e56",
+    "library/reference_manifest.json": "dc54b8741b26da4e7b3100e2a550b86126f6927ee4dfb8ca0b2deb3fb481e9ad",
+    "library/scope_manifest.json": "79fc56b89f06048aabfbe48d2dbdd63611ad3d4d55be6f98f9a031a42e460da0",
     "library/word-argument.hpp": "1ef6fae5f68f6be209f75d4a89730fc529d9f03ad2ff78e7509806fbc95df621",
     "library/word-output.hpp": "3a3fd34e6b8f1cd4b7d9adb8ddbddda6d48be2c1dbcb97e7b3bf873aabbdad88",
-    "manifest.json": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
+    "manifest.json": "d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
     "strings.jsonl": "71c5b5cbc4523a20be8d742a03640e9dce5f3a2b3204fcad7adaf442d254bfe9",
     "types.jsonl": "39281b57a2962a85bac8f5f4d45069d11f39e9f18e56451cdeed578fea4118f1"
   },
-  "input_manifest_sha256": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
-  "library_breakpoints_sha256": "733821fbbd316abfc59092b2938382e0b91ff211c1da88e9b5bf21f2ca5c67d6",
+  "input_manifest_sha256": "d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c",
+  "library_breakpoints_sha256": "17046d105364004bbd5ba112b00314716b41b3729ba7c7782f63084dffa15f10",
   "library_family": "LIBRARY_OURLIB_SAPP",
-  "library_reference_sha256": "8492ac93938f300d6f3bfe90c0d003ea1d2d622b5087272f258afc1812e8d394",
+  "library_reference_sha256": "dc54b8741b26da4e7b3100e2a550b86126f6927ee4dfb8ca0b2deb3fb481e9ad",
   "mode": "reference_only",
-  "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+  "program_semantic_sha256": "77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2",
   "schema": "st-source-tree",
   "schema_version": 1,
-  "scope_manifest_sha256": "5302d39e486046e70bbdef67c55b9e360626936c23685a8c2d265837e640ec43"
+  "scope_manifest_sha256": "79fc56b89f06048aabfbe48d2dbdd63611ad3d4d55be6f98f9a031a42e460da0"
 }

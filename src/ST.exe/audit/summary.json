@@ -1,17 +1,17 @@
 {
   "generator_sha256": "32cc1ba52992f4a72cd676679ca069df2f8d99aff4844a93c2dee749e305a0c4",
   "input_files": {
-    "call_relations.jsonl": "a481fde6d0c413595b4562590adaaaa2061ae62497a1876f78f71b0c5ed73873",
-    "functions.json": "2d23bf762190a5e57fce03bfb215e9120a71347dc7b3e0b2599132184d2a066b",
+    "call_relations.jsonl": "395c51735169134f4c43543703b67fc0613693eccd49cd9201b0aa9654c70ee0",
+    "functions.json": "9a5fb9e77e23c83ac39d0d0604ac4439ccd5dec9ea1be919484b0b53fa2c261a",
     "globals.jsonl": "040bac3463195e088304e661d6f983a18fab49e957d6ae07adf23e65f573ad5b",
     "imports.json": "1292ae0f2b3d533808f0452471962f3c57fcf6e7d36043f54df1ab6db32f9092",
-    "manifest.json": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
+    "manifest.json": "d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c",
     "pseudocode_runtime.h": "7cfc0521a1f5c0c81be5a86a0faa5dc3e3e293790665ae468b92b83606bfc735",
     "recovery/local_lifetime_proposals.tsv": "c8140df8f81cbfea5af319bceb1372c064d308e3e9ff31f3e8dbe7cff3345769",
     "strings.jsonl": "71c5b5cbc4523a20be8d742a03640e9dce5f3a2b3204fcad7adaf442d254bfe9",
     "types.jsonl": "39281b57a2962a85bac8f5f4d45069d11f39e9f18e56451cdeed578fea4118f1"
   },
-  "input_manifest_sha256": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
+  "input_manifest_sha256": "d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c",
   "issue_counts": {
     "address_stable_callable_symbol": 5,
     "ambiguous_direct_call": 1,
@@ -26,7 +26,7 @@
     "exact_indirect_member_call": 284,
     "exact_machine_lifetime_call_view": 244,
     "exact_output_lifetime_materialization": 2,
-    "exact_pointer_boundary_cast": 22449,
+    "exact_pointer_boundary_cast": 22424,
     "exact_pointer_float_storage_view": 14,
     "exact_pointer_switch_boundary": 4,
     "exact_storage_bit_cast": 1623,
@@ -61,7 +61,7 @@
     "unresolved_external_prototype_boundary": 338,
     "void_call_phantom_assignment": 1
   },
-  "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+  "program_semantic_sha256": "77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2",
   "schema": "st-source-generation-summary",
   "schema_version": 1,
   "statistics": {
@@ -86,7 +86,7 @@
     "exact_indirect_member_calls": 284,
     "exact_machine_lifetime_call_views": 244,
     "exact_output_lifetime_materializations": 2,
-    "exact_pointer_boundary_casts": 22449,
+    "exact_pointer_boundary_casts": 22424,
     "exact_pointer_float_storage_views": 14,
     "exact_pointer_switch_boundaries": 4,
     "exact_return_boundaries": 0,

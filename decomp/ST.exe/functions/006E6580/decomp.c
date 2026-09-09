@@ -16,12 +16,12 @@ ST3DSMAPContext::sub_006E6580(ST3DSMAPContext *this,RecoveredRecord_006E6580_EB5
 {
   if (param_1->field_000D != '\0') {
 
-    FUN_006b98c0((int *)&this->field_0446,(int *)param_1);
+    FUN_006b98c0(&this->field_0446,(int *)param_1);
     FUN_006a5e90((short *)param_1);
     return;
   }
 
-  FUN_006b98c0((int *)&this->field_044A,(int *)param_1);
+  FUN_006b98c0(&this->field_044A,(int *)param_1);
   FUN_006a5e90((short *)param_1);
   return;
 }

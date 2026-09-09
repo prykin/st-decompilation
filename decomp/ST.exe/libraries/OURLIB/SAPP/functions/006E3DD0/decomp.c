@@ -24,7 +24,7 @@ AppClassTy::SendMessage
   byte *pbVar7;
   InternalExceptionFrame local_a4;
   InternalExceptionFrame local_60;
-  int *local_1c;
+  void *local_1c;
   int local_18;
   uint local_14;
   undefined4 *local_10;

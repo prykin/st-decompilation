@@ -26,9 +26,31 @@ class LibraryOutputTests(unittest.TestCase):
             "PUSH EBP", "MOV EBP,ESP", "MOV EAX,dword ptr [EBP + 0x8]",
             "MOV ECX,dword ptr [EBP + 0xc]", "MOV dword ptr [ECX],0x0",
             "MOV dword ptr [EAX],ECX", "POP EBP", "RET 0x8"])]
-        queue = [dict(id="diagnostic", function="00001000", direct_callees="", producer_callees="",
+        queue = [dict(id="diagnostic", origin="compiler_diagnostic", function="00001000", direct_callees="", producer_callees="",
                       forwarded_callees="", category="output_buffer_indirection")]
         return rows, queue
+
+    def test_review_counts_follow_explicit_origin_not_an_identifier_prefix(self):
+        for identifier, origin, proof_id, counts in (
+                ("epoch-view:retained", "source_representation", "old-proof", (0, 1)),
+                ("view:not-a-representation", "compiler_diagnostic", "", (1, 0))):
+            rows, queue = self.fixture()
+            queue[0].update(id=identifier, origin=origin, proof_id=proof_id)
+            facts = output.infer(rows, queue)
+            self.assertEqual(facts["review.tsv"][0]["proof_id"], proof_id)
+            with tempfile.TemporaryDirectory() as temp, patch.object(output, "derive", return_value=facts):
+                (Path(temp) / "boundary_audit").mkdir()
+                (Path(temp) / "boundary_audit/manifest.json").write_text("{}\n")
+                summary = output.render(Path(temp), Path(temp), Path(temp) / "result")
+            self.assertEqual((summary["diagnostic_rows"], summary["representation_obligations"]), counts)
+
+    def test_unknown_origin_and_missing_or_invented_proof_refuse(self):
+        for origin, proof in ((None, ""), ("invented", ""), ("source_representation", ""),
+                              ("compiler_diagnostic", "not-a-diagnostic-proof")):
+            rows, queue = self.fixture()
+            queue[0].update(origin=origin, proof_id=proof)
+            with self.assertRaises(output.link.InventoryError):
+                output.infer(rows, queue)
 
     def test_diagnostic_is_discovery_not_mutation_or_type_evidence(self):
         rows, queue = self.fixture()
@@ -94,7 +116,7 @@ class LibraryOutputTests(unittest.TestCase):
         wrapper_rows = [dict(function="00002000", **row(f"{0x2000+i:08X}", text,
                         f"{0x2001+i:08X}" if i < 6 else "")) for i, text in enumerate(texts)]
         wrapper_rows[4].update(targets="00001000", flow="UNCONDITIONAL_CALL")
-        queue = [dict(id="debt", function="00002000", category="local_value_domain",
+        queue = [dict(id="debt", origin="compiler_diagnostic", function="00002000", category="local_value_domain",
                       direct_callees="00001000")]
         result = output.infer(leaf + wrapper_rows, queue)
         self.assertEqual(result["forwarded_return_roles.tsv"][0]["root"], "00001000")
@@ -132,7 +154,7 @@ class LibraryOutputTests(unittest.TestCase):
                  "MOV EAX,dword ptr [EAX + 0x8]", "POP EBP", "RET 0x4"]
         callee = [dict(function="00003000", **row(f"{0x3000+i:08X}", text,
                          f"{0x3001+i:08X}" if i < 5 else "")) for i, text in enumerate(texts)]
-        queue = [dict(id="debt", function="00001000", category="local_value_domain")]
+        queue = [dict(id="debt", origin="compiler_diagnostic", function="00001000", category="local_value_domain")]
         result = output.infer(root + caller + callee, queue,
                               {"00003000": {"00002000", "00004000"}}, [])
         entry = result["consumer_parameters.tsv"][0]

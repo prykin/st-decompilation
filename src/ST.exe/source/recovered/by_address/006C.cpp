@@ -612,7 +612,7 @@ void __stdcall st::fn_006C1BA0(int param_1)
             if ((piVar1[0xe] < 0) || ((piVar1[0xd] <= param_1 && (param_1 <= piVar1[0xe])))) {
               piVar2 = (int *)*piVar1;
 
-              st::fn_006B98C0(reinterpret_cast<int *>(&DAT_00854ff4),piVar1);
+              st::fn_006B98C0(&DAT_00854ff4,piVar1);
               st::fn_006A5E90(reinterpret_cast<short *>(piVar1));
               piVar1 = piVar2;
             }
@@ -756,7 +756,7 @@ undefined4 __stdcall st::fn_006C1F90(int param_1)
       if (piVar1[0xe] < 0) {
         piVar2 = (int *)*piVar1;
 
-        st::fn_006B98C0(reinterpret_cast<int *>(&DAT_00854ff4),piVar1);
+        st::fn_006B98C0(&DAT_00854ff4,piVar1);
         st::fn_006A5E90(reinterpret_cast<short *>(piVar1));
       }
       else {
@@ -1448,7 +1448,9 @@ void __stdcall st::fn_006C3AA0(int *param_1)
   st::fn_006C3570(reinterpret_cast<AnonShape_006C3570_37024033 *>(param_1));
   /* ST_CALLSITE[006C3AB4]: CALL dword ptr [0x0085bb84] */
   st::external_00000016((LPCRITICAL_SECTION)(param_1 + 0x142));
-  st::fn_006B98C0(reinterpret_cast<int *>(&DAT_008568d0),param_1);
+
+  st::fn_006B98C0(&DAT_008568d0,param_1);
+
   iVar1 = st::fn_006C38D0(st::pointer_boundary_cast<undefined4 *>(DAT_008568d0),param_1[0x1e]);
   if (iVar1 == 0) {
     /* ST_CALLSITE[006C3AE6]: CALL dword ptr [0x0085be60] */

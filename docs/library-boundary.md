@@ -28,6 +28,27 @@ accepted pointee types. The same bounded producer/wrapper/caller expansion
 applies, without expanding library export or mutation membership. Both the
 diagnostic and representation manifests bind every discovery iteration.
 
+An accepted parameter change can make the *adapter itself* disappear. That
+does not discharge the public pointee, recursive-node or return obligations
+which the representation had deliberately left open. The audit therefore
+also reads the validated declaration epoch's immutable corresponding-word
+history. Missing active recipes retain `epoch-view:` review roots with their
+original proof IDs and fresh exact machine call/assignment anchors. The same
+caller/forwarding expansion still runs. Missing instructions, changed direct
+calls, duplicate history or conflicting active proof IDs refuse publication.
+Erased or ambiguous markup keeps an explicit machine-only frontier; it cannot
+borrow a neighboring line or invent a High lifetime. The epoch digest binds
+every iteration, and `retained_epoch_obligations` counts this subset of the
+ordinary representation obligations. No historical recipe is reapplied to C++
+and no baseline/accepted capsule is rewritten.
+
+The post-parameter confirming result has six compiler-error rows plus eleven
+representation obligations, including three retained epoch roots. Inspection
+again covers 324 functions / 119,615 instructions, 18 relevant targets and
+474 exact direct callsites, with zero missing recorded callers. The temporary
+298-function / eight-obligation replay was incomplete review retention and is
+not the accepted boundary. No new Program mutation accompanies this repair.
+
 ## Historical first inspection
 
 This table records the initial Q-065 checkpoint; the current confirming

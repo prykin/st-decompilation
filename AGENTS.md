@@ -284,6 +284,10 @@ Original binaries are local under ignored `bin/` and must not be committed.
   A local address family must contain only its exact member-address assignment
   and independently proved call operands; no whole-local retyping. Preserve
   the original public declarations and address-stable boundary review roots.
+  An accepted declaration can remove the rendered adapter without discharging
+  those obligations. Replay its immutable epoch history into current exact
+  machine-anchored review roots; absent/ambiguous markup stays machine-only,
+  not a guessed High lifetime. Bind the epoch and preserve caller inspection.
   See `docs/library-output-effects.md` for the language and regression controls.
 
 ## Important technical constraints

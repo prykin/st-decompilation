@@ -20,12 +20,15 @@ import st_library_scope as scope
 import st_library_views as views
 import st_link_surface as link
 import st_x86_forwarding as forwarding
+from st_library_epoch_chain import validated_epoch, epoch_binding
+from st_library_epoch_obligations import retained_word_views
 from st_x86_result_uses import direct_call as proved_direct_call
 from sttool.snapshot import verified
 
 SCHEMA = "st-library-boundary-v1"
 TOOLS = ("tools/st_library_boundary.py", "tools/st_library_scope.py", "tools/st_library_views.py", "tools/st_x86_forwarding.py",
          "tools/st_library_reference.py", "tools/st_library_breakpoints.py", "tools/st_link_surface.py",
+         "tools/st_library_epoch_chain.py", "tools/st_library_epoch_obligations.py",
          "scripts/STLibraryEvidenceAnalyzer.java", "scripts/STLibraryScope.java")
 
 
@@ -149,7 +152,9 @@ def discovery(repo, parent, known_machine=None):
         raise link.InventoryError("new diagnostic layer needs an explicit boundary discovery rule")
     for row in rows:
         row.update(origin="compiler_diagnostic", proof_id="")
-    rows.extend(representation_obligations(facts, link.read_tsv(parent / "breakpoint_view/storage_views.tsv")))
+    current_views = representation_obligations(facts, link.read_tsv(parent / "breakpoint_view/storage_views.tsv"))
+    rows.extend(current_views)
+    rows.extend(retained_word_views(facts, validated_epoch(repo, parent), current_views))
     functions = {f["address"]: f for f in link.read_json(repo / "decomp/ST.exe/functions.json")}
     inspected = {r["address"] for r in link.read_tsv(parent / "inspect_functions.tsv")}
     machine = defaultdict(list)
@@ -160,6 +165,8 @@ def discovery(repo, parent, known_machine=None):
     for row in rows:
         nodes = {t["node"] for t in facts.tokens[row["address"], int(row["line"])] if t["node"]}
         producers, stops = producer_boundaries(facts, row["address"], nodes)
+        if row["id"].startswith("epoch-view:") and not int(row["line"]):
+            stops.append("no unique current markup for retained epoch anchor")
         row["producer_callees"] = "|".join(sorted({target for _, target in producers}))
         row["producer_anchors"] = "|".join(at + ":" + target for at, target in producers)
         row["producer_frontiers"] = "|".join(stops)
@@ -195,6 +202,7 @@ def expanded_plan(repo, parent, output, known_machine=None):
     data["binding"].update(parent_scope_sha256=link.sha(parent / "manifest.json"),
                            diagnostic_manifest_sha256=link.sha(parent / "breakpoint_debt/manifest.json"),
                            representation_manifest_sha256=link.sha(parent / "breakpoint_view/manifest.json"),
+                           accepted_epoch_sha256=epoch_binding(parent),
                            boundary_generator_sha256=link.sha(Path(__file__)))
     data["binding"]["forwarding_analyzer_sha256"] = link.sha(repo / "tools/st_x86_forwarding.py")
     scope.write_plan(data, output)
@@ -229,6 +237,7 @@ def validate_iteration(repo, parent, plan, machine):
             binding.get("parent_scope_sha256") != link.sha(parent / "manifest.json") or
             binding.get("diagnostic_manifest_sha256") != link.sha(parent / "breakpoint_debt/manifest.json") or
             binding.get("representation_manifest_sha256") != link.sha(parent / "breakpoint_view/manifest.json") or
+            binding.get("accepted_epoch_sha256") != epoch_binding(parent) or
             binding.get("boundary_generator_sha256") != link.sha(Path(__file__)) or
             binding.get("forwarding_analyzer_sha256") != link.sha(repo / "tools/st_x86_forwarding.py")):
         raise link.InventoryError("stale boundary iteration inputs")
@@ -363,6 +372,8 @@ def evidence(repo, parent, plan, machine, discovery_rows):
         if len(anchored) != len(set(anchors)) or not anchors:
             raise link.InventoryError("diagnostic lacks exact machine anchors: " + r["id"])
         category, reason = classify(r)
+        if r["id"].startswith("epoch-view:"):
+            reason += "; " + r["reason"]
         boundaries = sorted({a, *filter(None, (r["direct_callees"] + "|" + r["producer_callees"] + "|" + r["forwarded_callees"] + "|" + r["forwarding_callers"]).split("|"))})
         protected = [b for b in boundaries if by_function.get(b, {}).get("signature_source") in scope.PROTECTED]
         queue.append(dict(id=r["id"], function=a, category=category, machine_anchors="|".join(anchors),
@@ -425,6 +436,7 @@ def summarize(parent, plan, machine, data):
         instructions=len(link.read_tsv(machine / "instructions.tsv")),
         diagnostic_rows=sum(r["origin"] == "compiler_diagnostic" for r in data["queue"]),
         representation_obligations=sum(r["origin"] == "source_representation" for r in data["queue"]),
+        retained_epoch_obligations=sum(r["id"].startswith("epoch-view:") for r in data["queue"]),
         missing_recorded_callers=0, automatic_apply=0,
         categories=dict(sorted(Counter(r["category"] for r in data["queue"]).items())),
         relevant_targets=len(data["coverage"]), exact_direct_callsites=len(data["calls"]),

@@ -10610,8 +10610,6 @@
 {"address": "0054E950", "detail": "call 006A5E40 argument 3: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054E950", "detail": "call 006AD4D0 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054E950", "detail": "call 006AD4D0 argument 5: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054E950", "detail": "call 006B98C0 argument 1: object storage view byte * -> int *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054E950", "detail": "call 006B9910 argument 1: object storage view byte * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054EBB0", "detail": "call 004045FC argument 2: explicit pointer view char * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054EC20", "detail": "assignment pcVar6: void storage pointer -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054EC20", "detail": "call 006A5E40 argument 3: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
@@ -10624,10 +10622,6 @@
 {"address": "0054EEE0", "detail": "call 006A5E40 argument 3: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054EEE0", "detail": "call 006AD4D0 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054EEE0", "detail": "call 006AD4D0 argument 5: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054EEE0", "detail": "call 006B9910 argument 1: exact storage address AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054EEE0", "detail": "call 006B9910 argument 1: exact storage address AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054EEE0", "detail": "call 006B9910 argument 1: explicit pointer view AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054EEE0", "detail": "call 006B9910 argument 1: explicit pointer view AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "assignment local_EAX_1830: exact call-result view char * -> PopUpTy *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "assignment local_EAX_1962: exact call-result view char * -> PopUpTy *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "assignment pAVar15: exact call-result view void * -> AnonPointee_STPlaySystemC_003D *", "kind": "exact_pointer_boundary_cast"}
@@ -10657,10 +10651,6 @@
 {"address": "0054F1D0", "detail": "call 006AD4D0 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "call 006AD4D0 argument 5: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "call 006B9890 argument 1: explicit pointer view AnonPointee_STPlaySystemC_0039 ** -> int *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054F1D0", "detail": "call 006B9910 argument 1: exact storage address AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054F1D0", "detail": "call 006B9910 argument 1: exact storage address AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054F1D0", "detail": "call 006B9910 argument 1: explicit pointer view AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "0054F1D0", "detail": "call 006B9910 argument 1: explicit pointer view AnonPointee_STPlaySystemC_0039 * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "call 006E51B0 argument 1: explicit pointer view address of unresolved image datum -> STAppC *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "call 006E51B0 argument 1: explicit pointer view address of unresolved image datum -> STAppC *", "kind": "exact_pointer_boundary_cast"}
 {"address": "0054F1D0", "detail": "call 006E51B0 argument 1: explicit pointer view address of unresolved image datum -> STAppC *", "kind": "exact_pointer_boundary_cast"}
@@ -20434,7 +20424,6 @@
 {"address": "00672F00", "detail": "assignment puVar2: undefined4 -> uint *", "kind": "exact_pointer_boundary_cast"}
 {"address": "00672F00", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
 {"address": "00672F00", "detail": "call 006B9890 argument 1: explicit pointer view undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
-{"address": "00672F00", "detail": "call 006B98C0 argument 1: explicit pointer view undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006734C0", "detail": "assignment PTR_0085755c: void storage pointer -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006734C0", "detail": "assignment local_8: undefined4 -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006734C0", "detail": "assignment puVar3: explicit pointer view char * -> uint *", "kind": "exact_pointer_boundary_cast"}
@@ -20445,7 +20434,6 @@
 {"address": "006736F0", "detail": "assignment pbVar3: explicit pointer view char * -> byte *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006736F0", "detail": "assignment piVar5: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006736F0", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006736F0", "detail": "call 006B98C0 argument 1: explicit pointer view undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006736F0", "detail": "call 006C49B0 argument 1: explicit pointer view byte * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "00673D20", "detail": "assignment pbVar14: explicit pointer view char * -> byte *", "kind": "exact_pointer_boundary_cast"}
 {"address": "00673D20", "detail": "assignment pbVar17_mg1: explicit pointer view char * -> byte *", "kind": "exact_pointer_boundary_cast"}
@@ -22248,14 +22236,12 @@
 {"address": "006C1BA0", "detail": "assignment piVar1: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1BA0", "detail": "assignment piVar1: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1BA0", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006C1BA0", "detail": "call 006B98C0 argument 1: explicit pointer view undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1C90", "detail": "assignment (&DAT_00854ffc)[param_1 * 0x31]: undefined4 * -> undefined4", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1E20", "detail": "assignment piVar1: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1E20", "detail": "assignment piVar1: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1E20", "detail": "call 006B9890 argument 1: equal-width integer storage undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1F90", "detail": "assignment piVar1: undefined4 -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C1F90", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006C1F90", "detail": "call 006B98C0 argument 1: explicit pointer view undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C2050", "detail": "assignment piVar1: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C2050", "detail": "assignment piVar1: void storage pointer -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C2050", "detail": "call 006B9890 argument 1: equal-width integer storage undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
@@ -22280,7 +22266,6 @@
 {"address": "006C3630", "detail": "external external_000000D0 argument 4: explicit pointer view address of unresolved image datum -> IID *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C3630", "detail": "external external_000000D0 argument 5: explicit pointer view LPDWORD -> LPVOID *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C3AA0", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006C3AA0", "detail": "call 006B98C0 argument 1: explicit pointer view undefined4 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C3AA0", "detail": "call 006C3570 argument 1: explicit pointer view int * -> AnonShape_006C3570_37024033 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C3AA0", "detail": "call 006C38D0 argument 1: undefined4 -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006C3F00", "detail": "call 006C3500 argument 1: void storage pointer -> AnonShape_006C3500_19C01617 *", "kind": "exact_pointer_boundary_cast"}
@@ -22728,17 +22713,10 @@
 {"address": "006E6460", "detail": "assignment pRVar1: void storage pointer -> RecoveredRecordView_006E6540_42B9D3AB *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6580", "detail": "call 006A5E90 argument 1: explicit pointer view RecoveredRecord_006E6580_EB58C315 * -> short *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6580", "detail": "call 006A5E90 argument 1: explicit pointer view RecoveredRecord_006E6580_EB58C315 * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E6580", "detail": "call 006B98C0 argument 1: explicit pointer view AnonPointee_ST3DSMAPContext_0446 * * -> int *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E6580", "detail": "call 006B98C0 argument 1: explicit pointer view AnonPointee_ST3DSMAPContext_044A * * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6580", "detail": "call 006B98C0 argument 2: explicit pointer view RecoveredRecord_006E6580_EB58C315 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6580", "detail": "call 006B98C0 argument 2: explicit pointer view RecoveredRecord_006E6580_EB58C315 * -> int *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E65C0", "detail": "call 006B9910 argument 1: exact storage address short * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E65C0", "detail": "call 006B9910 argument 1: explicit pointer view short * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6710", "detail": "assignment pAVar1: void storage pointer -> AnonPointee_ST3DSMAPContext_044E *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E6710", "detail": "call 006B9910 argument 1: exact storage address AnonPointee_ST3DSMAPContext_044E * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E6710", "detail": "call 006B9910 argument 1: explicit pointer view AnonPointee_ST3DSMAPContext_044E * * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6780", "detail": "call 006A5E90 argument 1: explicit pointer view AnonPointee_ST3DSMAPContext_044E * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E6780", "detail": "call 006B98C0 argument 1: explicit pointer view AnonPointee_ST3DSMAPContext_044E * * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6780", "detail": "call 006B98C0 argument 2: explicit pointer view AnonPointee_ST3DSMAPContext_044E * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E67C0", "detail": "assignment puVar1: void storage pointer -> uint *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6830", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
@@ -22755,7 +22733,6 @@
 {"address": "006E6FB0", "detail": "call 006B5B10 argument 1: explicit pointer view RecoveredSourceFamily_dibcopy * -> AnonShape_006E6FB0_BC494FEA *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6FB0", "detail": "call 006B5B10 argument 1: explicit pointer view RecoveredSourceFamily_dibcopy * -> AnonShape_006E6FB0_BC494FEA *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6FB0", "detail": "call 006B5B10 argument 1: explicit pointer view RecoveredSourceFamily_dibcopy * -> AnonShape_006E6FB0_BC494FEA *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E6FB0", "detail": "call 006B98C0 argument 1: explicit pointer view short * * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E6FB0", "detail": "call 006B98C0 argument 2: explicit pointer view AnonShape_006E6AF0_D2F012A7 * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E83F0", "detail": "call 006B4FA0 argument 1: explicit pointer view RecoveredSourceFamily_dibcopy * -> RecoveredRecord_006B4FA0_DAC3A217 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E8580", "detail": "call 006CFF10 argument 2: explicit pointer view undefined4 * -> uint *", "kind": "exact_pointer_boundary_cast"}
@@ -22770,13 +22747,11 @@
 {"address": "006E8AA0", "detail": "call 006E8660 argument 2: explicit pointer view uint * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E8C50", "detail": "call 00730FA0 argument 5: explicit pointer view const char * -> byte *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E9000", "detail": "assignment pAVar1: void storage pointer -> AnonShape_006E8EA0_96B71903 *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E9000", "detail": "call 006B9910 argument 1: explicit pointer view undefined * -> undefined4 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E9080", "detail": "call 006E8C50 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E9080", "detail": "call 006E9000 argument 1: void storage pointer -> ST3DSMAPContext *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E9080", "detail": "call 006E91A0 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E91A0", "detail": "call 00730FA0 argument 5: explicit pointer view const char * -> byte *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E91D0", "detail": "call 006A5E90 argument 1: explicit pointer view int * -> short *", "kind": "exact_pointer_boundary_cast"}
-{"address": "006E91D0", "detail": "call 006B98C0 argument 1: explicit pointer view undefined * -> int *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E91D0", "detail": "call 006E8EA0 argument 2: explicit pointer view int * -> AnonShape_006E8EA0_96B71903 *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E93C0", "detail": "call 006E8C50 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}
 {"address": "006E93C0", "detail": "call 006E91A0 argument 1: const char * -> char *", "kind": "exact_pointer_boundary_cast"}

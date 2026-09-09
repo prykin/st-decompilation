@@ -113,12 +113,12 @@ LAB_006e5ace:
           ppAVar7 = local_20;
         } while (local_14 < uVar8);
       }
-      FUN_006b98c0((int *)ppAVar7,&local_18);
+      FUN_006b98c0(ppAVar7,&local_18);
       g_currentExceptionFrame = local_a8.previous;
     }
     else {
       g_currentExceptionFrame = local_a8.previous;
-      FUN_006b98c0((int *)&local_c->field_000C,&local_18);
+      FUN_006b98c0(&local_c->field_000C,&local_18);
       RaiseInternalException(iVar2,0,s_E__Ourlib_Sapp_cpp_007ee78c,1099);
     }
   default:

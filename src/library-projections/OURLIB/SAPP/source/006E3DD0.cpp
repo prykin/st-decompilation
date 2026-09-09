@@ -26,7 +26,7 @@ st::fn_006E3DD0
   byte *pbVar6;
   InternalExceptionFrame local_a4;
   InternalExceptionFrame local_60;
-  int *local_1c;
+  void *local_1c;
   int local_18;
   uint local_14;
   undefined4 *local_10;
@@ -76,8 +76,8 @@ st::fn_006E3DD0
     iVar2 = st::fn_0072D7F0(local_a4.jumpBuffer,0);
     pAVar1 = local_c;
     if (iVar2 == 0) {
-      local_1c = STLibraryWordAlias<int>(&local_c->field_0030);
-      st::fn_006B9910(STLibraryWordAlias<undefined4>(local_1c),(int)&local_18);
+      local_1c = &local_c->field_0030;
+      st::fn_006B9910(local_1c,(int)&local_18);
       iVar2 = pAVar1->field_000C;
       local_14 = 0;
       uVar3 = *(uint *)(iVar2 + 0xc);
@@ -133,7 +133,7 @@ LAB_006e3f72:
     }
     else {
       g_currentExceptionFrame = local_a4.previous;
-      st::fn_006B98C0(STLibraryWordAlias<int>(&local_c->field_0030),&local_18);
+      st::fn_006B98C0(&local_c->field_0030,&local_18);
       st::fn_006A5E40(iVar2,0,"E:\\Ourlib\\Sapp.cpp",0x10b);
     }
   default:

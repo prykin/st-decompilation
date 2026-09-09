@@ -1951,12 +1951,12 @@ st::fn_006E6580(ST3DSMAPContext *this,RecoveredRecord_006E6580_EB58C315 *param_1
 {
   if (param_1->field_000D != '\0') {
 
-    st::fn_006B98C0(reinterpret_cast<int *>(&this->field_0446),reinterpret_cast<int *>(param_1));
+    st::fn_006B98C0(&this->field_0446,reinterpret_cast<int *>(param_1));
     st::fn_006A5E90(reinterpret_cast<short *>(param_1));
     return;
   }
 
-  st::fn_006B98C0(reinterpret_cast<int *>(&this->field_044A),reinterpret_cast<int *>(param_1));
+  st::fn_006B98C0(&this->field_044A,reinterpret_cast<int *>(param_1));
   st::fn_006A5E90(reinterpret_cast<short *>(param_1));
   return;
 }
@@ -2000,6 +2000,7 @@ st::fn_006E65C0
 {
   void *pvVar1;
 
+
   pvVar1 = st::fn_006AAC10(0x1c);
   if (pvVar1 == nullptr) {
     return 0xfffffffe;
@@ -2011,7 +2012,7 @@ st::fn_006E65C0
   STField<ushort>(pvVar1,0xe) = param_5;
   STField<ushort>(pvVar1,0x10) = param_6;
   STField<ushort>(pvVar1,0x12) = param_7;
-  st::fn_006B9910(reinterpret_cast<undefined4 *>(&this->field_0442),(int)pvVar1);
+  st::fn_006B9910(&this->field_0442,(int)pvVar1);
   return 0;
 }
 
@@ -2040,9 +2041,10 @@ st::fn_006E6710
   do {
     if (pAVar1 == nullptr) {
 LAB_006e673a:
+
       pAVar1 = static_cast<AnonPointee_ST3DSMAPContext_044E *>(st::fn_006AAC10(0x18));
       if (pAVar1 != nullptr) {
-        st::fn_006B9910(reinterpret_cast<undefined4 *>(&this->field_044E),(int)pAVar1);
+        st::fn_006B9910(&this->field_044E,(int)pAVar1);
 LAB_006e674e:
         pAVar1->field_0004 = param_5;
         lVar2 = st::fn_0072E288();
@@ -2082,7 +2084,8 @@ void __thiscall st::fn_006E6780(ST3DSMAPContext *this,int param_1)
       }
     }
     if (pAVar1 != nullptr) {
-      st::fn_006B98C0(reinterpret_cast<int *>(&this->field_044E),reinterpret_cast<int *>(pAVar1));
+
+      st::fn_006B98C0(&this->field_044E,reinterpret_cast<int *>(pAVar1));
       st::fn_006A5E90(reinterpret_cast<short *>(pAVar1));
     }
   }
@@ -2858,7 +2861,7 @@ LAB_006e7ff9:
       else {
         pAVar6 = *(AnonShape_006E6AF0_D2F012A7 **)pAVar2;
 
-        st::fn_006B98C0(reinterpret_cast<int *>(&this->field_0442),reinterpret_cast<int *>(pAVar2));
+        st::fn_006B98C0(&this->field_0442,reinterpret_cast<int *>(pAVar2));
         st::fn_006A5E90(reinterpret_cast<short *>(pAVar2));
         pAVar2 = pAVar6;
       }
@@ -3135,6 +3138,7 @@ st::fn_006E9000
   int iVar2;
   longlong lVar3;
 
+
   pAVar1 = static_cast<AnonShape_006E8EA0_96B71903 *>(st::fn_006AAC10(0x2c));
   pAVar1->field_0008 = param_4;
   pAVar1->field_000C = param_5;
@@ -3145,7 +3149,8 @@ st::fn_006E9000
   pAVar1->field_001C = param_2;
   pAVar1->field_0020 = param_1;
   pAVar1->field_0024 = param_7;
-  st::fn_006B9910(reinterpret_cast<undefined4 *>(&this->field_0x294),(int)pAVar1);
+  st::fn_006B9910(&this->field_0x294,(int)pAVar1);
+
   iVar2 = st::fn_006E8EA0(this,pAVar1);
   if (iVar2 != 0) {
     this->field_0134 = 1;
@@ -3169,11 +3174,13 @@ void __thiscall st::fn_006E91D0(ST3DSMAPContext *this,int *param_1)
 {
   int iVar1;
 
+
   iVar1 = st::fn_006E8EA0(this,reinterpret_cast<AnonShape_006E8EA0_96B71903 *>(param_1));
   if (iVar1 != 0) {
     this->field_0134 = 1;
   }
-  st::fn_006B98C0(reinterpret_cast<int *>(&this->field_0x294),param_1);
+
+  st::fn_006B98C0(&this->field_0x294,param_1);
   st::fn_006A5E90(reinterpret_cast<short *>(param_1));
   return;
 }

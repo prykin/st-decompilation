@@ -162,18 +162,31 @@ Later declaration predecessors are retained under their content hash. The
 small `st_library_epoch_chain.py` consumption contract verifies that ancestry,
 exact parameter/signature transitions and the current receipt/source/snapshot.
 The historical return reader is deliberately unchanged. Library view and
-breakpoint consumers must switch to the chain reader only after the first
-successor is accepted, then rebuild through their normal writers/gates.
+breakpoint consumers switch to the chain reader only after the first successor
+is accepted, then rebuild through their normal writers/gates. That wiring is
+now installed; it preserves the mode-bound game producer while invalidating
+the library producer's complete transitive closure.
 
 Current validation: 138 Java sources compile, 121 scripts / 17 helpers load,
 and 704 container contracts pass. The refactored common applier also reproduces
 the complete saved/reopened clone candidate. The read-only live-promotion
 preparation passes and binds 329 exact inputs. A real `-readOnly` wrong-project
 test rejects the live entry before output/mutation, retaining all clone bytes.
-The live command was denied by
-the permission reviewer before launching Ghidra; no canonical Program or
-accepted artifacts were changed. Explicit live authorization and subsequent
-publication/consumer replay remain outstanding.
+The initial live invocation required separate persistence authorization before
+Ghidra could launch. After the user's authorization, the live application,
+actual save and reopen reproduce the exact candidate `77d722c3...`. The
+accepted game export/ABI gates report zero errors/warnings; all 328 game TUs
+compile with zero errors and the same 1,477 existing warnings. The strict
+per-address compiler gate and packed snapshot reimport pass.
+
+The composed capsule has status `accepted_parameter_transition`, with corpus
+`d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c`
+and source `d990d98e2a6676452c8d8e2980b175443041580e09f756ca41d88c97de5bb9ce`.
+Only the two previously proved ordinal-0 pointer-cell boundaries change to
+neutral `void *`; this does not turn them into unbounded `void **` arrays.
+The old return capsule/frozen controls remain intact and the historical
+verifier/payload replay is independent. Q-066 and provider acceptance remain
+open; six SAPP errors remain in the coupled control.
 
 ## Full game compiler control
 

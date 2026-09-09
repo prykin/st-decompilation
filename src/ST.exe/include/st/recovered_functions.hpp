@@ -17589,9 +17589,9 @@ uint __stdcall fn_006B9770(byte * param_1, int * param_2, int param_3);
 // 006B9890 FUN_006b9890
 void __stdcall fn_006B9890(int *param_1);
 // 006B98C0 FUN_006b98c0
-undefined4 __stdcall fn_006B98C0(int *param_1,int *param_2);
+undefined4 __stdcall fn_006B98C0(void *param_1,int *param_2);
 // 006B9910 FUN_006b9910
-void __stdcall fn_006B9910(undefined4 *param_1,int param_2);
+void __stdcall fn_006B9910(void *param_1,int param_2);
 // 006B9940 Library::DKW::DDX::FUN_006b9940 [statically linked library; implementation excluded]
 int __stdcall fn_006B9940(undefined4 * param_1, undefined4 param_2, undefined4 param_3, int * param_4);
 // 006B9A40 Library::DKW::DDX::FUN_006b9a40 [statically linked library; implementation excluded]

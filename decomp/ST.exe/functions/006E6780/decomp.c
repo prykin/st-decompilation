@@ -20,7 +20,8 @@ void __thiscall ST3DSMAPContext::sub_006E6780(ST3DSMAPContext *this,int param_1)
       }
     }
     if (pAVar1 != nullptr) {
-      FUN_006b98c0((int *)&this->field_044E,(int *)pAVar1);
+
+      FUN_006b98c0(&this->field_044E,(int *)pAVar1);
       FUN_006a5e90((short *)pAVar1);
     }
   }

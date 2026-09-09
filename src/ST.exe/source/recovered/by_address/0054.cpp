@@ -1671,7 +1671,8 @@ undefined4 __thiscall st::fn_0054EB20(void *this,uint *param_1)
   int *local_8;
 
   local_8 = STField<int *>(this,0x65);
-  iVar1 = st::fn_006B98C0((int *)((int)this + 0x65),local_8);
+
+  iVar1 = st::fn_006B98C0((void *)((int)this + 0x65),local_8);
   if (iVar1 != 0) {
     STField<int>(this,0x69) = STField<int>(this,0x69) + -1;
   }

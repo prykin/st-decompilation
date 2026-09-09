@@ -1859,19 +1859,50 @@ fingerprint). The 694 container contracts pass. This preserves reproducible
 ancestry for the forthcoming composed transition; it does not authorize live
 mutation, publish a successor epoch or close Q-066.
 
-Guarded live promotion and composed declaration ancestry are now implemented,
-but not yet exercised on the authoritative Program. The common applier passes
+Guarded live promotion and composed declaration ancestry were first validated
+without changing the authoritative Program. The common applier passes
 another exact saved/reopened clone control after refactoring; 138 Java sources
 compile, 121 scripts / 17 helpers load and 704 container tests pass. The live
 promotion's read-only preparation passes, and a real wrong-project negative
-refuses the live entry before output with unchanged clone bytes. The live
-command was rejected by the permission reviewer before Ghidra started, because
-it requires separate explicit parameter-persistence authorization. Do not bypass
-that refusal or rewrite the rollback-only rule. The existing return capsule and
-all accepted Program/corpus/source/snapshot artifacts remain unchanged. After
-authorization: apply/save/reopen the exact candidate, run ordinary game and
-snapshot acceptance, publish the composed capsule, then switch the library
-view/breakpoint consumers to the new chain reader and replay their normal gates.
+refuses the live entry before output with unchanged clone bytes. The initial
+live command required separate persistence authorization before Ghidra could
+start. Subsequent user authorization permitted the guarded path; the trial
+contract and clone guards were not relaxed.
+
+The exact live transition is now accepted: only parameter ordinal 0 of
+`006B98C0` and `006B9910` changes to neutral `void *`. Fresh rollback/ABI proof,
+actual save and read-only reopen reproduce Program
+`77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2`.
+Ordinary export has zero errors/warnings, all 328 game TUs compile with zero
+errors and 1,477 existing warnings, and the per-address compiler gate passes.
+Corpus is `d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c`;
+source is `d990d98e2a6676452c8d8e2980b175443041580e09f756ca41d88c97de5bb9ce`.
+Reimport verifies the published packed Program
+`cf518d2016db13ce2ff22354e8d8f062a73a186f006faf14f7775b586bc3f5c6`.
+The independently replayed `accepted_declaration_epoch.json` retains the old
+return capsule and frozen debt; ordinary library consumers use the composed
+chain. This accepts the parameter step, not the whole library ABI/provider.
+
+The complete coupled library control remains 108 -> 104 errors / 74 warnings
+across 32 bodies. Within the original 26 SAPP members, eight errors become six:
+two return-domain errors (`006E3DD0`, `006E4650`), two void/callable errors
+(`006E4FC0`), and two message/data assignments (`006E5D90`). Keep all eleven
+representation obligations and existing computed-call/return frontiers.
+Q-066 remains open; the next candidate needs independent machine evidence,
+not casts, a reset baseline or new public semantic records.
+The fresh normal library replay reproduces six errors / 64 warnings and
+22/26 passing SAPP TUs. Plain views retain 29 errors / 64 warnings; the raw
+reference has 63 errors / 46 warnings. Frozen controls remain unchanged.
+That replay exposed a review-continuity bug: three corresponding-word roots
+vanished when neutral parameter declarations removed their source adapters.
+The validated epoch now preserves their exact historical proof identities and
+fresh machine anchors, without reapplying a helper or inventing a High lifetime.
+The confirming audit retains all 11 obligations, 324 functions, 18 relevant
+targets and 474 exact direct callsites, with zero missing recorded callers.
+All 716 Python tests and Java neutral/export/image-anchor contracts pass.
+The downstream output-effect report carries explicit origin/proof identity
+instead of classifying review entries by their ID prefix; it retains the same
+six diagnostics and eleven obligations after an independent replay.
 
 ### Q-067 Build the internal-library surface required by the startup closure
 

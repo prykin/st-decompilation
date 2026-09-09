@@ -1,7 +1,7 @@
 #include "../../pseudocode_runtime.h"
 
 
-undefined4 FUN_006b98c0(int *param_1,int *param_2)
+undefined4 FUN_006b98c0(void *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -10,10 +10,10 @@ undefined4 FUN_006b98c0(int *param_1,int *param_2)
   int *piVar4;
 
   uVar2 = 0;
-  piVar4 = (int *)*param_1;
+  piVar4 = *(int **)param_1;
   if (piVar4 != nullptr) {
     if (piVar4 == param_2) {
-      *param_1 = *param_2;
+      *(int *)param_1 = *param_2;
       return 1;
     }
     piVar1 = (int *)*piVar4;

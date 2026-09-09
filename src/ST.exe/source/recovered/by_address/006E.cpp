@@ -846,10 +846,10 @@ st::fn_006E6460(void *this,undefined4 param_1,int param_2,undefined2 param_3,und
   *(undefined2 *)&pRVar1->field_0x12 = 0x7fff;
   *(undefined2 *)&pRVar1->field_0x14 = 0x7fff;
   if (param_6 != 0) {
-    st::fn_006B9910((undefined4 *)((int)this + 0x446),(int)pRVar1);
+    st::fn_006B9910((void *)((int)this + 0x446),(int)pRVar1);
     return pRVar1;
   }
-  st::fn_006B9910((undefined4 *)((int)this + 0x44a),(int)pRVar1);
+  st::fn_006B9910((void *)((int)this + 0x44a),(int)pRVar1);
   return pRVar1;
 }
 
@@ -915,9 +915,10 @@ st::fn_006E67C0(void *this,undefined4 param_1,undefined4 param_2,undefined4 para
   do {
     if (puVar1 == nullptr) {
 LAB_006e67ea:
+
       puVar1 = static_cast<uint *>(st::fn_006AAC10(0x1c));
       if (puVar1 != nullptr) {
-        st::fn_006B9910((undefined4 *)((int)this + 0x452),(int)puVar1);
+        st::fn_006B9910((void *)((int)this + 0x452),(int)puVar1);
 LAB_006e67fe:
         puVar1[2] = param_1;
         puVar1[3] = param_2;
@@ -952,6 +953,7 @@ void __thiscall st::fn_006E6830(void *this,int param_1)
       }
     }
     if (piVar1 != nullptr) {
+
       st::fn_006B98C0((int *)((int)this + 0x452),piVar1);
       st::fn_006A5E90(reinterpret_cast<short *>(piVar1));
     }

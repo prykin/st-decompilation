@@ -119,12 +119,12 @@ LAB_006e5ace:
           ppAVar8 = local_20;
         } while (local_14 < uVar9);
       }
-      st::fn_006B98C0((int *)ppAVar8,&local_18);
+      st::fn_006B98C0(ppAVar8,&local_18);
       g_currentExceptionFrame = local_a8.previous;
     }
     else {
       g_currentExceptionFrame = local_a8.previous;
-      st::fn_006B98C0((int *)&local_c->field_000C,&local_18);
+      st::fn_006B98C0(&local_c->field_000C,&local_18);
       st::fn_006A5E40(iVar3,0,"E:\\Ourlib\\Sapp.cpp",1099);
     }
   default:

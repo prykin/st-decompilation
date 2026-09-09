@@ -11,7 +11,8 @@ undefined4 __thiscall FUN_0054eb20(void *this,uint *param_1)
   int *local_8;
 
   local_8 = STField<int *>(this,0x65);
-  iVar1 = FUN_006b98c0((int *)((int)this + 0x65),local_8);
+
+  iVar1 = FUN_006b98c0((void *)((int)this + 0x65),local_8);
   if (iVar1 != 0) {
     STField<int>(this,0x69) = STField<int>(this,0x69) + -1;
   }

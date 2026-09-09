@@ -30,7 +30,7 @@ int FUN_00672f00(void)
     DAT_00857560 = 0;
   }
 
-  FUN_006b98c0((int *)&DAT_00811958,piVar3);
+  FUN_006b98c0(&DAT_00811958,piVar3);
   if (piVar3 != nullptr) {
     if ((PTR_00857528 != nullptr) && ((char *)piVar3[6] != nullptr)) {
       uVar4 = 0xffffffff;

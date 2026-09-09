@@ -50,7 +50,7 @@ TABLES = {
     "consumer_parameter_frontiers.tsv": ("function", "incoming_storage", "load", "anchor", "kind", "reason"),
     "consumer_parameter_edges.tsv": ("function", "callsite", "target", "anchor", "consumer", "storage", "push", "load", "status", "reason"),
     "consumer_parameter_coverage.tsv": ("function", "storage", "recorded_callers", "inspected_callers", "missing_callers", "noncall_references", "callsites", "status", "reason"),
-    "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason"),
+    "review.tsv": ("id", "function", "category", "callees", "proved_store_effects", "status", "reason", "origin", "proof_id"),
     "frame_contracts.tsv": ("function", "status", "preserved", "cleanup", "returns", "recursive_calls", "entry_reads", "stack_restores", "reason"),
     "call_frame_boundaries.tsv": ("function", "callsite", "target", "anchor", "consumer", "frame_status", "preserved", "cleanup", "no_implicit_inputs", "status", "reason"),
     "entry_register_contracts.tsv": ("function", "register", "status", "checked", "terminals", "saved_pushes", "calls", "reason"),
@@ -73,6 +73,11 @@ TABLES = {
 
 
 def infer(instructions, queue, recorded=None, references=None):
+    for row in queue:
+        if row.get("origin") not in {"compiler_diagnostic", "source_representation"}:
+            raise link.InventoryError("boundary review lacks an explicit supported origin")
+        if (row["origin"] == "source_representation") != bool(row.get("proof_id")):
+            raise link.InventoryError("boundary review origin disagrees with its proof identity")
     by_function = defaultdict(list)
     for row in instructions:
         by_function[row["function"]].append(row)
@@ -209,6 +214,7 @@ def infer(instructions, queue, recorded=None, references=None):
             relevant.update(filter(None, row.get(key, "").split("|")))
         found = [e for e in stores if e["function"] in relevant]
         reviews.append(dict(id=row["id"], function=row["function"], category=row["category"],
+            origin=row["origin"], proof_id=row.get("proof_id", ""),
             callees="|".join(sorted(relevant - {row["function"]})),
             proved_store_effects="|".join(e["function"] + ":" + e["store"] + ":" + e["domain"] for e in found),
             status="review", reason="; ".join(filter(None, [
@@ -352,8 +358,8 @@ def render(repo, parent, out):
                    stores=len(data["stores.tsv"]), store_domains=dict(sorted(Counter(r["domain"] for r in data["stores.tsv"]).items())),
                    wrapper_effects=len(data["forwarding.tsv"]),
                    review_rows=len(data["review.tsv"]),
-                   diagnostic_rows=sum(not r["id"].startswith("view:") for r in data["review.tsv"]),
-                   representation_obligations=sum(r["id"].startswith("view:") for r in data["review.tsv"]), automatic_apply=0)
+                   diagnostic_rows=sum(r["origin"] == "compiler_diagnostic" for r in data["review.tsv"]),
+                   representation_obligations=sum(r["origin"] == "source_representation" for r in data["review.tsv"]), automatic_apply=0)
     summary["caller_argument_kinds"] = dict(sorted(Counter(r["kind"] for r in data["caller_arguments.tsv"]).items()))
     summary["caller_arguments"] = len(data["caller_arguments.tsv"])
     summary["caller_coverage"] = dict(sorted(Counter(r["status"] for r in data["caller_coverage.tsv"]).items()))

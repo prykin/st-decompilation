@@ -182,7 +182,7 @@ int __stdcall st::fn_00672F00(void)
     DAT_00857560 = 0;
   }
 
-  st::fn_006B98C0(reinterpret_cast<int *>(&DAT_00811958),piVar3);
+  st::fn_006B98C0(&DAT_00811958,piVar3);
   if (piVar3 != nullptr) {
     if ((PTR_00857528 != nullptr) && ((char *)piVar3[6] != 0)) {
       uVar4 = 0xffffffff;
@@ -689,7 +689,7 @@ LAB_006738e9:
 LAB_006738ee:
         if (iVar4 == 0) {
 
-          st::fn_006B98C0(reinterpret_cast<int *>(&DAT_00811908),local_8);
+          st::fn_006B98C0(&DAT_00811908,local_8);
           st::fn_006A5E90((short *)piVar5[1]);
           st::fn_006A5E90((short *)piVar5[2]);
           st::fn_006A5E90(reinterpret_cast<short *>(piVar5));

@@ -32,10 +32,10 @@ FUN_006e6460(void *this,undefined4 param_1,int param_2,undefined2 param_3,undefi
   *(undefined2 *)&pRVar1->field_0x12 = 0x7fff;
   *(undefined2 *)&pRVar1->field_0x14 = 0x7fff;
   if (param_6 != 0) {
-    FUN_006b9910((undefined4 *)((int)this + 0x446),(int)pRVar1);
+    FUN_006b9910((void *)((int)this + 0x446),(int)pRVar1);
     return pRVar1;
   }
-  FUN_006b9910((undefined4 *)((int)this + 0x44a),(int)pRVar1);
+  FUN_006b9910((void *)((int)this + 0x44a),(int)pRVar1);
   return pRVar1;
 }
 

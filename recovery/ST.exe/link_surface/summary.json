@@ -31,7 +31,7 @@
   },
   "closure_is_runtime_complete": false,
   "closure_symbols": 2948,
-  "corpus_manifest_sha256": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
+  "corpus_manifest_sha256": "d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c",
   "edges": 226721,
   "excluded_library_bodies": 1546,
   "export_import_count": 248,
@@ -100,7 +100,7 @@
     "ole32.dll": 6,
     "st_string.dll": 2
   },
-  "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+  "program_semantic_sha256": "77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2",
   "proven_unreachable_symbols": 0,
   "required_excluded_library_bodies": 427,
   "roots": [
@@ -112,7 +112,7 @@
   ],
   "schema": "st-link-surface-v1",
   "scope": "PE32 entry + TLS roots; all recorded branches/tables; no guessed startup-only cut",
-  "source_manifest_sha256": "2bf6da7ec5f184f623b5f5467f5ed982ac20251a5fa18d55d4f38b4b275539d2",
+  "source_manifest_sha256": "d990d98e2a6676452c8d8e2980b175443041580e09f756ca41d88c97de5bb9ce",
   "source_surface_symbols": 13219,
   "status": "passed",
   "symbols": 123645,

@@ -297,7 +297,7 @@ def equivalent_compiler_baseline(baseline, current_debt, current_source):
 
 
 def analyze(repo, plan):
-    from st_library_epoch_guard import epoch_binding, retain_frozen_baseline
+    from st_library_epoch_chain import epoch_binding, retain_frozen_baseline
     reference.verify(repo, plan)
     _, roots, binding = reference.context(repo, plan)
     raw = roots["decomp"]
@@ -395,7 +395,7 @@ def boundary_review(facts, diagnostics, plan, repo):
 
 @verified
 def verify(repo, plan):
-    from st_library_epoch_guard import epoch_binding, validated_epoch
+    from st_library_epoch_chain import epoch_binding, validated_epoch
     reference.verify(repo, plan)
     _, roots, _ = reference.context(repo, plan)
     output = plan / "source_views"
@@ -419,7 +419,7 @@ def verify(repo, plan):
 
 
 def regression_gate(plan, members, diagnostics, probe_members=None, probe_diagnostics=None):
-    from st_library_epoch_guard import signature_control
+    from st_library_epoch_chain import signature_control
     baseline = signature_control(plan, "source_views", link.read_tsv(plan / "source_views/baseline/members.tsv"))
     before = {r["address"]: r for r in baseline}
     probe = {r["address"]: r for r in (probe_members or baseline)}

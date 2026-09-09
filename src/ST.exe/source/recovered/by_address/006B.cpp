@@ -4911,6 +4911,7 @@ void __stdcall st::fn_006B9890(int *param_1)
   piVar1 = param_1;
   param_1 = (int *)*param_1;
   while (param_1 != nullptr) {
+
     st::fn_006B98C0(piVar1,param_1);
     st::fn_006AB060(&param_1);
     param_1 = (int *)*piVar1;
@@ -4920,7 +4921,7 @@ void __stdcall st::fn_006B9890(int *param_1)
 
 // 006B98C0 FUN_006b98c0
 #line 4 "decomp/ST.exe/functions/006B98C0/decomp.c"
-undefined4 __stdcall st::fn_006B98C0(int *param_1,int *param_2)
+undefined4 __stdcall st::fn_006B98C0(void *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -4929,10 +4930,10 @@ undefined4 __stdcall st::fn_006B98C0(int *param_1,int *param_2)
   int *piVar4;
 
   uVar2 = 0;
-  piVar4 = (int *)*param_1;
+  piVar4 = *(int **)param_1;
   if (piVar4 != nullptr) {
     if (piVar4 == param_2) {
-      *param_1 = *param_2;
+      *(int *)param_1 = *param_2;
       return 1;
     }
     piVar1 = (int *)*piVar4;
@@ -4961,14 +4962,14 @@ undefined4 __stdcall st::fn_006B98C0(int *param_1,int *param_2)
    misclassified as reading the call result; every resolved caller now proves an exact EAX kill;
    machine CFG audit: used=0, ignored=21, unknown=0 */
 
-void __stdcall st::fn_006B9910(undefined4 *param_1,int param_2)
+void __stdcall st::fn_006B9910(void *param_1,int param_2)
 
 {
   int *piVar1;
   int *piVar2;
 
   *(undefined4 *)param_2 = 0;
-  piVar1 = (int *)*param_1;
+  piVar1 = *(int **)param_1;
   if (piVar1 != nullptr) {
     for (piVar2 = (int *)*piVar1; piVar2 != nullptr; piVar2 = (int *)*piVar2) {
       piVar1 = piVar2;
@@ -4976,7 +4977,7 @@ void __stdcall st::fn_006B9910(undefined4 *param_1,int param_2)
     *piVar1 = param_2;
     return;
   }
-  *param_1 = param_2;
+  *(int *)param_1 = param_2;
   return;
 }
 

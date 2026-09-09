@@ -8364,9 +8364,11 @@
     "006B94E0": {
       "generic_undefined_declaration": 1
     },
+    "006B98C0": {
+      "raw_pointer_field_projection": 2
+    },
     "006B9910": {
-      "generic_undefined_declaration": 1,
-      "raw_pointer_field_projection": 1
+      "raw_pointer_field_projection": 3
     },
     "006B9B20": {
       "generic_undefined_declaration": 1
@@ -10292,11 +10294,11 @@
   "schema": "st-source-readability",
   "schema_version": 3,
   "totals": {
-    "generic_undefined_declaration": 2354,
+    "generic_undefined_declaration": 2353,
     "pointer_boundary_cast": 1383,
     "raw_code_indirect_call": 459,
     "raw_machine_field_projection": 11751,
-    "raw_pointer_field_projection": 8806,
+    "raw_pointer_field_projection": 8810,
     "unaff_or_extraout": 529
   }
 }

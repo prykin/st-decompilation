@@ -32,7 +32,7 @@ int __thiscall st::fn_006E5C70(SystemClassTy *this,undefined4 param_1)
   pSVar3 = local_8;
   if (iVar4 != 0) {
     g_currentExceptionFrame = local_54.previous;
-    st::fn_006B98C0((int *)&local_8->field_000C,&local_10);
+    st::fn_006B98C0(&local_8->field_000C,&local_10);
     iVar6 = st::fn_006AD4D0("E:\\Ourlib\\Sapp.cpp",0x473,0,iVar4,DAT_007a4ccc,
                                "SystemClassTy::GetToAllObjects Error !");
     if (iVar6 != 0) {
@@ -64,7 +64,7 @@ LAB_006e5cd8:
       local_c = local_c + 1;
     } while (local_c < pDVar7->count);
   }
-  st::fn_006B98C0((int *)ppvVar1,&local_10);
+  st::fn_006B98C0(ppvVar1,&local_10);
   g_currentExceptionFrame = local_54.previous;
   return 0;
 }

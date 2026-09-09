@@ -1,9 +1,43 @@
-# Accepted library return transitions
+# Accepted library declaration transitions
 
 Library compiler baselines belong to a particular Program. A real accepted
 return-ABI change is not a producer-only metadata rebind. Keep the old debt
 controls and record the exact transition instead of replacing their hashes or
 resetting the compiler counters.
+
+## Composed parameter successor
+
+The first accepted parameter successor follows the return-only protocol below
+without overwriting it. `library-parameter-apply` requires explicit authority,
+replays the historical controls and commits only the exact fresh rollback
+candidate in the configured live project. Actual saving and read-only reopening
+are required before export/source/compiler/snapshot acceptance.
+`library-parameter-accept` then independently replays the predecessor again
+and publishes `accepted_declaration_epoch.json`. See
+[library-parameter-trial.md](library-parameter-trial.md#guarded-live-successor-explicit-authorization-required).
+
+The current transition changes only ordinal 0 of `006B98C0` and `006B9910`
+to neutral `void *`. Accepted Program is
+`77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2`.
+All 328 game TUs retain zero errors and 1,477 existing warnings, with strict
+per-address nonincrease. The coupled 32-body library control improves from
+108 to 104 errors with the same 74 warnings; the original SAPP selection
+improves from eight to six errors. These are separate scopes and compiler
+controls, not Windows provider or whole-library ABI acceptance.
+Normal replay of the accepted SAPP projection confirms 22/26 passing TUs,
+six errors and 64 warnings, with unchanged frozen baselines.
+
+View and breakpoint consumers use `st_library_epoch_chain.py`. The neutral
+chain reader validates the successor and delegates unchanged predecessor
+validation to `st_library_epoch_guard.py`; it imports no trial/source writer.
+The old return capsule, baseline file inventory and complete diagnostics stay
+byte-identical. Only exact accepted declaration deltas are replayed in memory.
+Rebuild the ordinary link/scope/reference/view/breakpoint/boundary/output writers
+after publication. Their per-address gates still run; no baseline is ratcheted.
+Library-only consumer wiring retains the game source producer/cache while
+correctly invalidating the full library producer.
+
+## Return-only predecessor protocol
 
 `tools/st_library_epoch.py` captures a return-only transition **after** the
 guarded applier, accepted game export, source generation, complete compilation

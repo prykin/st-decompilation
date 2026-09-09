@@ -1,17 +1,17 @@
 {
   "binding": {
-    "corpus_manifest_sha256": "9aff001cb9de74f730baa1de2dc199799a7cf79ca4a8f0cfc99fab4008f8b8d4",
+    "corpus_manifest_sha256": "d0efed2ac742e75c450289527769023715e2aab9012e7294ba0d4da9b082035c",
     "evidence_analyzer_sha256": "a36f914b77fb786db4ecb39807b9dbf2c697c4a4f7cec2b2aa50fcf57a9078fc",
     "generator_sha256": "5c29fa8312cc8f6fc8ab6c1adc398c686e428cf7243f378dff37754a94f04cb4",
-    "library_inventory_sha256": "a490e936703388939c4d691fd6beb4e6e38edc7308bbf27f5772cb3c77f4cc99",
+    "library_inventory_sha256": "11580ef0aeba285c19238e596a769f9009ef07817eb02d0c978ff3e7fb387e81",
     "mode": "audit_only",
-    "program_semantic_sha256": "c4cb73b9e7eb4f9456c4aaa2f2a5d83740c050050ae22cc5bb2332da0f8b5c14",
+    "program_semantic_sha256": "77d722c3f1d85de8f22db8430dea7d0c111c26da6de8aceb7595b90e9c431de2",
     "schema": "st-library-scope-v1",
     "scope_helper_sha256": "523771e9570af00f45834749c00e9cb19c4ede7ff7b389c21e4c7cf2003dde4a",
-    "source_manifest_sha256": "2bf6da7ec5f184f623b5f5467f5ed982ac20251a5fa18d55d4f38b4b275539d2"
+    "source_manifest_sha256": "d990d98e2a6676452c8d8e2980b175443041580e09f756ca41d88c97de5bb9ce"
   },
   "files": {
-    "binding.tsv": "8b610daf84e5d6a01aa72037c5b1c5dbfca51aede7fed29504515a6d8b661f30",
+    "binding.tsv": "80b480c11a7ee65761eaa2da1e5ab2de399ebe8fbd76259a92e6e6be982a4958",
     "component_audit.tsv": "62b3b16c8d939aaedb003c6e47154da41d3decf23a35a91783fcae75618f58da",
     "dependencies.tsv": "b0814ca2c6a391000e3dd45bbbf693336158078e44f55c521078005c1b8b2006",
     "dynamic_import_review.tsv": "e04e0a1a63851e3fa1192b9ed5d8f6a17100b23e7c85dd2ad2e1f37d71edcec9",
@@ -20,13 +20,13 @@
     "inspect_functions.tsv": "dec16a04579f49637a572c67c8ce26fef87651c8da0c072aefc6797a137581f7",
     "inspect_globals.tsv": "33c2baa00f5fe6ba0e1fe80580dc926107cccbbe158520eb1d9f55e3de966acf",
     "machine/components.tsv": "376793c34f4fb5c9f88850a5d16f769ecdfcddea19bf6f16808c74ec28eef739",
-    "machine/functions.tsv": "1e11fe7155b215fd03bd813f26de4c30bd28c3b4b6dfaac21e1fb0af49cff411",
+    "machine/functions.tsv": "16434e40c5a10197f2bee05b39ce4c64c890b04c56bc3bdc06e979a5aea39393",
     "machine/globals.tsv": "70bef25eb08acc03340e432f05a1b65dc60d30a08de46949b0d6b4ed10fa80bb",
     "machine/instructions.tsv": "4003bae89ffa90fbcae50642ab33e821d20817744ac3e8c9b99764e013ad0a32",
-    "machine/manifest.tsv": "7b73c4fc0668ef3bae2ce6d7d652a63bc5578450c32ae94b572ae8888119f032",
+    "machine/manifest.tsv": "f23ee553e4542fef7b4cd9bd259ef4bde1ba568a0501a09ee858cae0d8ae7011",
     "machine/pcode.tsv": "8793d858e27dadacfb77544844758dbe2b6d7141c9320cd3f49d4d45775f5d56",
     "machine/references.tsv": "03c96b0687de3e84db58d69c622c1bac32d4eaa546e3e99ce8f651dabc0f3b7e",
-    "machine/slots.tsv": "6a708fc443c65ce5c4599c6abc557aa03a2ec07e32880c603a75d8e8c914495a",
+    "machine/slots.tsv": "abf1955b77b3b30866d832c7633e4f2dd662be6c91533d5f5b618f8fdb3c5e61",
     "machine/strings.tsv": "7673206173f61ef8145ebd1f6037e7211edb4b23c2a76716c3bac6efb699515e",
     "machine/type_details.tsv": "33c5f48b1617a0eb9d165e2d383e784205a3f9179c9bb1dd0ae47d7f22a98ec4",
     "machine/type_links.tsv": "68d28f53556bb4567785d3ea243cc4ad84cc985ea3924ccaecde12f9b4bd6d14",
@@ -37,10 +37,10 @@
     "registration_review.tsv": "140195145381723aaaffed6151ed2e046831e81dc61ca6e4e9531644a1a43ff9",
     "scope.json": "f8947538eab80fcea19f79733773c6b32808976fbe1e590597d4f3191cac6c67",
     "selection.tsv": "e947e83b941ffc28f40e2f4adf5d4f336c09c2e7e098d394351d9a1694aa6bf3",
-    "shadow_audit.tsv": "81069d9909538a1905db647c6be5c9073623379516cf0e8bca6e90c22600418c",
+    "shadow_audit.tsv": "145ed10710a26cb612417e9b5b960102d0e30fbb7a377dff9f7808d90f0a0204",
     "startup_witnesses.tsv": "a3ccf3db4a7dbb8d738209d8a765090415ce302c76514f530a92e650f46d61ad",
     "summary.json": "5dbc5878f2fe118a3d28a815189c3efdd7135d42610165fba41211012aae25a3",
-    "type_audit.tsv": "d0846e6320f857c3deba4637f9e55869af03f4b481e8925b083ec3786403f405"
+    "type_audit.tsv": "d40af3f362551228f3317f894f5ea4d7d844c9f5eff4fde6c5fe01b2fff7f07e"
   },
   "mode": "audit_only",
   "policy_sources": {

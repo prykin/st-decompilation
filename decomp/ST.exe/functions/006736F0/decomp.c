@@ -145,7 +145,7 @@ LAB_006738e9:
 LAB_006738ee:
         if (iVar4 == 0) {
 
-          FUN_006b98c0((int *)&DAT_00811908,local_8);
+          FUN_006b98c0(&DAT_00811908,local_8);
           FUN_006a5e90((short *)piVar5[1]);
           FUN_006a5e90((short *)piVar5[2]);
           FUN_006a5e90((short *)piVar5);

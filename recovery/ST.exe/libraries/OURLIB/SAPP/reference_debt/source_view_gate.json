@@ -58,7 +58,7 @@
       "address": "006E3DD0",
       "before_errors": 7,
       "before_warnings": 3,
-      "declaration_probe_errors": 6,
+      "declaration_probe_errors": 3,
       "declaration_probe_warnings": 4,
       "errors": 2,
       "warnings": 4
@@ -202,18 +202,18 @@
       "address": "006E5970",
       "before_errors": 4,
       "before_warnings": 4,
-      "declaration_probe_errors": 3,
+      "declaration_probe_errors": 2,
       "declaration_probe_warnings": 5,
-      "errors": 2,
+      "errors": 1,
       "warnings": 5
     },
     {
       "address": "006E5C70",
       "before_errors": 3,
       "before_warnings": 2,
-      "declaration_probe_errors": 2,
+      "declaration_probe_errors": 1,
       "declaration_probe_warnings": 3,
-      "errors": 2,
+      "errors": 1,
       "warnings": 3
     },
     {
